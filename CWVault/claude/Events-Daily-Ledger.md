@@ -51,3 +51,19 @@ Note, 19 Nov 2026: the task fired twice that night. The five lines above are the
 2026-11-24 · La Belle · 1686 · printing · shipwreck · read 12
 2026-11-24 · Pueblo Bonito · about 1050 · iron · not · read 12
 2026-11-24 · Bone flutes · about 6400 BCE · deep · not · read 12
+
+2026-11-26 · Raman effect · 1928 · recent · not · read 13
+2026-11-26 · Mirzakhani · 2014 · recent · not · read 13
+2026-11-26 · São José wreck · 1794 · printing · shipwreck · read 13
+2026-11-26 · Nasca lines · about 100 CE · iron · not · read 13
+2026-11-26 · Reed boat · about 5000 BCE · deep · not (a find from the sea's edge) · read 13
+
+Note, 2026-11-27: Events-Daily-2026-11-26-02.md replaces Events-Daily-2026-11-26.md (the same five events, rechecked by the early-morning retry). Read the new file and leave the old one unread.
+
+2026-11-29 · Taung child · 1924 · recent · not · read 13
+2026-11-29 · Los 33 · 2010 · recent · not · read 13
+2026-11-29 · Erebus and Terror · 1848 · printing · shipwreck · read 13
+2026-11-29 · Bengal giraffe · 1414 · iron · not · read 13
+2026-11-29 · Desert kites · about 7000 BCE · deep · not · read 13
+
+Note, 2026-11-30: Events-Daily-2026-11-29-03.md replaces Events-Daily-2026-11-29.md (the same five events, rechecked by the early-morning retry). Read the new file and leave the old one unread.
