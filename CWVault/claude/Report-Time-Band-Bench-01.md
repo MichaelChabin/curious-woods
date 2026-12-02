@@ -1,5 +1,5 @@
 ---
-status: Report, 1 Dec 2026. Step 1 of the time band bench, a new page, built on `8486d069`. Checked in the pane at 1,024 × 768 and 768 × 1,024 (mouse, and synthetic touch), and on the iPad Air simulator (iOS 18.2, Safari, real taps and drags) upright and on its side. Reported first, as the prompt asks; COMMITTED on Michael's word, 2 Dec, with the chat's worknote and sketches; not pushed.
+status: Report, 1 Dec 2026. Step 1 of the time band bench, a new page, built on `8486d069`. Checked in the pane at 1,024 × 768 and 768 × 1,024 (mouse, and synthetic touch), and on the iPad Air simulator (iOS 18.2, Safari, real taps and drags) upright and on its side. Reported first, as the prompt asks; COMMITTED on Michael's word, 2 Dec (`58e83720`), with the chat's worknote and sketches; PUSHED on his word, "Push it", 2 Dec.
 role: What step 1 built (`experiments/time-band.html` and `stories/band-composers.json`), every place I chose where the prompt left a choice, what the check found, and what it would take to open The World from this page.
 related: Prompt-Build-Time-Band-Bench-01.md (Michael's prompt, as it arrived), Worknote-Time-Band-01.md (the design, and whose word each part is), Sketches-2026-12-01/composers-select-expand.html (the behaviour, and the composers' data), Report-Time-Lab-Bench-13.md (the lab as it stands)
 updated: 2026-12-01
