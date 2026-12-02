@@ -1,0 +1,226 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Two lanes on one bar: a sketch</title>
+<style>
+  html,body{margin:0;height:100%;background:#15171d;color:#ebe5d6;
+    font-family:Georgia,'Iowan Old Style','Times New Roman',serif;}
+  #wrap{display:flex;flex-direction:column;height:100%;min-height:640px}
+  #cap{padding:14px 24px 0;text-align:center;min-height:78px}
+  #cap .a{font-size:20px;line-height:1.3}
+  #cap .b{font-size:14px;opacity:.75;margin-top:4px;font-style:italic;min-height:18px}
+  #cap .k{font-size:13px;opacity:.6;margin-top:4px;min-height:17px}
+  canvas{flex:1;width:100%;display:block;min-height:0;touch-action:manipulation;cursor:pointer}
+  #words{display:flex;justify-content:center;gap:6px 28px;flex-wrap:wrap;padding:0 20px 16px}
+  .word{background:none;border:none;color:#ebe5d6;font:inherit;font-size:17px;font-style:italic;
+    cursor:pointer;padding:8px 4px;opacity:.6;transition:opacity .4s,color .4s}
+  .word:hover{opacity:1}
+  .word.on{opacity:1;color:#ffd98a}
+</style>
+</head>
+<body>
+<div id="wrap">
+  <div id="cap"><div class="a" id="capA"></div><div class="b" id="capB"></div><div class="k" id="capK"></div></div>
+  <canvas id="c"></canvas>
+  <div id="words">
+    <button class="word" data-l="0">the bar</button>
+    <button class="word" data-l="1">fold every hundred million years</button>
+    <button class="word" data-l="2">fold where the plants change</button>
+    <button class="word" data-l="3">fold where the animals change</button>
+  </div>
+</div>
+<script>
+(function(){
+"use strict";
+var cv=document.getElementById('c'),ctx=cv.getContext('2d');
+var capA=document.getElementById('capA'),capB=document.getElementById('capB'),capK=document.getElementById('capK');
+var U=5, SPAN=720, NT=SPAN/U, PER=20; // one tile = five million years; a regular row = twenty tiles
+function bIdx(a){return Math.round(a/U);}
+
+// Two lanes of life on land. Names and dates are from memory and unchecked. Breaks are rounded to the nearest tile.
+// [name, starts (millions of years ago), colour as hue, saturation, lightness]
+var PLANTS=[["Bare land",720,220,10,27],["Green land",470,78,55,66],["First forests",385,105,42,44],
+ ["Coal forests",359,140,45,62],["Conifers",299,165,50,36],["Flowers",143,185,55,62],["Grass",23,95,60,72]];
+var ANIMALS=[["No animals on land",720,220,10,27],["Millipedes and their kin",425,340,45,70],
+ ["First four-legged animals",365,355,55,50],["Sail-backs",299,15,65,66],["First dinosaurs",252,28,75,46],
+ ["Giants",201,40,85,62],["Mammals",66,320,40,48]];
+var LANE=[PLANTS,ANIMALS], LNAME=["plants","animals"];
+var per=[[],[]]; // per[lane][tile] = which period; tile 0 is the newest
+
+function lensFrom(lane){
+  var list=LANE[lane],rows=[],pos=[],breaks=[];
+  for(var p=0;p<list.length;p++){
+    var b0=bIdx(list[p][1]), b1=p+1<list.length?bIdx(list[p+1][1]):0;
+    if(b1>0) breaks.push(b1);
+    rows.push({name:list[p][0],n:b0-b1,b0:b0,b1:b1,
+      dates:list[p][1]+(p+1<list.length?" to "+list[p+1][1]+" Ma":" Ma to now")});
+    for(var i=b1;i<b0;i++){pos[i]={r:p,c:b0-1-i};per[lane][i]=p;}
+  }
+  return {rows:rows,pos:pos,breaks:breaks,lane:lane};
+}
+function lensBlock(){
+  var rows=[],pos=[],breaks=[],R=Math.ceil(NT/PER);
+  for(var k=0;k<R;k++){ // k=0 is the newest hundred million years
+    var n=Math.min(PER,NT-k*PER), r=R-1-k;
+    if(k>0) breaks.push(k*PER);
+    rows[r]={name:"",n:n,dates:(k===0?(PER*U)+" Ma to now":((k*PER+n)*U)+" to "+(k*PER*U)+" Ma")};
+    for(var j=0;j<n;j++){pos[k*PER+j]={r:r,c:PER-1-j};} // a short row keeps its place under the others
+  }
+  return {rows:rows,pos:pos,breaks:breaks,lane:-1};
+}
+var LENS=[null,lensBlock(),lensFrom(0),lensFrom(1)];
+var TITLE=["Life on land, 720 million years, as one bar.",
+           "The same bar, folded every hundred million years.",
+           "The same bar, folded where the plants change.",
+           "The same bar, folded where the animals change."];
+var NOTE=["Plants on top, animals below. Read straight down to see what lived together.",
+          "Every tile carries both lanes with it.",
+          "Each row is one world of plants. The lower half of the row shows which animals lived in it.",
+          "Each row is one world of animals. The upper half of the row shows what was growing around them."];
+var MAXC=0,MAXR=0;
+LENS.forEach(function(l){if(!l)return;MAXR=Math.max(MAXR,l.rows.length);l.rows.forEach(function(r){MAXC=Math.max(MAXC,r.n);});});
+
+var W=0,H=0,dpr=1,cur=0,prev=0,T=1,anim=null,sel=30,geo={};
+function clamp(v,a,b){return v<a?a:(v>b?b:v);}
+function lerp(a,b,t){return a+(b-a)*t;}
+function ease(t){return t<.5?2*t*t:1-Math.pow(-2*t+2,2)/2;}
+function col(lane,i,alpha){
+  var q=LANE[lane][per[lane][i]];
+  return "hsla("+q[2]+","+q[3]+"%,"+q[4]+"%,"+(alpha===undefined?1:alpha)+")";
+}
+
+function resize(){
+  dpr=window.devicePixelRatio||1;var r=cv.getBoundingClientRect();W=r.width;H=r.height;
+  cv.width=Math.round(W*dpr);cv.height=Math.round(H*dpr);draw();
+}
+// where tile i sits in a given arrangement: [x, y, width, height]
+function rect(l,i){
+  if(l===0) return [geo.bx+(NT-1-i)*geo.bw, geo.barY, geo.bw+0.5, geo.bh];
+  var p=LENS[l].pos[i];
+  return [geo.gx+p.c*geo.step, geo.top+p.r*geo.pitch, geo.s, geo.s];
+}
+function tileRect(i){
+  if(T>=1) return rect(cur,i);
+  var tt=ease(clamp(T*1.4-((NT-1-i)/NT)*0.4,0,1)),a=rect(prev,i),b=rect(cur,i);
+  return [lerp(a[0],b[0],tt),lerp(a[1],b[1],tt),lerp(a[2],b[2],tt),lerp(a[3],b[3],tt)];
+}
+function rowLabels(l,alpha){
+  if(alpha<=0.01||l===0) return;
+  var L=LENS[l],R=L.rows.length;
+  ctx.globalAlpha=alpha;ctx.textBaseline="middle";
+  var fs=Math.max(10,Math.min(13,geo.pitch*0.5));
+  for(var r=0;r<R;r++){
+    var y=geo.top+r*geo.pitch+geo.s/2,row=L.rows[r];
+    if(row.name){
+      ctx.textAlign="right";ctx.fillStyle="#ebe5d6";ctx.font=fs+"px Georgia,serif";
+      ctx.fillText(row.name,geo.gx-12,y);
+      ctx.textAlign="left";ctx.fillStyle="rgba(235,229,214,.55)";ctx.font="italic "+(fs-1)+"px Georgia,serif";
+      ctx.fillText(row.dates,geo.gx+row.n*geo.step+8,y);
+    } else {
+      ctx.textAlign="right";ctx.fillStyle="rgba(235,229,214,.7)";ctx.font="italic "+fs+"px Georgia,serif";
+      ctx.fillText(row.dates,geo.gx-12,y);
+    }
+  }
+  ctx.globalAlpha=1;
+}
+// period names written on the bar, wherever a period is wide enough to hold its name
+function barLabels(alpha,onGhost){
+  if(alpha<=0.01) return;
+  ctx.globalAlpha=alpha;ctx.textAlign="center";ctx.textBaseline="middle";ctx.font="12px Georgia,serif";
+  for(var lane=0;lane<2;lane++){
+    var list=LANE[lane],y=geo.barY+geo.lh*(lane+0.5)+0.5;
+    for(var p=0;p<list.length;p++){
+      var b0=bIdx(list[p][1]), b1=p+1<list.length?bIdx(list[p+1][1]):0;
+      var x0=geo.bx+(NT-b0)*geo.bw, x1=geo.bx+(NT-b1)*geo.bw;
+      if(ctx.measureText(list[p][0]).width>x1-x0-10) continue;
+      ctx.fillStyle=onGhost?"#ebe5d6":(list[p][4]>=55?"#15171d":"#f3eee2");
+      ctx.fillText(list[p][0],(x0+x1)/2,y);
+    }
+  }
+  ctx.globalAlpha=1;
+}
+// what stays behind when the bar is folded: its outline, faintly coloured, with a mark at every fold
+function ghost(l,alpha){
+  if(alpha<=0.01||l===0) return;
+  var i,x,L=LENS[l];
+  for(i=0;i<NT;i++){
+    x=geo.bx+(NT-1-i)*geo.bw;
+    ctx.fillStyle=col(0,i,0.2*alpha);ctx.fillRect(x,geo.barY,geo.bw+0.5,geo.lh);
+    ctx.fillStyle=col(1,i,0.2*alpha);ctx.fillRect(x,geo.barY+geo.lh,geo.bw+0.5,geo.lh);
+  }
+  ctx.strokeStyle="rgba(235,229,214,"+(0.35*alpha)+")";ctx.lineWidth=1;
+  ctx.strokeRect(geo.bx+0.5,geo.barY+0.5,NT*geo.bw-1,geo.bh-1);
+  // a fold made by one lane is marked on that lane only
+  var y0=L.lane===1?geo.barY+geo.lh:geo.barY-4, y1=L.lane===0?geo.barY+geo.lh:geo.barY+geo.bh+4;
+  ctx.strokeStyle="rgba(255,255,255,"+(0.9*alpha)+")";ctx.lineWidth=1.4;
+  L.breaks.forEach(function(b){
+    x=geo.bx+(NT-b)*geo.bw;ctx.beginPath();ctx.moveTo(x,y0);ctx.lineTo(x,y1);ctx.stroke();});
+}
+function draw(){
+  ctx.setTransform(dpr,0,0,dpr,0,0);ctx.clearRect(0,0,W,H);
+  var mx=64, gutter=Math.min(190,W*0.24), barY=26, lh=22, bh=lh*2, top=barY+bh+36;
+  var availW=W-gutter-140, availH=H-top-10;
+  var s=Math.max(4,Math.min(22,availW/MAXC-1.5,availH/MAXR-6));
+  geo={s:s,step:s+1.5,pitch:Math.max(s+6,Math.min(32,availH/MAXR)),gx:gutter,top:top,
+       bx:mx,bw:(W-mx-24)/NT,barY:barY,bh:bh,lh:lh};
+  // the ends of the bar and its two lanes, always named
+  ctx.textBaseline="alphabetic";ctx.font="italic 12px Georgia,serif";ctx.fillStyle="rgba(235,229,214,.6)";
+  ctx.textAlign="left";ctx.fillText("720 Ma",geo.bx,barY-8);
+  ctx.textAlign="right";ctx.fillText("now",geo.bx+NT*geo.bw,barY-8);
+  ctx.textBaseline="middle";ctx.fillStyle="rgba(235,229,214,.8)";
+  ctx.fillText("plants",geo.bx-8,barY+lh*0.5);ctx.fillText("animals",geo.bx-8,barY+lh*1.5);
+  var barness=T>=1?(cur===0?1:0):lerp(prev===0?1:0,cur===0?1:0,T);
+  if(T>=1){ghost(cur,1);rowLabels(cur,1);}
+  else{
+    ghost(prev,1-clamp(T*2.2,0,1));ghost(cur,clamp((T-0.45)/0.55,0,1));
+    rowLabels(prev,1-clamp(T*3.5,0,1));rowLabels(cur,clamp((T-0.72)/0.28,0,1));
+  }
+  barLabels(0.6*(1-barness),true);
+  var selR=null;
+  for(var i=NT-1;i>=0;i--){
+    var r=tileRect(i),h=r[3]/2;
+    ctx.fillStyle=col(0,i);ctx.fillRect(r[0],r[1],r[2],h);
+    ctx.fillStyle=col(1,i);ctx.fillRect(r[0],r[1]+h,r[2],h);
+    if(i===sel) selR=r;
+  }
+  barLabels(T>=1?barness:clamp(barness*2-1,0,1),false);
+  if(selR){
+    ctx.strokeStyle="#fff";ctx.lineWidth=2.5;ctx.strokeRect(selR[0]-2,selR[1]-2,selR[2]+4,selR[3]+4);
+    ctx.strokeStyle="#15171d";ctx.lineWidth=1;ctx.strokeRect(selR[0]-3.5,selR[1]-3.5,selR[2]+7,selR[3]+7);
+  }
+}
+function tileText(i){
+  return (i===0?"5 Ma to now":(U*(i+1))+" to "+(U*i)+" Ma")+" · plants: "+PLANTS[per[0][i]][0]+" · animals: "+ANIMALS[per[1][i]][0];
+}
+function words(){
+  capA.textContent=TITLE[cur];
+  capB.textContent=NOTE[cur];
+  capK.textContent=sel===null?"Tap a tile to read both lanes. One tile is five million years."
+    :"The marked tile: "+tileText(sel);
+  Array.prototype.forEach.call(document.querySelectorAll('.word'),function(b){b.classList.toggle('on',+b.dataset.l===cur);});
+}
+function go(l){
+  if(anim||l===cur) return;
+  prev=cur;cur=l;T=0;words();
+  var t0=null,dur=3400;
+  function step(ts){ if(t0===null)t0=ts; T=clamp((ts-t0)/dur,0,1); draw();
+    if(T<1)anim=requestAnimationFrame(step); else {anim=null;T=1;draw();} }
+  anim=requestAnimationFrame(step);
+}
+Array.prototype.forEach.call(document.querySelectorAll('.word'),function(b){
+  b.addEventListener('click',function(){go(+b.dataset.l);});});
+cv.addEventListener('click',function(e){
+  if(anim) return;
+  var q=cv.getBoundingClientRect(),px=e.clientX-q.left,py=e.clientY-q.top,hit=null;
+  for(var i=0;i<NT;i++){var r=rect(cur,i); if(px>=r[0]-1&&px<=r[0]+r[2]+1&&py>=r[1]-3&&py<=r[1]+r[3]+3){hit=i;break;}}
+  sel=hit;words();draw();
+});
+window.addEventListener('resize',resize);
+window.__set=function(l,p,t,sI){cur=l;prev=p;T=t;if(sI!==undefined)sel=sI;words();draw();};
+words();resize();
+})();
+</script>
+</body>
+</html>

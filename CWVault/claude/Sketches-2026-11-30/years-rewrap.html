@@ -1,0 +1,162 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>The same years, cut three ways: a sketch</title>
+<style>
+  html,body{margin:0;height:100%;background:#15171d;color:#ebe5d6;
+    font-family:Georgia,'Iowan Old Style','Times New Roman',serif;}
+  #wrap{display:flex;flex-direction:column;height:100%;min-height:600px}
+  #cap{padding:16px 24px 0;text-align:center;min-height:60px}
+  #cap .a{font-size:20px;line-height:1.3}
+  #cap .b{font-size:14px;opacity:.75;margin-top:4px;font-style:italic;min-height:18px}
+  canvas{flex:1;width:100%;display:block;min-height:0;touch-action:manipulation;cursor:pointer}
+  #words{display:flex;justify-content:center;gap:34px;padding:0 28px 16px}
+  .word{background:none;border:none;color:#ebe5d6;font:inherit;font-size:17px;font-style:italic;
+    cursor:pointer;padding:8px 4px;opacity:.6;transition:opacity .4s,color .4s}
+  .word:hover{opacity:1}
+  .word.on{opacity:1;color:#ffd98a}
+</style>
+</head>
+<body>
+<div id="wrap">
+  <div id="cap"><div class="a" id="capA"></div><div class="b" id="capB"></div></div>
+  <canvas id="c"></canvas>
+  <div id="words">
+    <button class="word" data-l="0">by hundreds</button>
+    <button class="word" data-l="1">France</button>
+    <button class="word" data-l="2">China</button>
+  </div>
+</div>
+<script>
+(function(){
+"use strict";
+var cv=document.getElementById('c'),ctx=cv.getContext('2d');
+var capA=document.getElementById('capA'),capB=document.getElementById('capB');
+var NOW=2026, START=-205 /* 206 BCE */, NT=Math.round((NOW-START)/10); // one tile = ten years
+function bIdx(y){return Math.round((NOW-y)/10);}
+function yr(y){return y>0?String(y):(1-y)+" BCE";}
+
+// sketch content, from memory and unchecked. Breaks are rounded to the nearest tile.
+var FRANCE=[["Gaul before Rome",-205],["Roman Gaul",-50],["The first Frankish kings",486],["Charlemagne's family",751],
+ ["Capetian kings",987],["Valois kings",1328],["Bourbon kings",1589],["Revolution and Napoleon",1789],
+ ["Kings and an emperor again",1815],["The Third Republic",1870],["War and rebuilding",1940],["The Fifth Republic",1958]];
+var CHINA=[["Han",-205],["Divided kingdoms",220],["Sui",589],["Tang",618],["Five Dynasties",907],["Song",960],
+ ["Yuan",1279],["Ming",1368],["Qing",1644],["The Republic",1912],["The People's Republic",1949]];
+var EVENTS=[[-51,"Caesar finishes conquering Gaul"],[105,"paper is described at the Han court"],[476,"the last Roman emperor in the west"],
+ [800,"Charlemagne is crowned emperor"],[868,"the oldest dated printed book, in China"],[1044,"a recipe for gunpowder is written down"],
+ [1090,"Su Song's water-driven clock tower"],[1163,"Notre-Dame is begun"],[1275,"Marco Polo at Kublai Khan's court"],
+ [1348,"the Black Death reaches France"],[1405,"Zheng He's first treasure fleet"],[1429,"Joan of Arc at Orléans"],
+ [1450,"Gutenberg's printing press"],[1687,"Newton's Principia"],[1789,"the Bastille falls"],[1889,"the Eiffel Tower"],[1969,"the Moon"]];
+var EV={}; EVENTS.forEach(function(e){var i=Math.floor((NOW-e[0])/10);(EV[i]=EV[i]||[]).push(e);});
+
+function lensFrom(list){
+  var rows=[],pos=[];
+  for(var p=0;p<list.length;p++){
+    var b0=Math.min(NT,bIdx(list[p][1])), b1=p+1<list.length?bIdx(list[p+1][1]):0;
+    rows.push({name:list[p][0],dates:yr(list[p][1])+" to "+(p+1<list.length?yr(list[p+1][1]):"now"),n:b0-b1});
+    for(var i=b1;i<b0;i++) pos[i]={r:p,c:b0-1-i};
+  }
+  return {rows:rows,pos:pos};
+}
+function lensHundreds(){
+  var rows=[],pos=[],R=Math.ceil(NT/10);
+  for(var k=0;k<R;k++){ // k=0 is the newest hundred
+    var n=Math.min(10,NT-k*10), r=R-1-k;
+    rows[r]={name:"",dates:yr(NOW-(k*10+n)*10+ (k*10+n===NT?0:0))+" to "+(k===0?"now":yr(NOW-k*100)),n:n};
+    for(var j=0;j<n;j++){var i=k*10+j; pos[i]={r:r,c:n-1-j};}
+  }
+  return {rows:rows,pos:pos};
+}
+var LENS=[lensHundreds(),lensFrom(FRANCE),lensFrom(CHINA)];
+var TITLE=["Two thousand two hundred years, a hundred at a time.","The same years, as France tells them.","The same years, as China tells them."];
+var MAXC=0,MAXR=0; LENS.forEach(function(l){MAXR=Math.max(MAXR,l.rows.length);l.rows.forEach(function(r){MAXC=Math.max(MAXC,r.n);});});
+
+var W=0,H=0,dpr=1,cur=0,prev=0,T=1,anim=null,sel=57,geo={};
+function clamp(v,a,b){return v<a?a:(v>b?b:v);}
+function lerp(a,b,t){return a+(b-a)*t;}
+function ease(t){return t<.5?2*t*t:1-Math.pow(-2*t+2,2)/2;}
+function col(i){return i===0?"hsl(48,96%,80%)":"hsl("+(28+i/NT*235)+",46%,"+(57-i/NT*8)+"%)";}
+
+function resize(){
+  dpr=window.devicePixelRatio||1;var r=cv.getBoundingClientRect();W=r.width;H=r.height;
+  cv.width=Math.round(W*dpr);cv.height=Math.round(H*dpr);draw();
+}
+function xy(l,i){var p=LENS[l].pos[i],R=LENS[l].rows.length;
+  return [geo.gx+p.c*geo.step, geo.bottom-(R-1-p.r)*geo.pitch-geo.s];}
+function tileXY(i){
+  if(T>=1) return xy(cur,i);
+  var tt=ease(clamp(T*1.4-(i/NT)*0.4,0,1)),a=xy(prev,i),b=xy(cur,i);
+  return [lerp(a[0],b[0],tt),lerp(a[1],b[1],tt)];
+}
+function labels(l,alpha){
+  if(alpha<=0.01) return;
+  var L=LENS[l],R=L.rows.length;
+  ctx.globalAlpha=alpha;ctx.textAlign="right";ctx.textBaseline="middle";
+  var fs=Math.max(10,Math.min(13,geo.pitch*0.62));
+  for(var r=0;r<R;r++){
+    var y=geo.bottom-(R-1-r)*geo.pitch-geo.s/2, row=L.rows[r];
+    ctx.fillStyle="#ebe5d6";ctx.font=fs+"px Georgia,serif";
+    if(row.name){
+      ctx.fillText(row.name,geo.gx-12,y);
+      ctx.textAlign="left";ctx.fillStyle="rgba(235,229,214,.55)";ctx.font="italic "+(fs-1)+"px Georgia,serif";
+      ctx.fillText(row.dates,geo.gx+row.n*geo.step+8,y);ctx.textAlign="right";
+    } else {ctx.fillStyle="rgba(235,229,214,.7)";ctx.font="italic "+fs+"px Georgia,serif";ctx.fillText(row.dates,geo.gx-12,y);}
+  }
+  ctx.globalAlpha=1;
+}
+function draw(){
+  ctx.setTransform(dpr,0,0,dpr,0,0);ctx.clearRect(0,0,W,H);
+  var gutter=Math.min(220,W*0.26), availW=W-gutter-150, availH=H-34;
+  var s=Math.max(5,Math.min(20,availW/MAXC-1.5,availH/MAXR-5));
+  geo={s:s,step:s+1.5,pitch:s+5,gx:gutter,bottom:H-14};
+  labels(prev,T<1?1-clamp(T*3.5,0,1):0);
+  labels(cur,T<1?clamp((T-0.72)/0.28,0,1):1);
+  var selP=null;
+  for(var i=NT-1;i>=0;i--){
+    var p=tileXY(i);
+    ctx.fillStyle=col(i);ctx.fillRect(p[0],p[1],s,s);
+    if(EV[i]){ctx.fillStyle="rgba(21,23,29,.8)";ctx.beginPath();ctx.arc(p[0]+s/2,p[1]+s/2,Math.max(1.6,s*0.16),0,6.283);ctx.fill();}
+    if(i===sel) selP=p;
+  }
+  if(selP){
+    ctx.strokeStyle="#fff";ctx.lineWidth=2.5;ctx.strokeRect(selP[0]-2,selP[1]-2,s+4,s+4);
+    ctx.strokeStyle="#15171d";ctx.lineWidth=1;ctx.strokeRect(selP[0]-3.5,selP[1]-3.5,s+7,s+7);
+  }
+}
+function tileText(i){
+  var a=NOW-10*(i+1),b=NOW-10*i, sTxt=yr(a)+" to "+(i===0?"now":yr(b));
+  var row=LENS[cur].rows[LENS[cur].pos[i].r];
+  var where=row.name?(" · "+row.name):"";
+  var ev=EV[i]?(": "+EV[i].map(function(e){return e[1];}).join("; ")):"";
+  return sTxt+where+ev;
+}
+function words(){
+  capA.textContent=TITLE[cur];
+  capB.textContent=sel===null?"Tap a tile, then change the story and watch where it lands. A dot marks a tile with something in it.":tileText(sel);
+  Array.prototype.forEach.call(document.querySelectorAll('.word'),function(b){b.classList.toggle('on',+b.dataset.l===cur);});
+}
+function go(l){
+  if(anim||l===cur) return;
+  prev=cur;cur=l;T=0;words();
+  var t0=null,dur=3200;
+  function step(ts){ if(t0===null)t0=ts; T=clamp((ts-t0)/dur,0,1); draw();
+    if(T<1)anim=requestAnimationFrame(step); else {anim=null;T=1;draw();} }
+  anim=requestAnimationFrame(step);
+}
+Array.prototype.forEach.call(document.querySelectorAll('.word'),function(b){
+  b.addEventListener('click',function(){go(+b.dataset.l);});});
+cv.addEventListener('click',function(e){
+  if(anim) return;
+  var r=cv.getBoundingClientRect(),px=e.clientX-r.left,py=e.clientY-r.top,hit=null;
+  for(var i=0;i<NT;i++){var p=xy(cur,i); if(px>=p[0]-1&&px<=p[0]+geo.s+1&&py>=p[1]-2&&py<=p[1]+geo.s+2){hit=i;break;}}
+  sel=hit;words();draw();
+});
+window.addEventListener('resize',resize);
+window.__set=function(l,p,t,sI){cur=l;prev=p;T=t;if(sI!==undefined)sel=sI;words();draw();};
+words();resize();
+})();
+</script>
+</body>
+</html>

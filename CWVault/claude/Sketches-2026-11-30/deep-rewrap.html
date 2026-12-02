@@ -1,0 +1,213 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>720 million years, cut three ways: a sketch</title>
+<style>
+  html,body{margin:0;height:100%;background:#15171d;color:#ebe5d6;
+    font-family:Georgia,'Iowan Old Style','Times New Roman',serif;}
+  #wrap{display:flex;flex-direction:column;height:100%;min-height:660px}
+  #cap{padding:14px 24px 0;text-align:center;min-height:84px}
+  #cap .a{font-size:20px;line-height:1.3}
+  #cap .b{font-size:14px;opacity:.75;margin-top:4px;font-style:italic;min-height:18px}
+  canvas{flex:1;width:100%;display:block;min-height:0;touch-action:manipulation;cursor:pointer}
+  #words{padding:0 20px 12px}
+  .roww{display:flex;justify-content:center;gap:8px 26px;flex-wrap:wrap;align-items:baseline}
+  .lead{font-size:13px;opacity:.5;min-width:64px;text-align:right}
+  #cap .k{font-size:13px;opacity:.85;margin-top:5px;min-height:18px}
+  .sw{display:inline-block;width:11px;height:11px;margin:0 5px 0 12px;vertical-align:-1px}
+  .word{background:none;border:none;color:#ebe5d6;font:inherit;font-size:16px;font-style:italic;
+    cursor:pointer;padding:5px 4px;opacity:.6;transition:opacity .4s,color .4s}
+  .word:hover{opacity:1}
+  .word.on{opacity:1;color:#ffd98a}
+</style>
+</head>
+<body>
+<div id="wrap">
+  <div id="cap"><div class="a" id="capA"></div><div class="b" id="capB"></div><div class="k" id="capK"></div></div>
+  <canvas id="c"></canvas>
+  <div id="words">
+    <div class="roww"><span class="lead">cut by</span>
+      <button class="word" data-l="0">the lab's periods</button>
+      <button class="word" data-l="1">the biggest animal on land</button>
+      <button class="word" data-l="2">ice</button></div>
+    <div class="roww"><span class="lead">colour by</span>
+      <button class="word" data-c="0">time</button>
+      <button class="word" data-c="1">the biggest animal on land</button>
+      <button class="word" data-c="2">ice</button></div>
+    <div class="roww" id="showrow"><span class="lead">show</span></div>
+  </div>
+</div>
+<script>
+(function(){
+"use strict";
+var cv=document.getElementById('c'),ctx=cv.getContext('2d');
+var capA=document.getElementById('capA'),capB=document.getElementById('capB');
+var U=5, SPAN=720, NT=SPAN/U; // one tile = five million years; ages in millions of years
+function bIdx(a){return Math.round(a/U);}
+
+// Lens 0 is the lab's tree (Periods-Deep.md). Lenses 1 and 2 and the events are from memory, unchecked.
+var LAB=[["Soft bodies",720],["Shells",539],["Crowded seas",487],["Green land",444],["Fish",419],["Coal forests",359],
+ ["One continent",299],["First dinosaurs",252],["Giants",201],["Flowers",143],["Recovery",66],["Heat",56],["Cooling",34],["Grass",23],["Ice",5.3]];
+var BIG=[["Nothing walks on land",720,""],["Millipedes and their kin",425,"a hand long"],["The first four-legged animals",365,"a metre or two"],
+ ["Sail-backs",300,"up to 2 tons"],["Beasts with big heads",270,"about 2 tons"],["Lystrosaurus",252,"a pig"],
+ ["Beaked plant-eaters, first long necks",245,"a few tons"],["Long-necked dinosaurs",201,"up to 70 tons"],
+ ["Small mammals",66,"a dog, then a bear"],["Thunder beasts",56,"a few tons"],["A hornless rhino",34,"15 tons or more"],
+ ["Elephants and their kin",23,"10 tons; 6 today"]];
+var ICE=[["Ice nearly to the equator, twice",720],["Little or no ice",635],["Ice at the south pole",445],["Little or no ice",440],
+ ["Ice across the southern continent",335],["No ice sheets; forests near the poles",260],["Ice again: Antarctica, then the north",34]];
+var EVENTS=[[717,"the first snowball begins"],[565,"fronds on the sea floor at Mistaken Point"],[521,"the first trilobites"],
+ [470,"the first plants on land"],[375,"Tiktaalik, a fish with a neck"],[310,"Arthropleura, a millipede as long as a car"],
+ [252,"the Great Dying"],[231,"the first dinosaurs"],[150,"Archaeopteryx"],[95,"Argentinosaurus"],[69,"T. rex"],[66,"the asteroid"],
+ [56,"a sudden heat"],[50,"whales still have legs"],[34,"Antarctica freezes"],[30,"Paraceratherium"],[3.2,"Lucy"]];
+// when each lived, in millions of years ago: [name, from, to, colour]. From memory, unchecked.
+var LIVED=[["trilobites",521,252,"#7fd6ff"],["sharks",420,0,"#c9a2ff"],["dinosaurs",231,66,"#ffb347"],
+ ["Stegosaurus",155,150,"#ff6f91"],["T. rex",68,66,"#ffffff"],["mammoths",5,0.004,"#9be89b"],["our species",0.3,0,"#fff27a"]];
+var shown=[];
+// colour scales. Size: kilograms of the record holder in each row of BIG (0 = nothing on land).
+var KG=[0,0.01,50,2000,2000,80,4000,70000,100,3000,15000,10000];
+var ICEC=["#f4f8fc","hsl(120,34%,44%)","hsl(205,72%,74%)","hsl(120,34%,44%)","hsl(205,72%,74%)","hsl(95,48%,30%)","hsl(205,72%,74%)"];
+var cmode=0;
+var EV={}; EVENTS.forEach(function(e){var i=Math.floor(e[0]/U);(EV[i]=EV[i]||[]).push(e);});
+
+function lensFrom(list){
+  var rows=[],pos=[],breaks={};
+  for(var p=0;p<list.length;p++){
+    var b0=bIdx(list[p][1]), b1=p+1<list.length?bIdx(list[p+1][1]):0;
+    if(b1>0) breaks[b1]=1;
+    rows.push({name:list[p][0],end:b1,
+      dates:list[p][1]+(p+1<list.length?" to "+list[p+1][1]+" Ma":" Ma to now")+(list[p][2]?" · "+list[p][2]:""),n:b0-b1});
+    for(var i=b1;i<b0;i++) pos[i]={r:p,c:b0-1-i};
+  }
+  return {rows:rows,pos:pos,breaks:breaks};
+}
+var LENS=[lensFrom(LAB),lensFrom(BIG),lensFrom(ICE)];
+function shared(b){var n=0;LENS.forEach(function(l){if(l.breaks[b])n++;});return n;}
+var TITLE=["720 million years, cut by the lab's own periods.","The same years, by the biggest animal on land.","The same years, by ice."];
+var MAXC=0,MAXR=0; LENS.forEach(function(l){MAXR=Math.max(MAXR,l.rows.length);l.rows.forEach(function(r){MAXC=Math.max(MAXC,r.n);});});
+
+var W=0,H=0,dpr=1,cur=0,prev=0,T=1,anim=null,sel=50,geo={};
+function clamp(v,a,b){return v<a?a:(v>b?b:v);}
+function lerp(a,b,t){return a+(b-a)*t;}
+function ease(t){return t<.5?2*t*t:1-Math.pow(-2*t+2,2)/2;}
+function col(i){
+  if(cmode===1){var kg=KG[LENS[1].pos[i].r]; if(!kg) return "hsl(220,10%,27%)";
+    var f=(Math.log(kg)/Math.LN10+2)/6.85; return "hsl(22,68%,"+(86-f*60)+"%)";}
+  if(cmode===2) return ICEC[LENS[2].pos[i].r];
+  return i===0?"hsl(48,96%,80%)":"hsl("+(28+i/NT*235)+",46%,"+(57-i/NT*8)+"%)";
+}
+
+function resize(){
+  dpr=window.devicePixelRatio||1;var r=cv.getBoundingClientRect();W=r.width;H=r.height;
+  cv.width=Math.round(W*dpr);cv.height=Math.round(H*dpr);draw();
+}
+function xy(l,i){var p=LENS[l].pos[i],R=LENS[l].rows.length;
+  return [geo.gx+p.c*geo.step, geo.bottom-(R-1-p.r)*geo.pitch-geo.s];}
+function tileXY(i){
+  if(T>=1) return xy(cur,i);
+  var tt=ease(clamp(T*1.4-(i/NT)*0.4,0,1)),a=xy(prev,i),b=xy(cur,i);
+  return [lerp(a[0],b[0],tt),lerp(a[1],b[1],tt)];
+}
+function diamond(x,y,r,full){
+  ctx.beginPath();ctx.moveTo(x,y-r);ctx.lineTo(x+r,y);ctx.lineTo(x,y+r);ctx.lineTo(x-r,y);ctx.closePath();
+  if(full){ctx.fillStyle="#ffd98a";ctx.fill();} else {ctx.strokeStyle="#ffd98a";ctx.lineWidth=1.2;ctx.stroke();}
+}
+function labels(l,alpha){
+  if(alpha<=0.01) return;
+  var L=LENS[l],R=L.rows.length;
+  ctx.globalAlpha=alpha;ctx.textBaseline="middle";
+  var fs=Math.max(10,Math.min(13,geo.pitch*0.5));
+  for(var r=0;r<R;r++){
+    var y=geo.bottom-(R-1-r)*geo.pitch-geo.s/2,row=L.rows[r],xe=geo.gx+row.n*geo.step;
+    ctx.textAlign="right";ctx.fillStyle="#ebe5d6";ctx.font=fs+"px Georgia,serif";
+    ctx.fillText(row.name,geo.gx-12,y);
+    var sh=row.end>0?shared(row.end):0;
+    if(sh>=2) diamond(xe+8,y,4.5,sh===3);
+    ctx.textAlign="left";ctx.fillStyle="rgba(235,229,214,.55)";ctx.font="italic "+(fs-1)+"px Georgia,serif";
+    ctx.fillText(row.dates,xe+(sh>=2?20:8),y);
+  }
+  ctx.globalAlpha=1;
+}
+function draw(){
+  ctx.setTransform(dpr,0,0,dpr,0,0);ctx.clearRect(0,0,W,H);
+  var gutter=Math.min(270,W*0.27), availW=W-gutter-175, availH=H-30;
+  var s=Math.max(4,Math.min(22,availW/MAXC-1.5,availH/MAXR-8));
+  geo={s:s,step:s+1.5,pitch:Math.max(s+8,Math.min(30,availH/MAXR)),gx:gutter,bottom:H-14};
+  labels(prev,T<1?1-clamp(T*3.5,0,1):0);
+  labels(cur,T<1?clamp((T-0.72)/0.28,0,1):1);
+  var selP=null;
+  for(var i=NT-1;i>=0;i--){
+    var p=tileXY(i);
+    if(shown.length){
+      ctx.globalAlpha=0.2;ctx.fillStyle=col(i);ctx.fillRect(p[0],p[1],s,s);ctx.globalAlpha=1;
+      var bh=s/shown.length;
+      for(var k=0;k<shown.length;k++){
+        var A=LIVED[shown[k]],old=U*(i+1),yng=U*i;
+        var a=Math.min(A[1],old),b=Math.max(A[2],yng); if(a<=b) continue;
+        var x0=(old-a)/U*s,w=Math.max(1.6,(a-b)/U*s); if(x0+w>s) x0=s-w;
+        ctx.fillStyle=A[3];ctx.fillRect(p[0]+x0,p[1]+k*bh,w,bh-(shown.length>1?0.6:0));
+      }
+    } else {ctx.fillStyle=col(i);ctx.fillRect(p[0],p[1],s,s);}
+    if(EV[i]&&!shown.length){ctx.fillStyle="rgba(21,23,29,.8)";ctx.beginPath();ctx.arc(p[0]+s/2,p[1]+s/2,Math.max(1.6,s*0.17),0,6.283);ctx.fill();}
+    if(i===sel) selP=p;
+  }
+  if(selP){
+    ctx.strokeStyle="#fff";ctx.lineWidth=2.5;ctx.strokeRect(selP[0]-2,selP[1]-2,s+4,s+4);
+    ctx.strokeStyle="#15171d";ctx.lineWidth=1;ctx.strokeRect(selP[0]-3.5,selP[1]-3.5,s+7,s+7);
+  }
+}
+function tileText(i){
+  var sTxt=(i===0?"5 Ma to now":(U*(i+1))+" to "+(U*i)+" Ma");
+  var row=LENS[cur].rows[LENS[cur].pos[i].r];
+  var ev=EV[i]?(": "+EV[i].map(function(e){return e[1];}).join("; ")):"";
+  return sTxt+" · "+row.name+ev;
+}
+function words(){
+  capA.textContent=TITLE[cur];
+  capB.textContent=(sel===null?"Tap a tile, then change the cut and watch where it lands.":tileText(sel))+
+    "  ◆ a break that holds in all three cuts  ◇ in two";
+  var k="";
+  function sw(c,t){return '<span class="sw" style="background:'+c+'"></span>'+t;}
+  if(shown.length){ shown.forEach(function(j){var A=LIVED[j],d=A[1]-A[2];
+      k+=sw(A[3],A[0]+": "+(d>=1?Math.round(d)+" million years":Math.round(d*1000)+",000 years"));}); }
+  else if(cmode===1) k=sw("hsl(220,10%,27%)","nothing on land")+sw("hsl(22,68%,84%)","a hand long")+sw("hsl(22,68%,58%)","a pig")+sw("hsl(22,68%,42%)","a few tons")+sw("hsl(22,68%,27%)","70 tons");
+  else if(cmode===2) k=sw("#f4f8fc","ice nearly everywhere")+sw("hsl(205,72%,74%)","ice at the poles")+sw("hsl(120,34%,44%)","little ice")+sw("hsl(95,48%,30%)","none, forests near the poles");
+  else k=sw("hsl(263,46%,49%)","oldest")+sw("hsl(48,96%,80%)","now");
+  document.getElementById('capK').innerHTML=k;
+  Array.prototype.forEach.call(document.querySelectorAll('.word'),function(b){
+    if(b.dataset.l!==undefined) b.classList.toggle('on',+b.dataset.l===cur);
+    if(b.dataset.c!==undefined) b.classList.toggle('on',+b.dataset.c===cmode&&!shown.length);
+    if(b.dataset.s!==undefined) b.classList.toggle('on',shown.indexOf(+b.dataset.s)>=0);});
+}
+function go(l){
+  if(anim||l===cur) return;
+  prev=cur;cur=l;T=0;words();
+  var t0=null,dur=3200;
+  function step(ts){ if(t0===null)t0=ts; T=clamp((ts-t0)/dur,0,1); draw();
+    if(T<1)anim=requestAnimationFrame(step); else {anim=null;T=1;draw();} }
+  anim=requestAnimationFrame(step);
+}
+LIVED.forEach(function(A,j){var b=document.createElement('button');b.className='word';b.dataset.s=j;b.textContent=A[0];
+  document.getElementById('showrow').appendChild(b);});
+Array.prototype.forEach.call(document.querySelectorAll('.word'),function(b){
+  b.addEventListener('click',function(){
+    if(b.dataset.l!==undefined) go(+b.dataset.l);
+    else if(b.dataset.c!==undefined){cmode=+b.dataset.c;shown=[];words();draw();}
+    else {var j=+b.dataset.s,at=shown.indexOf(j); if(at>=0)shown.splice(at,1); else {shown.push(j); if(shown.length>3)shown.shift();}
+      shown.sort(function(a,b){return a-b;});words();draw();}
+  });});
+cv.addEventListener('click',function(e){
+  if(anim) return;
+  var r=cv.getBoundingClientRect(),px=e.clientX-r.left,py=e.clientY-r.top,hit=null;
+  for(var i=0;i<NT;i++){var p=xy(cur,i); if(px>=p[0]-1&&px<=p[0]+geo.s+1&&py>=p[1]-3&&py<=p[1]+geo.s+3){hit=i;break;}}
+  sel=hit;words();draw();
+});
+window.addEventListener('resize',resize);
+window.__set=function(l,p,t,c,sh){cur=l;prev=p;T=t;cmode=c||0;shown=sh||[];words();draw();};
+window.__shared=function(){var o={};for(var b=1;b<NT;b++){var n=shared(b);if(n>=2)o[b*U]=n;}return o;};
+words();resize();
+})();
+</script>
+</body>
+</html>

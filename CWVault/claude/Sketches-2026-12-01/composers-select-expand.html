@@ -1,0 +1,294 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Select and expand: a sketch</title>
+<style>
+  html,body{margin:0;height:100%;background:#15171d;color:#ebe5d6;
+    font-family:Georgia,'Iowan Old Style','Times New Roman',serif;}
+  #wrap{display:flex;flex-direction:column;height:100%;min-height:680px}
+  #cap{padding:14px 24px 0;text-align:center;min-height:96px}
+  #cap .a{font-size:20px;line-height:1.3}
+  #cap .b{font-size:14px;opacity:.8;margin-top:4px;font-style:italic;min-height:36px;line-height:1.3}
+  #cap .k{font-size:13px;opacity:.9;margin-top:4px;min-height:17px;line-height:1.7}
+  .sw{display:inline-block;width:18px;height:8px;border-radius:2px;margin:0 5px 0 12px;vertical-align:0}
+  canvas{flex:1;width:100%;display:block;min-height:0;touch-action:none;cursor:crosshair}
+  #words{display:flex;justify-content:center;gap:30px;padding:0 20px 14px;min-height:40px}
+  .word{background:none;border:none;color:#ffd98a;font:inherit;font-size:17px;font-style:italic;
+    cursor:pointer;padding:8px 4px;transition:opacity .4s}
+  .word.off{opacity:0;pointer-events:none}
+</style>
+</head>
+<body>
+<div id="wrap">
+  <div id="cap"><div class="a" id="capA">Composers on the band, events on the line.</div>
+    <div class="b" id="capB"></div><div class="k" id="capK"></div></div>
+  <canvas id="c"></canvas>
+  <div id="words"><button class="word off" id="back">back</button></div>
+</div>
+<script>
+(function(){
+"use strict";
+var cv=document.getElementById('c'),ctx=cv.getContext('2d');
+var capB=document.getElementById('capB'),capK=document.getElementById('capK'),backW=document.getElementById('back');
+var Y0=1500, Y1=1937;
+
+// Everything below is from memory and unchecked.
+// LIVES: [name, born, died, where born]. Byrd's birth year is approximate.
+var C=[["Palestrina",1525,1594,"Italy"],["Byrd",1540,1623,"England"],["Monteverdi",1567,1643,"Italy"],
+ ["Purcell",1659,1695,"England"],["Vivaldi",1678,1741,"Italy"],["Bach",1685,1750,"Germany"],
+ ["Handel",1685,1759,"Germany"],["Haydn",1732,1809,"Austria"],["Mozart",1756,1791,"Austria"],
+ ["Beethoven",1770,1827,"Germany"],["Schubert",1797,1828,"Austria"],["Berlioz",1803,1869,"France"],
+ ["Chopin",1810,1849,"Poland"],["Liszt",1811,1886,"Hungary"],["Wagner",1813,1883,"Germany"],
+ ["Verdi",1813,1901,"Italy"],["Clara Schumann",1819,1896,"Germany"],["Brahms",1833,1897,"Germany"],
+ ["Tchaikovsky",1840,1893,"Russia"],["Dvořák",1841,1904,"Bohemia"],["Debussy",1862,1918,"France"],
+ ["Ravel",1875,1937,"France"]];
+var CO={Italy:"hsl(140,50%,60%)",England:"hsl(0,68%,69%)",Germany:"hsl(45,88%,63%)",Austria:"hsl(305,48%,72%)",
+ France:"hsl(210,75%,69%)",Poland:"hsl(180,55%,58%)",Hungary:"hsl(265,60%,75%)",Russia:"hsl(20,82%,62%)",Bohemia:"hsl(85,55%,62%)"};
+var WORLD="hsl(40,14%,66%)";
+
+// THINGS THAT LASTED A WHILE: [name, began, ended, in full].
+// Each is a mark on the line until it is wide enough to hold its own name; then it moves up into the band.
+var D=[["Thirty Years' War",1618,1648,"The Thirty Years' War begins. It lasts until 1648."],
+ ["French Revolution",1789,1799,"The French Revolution begins."],
+ ["Napoleonic wars",1803,1815,"The Napoleonic wars begin. They last until 1815."],
+ ["First World War",1914,1918,"The First World War begins."]];
+
+// EVENTS: [year, kind (0 music, 1 the world), short name, in full, rank]. Rank 1 shows first; rank 2 fills in as she expands.
+var E=[[1517,1,"Luther","Luther posts his ninety-five theses.",1],
+ [1607,0,"Orfeo","Monteverdi's opera Orfeo is first performed.",1],
+ [1700,1,"the piano","About now, Cristofori builds the first piano.",1],
+ [1725,0,"The Four Seasons","Vivaldi's Four Seasons is published.",1],
+ [1742,0,"Messiah","Handel's Messiah is first performed, in Dublin.",1],
+ [1787,0,"Don Giovanni","Mozart's Don Giovanni is first performed, in Prague.",1],
+ [1824,0,"Beethoven's Ninth","Beethoven's Ninth Symphony is first performed, in Vienna.",1],
+ [1876,0,"the Ring","Wagner's Ring is first performed complete, at Bayreuth.",1],
+ [1877,1,"phonograph","Edison's phonograph records sound and plays it back.",1],
+ [1894,0,"Faun","Debussy's Prelude to the Afternoon of a Faun is first performed.",1],
+ [1928,0,"Boléro","Ravel's Boléro is first performed.",1],
+ [1543,1,"Copernicus","Copernicus publishes his book putting the Sun at the centre.",2],
+ [1610,0,"Vespers","Monteverdi's Vespers is published.",2],
+ [1687,1,"Principia","Newton publishes the Principia.",2],
+ [1689,0,"Dido and Aeneas","About now, Purcell's Dido and Aeneas is performed.",2],
+ [1717,0,"Water Music","Handel's Water Music is played on the Thames.",2],
+ [1721,0,"Brandenburgs","Bach sends off his six Brandenburg Concertos.",2],
+ [1727,0,"St Matthew Passion","Bach's St Matthew Passion is first performed, in Leipzig.",2],
+ [1755,1,"Lisbon earthquake","An earthquake destroys Lisbon.",2],
+ [1762,0,"Mozart, aged six","Mozart, aged six, plays for the empress in Vienna.",2],
+ [1776,1,"American independence","The American colonies declare independence.",2],
+ [1786,0,"Figaro","Mozart's Marriage of Figaro is first performed, in Vienna.",2],
+ [1791,0,"The Magic Flute","Mozart's Magic Flute is first performed, ten weeks before he dies.",2],
+ [1798,0,"The Creation","Haydn's Creation is first performed.",2],
+ [1808,0,"Beethoven's Fifth","Beethoven's Fifth Symphony is first performed, in Vienna.",2],
+ [1825,1,"first railway","The first public steam railway opens, in England.",2],
+ [1830,0,"Symphonie fantastique","Berlioz's Symphonie fantastique is first performed.",2],
+ [1853,0,"La Traviata","Verdi's La Traviata is first performed, in Venice.",2],
+ [1859,1,"Darwin","Darwin publishes On the Origin of Species.",2],
+ [1877.5,0,"Swan Lake","Tchaikovsky's Swan Lake is first performed, in Moscow.",2],
+ [1889,1,"Eiffel Tower","The Eiffel Tower opens.",2],
+ [1893,0,"New World","Dvořák's New World Symphony is first performed, in New York.",2],
+ [1903,1,"first flight","The Wright brothers fly.",2]];
+var MAXEV=15;
+
+// pack the lives into as few lanes as will hold them; one more lane below is kept for the world
+var NL=0;
+(function(){
+  var end=[];
+  C.forEach(function(p){var l=0; while(l<end.length&&p[1]<end[l]+3) l++; end[l]=p[2]; p[4]=l;});
+  NL=end.length;
+})();
+
+var W=0,H=0,dpr=1,g={};
+var va=Y0,vb=Y1,stack=[],sel=null,year=null,anim=null,down=null,dragging=false,hot=null;
+function clamp(v,a,b){return v<a?a:(v>b?b:v);}
+function lerp(a,b,t){return a+(b-a)*t;}
+function ease(t){return t<.5?2*t*t:1-Math.pow(-2*t+2,2)/2;}
+function X(y){return g.bx+(y-va)/(vb-va)*g.bw;}
+function PX(y){return g.bx+(y-Y0)/(Y1-Y0)*g.bw;}
+function yearAt(px){return clamp(Math.round(va+(px-g.bx)/g.bw*(vb-va)),Math.ceil(va),Math.floor(vb));}
+function resize(){
+  dpr=window.devicePixelRatio||1;var r=cv.getBoundingClientRect();W=r.width;H=r.height;
+  cv.width=Math.round(W*dpr);cv.height=Math.round(H*dpr);update();
+}
+function fit(list,w){for(var i=0;i<list.length;i++){if(ctx.measureText(list[i]).width<=w) return list[i];} return "";}
+function block(x0,x1,y,h,colour,lit,texts,fs){
+  var a=Math.max(x0,g.bx-2),b=Math.min(x1,g.bx+g.bw+2); if(b<=a) return;
+  ctx.globalAlpha=lit?1:0.3;ctx.fillStyle=colour;ctx.fillRect(a,y+1,Math.max(2,b-a),h-2);
+  ctx.font=fs+"px Georgia,serif";ctx.textAlign="center";ctx.textBaseline="middle";
+  var t=fit(texts,b-a-6);
+  if(t){ // a dimmed life keeps its name, in light letters
+    ctx.globalAlpha=lit?1:0.85;ctx.fillStyle=lit?"#15171d":"#ebe5d6";ctx.fillText(t,(a+b)/2,y+h/2+0.5);
+  }
+  ctx.globalAlpha=1;
+}
+function draw(){
+  ctx.setTransform(dpr,0,0,dpr,0,0);ctx.clearRect(0,0,W,H);
+  var mx=Math.max(16,Math.min(36,W*0.04)), by=54, pad=5;
+  var lh=clamp((H-by-200)/(NL+1),18,27), bh=(NL+1)*lh+2*pad, ly=by+bh+44;
+  g={bx:mx,bw:W-2*mx,by:by,bh:bh,ly:ly};
+  var i,x,span=vb-va,full=(va<=Y0+0.01&&vb>=Y1-0.01);
+  var fs=Math.max(10,Math.min(13,lh*0.56));
+
+  // the parent: the whole band, shrunk, with the stretch now on show marked
+  if(!full){
+    var py=8,ph=16,mh=ph/(NL+1);
+    C.forEach(function(p){ctx.fillStyle=CO[p[3]];ctx.globalAlpha=0.8;ctx.fillRect(PX(p[1]),py+p[4]*mh,PX(p[2])-PX(p[1]),Math.max(1,mh-0.4));});
+    ctx.globalAlpha=1;
+    ctx.fillStyle="rgba(21,23,29,.72)";
+    ctx.fillRect(g.bx,py-1,PX(va)-g.bx,ph+2);ctx.fillRect(PX(vb),py-1,g.bx+g.bw-PX(vb),ph+2);
+    ctx.strokeStyle="rgba(235,229,214,.3)";ctx.lineWidth=1;ctx.strokeRect(g.bx+0.5,py-0.5,g.bw-1,ph+1);
+    ctx.strokeStyle="#ffd98a";ctx.lineWidth=1.5;ctx.strokeRect(PX(va),py-1.5,Math.max(3,PX(vb)-PX(va)),ph+3);
+  }
+
+  // the band's frame, and faint lines at round years running down to the timeline
+  ctx.fillStyle="rgba(235,229,214,.04)";ctx.fillRect(g.bx,by,g.bw,bh);
+  ctx.strokeStyle="rgba(235,229,214,.35)";ctx.lineWidth=1;ctx.strokeRect(g.bx+0.5,by+0.5,g.bw-1,bh-1);
+  var step=span>250?100:(span>100?50:(span>40?20:(span>15?10:5)));
+  ctx.font="italic 12px Georgia,serif";ctx.textBaseline="alphabetic";ctx.textAlign="center";
+  for(var t=Math.ceil(va/step)*step;t<=vb;t+=step){
+    x=Math.round(X(t))+0.5;
+    ctx.strokeStyle="rgba(235,229,214,.13)";ctx.beginPath();ctx.moveTo(x,by);ctx.lineTo(x,ly);ctx.stroke();
+    if(x>g.bx+38&&x<g.bx+g.bw-38){ctx.fillStyle="rgba(235,229,214,.6)";ctx.fillText(String(t),x,ly-8);}
+  }
+  ctx.fillStyle="rgba(235,229,214,.6)";
+  ctx.textAlign="left";ctx.fillText(String(Math.round(va)),g.bx,ly-8);
+  ctx.textAlign="right";ctx.fillText(String(Math.round(vb)),g.bx+g.bw,ly-8);
+
+  // the band: lives, and below them anything from the world wide enough to hold its name
+  var cands=[];
+  ctx.save();ctx.beginPath();ctx.rect(g.bx,by,g.bw,bh);ctx.clip();
+  C.forEach(function(p){
+    if(p[2]<va||p[1]>vb) return;
+    var alive=year!==null&&year>=p[1]&&year<=p[2];
+    block(X(p[1]),X(p[2]),by+pad+p[4]*lh,lh,CO[p[3]],year===null||alive,
+      alive?[p[0]+", "+(year-p[1]),p[0],String(year-p[1])]:[p[0]],fs);
+  });
+  D.forEach(function(d){
+    ctx.font=fs+"px Georgia,serif";
+    var wide=X(d[2])-X(d[1])>=ctx.measureText(d[0]).width+14;
+    if(wide){
+      if(d[2]<va||d[1]>vb) return;
+      block(X(d[1]),X(d[2]),by+pad+NL*lh,lh,WORLD,year===null||(year>=d[1]&&year<=d[2]),[d[0]],fs);
+    } else if(d[1]>=va&&d[1]<=vb) cands.push([d[1],1,d[0],d[3],1]);
+  });
+  ctx.restore();
+
+  // the timeline: the fifteen most important events in view, each with its short name hung below
+  ctx.strokeStyle="rgba(235,229,214,.7)";ctx.lineWidth=1.5;
+  ctx.beginPath();ctx.moveTo(g.bx,ly);ctx.lineTo(g.bx+g.bw,ly);ctx.stroke();
+  E.forEach(function(e){if(e[0]>=va&&e[0]<=vb) cands.push(e);});
+  cands.sort(function(a,b){return a[4]-b[4]||a[0]-b[0];});
+  cands=cands.slice(0,MAXEV).sort(function(a,b){return a[0]-b[0];});
+  hot=null;
+  if(year!==null){var best=7;cands.forEach(function(e){var k=Math.abs(X(e[0])-X(year)); if(Math.floor(e[0])===year) k=0; if(k<best){best=k;hot=e;}});}
+  var rows=[],place=[];
+  ctx.font="13px Georgia,serif";
+  cands.forEach(function(e,k){
+    var tw=ctx.measureText(e[2]).width, cx=clamp(X(e[0]),g.bx+tw/2,g.bx+g.bw-tw/2), r=0;
+    while(r<rows.length&&cx-tw/2<rows[r]+12) r++;
+    rows[r]=cx+tw/2; place[k]={cx:cx,tw:tw,r:r};
+  });
+  cands.forEach(function(e,k){ // leaders first, so names can sit on top of them
+    var q=place[k];
+    ctx.strokeStyle=e===hot?"rgba(255,217,138,.9)":"rgba(235,229,214,.25)";ctx.lineWidth=1;
+    ctx.beginPath();ctx.moveTo(X(e[0]),ly+5);ctx.lineTo(q.cx,ly+18+q.r*20);ctx.stroke();
+  });
+  ctx.textAlign="center";ctx.textBaseline="middle";
+  cands.forEach(function(e,k){
+    var ex=X(e[0]),q=place[k],ty=ly+26+q.r*20;
+    ctx.fillStyle="#15171d";ctx.fillRect(q.cx-q.tw/2-3,ty-8,q.tw+6,16);
+    ctx.fillStyle=e===hot?"#ffd98a":"rgba(235,229,214,.92)";
+    ctx.fillText(e[2],q.cx,ty);
+    ctx.beginPath();ctx.arc(ex,ly,e===hot?6:4.5,0,6.283);
+    if(e[1]===0){ctx.fillStyle="#ffd98a";ctx.fill();}
+    else{ctx.fillStyle="#15171d";ctx.fill();ctx.strokeStyle="#ebe5d6";ctx.lineWidth=1.6;ctx.stroke();}
+  });
+
+  // a marked stretch, waiting for a tap
+  ctx.textBaseline="alphabetic";
+  if(sel){
+    var xs=X(sel.a),xe=X(sel.b);
+    ctx.fillStyle="rgba(255,217,138,.14)";ctx.fillRect(xs,by,xe-xs,ly+8-by);
+    ctx.strokeStyle="#ffd98a";ctx.lineWidth=1.5;
+    ctx.beginPath();ctx.moveTo(xs,by-4);ctx.lineTo(xs,ly+8);ctx.moveTo(xe,by-4);ctx.lineTo(xe,ly+8);ctx.stroke();
+    ctx.font="14px Georgia,serif";ctx.fillStyle="#ffd98a";
+    var st=sel.a+" to "+sel.b+(dragging?"":"  ·  tap to expand"),sw=ctx.measureText(st).width;
+    ctx.textAlign="center";ctx.fillText(st,clamp((xs+xe)/2,g.bx+sw/2,g.bx+g.bw-sw/2),by-9);
+  }
+  // the chosen year, one line through both
+  if(year!==null&&!sel){
+    x=Math.round(X(year))+0.5;
+    ctx.strokeStyle="rgba(255,255,255,.85)";ctx.lineWidth=1;
+    ctx.beginPath();ctx.moveTo(x,by-4);ctx.lineTo(x,ly+8);ctx.stroke();
+    ctx.font="14px Georgia,serif";ctx.fillStyle="#ffd98a";
+    ctx.textAlign=x<g.bx+24?"left":(x>g.bx+g.bw-24?"right":"center");
+    ctx.fillText(String(year),x,by-9);
+  }
+}
+function words(){
+  if(sel){capB.textContent=dragging?"Let go to mark this stretch.":"Tap the marked stretch to expand it. Tap anywhere else to let it go.";return;}
+  if(year===null){capB.textContent="Slide across to pick a year. Drag to mark a stretch, then tap it to expand.";return;}
+  var n=0;C.forEach(function(p){if(year>=p[1]&&year<=p[2])n++;});
+  var s="In "+year+", "+(n===0?"none of them was alive.":(n===1?"one of them was alive.":n+" of them were alive."));
+  if(hot) s+="  "+Math.floor(hot[0])+": "+hot[3];
+  capB.textContent=s;
+}
+function update(){draw();words();backW.classList.toggle('off',!stack.length||!!anim);}
+function key(){
+  var seen=[],h="";
+  C.forEach(function(p){if(seen.indexOf(p[3])<0)seen.push(p[3]);});
+  seen.forEach(function(k){h+='<span class="sw" style="background:'+CO[k]+'"></span>'+k;});
+  capK.innerHTML="born in"+h+' &nbsp; · &nbsp; <span style="color:#ffd98a">●</span> music &nbsp; ○ the world';
+}
+function glide(a1,b1){
+  var a0=va,b0=vb,t0=null,dur=1100;
+  sel=null;year=null;
+  function stepf(ts){ if(t0===null)t0=ts; var t=clamp((ts-t0)/dur,0,1),k=ease(t);
+    va=lerp(a0,a1,k);vb=lerp(b0,b1,k);
+    if(t<1){draw();anim=requestAnimationFrame(stepf);} else {anim=null;va=a1;vb=b1;update();} }
+  anim=requestAnimationFrame(stepf);update();
+}
+backW.addEventListener('click',function(){ if(anim||!stack.length) return; var v=stack.pop(); glide(v.a,v.b); });
+
+function pos(e){var r=cv.getBoundingClientRect();return {x:e.clientX-r.left,y:e.clientY-r.top};}
+function inZone(py){return py>=g.by-8&&py<=g.ly+112;}
+cv.addEventListener('pointerdown',function(e){
+  if(anim) return;
+  try{cv.setPointerCapture(e.pointerId);}catch(err){}
+  var q=pos(e); down={x:q.x,zone:inZone(q.y)}; dragging=false;
+});
+cv.addEventListener('pointermove',function(e){
+  if(anim) return;
+  var q=pos(e);
+  if(down){
+    if(!dragging&&down.zone&&Math.abs(q.x-down.x)>6){dragging=true;year=null;}
+    if(dragging){var a=yearAt(down.x),b=yearAt(q.x); sel={a:Math.min(a,b),b:Math.max(a,b)}; update();}
+    return;
+  }
+  if(e.pointerType==="mouse"&&!sel){ // off the band and the line, every name comes back
+    var ny=inZone(q.y)?yearAt(q.x):null; if(ny!==year){year=ny;update();}
+  }
+});
+cv.addEventListener('pointerup',function(e){
+  if(!down) return;
+  var q=pos(e),d=down; down=null;
+  if(dragging){
+    dragging=false;
+    if(sel.b-sel.a<10){ // nothing shorter than ten years
+      var m=Math.round((sel.a+sel.b)/2),a=clamp(m-5,Math.ceil(va),Math.floor(vb)-10); sel={a:a,b:a+10};
+    }
+    update();return;
+  }
+  if(sel&&d.zone){var y=yearAt(q.x); if(y>=sel.a&&y<=sel.b){stack.push({a:va,b:vb});glide(sel.a,sel.b);return;}}
+  sel=null; year=d.zone?yearAt(q.x):null; update();
+});
+cv.addEventListener('pointercancel',function(){down=null;dragging=false;});
+cv.addEventListener('pointerleave',function(e){ if(e.pointerType==="mouse"&&!down&&!sel&&year!==null){year=null;update();} });
+window.addEventListener('resize',resize);
+window.__set=function(a,b,y){va=a;vb=b;year=y===undefined?null:y;update();};
+key();resize();
+})();
+</script>
+</body>
+</html>

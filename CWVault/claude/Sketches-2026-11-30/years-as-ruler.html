@@ -1,0 +1,225 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Years as a ruler: a sketch</title>
+<style>
+  html,body{margin:0;height:100%;background:#15171d;color:#ebe5d6;
+    font-family:Georgia,'Iowan Old Style','Times New Roman',serif;}
+  #wrap{display:flex;flex-direction:column;height:100%;min-height:520px}
+  #cap{padding:18px 24px 0;text-align:center;min-height:64px}
+  #cap .a{font-size:20px;line-height:1.3}
+  #cap .b{font-size:14px;opacity:.65;margin-top:4px;font-style:italic}
+  canvas{flex:1;width:100%;display:block;min-height:0;touch-action:manipulation}
+  #words{display:flex;justify-content:space-between;padding:0 28px 18px}
+  .word{background:none;border:none;color:#ebe5d6;font:inherit;font-size:17px;font-style:italic;
+    cursor:pointer;padding:8px 4px;transition:opacity .4s}
+  .word:hover{color:#ffd98a}
+  .word.gone{opacity:0;pointer-events:none}
+</style>
+</head>
+<body>
+<div id="wrap">
+  <div id="cap"><div class="a" id="capA"></div><div class="b" id="capB"></div></div>
+  <canvas id="c"></canvas>
+  <div id="words">
+    <button class="word" id="back">&larr; further back</button>
+    <button class="word" id="fwd">closer to now &rarr;</button>
+  </div>
+</div>
+<script>
+(function(){
+"use strict";
+var cv=document.getElementById('c'),ctx=cv.getContext('2d');
+var capA=document.getElementById('capA'),capB=document.getElementById('capB');
+var bBack=document.getElementById('back'),bFwd=document.getElementById('fwd');
+var W=0,H=0,dpr=1,x=0,anim=null,MAX=6,capLevel=0,NOW=2026;
+var open=null,openA=0,openAnim=null,G={};
+
+var CAPS=[
+ ["One tile is one year. It is as long as the line beneath it.","the tile: 1 year"],
+ ["Ten years. Ten tiles, and the line has grown to match.","each tile: 1 year"],
+ ["A hundred years. Every tenth seam is heavier, like the long marks on a ruler.","each square: 10 years · each sliver: 1 year"],
+ ["A thousand years. Ten squares again, but each is now a century.","each square: 100 years · each sliver: 10 years · tap a square to open it"],
+ ["Ten thousand years.","each square: 1,000 years · each sliver: 100 years · tap a square to open it"],
+ ["A hundred thousand years.","each square: 10,000 years · each sliver: 1,000 years · tap a square to open it"],
+ ["A million years.","each square: 100,000 years · each sliver: 10,000 years · tap a square to open it"]
+];
+var SPAN=["1 year","10 years","100 years","1,000 years","10,000 years","100,000 years","1,000,000 years"];
+var DECADES=["machines that talk","a phone in every pocket","the web goes everywhere","the web is born",
+ "the home computer","the Moon","Sputnik, television","the transistor, DNA","the bomb, the first computers","talking pictures"];
+// sketch content, unchecked
+var EVENTS=[
+ [1,4,"a machine that talks"],[1,6,"mRNA vaccine"],[1,7,"a black hole's picture"],[1,10,"gravitational waves"],
+ [2,19,"a phone in every pocket"],[2,35,"the web"],[2,57,"the Moon"],[2,73,"DNA"],[2,98,"penicillin"],
+ [3,257,"Watt's steam engine"],[3,339,"Newton"],[3,416,"Galileo's telescope"],[3,576,"the printing press"],[3,824,"new numerals reach Europe"],
+ [4,2300,"Euclid"],[4,4600,"the pyramids"],[4,5300,"writing"],[4,9000,"an early town"],
+ [5,12000,"the ice melts"],[5,21000,"the deepest ice"],[5,45000,"cave paintings"],[5,65000,"a long sea crossing"],
+ [6,300000,"our species"],[6,400000,"hearths"],[6,773000,"the compass flips"]
+];
+
+function clamp(v,a,b){return v<a?a:(v>b?b:v);}
+function lerp(a,b,t){return a+(b-a)*t;}
+function ease(t){return t<.5?2*t*t:1-Math.pow(-2*t+2,2)/2;}
+function commas(n){return String(Math.round(n)).replace(/\B(?=(\d{3})+(?!\d))/g,",");}
+function when(age){
+  if(age<=0) return "now";
+  if(age<12000){var yr=NOW-age; return yr>0?String(yr):(1-yr)+" BCE";}
+  if(age<1e6) return (age/1000)+" ka";
+  return (age/1e6)+" Ma";
+}
+function hue(k,i){return (28+k*67+i*137.5)%360;}
+function fillCol(k,i){return "hsl("+hue(k,i)+",44%,"+(50+((i*7+k*3)%5)*2.5)+"%)";}
+
+function resize(){
+  dpr=window.devicePixelRatio||1;
+  var r=cv.getBoundingClientRect();W=r.width;H=r.height;
+  cv.width=Math.round(W*dpr);cv.height=Math.round(H*dpr);
+  draw();
+}
+
+function tiles(k,N,alpha,xl,xr,top,h){
+  var w=Math.pow(10,k)/N*(xr-xl), n=Math.ceil((xr-xl)/w-1e-6);
+  ctx.globalAlpha=alpha;
+  for(var i=0;i<n;i++){
+    var b=xr-i*w, a=Math.max(xl,b-w);
+    ctx.fillStyle=fillCol(k,i);ctx.fillRect(a,top,b-a+0.5,h);
+  }
+  ctx.globalAlpha=1;
+}
+function seams(k,N,alpha,lw,xl,xr,top,h){
+  var w=Math.pow(10,k)/N*(xr-xl); if(w<2.2||alpha<=0.01) return;
+  var n=Math.round((xr-xl)/w);
+  ctx.globalAlpha=alpha;ctx.strokeStyle="#15171d";ctx.lineWidth=lw;ctx.beginPath();
+  for(var i=1;i<n+0.5;i++){var px=xr-i*w; if(px<xl+0.5)break; ctx.moveTo(px,top);ctx.lineTo(px,top+h);}
+  ctx.stroke();ctx.globalAlpha=1;
+}
+
+function draw(){
+  ctx.setTransform(dpr,0,0,dpr,0,0);
+  ctx.clearRect(0,0,W,H);
+  var xl=Math.max(40,W*0.08), xr=W-xl, LW=xr-xl, y=H-104;
+  var h=Math.min(LW/10,90), top=y-10-h;
+  var N=Math.pow(10,x), f=Math.min(Math.floor(x+1e-9),MAX), t=x-f, near=Math.round(x);
+  G={xl:xl,xr:xr,top:top,h:h,y:y};
+
+  // the row of tiles, exactly as long as the line
+  tiles(f,N,1,xl,xr,top,h);
+  if(f-1>=0) tiles(f-1,N,1-t,xl,xr,top,h);
+  // the tile holding now
+  var wn=Math.max(3,LW*Math.max(0.01,1/N));
+  ctx.fillStyle="hsl(48,96%,80%)";ctx.fillRect(xr-wn,top,wn,h);
+  if(f-2>=0) seams(f-2,N,0.4*(1-t),0.8,xl,xr,top,h);
+  if(f-1>=0) seams(f-1,N,lerp(1,0.4,t),lerp(2.2,0.8,t),xl,xr,top,h);
+  seams(f,N,1,2.2,xl,xr,top,h);
+  ctx.strokeStyle="rgba(235,229,214,.35)";ctx.lineWidth=1;ctx.strokeRect(xl,top,LW,h);
+
+  if(open&&openA>0.01) opened(xl,xr,top,h);
+
+  // the line
+  var la=1-clamp(Math.abs(x-near)*3,0,1);
+  ctx.strokeStyle="rgba(235,229,214,.75)";ctx.lineWidth=1.5;
+  ctx.beginPath();ctx.moveTo(xl,y);ctx.lineTo(xr,y);ctx.stroke();
+  ctx.fillStyle="rgba(235,229,214,.85)";
+  [[xl,-1],[xr,1]].forEach(function(e){
+    ctx.beginPath();ctx.moveTo(e[0]+e[1]*10,y);ctx.lineTo(e[0],y-6);ctx.lineTo(e[0],y+6);ctx.closePath();ctx.fill();
+    ctx.beginPath();ctx.moveTo(e[0]-e[1]*14,y);ctx.lineTo(e[0]-e[1]*4,y-6);ctx.lineTo(e[0]-e[1]*4,y+6);ctx.closePath();ctx.fill();
+  });
+  var n=0;
+  for(var e=0;e<EVENTS.length;e++){
+    var ev=EVENTS[e]; if(ev[1]>N*1.0001) continue;
+    var px=xr-(ev[1]/N)*LW, mine=(ev[0]===near);
+    ctx.globalAlpha=mine?1:0.5;ctx.fillStyle=mine?"#ffd98a":"#ebe5d6";
+    ctx.beginPath();ctx.arc(px,y,mine?4:2.5,0,6.283);ctx.fill();
+    if(mine&&la>0.02){
+      var hh=22+(n%3)*17; n++;
+      ctx.globalAlpha=la*0.5;ctx.strokeStyle="#ebe5d6";ctx.lineWidth=0.7;
+      ctx.beginPath();ctx.moveTo(px,y+5);ctx.lineTo(px,y+hh-12);ctx.stroke();
+      ctx.globalAlpha=la;ctx.fillStyle="#ebe5d6";ctx.font="13px Georgia,serif";ctx.textBaseline="alphabetic";
+      var tw=ctx.measureText(ev[2]).width;ctx.textAlign="center";
+      ctx.fillText(ev[2],clamp(px,xl+tw/2,xr-tw/2),y+hh);
+    }
+  }
+  ctx.globalAlpha=1;ctx.textBaseline="alphabetic";ctx.font="14px Georgia,serif";ctx.fillStyle="#ebe5d6";
+  ctx.textAlign="right";ctx.fillText("now",xr,y+82);
+  ctx.globalAlpha=la;ctx.textAlign="left";ctx.fillText(near===0?"a year ago":when(Math.pow(10,near)),xl,y+82);
+  ctx.textAlign="center";ctx.font="italic 14px Georgia,serif";ctx.fillText(SPAN[near],(xl+xr)/2,y+82);
+  ctx.globalAlpha=1;
+}
+
+// a square opened: ten rows of ten
+function opened(xl,xr,top,h){
+  var L=open.L,i=open.i,w=(xr-xl)/10,U=Math.pow(10,L-1),u=U/100;
+  var tx0=xr-(i+1)*w, space=top-46;
+  var g=Math.max(8,Math.min(24,(space-34)/10)), S=g*10;
+  var gx=clamp(tx0+w/2-S/2,170,W-S-20), gy=top-26-S*openA;
+  ctx.globalAlpha=openA;
+  ctx.strokeStyle="rgba(255,217,138,.9)";ctx.lineWidth=2;ctx.strokeRect(tx0+1,top+1,w-2,h-2);
+  ctx.strokeStyle="rgba(235,229,214,.4)";ctx.lineWidth=0.8;ctx.beginPath();
+  ctx.moveTo(tx0,top);ctx.lineTo(gx,top-26);ctx.moveTo(tx0+w,top);ctx.lineTo(gx+S,top-26);ctx.stroke();
+  var hu=hue(L-1,i), gg=g*openA;
+  for(var r=0;r<10;r++)for(var c=0;c<10;c++){
+    // newest at lower right, as in the row
+    ctx.fillStyle=(i===0&&r===0&&c===0)?"hsl(48,96%,80%)":"hsl("+(hu+r*3)+",46%,"+(44+r*1.8)+"%)";
+    ctx.fillRect(gx+(9-c)*g+0.6,top-26-(r+1)*gg+0.6,g-1.2,gg-1.2);
+  }
+  ctx.fillStyle="#ebe5d6";ctx.textBaseline="alphabetic";ctx.textAlign="center";ctx.font="14px Georgia,serif";
+  var a0=(i+1)*U,a1=i*U;
+  ctx.fillText(when(a0)+" to "+when(a1)+": ten rows of ten, each small square "+commas(u)+(u===1?" year":" years"),
+    clamp(gx+S/2,300,W-300),gy-12);
+  if(L===3&&i===0&&openA>0.9){
+    ctx.textAlign="right";ctx.textBaseline="middle";ctx.font="italic "+Math.max(10,Math.min(13,g*0.6))+"px Georgia,serif";
+    for(var q=0;q<10;q++) ctx.fillText(DECADES[q],gx-10,top-26-q*g-g/2);
+  }
+  ctx.globalAlpha=1;
+}
+function setOpen(o){
+  if(openAnim)cancelAnimationFrame(openAnim);
+  var from=openA,to=o?1:0,t0=null; if(o){if(open&&(open.i!==o.i||open.L!==o.L))from=0;open=o;}
+  function step(ts){ if(t0===null)t0=ts; var t=clamp((ts-t0)/420,0,1);
+    openA=lerp(from,to,ease(t)); draw();
+    if(t<1)openAnim=requestAnimationFrame(step); else {openAnim=null; if(!to)open=null; draw();} }
+  openAnim=requestAnimationFrame(step);
+}
+
+function words(){
+  var L=capLevel;
+  capA.textContent=CAPS[L][0];capB.textContent=CAPS[L][1];
+  bBack.classList.toggle('gone',L>=MAX);bFwd.classList.toggle('gone',L<=0);
+}
+function go(dir){
+  if(anim) return;
+  var from=Math.round(x), to=from+dir;
+  if(to<0||to>MAX) return;
+  if(openAnim)cancelAnimationFrame(openAnim); open=null;openA=0;openAnim=null;
+  var dur=2200, t0=null;
+  capLevel=to;words();
+  function step(ts){
+    if(t0===null)t0=ts;
+    var t=clamp((ts-t0)/dur,0,1);
+    x=lerp(from,to,ease(t));draw();
+    if(t<1) anim=requestAnimationFrame(step); else {anim=null;x=to;draw();}
+  }
+  anim=requestAnimationFrame(step);
+}
+bBack.addEventListener('click',function(){go(1);});
+bFwd.addEventListener('click',function(){go(-1);});
+cv.addEventListener('click',function(e){
+  if(anim) return;
+  var r=cv.getBoundingClientRect(),px=e.clientX-r.left,py=e.clientY-r.top,L=Math.round(x);
+  if(L>=3&&py>=G.top&&py<=G.top+G.h&&px>=G.xl&&px<=G.xr){
+    var i=clamp(Math.floor((G.xr-px)/((G.xr-G.xl)/10)),0,9);
+    if(open&&open.i===i&&openA>0.5) setOpen(null); else setOpen({L:L,i:i});
+  } else if(open) setOpen(null);
+});
+window.addEventListener('keydown',function(e){
+  if(e.key==='ArrowLeft')go(1); if(e.key==='ArrowRight')go(-1);
+});
+window.addEventListener('resize',resize);
+window.__set=function(v,o){x=v;capLevel=Math.round(v);open=o||null;openA=o?1:0;words();draw();};
+words();resize();
+})();
+</script>
+</body>
+</html>

@@ -1,0 +1,227 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Years as cubes: a sketch</title>
+<style>
+  html,body{margin:0;height:100%;background:#15171d;color:#ebe5d6;
+    font-family:Georgia,'Iowan Old Style','Times New Roman',serif;}
+  #wrap{display:flex;flex-direction:column;height:100%;min-height:520px}
+  #cap{padding:18px 24px 0;text-align:center;min-height:64px}
+  #cap .a{font-size:20px;line-height:1.3}
+  #cap .b{font-size:14px;opacity:.65;margin-top:4px;font-style:italic}
+  canvas{flex:1;width:100%;display:block;min-height:0;cursor:pointer;touch-action:manipulation}
+  #words{display:flex;justify-content:space-between;padding:0 28px 18px}
+  .word{background:none;border:none;color:#ebe5d6;font:inherit;font-size:17px;font-style:italic;
+    cursor:pointer;padding:8px 4px;transition:opacity .4s}
+  .word:hover{color:#ffd98a}
+  .word.gone{opacity:0;pointer-events:none}
+</style>
+</head>
+<body>
+<div id="wrap">
+  <div id="cap"><div class="a" id="capA"></div><div class="b" id="capB"></div></div>
+  <canvas id="c"></canvas>
+  <div id="words">
+    <button class="word" id="back">&larr; further back</button>
+    <button class="word" id="fwd">closer to now &rarr;</button>
+  </div>
+</div>
+<script>
+(function(){
+"use strict";
+var cv=document.getElementById('c'),ctx=cv.getContext('2d');
+var capA=document.getElementById('capA'),capB=document.getElementById('capB');
+var bBack=document.getElementById('back'),bFwd=document.getElementById('fwd');
+var W=0,H=0,dpr=1,x=0,anim=null,MAX=6,capLevel=0;
+
+var CAPS=[
+ ["One cube is one year. This is the year you are in.","1 cube = 1 year"],
+ ["Ten years. Ten cubes make a row.","1 cube = 1 year"],
+ ["A hundred years. Ten rows make a square.","1 cube = 1 year"],
+ ["A thousand years. Ten squares make a cube.","1 cube = 1 year"],
+ ["That whole cube is now one small cube. Ten of them: ten thousand years.","1 cube = 1,000 years"],
+ ["A hundred thousand years. A square again.","1 cube = 1,000 years"],
+ ["A million years. A cube of cubes.","1 cube = 1,000 years"]
+];
+var SPAN=["1 year","10 years","100 years","1,000 years","10,000 years","100,000 years","1,000,000 years"];
+var LEFT=["a year ago","2016","1926","1026","7975 BCE","100 ka","1 Ma"];
+var DECADES=["machines that talk","a phone in every pocket","the web goes everywhere","the web is born",
+ "the home computer","the Moon","Sputnik, television","the transistor, DNA","the bomb, the first computers","talking pictures"];
+// sketch content, unchecked
+var EVENTS=[
+ [1,4,"a machine that talks"],[1,6,"mRNA vaccine"],[1,7,"a black hole's picture"],[1,10,"gravitational waves"],
+ [2,19,"a phone in every pocket"],[2,35,"the web"],[2,57,"the Moon"],[2,73,"DNA"],[2,98,"penicillin"],
+ [3,257,"Watt's steam engine"],[3,339,"Newton"],[3,416,"Galileo's telescope"],[3,576,"the printing press"],[3,824,"new numerals reach Europe"],
+ [4,2300,"Euclid"],[4,4600,"the pyramids"],[4,5300,"writing"],[4,9000,"an early town"],
+ [5,12000,"the ice melts"],[5,21000,"the deepest ice"],[5,45000,"cave paintings"],[5,65000,"a long sea crossing"],
+ [6,300000,"our species"],[6,400000,"hearths"],[6,773000,"the compass flips"]
+];
+
+function clamp(v,a,b){return v<a?a:(v>b?b:v);}
+function lerp(a,b,t){return a+(b-a)*t;}
+function ease(t){return t<.5?2*t*t:1-Math.pow(-2*t+2,2)/2;}
+
+function resize(){
+  dpr=window.devicePixelRatio||1;
+  var r=cv.getBoundingClientRect();W=r.width;H=r.height;
+  cv.width=Math.round(W*dpr);cv.height=Math.round(H*dpr);
+  draw();
+}
+
+var HUE=[40,188,286];
+function shade(tier,j,k,now){
+  if(now) return {f:"hsl(48,96%,80%)",t:"hsl(48,100%,90%)",r:"hsl(44,80%,62%)"};
+  var h=HUE[tier]+j*3.2-k*2.2, L=54+j*0.9-k*1.4;
+  return {f:"hsl("+h+",60%,"+L+"%)",t:"hsl("+h+",66%,"+(L+13)+"%)",r:"hsl("+h+",52%,"+(L-15)+"%)"};
+}
+function cube(px,py,s,d,col,alpha,line){
+  if(alpha<=0.01) return;
+  ctx.globalAlpha=alpha;
+  ctx.fillStyle=col.t;ctx.beginPath();
+  ctx.moveTo(px,py);ctx.lineTo(px+d,py-d);ctx.lineTo(px+s+d,py-d);ctx.lineTo(px+s,py);ctx.closePath();ctx.fill();
+  if(line>0)ctx.stroke();
+  ctx.fillStyle=col.r;ctx.beginPath();
+  ctx.moveTo(px+s,py);ctx.lineTo(px+s+d,py-d);ctx.lineTo(px+s+d,py+s-d);ctx.lineTo(px+s,py+s);ctx.closePath();ctx.fill();
+  if(line>0)ctx.stroke();
+  ctx.fillStyle=col.f;ctx.fillRect(px,py,s,s);
+  if(line>0)ctx.strokeRect(px,py,s,s);
+}
+
+// draw a block of cubes: c columns, r rows, l layers (reals), unit s, centred on (cx,cy)
+function block(tier,c,r,l,s,cx,cy,lineA,labelsA){
+  var d=s*0.5;
+  var X0=cx-(s+l*d-(c-1)*s)/2, Y0=cy-(s-(r-1)*s-l*d)/2;
+  ctx.lineWidth=Math.max(0.5,Math.min(1.2,s/22));
+  ctx.strokeStyle="rgba(20,22,28,"+(0.55*lineA)+")";
+  var K=Math.ceil(l),R=Math.ceil(r),C=Math.ceil(c);
+  for(var k=K-1;k>=0;k--){
+    var ak=clamp(l-k,0,1), ke=k-(1-ak);
+    for(var j=0;j<R;j++){
+      var aj=clamp(r-j,0,1), je=j-(1-aj);
+      for(var i=C-1;i>=0;i--){
+        var ai=clamp(c-i,0,1);
+        var a=ak*aj*ai; if(a<=0.01) continue;
+        var ss=s*(0.55+0.45*ai);
+        var px=X0-i*s+ke*d+(s-ss)/2, py=Y0-je*s-ke*d+(s-ss)/2;
+        cube(px,py,ss,ss*0.5,shade(tier,j,k,(i===0&&j===0&&k===0)),a,lineA);
+      }
+    }
+  }
+  ctx.globalAlpha=1;
+  if(labelsA>0.02){
+    var left=X0-9*s-12;
+    if(left>150){
+      ctx.globalAlpha=labelsA;ctx.fillStyle="#ebe5d6";ctx.textAlign="right";ctx.textBaseline="middle";
+      ctx.font="italic "+Math.max(11,Math.min(14,s*0.5))+"px Georgia,serif";
+      for(var q=0;q<10;q++) ctx.fillText(DECADES[q],left,Y0-q*s+s/2);
+      ctx.globalAlpha=1;
+    }
+  }
+  return {X0:X0,Y0:Y0,d:d};
+}
+
+function draw(){
+  ctx.setTransform(dpr,0,0,dpr,0,0);
+  ctx.clearRect(0,0,W,H);
+  var lineH=118, Hc=H-lineH, cx=W/2, cy=Hc/2+8;
+  var B=Math.min(W*0.5,Hc*0.6);
+  var S0=B*0.22, sSq=B/10, sCu=sSq*0.74;
+  var tier=x<=3?0:1, p=tier===0?x:x-3;
+  var shrink=-1,u=p;
+  if(tier===1&&p<1){var a=0.45; if(p<a){shrink=ease(p/a);} else {u=ease((p-a)/(1-a));}}
+  else if(p<1){u=ease(p);}
+  if(shrink>=0){
+    // the finished cube of the tier below draws in, and becomes one cube
+    var s=lerp(sCu,S0/10,shrink);
+    block(0,10,10,10,s,cx,cy,1-shrink,0);
+    // one-cube overlay, same outline
+    var S=10*s,d=S*0.5, X=cx-(S+d)/2, Y=cy-(S-d)/2;
+    ctx.lineWidth=1.2;ctx.strokeStyle="rgba(20,22,28,.55)";
+    cube(X,Y,S,d,shade(1,0,0,true),shrink*shrink,1);
+    ctx.globalAlpha=1;
+  } else {
+    var c=10,r=1,l=1,s2=sSq,lab=0;
+    if(p<1){c=1+9*u;s2=lerp(S0,sSq,u);}
+    else if(p<=2){r=1+9*ease(p-1);}
+    else {r=10;var w=ease(p-2);l=1+9*w;s2=lerp(sSq,sCu,w);}
+    if(tier===0) lab=1-clamp(Math.abs(x-2)*5,0,1);
+    block(tier,c,r,l,s2,cx,cy,1,lab);
+  }
+  timeline(Hc);
+}
+
+function timeline(Hc){
+  var y=Hc+62, xl=Math.max(40,W*0.08), xr=W-xl, N=Math.pow(10,x), near=Math.round(x);
+  var la=1-clamp(Math.abs(x-near)*3,0,1);
+  ctx.strokeStyle="rgba(235,229,214,.75)";ctx.lineWidth=1.5;
+  ctx.beginPath();ctx.moveTo(xl,y);ctx.lineTo(xr,y);ctx.stroke();
+  // arrows at the ends
+  ctx.fillStyle="rgba(235,229,214,.85)";
+  [[xl,-1],[xr,1]].forEach(function(e){
+    ctx.beginPath();ctx.moveTo(e[0]+e[1]*10,y);ctx.lineTo(e[0],y-6);ctx.lineTo(e[0],y+6);ctx.closePath();ctx.fill();
+    ctx.beginPath();ctx.moveTo(e[0]-e[1]*14,y);ctx.lineTo(e[0]-e[1]*4,y-6);ctx.lineTo(e[0]-e[1]*4,y+6);ctx.closePath();ctx.fill();
+  });
+  ctx.textBaseline="alphabetic";ctx.font="14px Georgia,serif";
+  ctx.textAlign="right";ctx.fillStyle="#ebe5d6";ctx.fillText("now",xr,y+26);
+  ctx.globalAlpha=la;ctx.textAlign="left";ctx.fillText(LEFT[near],xl,y+26);
+  ctx.textAlign="center";ctx.font="italic 14px Georgia,serif";ctx.fillText(SPAN[near],(xl+xr)/2,y+26);
+  ctx.globalAlpha=1;
+  var n=0;
+  for(var e=0;e<EVENTS.length;e++){
+    var ev=EVENTS[e]; if(ev[1]>N*1.0001) continue;
+    var px=xr-(ev[1]/N)*(xr-xl-18)-9;
+    var mine=(ev[0]===near);
+    ctx.globalAlpha=mine?1:0.5;
+    ctx.fillStyle=mine?"#ffd98a":"#ebe5d6";
+    ctx.beginPath();ctx.arc(px,y,mine?4:2.5,0,6.283);ctx.fill();
+    if(mine&&la>0.02){
+      var hh=14+(n%3)*17; n++;
+      ctx.globalAlpha=la*0.5;ctx.strokeStyle="#ebe5d6";ctx.lineWidth=0.7;
+      ctx.beginPath();ctx.moveTo(px,y-5);ctx.lineTo(px,y-hh+3);ctx.stroke();
+      ctx.globalAlpha=la;ctx.fillStyle="#ebe5d6";ctx.font="13px Georgia,serif";
+      var tw=ctx.measureText(ev[2]).width;
+      ctx.textAlign="center";
+      var tx=clamp(px,xl+tw/2,xr-tw/2);
+      ctx.fillText(ev[2],tx,y-hh);
+    }
+  }
+  ctx.globalAlpha=1;
+}
+
+function words(){
+  var L=capLevel;
+  capA.textContent=CAPS[L][0];capB.textContent=CAPS[L][1];
+  bBack.classList.toggle('gone',L>=MAX);
+  bFwd.classList.toggle('gone',L<=0);
+}
+var DUR={1:1500,2:1900,3:2600,4:3400,5:1900,6:2600};
+function go(dir){
+  if(anim) return;
+  var from=Math.round(x), to=from+dir;
+  if(to<0||to>MAX) return;
+  var dur=DUR[Math.max(from,to)], t0=null;
+  capLevel=to;words();
+  function step(ts){
+    if(t0===null)t0=ts;
+    var t=clamp((ts-t0)/dur,0,1);
+    x=lerp(from,to,t);
+    draw();
+    if(t<1) anim=requestAnimationFrame(step); else {anim=null;x=to;draw();}
+  }
+  anim=requestAnimationFrame(step);
+}
+bBack.addEventListener('click',function(){go(1);});
+bFwd.addEventListener('click',function(){go(-1);});
+cv.addEventListener('click',function(){go(1);});
+window.addEventListener('keydown',function(e){
+  if(e.key==='ArrowLeft')go(1); if(e.key==='ArrowRight')go(-1);
+});
+window.addEventListener('resize',resize);
+window.__set=function(v){x=v;capLevel=Math.round(v);words();draw();};
+words();resize();
+})();
+</script>
+</body>
+</html>

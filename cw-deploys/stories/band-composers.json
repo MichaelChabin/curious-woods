@@ -1,0 +1,551 @@
+{
+ "_about": "The composers band of the time band bench (experiments/time-band.html), step 1, 1 Dec 2026. Taken whole from the chat sketch CWVault/claude/Sketches-2026-12-01/composers-select-expand.html (its lists C, D and E). EVERY RECORD IS FROM MEMORY AND UNCHECKED (checked: false, as the event store marks an event); Byrd's year of birth is approximate (bornAbout). In the store's form as far as it fits: an event has id, label, year (the astronomer's year), summary opening on its date, weight (the sketch's rank 1 is weight 3, rank 2 weight 2), yearAbout and precision where the date is approximate, and checked. Not the store's: strand (music, or the wider world), which the store has no field for; the store's kind is a closed list and is not used. lives: born, died, bornIn (the country of birth, which is the colour on the band; colours gives each). lasted: a thing that lasted a while (from, to); it is a mark on the line at its start until it is wide enough to hold its name, then a block in the band's last lane. No ma is written: the page works it out from year, so the file does not go stale.",
+ "version": "2026-12-01",
+ "band": {
+  "id": "composers",
+  "name": "Composers",
+  "from": 1500,
+  "to": 1937,
+  "colourBy": "bornIn",
+  "colours": {
+   "Italy": "hsl(140,50%,60%)",
+   "England": "hsl(0,68%,69%)",
+   "Germany": "hsl(45,88%,63%)",
+   "Austria": "hsl(305,48%,72%)",
+   "France": "hsl(210,75%,69%)",
+   "Poland": "hsl(180,55%,58%)",
+   "Hungary": "hsl(265,60%,75%)",
+   "Russia": "hsl(20,82%,62%)",
+   "Bohemia": "hsl(85,55%,62%)"
+  },
+  "lastedColour": "hsl(40,14%,66%)"
+ },
+ "lives": [
+  {
+   "id": "palestrina",
+   "label": "Palestrina",
+   "born": 1525,
+   "died": 1594,
+   "bornIn": "Italy",
+   "checked": false
+  },
+  {
+   "id": "byrd",
+   "label": "Byrd",
+   "born": 1540,
+   "died": 1623,
+   "bornIn": "England",
+   "bornAbout": true,
+   "checked": false
+  },
+  {
+   "id": "monteverdi",
+   "label": "Monteverdi",
+   "born": 1567,
+   "died": 1643,
+   "bornIn": "Italy",
+   "checked": false
+  },
+  {
+   "id": "purcell",
+   "label": "Purcell",
+   "born": 1659,
+   "died": 1695,
+   "bornIn": "England",
+   "checked": false
+  },
+  {
+   "id": "vivaldi",
+   "label": "Vivaldi",
+   "born": 1678,
+   "died": 1741,
+   "bornIn": "Italy",
+   "checked": false
+  },
+  {
+   "id": "bach",
+   "label": "Bach",
+   "born": 1685,
+   "died": 1750,
+   "bornIn": "Germany",
+   "checked": false
+  },
+  {
+   "id": "handel",
+   "label": "Handel",
+   "born": 1685,
+   "died": 1759,
+   "bornIn": "Germany",
+   "checked": false
+  },
+  {
+   "id": "haydn",
+   "label": "Haydn",
+   "born": 1732,
+   "died": 1809,
+   "bornIn": "Austria",
+   "checked": false
+  },
+  {
+   "id": "mozart",
+   "label": "Mozart",
+   "born": 1756,
+   "died": 1791,
+   "bornIn": "Austria",
+   "checked": false
+  },
+  {
+   "id": "beethoven",
+   "label": "Beethoven",
+   "born": 1770,
+   "died": 1827,
+   "bornIn": "Germany",
+   "checked": false
+  },
+  {
+   "id": "schubert",
+   "label": "Schubert",
+   "born": 1797,
+   "died": 1828,
+   "bornIn": "Austria",
+   "checked": false
+  },
+  {
+   "id": "berlioz",
+   "label": "Berlioz",
+   "born": 1803,
+   "died": 1869,
+   "bornIn": "France",
+   "checked": false
+  },
+  {
+   "id": "chopin",
+   "label": "Chopin",
+   "born": 1810,
+   "died": 1849,
+   "bornIn": "Poland",
+   "checked": false
+  },
+  {
+   "id": "liszt",
+   "label": "Liszt",
+   "born": 1811,
+   "died": 1886,
+   "bornIn": "Hungary",
+   "checked": false
+  },
+  {
+   "id": "wagner",
+   "label": "Wagner",
+   "born": 1813,
+   "died": 1883,
+   "bornIn": "Germany",
+   "checked": false
+  },
+  {
+   "id": "verdi",
+   "label": "Verdi",
+   "born": 1813,
+   "died": 1901,
+   "bornIn": "Italy",
+   "checked": false
+  },
+  {
+   "id": "clara-schumann",
+   "label": "Clara Schumann",
+   "born": 1819,
+   "died": 1896,
+   "bornIn": "Germany",
+   "checked": false
+  },
+  {
+   "id": "brahms",
+   "label": "Brahms",
+   "born": 1833,
+   "died": 1897,
+   "bornIn": "Germany",
+   "checked": false
+  },
+  {
+   "id": "tchaikovsky",
+   "label": "Tchaikovsky",
+   "born": 1840,
+   "died": 1893,
+   "bornIn": "Russia",
+   "checked": false
+  },
+  {
+   "id": "dvorak",
+   "label": "Dvořák",
+   "born": 1841,
+   "died": 1904,
+   "bornIn": "Bohemia",
+   "checked": false
+  },
+  {
+   "id": "debussy",
+   "label": "Debussy",
+   "born": 1862,
+   "died": 1918,
+   "bornIn": "France",
+   "checked": false
+  },
+  {
+   "id": "ravel",
+   "label": "Ravel",
+   "born": 1875,
+   "died": 1937,
+   "bornIn": "France",
+   "checked": false
+  }
+ ],
+ "lasted": [
+  {
+   "id": "thirty-years-war",
+   "label": "Thirty Years' War",
+   "from": 1618,
+   "to": 1648,
+   "year": 1618,
+   "summary": "1618. The Thirty Years' War begins. It lasts until 1648.",
+   "weight": 3,
+   "strand": "world",
+   "checked": false
+  },
+  {
+   "id": "french-revolution",
+   "label": "French Revolution",
+   "from": 1789,
+   "to": 1799,
+   "year": 1789,
+   "summary": "1789. The French Revolution begins.",
+   "weight": 3,
+   "strand": "world",
+   "checked": false
+  },
+  {
+   "id": "napoleonic-wars",
+   "label": "Napoleonic wars",
+   "from": 1803,
+   "to": 1815,
+   "year": 1803,
+   "summary": "1803. The Napoleonic wars begin. They last until 1815.",
+   "weight": 3,
+   "strand": "world",
+   "checked": false
+  },
+  {
+   "id": "first-world-war",
+   "label": "First World War",
+   "from": 1914,
+   "to": 1918,
+   "year": 1914,
+   "summary": "1914. The First World War begins.",
+   "weight": 3,
+   "strand": "world",
+   "checked": false
+  }
+ ],
+ "events": [
+  {
+   "id": "luther",
+   "label": "Luther",
+   "year": 1517,
+   "summary": "1517. Luther posts his ninety-five theses.",
+   "strand": "world",
+   "weight": 3,
+   "checked": false
+  },
+  {
+   "id": "orfeo",
+   "label": "Orfeo",
+   "year": 1607,
+   "summary": "1607. Monteverdi's opera Orfeo is first performed.",
+   "strand": "music",
+   "weight": 3,
+   "checked": false
+  },
+  {
+   "id": "the-piano",
+   "label": "the piano",
+   "year": 1700,
+   "yearAbout": true,
+   "precision": "decade",
+   "summary": "About 1700. Cristofori builds the first piano.",
+   "strand": "world",
+   "weight": 3,
+   "checked": false
+  },
+  {
+   "id": "the-four-seasons",
+   "label": "The Four Seasons",
+   "year": 1725,
+   "summary": "1725. Vivaldi's Four Seasons is published.",
+   "strand": "music",
+   "weight": 3,
+   "checked": false
+  },
+  {
+   "id": "messiah",
+   "label": "Messiah",
+   "year": 1742,
+   "summary": "1742. Handel's Messiah is first performed, in Dublin.",
+   "strand": "music",
+   "weight": 3,
+   "checked": false
+  },
+  {
+   "id": "don-giovanni",
+   "label": "Don Giovanni",
+   "year": 1787,
+   "summary": "1787. Mozart's Don Giovanni is first performed, in Prague.",
+   "strand": "music",
+   "weight": 3,
+   "checked": false
+  },
+  {
+   "id": "beethoven-s-ninth",
+   "label": "Beethoven's Ninth",
+   "year": 1824,
+   "summary": "1824. Beethoven's Ninth Symphony is first performed, in Vienna.",
+   "strand": "music",
+   "weight": 3,
+   "checked": false
+  },
+  {
+   "id": "the-ring",
+   "label": "the Ring",
+   "year": 1876,
+   "summary": "1876. Wagner's Ring is first performed complete, at Bayreuth.",
+   "strand": "music",
+   "weight": 3,
+   "checked": false
+  },
+  {
+   "id": "phonograph",
+   "label": "phonograph",
+   "year": 1877,
+   "summary": "1877. Edison's phonograph records sound and plays it back.",
+   "strand": "world",
+   "weight": 3,
+   "checked": false
+  },
+  {
+   "id": "faun",
+   "label": "Faun",
+   "year": 1894,
+   "summary": "1894. Debussy's Prelude to the Afternoon of a Faun is first performed.",
+   "strand": "music",
+   "weight": 3,
+   "checked": false
+  },
+  {
+   "id": "bolero",
+   "label": "Boléro",
+   "year": 1928,
+   "summary": "1928. Ravel's Boléro is first performed.",
+   "strand": "music",
+   "weight": 3,
+   "checked": false
+  },
+  {
+   "id": "copernicus",
+   "label": "Copernicus",
+   "year": 1543,
+   "summary": "1543. Copernicus publishes his book putting the Sun at the centre.",
+   "strand": "world",
+   "weight": 2,
+   "checked": false
+  },
+  {
+   "id": "vespers",
+   "label": "Vespers",
+   "year": 1610,
+   "summary": "1610. Monteverdi's Vespers is published.",
+   "strand": "music",
+   "weight": 2,
+   "checked": false
+  },
+  {
+   "id": "principia",
+   "label": "Principia",
+   "year": 1687,
+   "summary": "1687. Newton publishes the Principia.",
+   "strand": "world",
+   "weight": 2,
+   "checked": false
+  },
+  {
+   "id": "dido-and-aeneas",
+   "label": "Dido and Aeneas",
+   "year": 1689,
+   "yearAbout": true,
+   "precision": "decade",
+   "summary": "About 1689. Purcell's Dido and Aeneas is performed.",
+   "strand": "music",
+   "weight": 2,
+   "checked": false
+  },
+  {
+   "id": "water-music",
+   "label": "Water Music",
+   "year": 1717,
+   "summary": "1717. Handel's Water Music is played on the Thames.",
+   "strand": "music",
+   "weight": 2,
+   "checked": false
+  },
+  {
+   "id": "brandenburgs",
+   "label": "Brandenburgs",
+   "year": 1721,
+   "summary": "1721. Bach sends off his six Brandenburg Concertos.",
+   "strand": "music",
+   "weight": 2,
+   "checked": false
+  },
+  {
+   "id": "st-matthew-passion",
+   "label": "St Matthew Passion",
+   "year": 1727,
+   "summary": "1727. Bach's St Matthew Passion is first performed, in Leipzig.",
+   "strand": "music",
+   "weight": 2,
+   "checked": false
+  },
+  {
+   "id": "lisbon-earthquake",
+   "label": "Lisbon earthquake",
+   "year": 1755,
+   "summary": "1755. An earthquake destroys Lisbon.",
+   "strand": "world",
+   "weight": 2,
+   "checked": false
+  },
+  {
+   "id": "mozart-aged-six",
+   "label": "Mozart, aged six",
+   "year": 1762,
+   "summary": "1762. Mozart, aged six, plays for the empress in Vienna.",
+   "strand": "music",
+   "weight": 2,
+   "checked": false
+  },
+  {
+   "id": "american-independence",
+   "label": "American independence",
+   "year": 1776,
+   "summary": "1776. The American colonies declare independence.",
+   "strand": "world",
+   "weight": 2,
+   "checked": false
+  },
+  {
+   "id": "figaro",
+   "label": "Figaro",
+   "year": 1786,
+   "summary": "1786. Mozart's Marriage of Figaro is first performed, in Vienna.",
+   "strand": "music",
+   "weight": 2,
+   "checked": false
+  },
+  {
+   "id": "the-magic-flute",
+   "label": "The Magic Flute",
+   "year": 1791,
+   "summary": "1791. Mozart's Magic Flute is first performed, ten weeks before he dies.",
+   "strand": "music",
+   "weight": 2,
+   "checked": false
+  },
+  {
+   "id": "the-creation",
+   "label": "The Creation",
+   "year": 1798,
+   "summary": "1798. Haydn's Creation is first performed.",
+   "strand": "music",
+   "weight": 2,
+   "checked": false
+  },
+  {
+   "id": "beethoven-s-fifth",
+   "label": "Beethoven's Fifth",
+   "year": 1808,
+   "summary": "1808. Beethoven's Fifth Symphony is first performed, in Vienna.",
+   "strand": "music",
+   "weight": 2,
+   "checked": false
+  },
+  {
+   "id": "first-railway",
+   "label": "first railway",
+   "year": 1825,
+   "summary": "1825. The first public steam railway opens, in England.",
+   "strand": "world",
+   "weight": 2,
+   "checked": false
+  },
+  {
+   "id": "symphonie-fantastique",
+   "label": "Symphonie fantastique",
+   "year": 1830,
+   "summary": "1830. Berlioz's Symphonie fantastique is first performed.",
+   "strand": "music",
+   "weight": 2,
+   "checked": false
+  },
+  {
+   "id": "la-traviata",
+   "label": "La Traviata",
+   "year": 1853,
+   "summary": "1853. Verdi's La Traviata is first performed, in Venice.",
+   "strand": "music",
+   "weight": 2,
+   "checked": false
+  },
+  {
+   "id": "darwin",
+   "label": "Darwin",
+   "year": 1859,
+   "summary": "1859. Darwin publishes On the Origin of Species.",
+   "strand": "world",
+   "weight": 2,
+   "checked": false
+  },
+  {
+   "id": "swan-lake",
+   "label": "Swan Lake",
+   "year": 1877,
+   "summary": "1877. Tchaikovsky's Swan Lake is first performed, in Moscow.",
+   "strand": "music",
+   "weight": 2,
+   "checked": false
+  },
+  {
+   "id": "eiffel-tower",
+   "label": "Eiffel Tower",
+   "year": 1889,
+   "summary": "1889. The Eiffel Tower opens.",
+   "strand": "world",
+   "weight": 2,
+   "checked": false
+  },
+  {
+   "id": "new-world",
+   "label": "New World",
+   "year": 1893,
+   "summary": "1893. Dvořák's New World Symphony is first performed, in New York.",
+   "strand": "music",
+   "weight": 2,
+   "checked": false
+  },
+  {
+   "id": "first-flight",
+   "label": "first flight",
+   "year": 1903,
+   "summary": "1903. The Wright brothers fly.",
+   "strand": "world",
+   "weight": 2,
+   "checked": false
+  }
+ ]
+}
