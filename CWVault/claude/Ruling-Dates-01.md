@@ -42,6 +42,7 @@ Dates inside running prose stay plain: "In 1915 Albert Einstein…". A paragraph
 - **A simple sum.** For a BCE date, the BCE year plus this year: 1000 BCE in 2026 is 3,026 years ago. For a CE date, this year minus that one. This ignores the missing year 0 (strictly, 1000 BCE is 3,025 years back), as the house has always done. She can check the sum herself, and nothing she can do on the timeline makes the one year show.
 - **An exact date gets the exact sum.** 1919 (107 years ago).
 - **An "about" date gets a round figure, with its own "about".** Round it as roughly as the date is known: about 6200 BCE (about 8,200 years ago); about 830 (about 1,200 years ago). "Probably 1533" is treated the same way.
+- **A "before" date gets "more than", rounded down.** Added 3 Dec 2026, on Michael's word "A: add a Before form" (`Report-Small-Leftovers-01.md`). When what is known is the latest a thing can be, the date says so: Before 900 BCE (more than 2,900 years ago), the Olmec heads. The figure is rounded down, as roughly as the date is known, so it never claims more than the date does. The date line and the summary say the same. The record's Year line may be earlier than the date (the heads sit at about 1100 BCE on the line); it is never later.
 - **The number goes stale every January.** So the store keeps the year, and the page works out the years ago when it draws the line. In the vault's batch files the figure is the one that was true in the year of writing.
 
 ## Two things I settled, for Michael to overrule

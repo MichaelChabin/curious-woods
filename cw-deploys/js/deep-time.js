@@ -866,14 +866,19 @@
      missing year 0 ignored). An exact date gets the exact sum. A date that is "about" (the record's yearAbout,
      or a date line that opens "About" or "Probably") gets a round figure with its own "about", as round as the date is known, by the
      record's precision: millennium to the nearest 500 years, century to the nearest 100, anything finer to the
-     nearest 10. */
+     nearest 10. A date that is "before" (3 Dec 2026, the Olmec heads: Before 900 BCE (more than 2,900 years ago))
+     is the latest the thing can be: not "about", but "more than", rounded down by the same steps, so the figure
+     never claims more than the date does. */
   function yearsAgo(rec) {
     var dl = rec.more.dateLine, c = dl.calendar, n = c.bce ? c.year + THIS_YEAR : THIS_YEAR - c.year;
+    var u = rec.precision === 'millennium' ? 500 : rec.precision === 'century' ? 100 : 10;
+    if (dl.ordinary.before) { var d = Math.floor(n / u) * u; return { years: d > 0 ? d : n, about: false, before: true }; }
     var about = !!rec.yearAbout || !!dl.ordinary.about;   // the Year line's "about", or the date line's own (About, Probably): the daily files mark it only there
-    if (about) { var u = rec.precision === 'millennium' ? 500 : rec.precision === 'century' ? 100 : 10, r = Math.round(n / u) * u; if (r > 0) n = r; }
-    return { years: n, about: about };
+    if (about) { var r = Math.round(n / u) * u; if (r > 0) n = r; }
+    return { years: n, about: about, before: false };
   }
-  function agoParen(rec) { var a = yearsAgo(rec); return '(' + (a.about ? 'about ' : '') + withCommasStr(a.years) + (a.years === 1 ? ' year ago)' : ' years ago)'); }
+  function agoWords(a) { return '(' + (a.before ? 'more than ' : a.about ? 'about ' : '') + withCommasStr(a.years) + (a.years === 1 ? ' year ago)' : ' years ago)'); }
+  function agoParen(rec) { return agoWords(yearsAgo(rec)); }
   /* a mark's tooltip: a timeline record's own date as its date line writes it (508 BCE, About 3300 BCE); a deep mark's age, ago */
   function markWhen(mk) { var o = isTimeline(mk.rec) ? mk.rec.more.dateLine.ordinary : null; return o ? (o.lead ? o.lead + ' ' : o.about ? 'About ' : '') + o.text : fmt(mk.ma); }
   function isTimeline(rec) { return !!(rec && rec.more && rec.more.dateLine && rec.more.dateLine.calendar); }
@@ -891,6 +896,7 @@
     return m && /\d/.test(m[1]) ? m[1] + ' ' + agoParen(rec) + s.slice(m[1].length) : s;
   };
   cwDeepTime.yearsAgo = yearsAgo;
+  cwDeepTime.agoParen = function (rec) { return isTimeline(rec) ? agoParen(rec) : null; };   // the date line's parentheses, for a page that writes its own date before them (3 Dec 2026)
   cwDeepTime.dateLine = function (rec) { return isTimeline(rec) ? timelineDateLine(rec) : null; };
   /* Pictures in the Mores (13 Oct 2026, CWVault/claude/Prompt-Build-Pictures-in-the-Mores.md). The manifest,
      art/stories/deep/manifest.json (written by tools/pictures-manifest.py), is keyed period-<id> and event-<id>; each

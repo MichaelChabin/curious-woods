@@ -2075,15 +2075,17 @@
    "replaces": [
     "olmec"
    ],
-   "summary": "Before 900 BCE (more than 2,900 years ago). Near the Gulf coast of Mexico, a people we call the Olmec carved giant stone heads, each a different face in a different helmet. Nobody knows whose faces they are.",
+   "summary": "Before 900 BCE. Near the Gulf coast of Mexico, a people we call the Olmec carved giant stone heads, each a different face in a different helmet. Nobody knows whose faces they are.",
    "more": {
     "dateLine": {
      "ordinary": {
-      "text": "1100 BCE",
-      "about": true
+      "text": "900 BCE",
+      "about": false,
+      "lead": "Before",
+      "before": true
      },
      "calendar": {
-      "year": 1100,
+      "year": 900,
       "bce": true
      }
     },

@@ -186,11 +186,11 @@ def parse_place(line, where):
     return place
 
 
-AGO_PAREN = r'\((?:about\s+)?[\d,]+\s+years ago\)'
+AGO_PAREN = r'\((?:about\s+|more than\s+)?[\d,]+\s+years ago\)'   # 'more than' with a Before date (3 Dec 2026)
 
 
 def parse_date_line(lines, where):
-    """The date line of a More, as { ordinary: { text, about, lead? }, calendar: { year, bce } }.
+    """The date line of a More, as { ordinary: { text, about, lead?, before? }, calendar: { year, bce } }.
 
     Two forms are read (Ruling-Dates-01.md, 17 Nov 2026). The new one is one line, the ordinary date
     with the years ago in parentheses: 'About 6200 BCE (about 8,200 years ago)'. The old one is three
@@ -218,11 +218,16 @@ def parse_date_line(lines, where):
                 ordinary = re.sub(r'^or\s+', '', s, flags=re.I).strip()
     if not ordinary:
         raise ParseError('%s: the date line lacks the ordinary date: %r' % (where, lines))
-    m = re.match(r'(about|probably)\s+(.+)$', ordinary, re.I)
+    m = re.match(r'(about|probably|before)\s+(.+)$', ordinary, re.I)
     text = m.group(2).strip() if m else ordinary
-    part = {'text': text, 'about': bool(m)}
+    before = bool(m) and m.group(1).lower() == 'before'
+    part = {'text': text, 'about': bool(m) and not before}
     if m and m.group(1).lower() != 'about':
         part['lead'] = m.group(1).capitalize()          # 'Probably 1533': the word the line opens with, where it is not 'About'
+    if before:
+        # 'Before 900 BCE (more than 2,900 years ago)', the Olmec heads (3 Dec 2026, Ruling-Dates-01.md): the date is
+        # the latest the thing can be, so it is not 'about'; the page writes 'more than' and rounds the years ago down
+        part['before'] = True
     y = re.search(r'([\d,]+)(?:\s+(BCE|CE))?$', text)
     if not y:
         raise ParseError('%s: the ordinary date %r does not end in a year' % (where, text))
@@ -356,7 +361,12 @@ def parse_event(block, source, where):
     # date may sit one off: 508 BCE is -507; and a day inside a year is a fraction)
     cal = rec['more']['dateLine']['calendar']
     expect = -cal['year'] if cal['bce'] else cal['year']
-    if abs(rec['year'] - expect) > 1:
+    if rec['more']['dateLine']['ordinary'].get('before'):
+        # a Before date is the latest the event can be: the Year line may be earlier (Olmec heads: about -1100,
+        # before 900 BCE), never later
+        if rec['year'] > expect + 1:
+            raise ParseError('%s: the date line says before %s%s but the Year line gives %s, later' % (where, cal['year'], ' BCE' if cal['bce'] else '', rec['year']))
+    elif abs(rec['year'] - expect) > 1:
         raise ParseError('%s: the date line says %s%s but the Year line gives %s' % (where, cal['year'], ' BCE' if cal['bce'] else '', rec['year']))
     return rec
 

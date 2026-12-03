@@ -1,5 +1,5 @@
 ---
-status: built. Batch 4, DRAFT 1 Oct 2026. Fifteen events from the worklist (Events-To-Upgrade.md), the next fifteen keeps in date order, from Stonehenge to Aeschylus. Researched by three agents with web search. Rewritten the same day after Michael's note: labels cut to a word or two, and the prose made to read as good prose for adults (longer, joined sentences; fewer one-line paragraphs), on the model of his own edit of Pythagoras. Checked the same day by four independent fact-checkers with web search; their changes are applied, and each event's notes say what was changed, confirmed and not confirmed. Read by Claude, editor pass 3, 15 Nov 2026 (Editor-Pass-03.md); changes applied.
+status: built. Batch 4, DRAFT 1 Oct 2026. Fifteen events from the worklist (Events-To-Upgrade.md), the next fifteen keeps in date order, from Stonehenge to Aeschylus. Researched by three agents with web search. Rewritten the same day after Michael's note: labels cut to a word or two, and the prose made to read as good prose for adults (longer, joined sentences; fewer one-line paragraphs), on the model of his own edit of Pythagoras. Checked the same day by four independent fact-checkers with web search; their changes are applied, and each event's notes say what was changed, confirmed and not confirmed. Read by Claude, editor pass 3, 15 Nov 2026 (Editor-Pass-03.md); changes applied. Olmec heads: the date line made to match the summary, "Before 900 BCE (more than 2,900 years ago)", 3 Dec 2026, on Michael's word (Report-Small-Leftovers-01.md; the Before form in Ruling-Dates-01.md).
 role: The fourth batch of timeline events, upgraded from the September Time Machine. Each event names the old record it replaces.
 ---
 
@@ -244,7 +244,7 @@ Before 900 BCE (more than 2,900 years ago). Near the Gulf coast of Mexico, a peo
 **More (300 words)**
 
 ```
-About 1100 BCE (about 3,100 years ago)
+Before 900 BCE (more than 2,900 years ago)
 ```
 
 A stone face almost three metres tall looks out from a museum in Xalapa ("hah-LAH-pah"), in Mexico. It weighs about twenty-five tonnes. It has full cheeks, a broad, flat nose and thick lips, and it wears a close-fitting helmet.

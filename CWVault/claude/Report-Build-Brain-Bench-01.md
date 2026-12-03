@@ -160,3 +160,5 @@ Added 25 Nov 2026, after the checksums so that the sum above still holds. Michae
 2. **The 13 mm straight crossing stays,** from each geniculate body to the atlas's radiation, drawn by hand and shown as dots.
 3. **The back of the head stays** as the end's name, though the fold is about 25 mm in from the back surface.
 4. **Conscious thought stays unplaced:** a loose fit, not ruled; its candidates stay in the names table.
+
+**The switchboard, ruled (3 Dec 2026).** The question left open in choice 1 is closed: the switchboard goes out when the signal starts, as built, and that is now the ruling. Decided by default on 29 Nov (*The Woods This Week*) and recorded on 3 Dec from Michael's prompt "Small leftovers" (3 Dec), as his word. No code changed. Added after the checksums, like the rest of this section, so the sum above still holds.

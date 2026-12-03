@@ -67,7 +67,7 @@ The build shows a blank line in any words field as a new paragraph.
 
 ## Worked example: carbon
 
-The shape of the record. Batch 01 corrected several of the numbers below; where they differ, `Elements-Batch-01.md` is right. The `words` are batch 01's checked carbon, reflowed on 25 Oct, and are the model for how an entry reads.
+The shape of the record. The `words` are batch 01's checked carbon, reflowed on 25 Oct, and are the model for how an entry reads.
 
 ```json
 {
@@ -201,7 +201,6 @@ The shape of the record. Batch 01 corrected several of the numbers below; where 
 ## Notes for the batch chat
 
 - Read Prose-Standard.md and its models before writing a word. It governs how every words field reads; this page governs only what the fields are.
-- The example's numbers are from memory and were corrected by batch 01; take every figure from `Elements-Batch-01.md` and its sources, not from here.
 - One beat per entry. Carbon's is "the same stuff, arranged differently." If a second idea wants in, it is a story, not an entry.
 - The three-questions shape (how much; where it came from; who first held it) is the order of the `words` field every time, one paragraph per question, so a child who has read three entries knows where to look in the fourth.
 - Numbers in the words are rounded to what a child can hold: "nearly a fifth," "two parts in ten thousand," "about 3900 K." The exact figures live in the fields.

@@ -262,7 +262,7 @@
 <script src="../js/cw-time.js?v=2026-11-17"></script>
 <script src="../js/cw-panel.js?v=2026-10-01b"></script>
 <script src="../js/map.js?v=2026-10-24-pinch"></script>
-<script src="../js/deep-time.js?v=2026-11-17b"></script>
+<script src="../js/deep-time.js?v=2026-12-03"></script>
 <script type="importmap">
 { "imports": {
   "three":        "../js/vendor/three-r186/three.webgpu.js",
@@ -588,7 +588,7 @@
 </div>
 
 <script>
-  const CW_VERSION = '2026-11-25 8c669f9 · time-lab step 13 · Places';   // date + short commit hash; bump in the same commit as any change
+  const CW_VERSION = '2026-12-03 eeedadf · Before dates';   // date + short commit hash; bump in the same commit as any change
   console.log('time-lab', CW_VERSION);
   const $ = id => document.getElementById(id);
   const S = window.CW && window.CW.STYLE;
@@ -2121,14 +2121,14 @@
   // are untouched: ago only.
   const calendarEvent = e => e.rec.side !== 'deep' && e.rec.year != null;
   function agoParen(e) {
-    const rec = e.rec; let n, about;
-    if (rec.more && rec.more.dateLine && rec.more.dateLine.calendar && cwDeepTime.yearsAgo) { const a = cwDeepTime.yearsAgo(rec); n = a.years; about = a.about; }
+    const rec = e.rec; let n, about, before = false;
+    if (rec.more && rec.more.dateLine && rec.more.dateLine.calendar && cwDeepTime.yearsAgo) { const a = cwDeepTime.yearsAgo(rec); n = a.years; about = a.about; before = !!a.before; }
     else {
       const whole = Math.floor(rec.year + 1e-4);   // step 10: the year the date falls in (a date inside a year is the store's year and a fraction)
       about = !!rec.yearAbout || /^(about|probably)\b/i.test(String(rec.summary || '')); n = whole <= 0 ? 1 - whole + THIS_YEAR : THIS_YEAR - whole;   // the store's year is the astronomer's: −9899 is 9900 BCE
       if (about) { const u = rec.precision === 'millennium' ? 500 : rec.precision === 'century' ? 100 : 10, r = Math.round(n / u) * u; if (r > 0) n = r; }
     }
-    return '(' + (about ? 'about ' : '') + fmt(n) + (n === 1 ? ' year ago)' : ' years ago)');
+    return '(' + (before ? 'more than ' : about ? 'about ' : '') + fmt(n) + (n === 1 ? ' year ago)' : ' years ago)');   // before: a Before date, rounded down (3 Dec 2026)
   }
   function eventDate(e) {
     if (!calendarEvent(e)) return cap(eventParts(e).date);
