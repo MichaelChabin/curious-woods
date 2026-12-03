@@ -1,5 +1,5 @@
 ---
-status: Report, 3 Dec 2026, by a Claude Code session, on Michael's prompt "Small leftovers" (3 Dec), then his word "A: add a Before form" the same day. Not committed; waits for Michael's word.
+status: Report, 3 Dec 2026, by a Claude Code session, on Michael's prompt "Small leftovers" (3 Dec), then his word "A: add a Before form" the same day. COMMITTED on his word, "Yes, commit", 3 Dec 2026 (`7f151acb`); not pushed.
 role: What changed for the three leftovers of Report-Loose-Ends-01.md (points 1, 2 and 4), file by file, and what didn't match the prompt.
 related: Report-Loose-Ends-01.md, Report-Build-Brain-Bench-01.md, Events-Batch-04.md, Schema-Elements.md, Ruling-Dates-01.md, 00-BOARD.md
 updated: 2026-12-03
@@ -13,7 +13,7 @@ All three are done. The Olmec heads say one date everywhere: "Before 900 BCE (mo
 
 The Olmec line took more than the prompt expected. The stores don't keep the date line as text, and nothing could write "more than". So, on your word "A: add a Before form", there is now a Before form. It is in the tool, in the shared script, in the two pages' own copies of the years-ago sum, and in the dates ruling.
 
-Nothing is committed. Editor pass 14's uncommitted work is in four of the same files, so the commit needs care; see *Committing* at the end.
+Committed on your word (`7f151acb`), apart from editor pass 14's uncommitted work in the same files; see *Committing* at the end. Not pushed.
 
 ## 1. The switchboard stays dark: done
 
@@ -80,5 +80,7 @@ Editor pass 14 (batch 11, today) left uncommitted changes in four files this ses
 - **`MANIFEST.md`.** This session's entry sits directly above theirs, so the two are one hunk. The staged copy is best built as HEAD plus this entry alone.
 
 If editor pass 14 is committed first, all of this is a plain commit.
+
+**Done, 3 Dec, on Michael's word "Yes, commit": `7f151acb`.** It was built on a temporary index: HEAD, plus this session's whole files, plus this session's hunks of the shared files, taken as the difference from the snapshot of editor pass 14's files. The real index was empty before and is empty after. Editor pass 14's changes are still in the working tree, uncommitted and as they were. Checked in a worktree of `7f151acb`: the committed tools rebuild the committed stores, record for record. The one line that differs is the deep store's `version` field, the build date. It stays "2026-11-30" in this commit, because that line is in editor pass 14's hunk, which already says "2026-12-03". No page reads it.
 
 Files this session changed: `CWVault/00-BOARD.md` (two hunks, neither on line 4), `CWVault/claude/Report-Build-Brain-Bench-01.md`, `CWVault/claude/Schema-Elements.md`, `CWVault/claude/Events-Batch-04.md`, `CWVault/claude/Ruling-Dates-01.md`, `tools/events-from-vault.py`, `cw-deploys/js/deep-time.js`, `cw-deploys/experiments/time-lab.html`, `cw-deploys/experiments/time-band.html`, `cw-deploys/active/time-machine.html`, both stores, `cw-deploys/MANIFEST.md`, and this report (new). Everything else uncommitted in the tree is other sessions' work, left as found.
