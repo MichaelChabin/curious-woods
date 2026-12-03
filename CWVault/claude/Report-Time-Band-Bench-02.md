@@ -1,5 +1,5 @@
 ---
-status: Report, 2 Dec 2026. Step 2 of the time band bench, built on `a89d2705` (step 1 committed as `58e83720` and pushed). Checked in the pane at 1,024 × 768 and 768 × 1,024 with a mouse, and on the iPad Air simulator (iOS 18.2, Safari, real taps and held arrows) upright and on its side. Reported first, as the prompt asks; COMMITTED on Michael's word, "Yes, commit", 3 Dec; not pushed.
+status: Report, 2 Dec 2026. Step 2 of the time band bench, built on `a89d2705` (step 1 committed as `58e83720` and pushed). Checked in the pane at 1,024 × 768 and 768 × 1,024 with a mouse, and on the iPad Air simulator (iOS 18.2, Safari, real taps and held arrows) upright and on its side. Reported first, as the prompt asks; COMMITTED on Michael's word, "Yes, commit", 3 Dec (`03f747ed`); not pushed.
 role: What step 2 changed (`experiments/time-band.html`, the new `stories/band-life.json`, a `belongsTo` on the composers' music events), every place I chose where the prompt left a choice, and what the checks found.
 related: Prompt-Revise-Time-Band-Bench-02-01.md (Michael's prompt, as it arrived), Worknote-Time-Band-02.md (what Michael ruled and why), Report-Time-Band-Bench-01.md (step 1)
 updated: 2026-12-02
