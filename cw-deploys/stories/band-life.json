@@ -1,0 +1,231 @@
+{
+ "_about": "The Life band of the time band bench (experiments/time-band.html), step 2, 2 Dec 2026. Michael's prompt CWVault/claude/Prompt-Revise-Time-Band-Bench-02-01.md, section 5: a band of deep time shows things, each from when it began to when it ended, in place of the lab's periods. The twenty-two things and their names are the chat's, from memory, and unruled; Michael will revise them. EVERY RECORD IS FROM MEMORY AND UNCHECKED (checked: false, as the event store marks an event). In the composers' form as far as it fits: a thing has id, label, fromMa and toMa (million years ago; toMa 0 with goesOn true for a thing that is still here, whose ribbon runs to now), home (sea, land or air, which is its colour on the band; colours gives each), and checked. Where its start or its end is one of the store's events (stories/deep-time-events.json), fromEvent or toEvent names it: the number written here is the store's on 2 Dec, and the page takes the store's number when it loads, so Michael's checked dates win. Those events belong to the thing: when it is tapped they show in copper on the line. The line itself holds the store's events, as on the lab.",
+ "version": "2026-12-02",
+ "band": {
+  "id": "life",
+  "name": "Life",
+  "from": 720,
+  "to": 0,
+  "unit": "Ma",
+  "colourBy": "home",
+  "colours": {
+   "sea": "#1a4a9a",
+   "land": "#1a6a2a",
+   "air": "#c8780a"
+  },
+  "_colours": "From the lab's own set (stories/deep-time.json's tree): sea is Oceans' and Crowded seas' blue, land is Giants' dark green, air is Oxygen's ochre. Each is dark enough to read as a thin line on the page; blue, dark green and ochre also differ in lightness, so they do not lean on hue alone."
+ },
+ "things": [
+  {
+   "id": "fronds",
+   "label": "Fronds on the sea floor",
+   "fromMa": 574.0,
+   "toMa": 539.0,
+   "home": "sea",
+   "fromEvent": "mistaken-point",
+   "toEvent": "animals-kept",
+   "checked": false
+  },
+  {
+   "id": "shells",
+   "label": "Animals with shells",
+   "fromMa": 539.0,
+   "toMa": 0,
+   "goesOn": true,
+   "home": "sea",
+   "fromEvent": "animals-kept",
+   "checked": false
+  },
+  {
+   "id": "trilobites",
+   "label": "Trilobites",
+   "fromMa": 521.0,
+   "toMa": 251.9,
+   "home": "sea",
+   "fromEvent": "first-trilobites",
+   "toEvent": "the-great-dying",
+   "checked": false
+  },
+  {
+   "id": "plants-on-land",
+   "label": "Plants on land",
+   "fromMa": 470.0,
+   "toMa": 0,
+   "goesOn": true,
+   "home": "land",
+   "fromEvent": "plants-ashore",
+   "checked": false
+  },
+  {
+   "id": "sea-scorpions",
+   "label": "Sea scorpions",
+   "fromMa": 467,
+   "toMa": 251.9,
+   "home": "sea",
+   "toEvent": "the-great-dying",
+   "checked": false
+  },
+  {
+   "id": "fish-with-jaws",
+   "label": "Fish with jaws",
+   "fromMa": 439.0,
+   "toMa": 0,
+   "goesOn": true,
+   "home": "sea",
+   "fromEvent": "jaws",
+   "checked": false
+  },
+  {
+   "id": "animals-on-land",
+   "label": "Animals on land",
+   "fromMa": 428.0,
+   "toMa": 0,
+   "goesOn": true,
+   "home": "land",
+   "fromEvent": "animals-ashore",
+   "checked": false
+  },
+  {
+   "id": "sharks",
+   "label": "Sharks",
+   "fromMa": 420,
+   "toMa": 0,
+   "goesOn": true,
+   "home": "sea",
+   "checked": false
+  },
+  {
+   "id": "ammonites",
+   "label": "Ammonites",
+   "fromMa": 409,
+   "toMa": 66.04,
+   "home": "sea",
+   "toEvent": "the-asteroid",
+   "checked": false
+  },
+  {
+   "id": "forests",
+   "label": "Forests",
+   "fromMa": 390.0,
+   "toMa": 0,
+   "goesOn": true,
+   "home": "land",
+   "fromEvent": "forests",
+   "checked": false
+  },
+  {
+   "id": "four-legged",
+   "label": "Four-legged animals",
+   "fromMa": 365.0,
+   "toMa": 0,
+   "goesOn": true,
+   "home": "land",
+   "fromEvent": "acanthostega",
+   "checked": false
+  },
+  {
+   "id": "coal-forests",
+   "label": "Coal forests",
+   "fromMa": 359,
+   "toMa": 299,
+   "home": "land",
+   "checked": false
+  },
+  {
+   "id": "flying-insects",
+   "label": "Flying insects",
+   "fromMa": 325,
+   "toMa": 0,
+   "goesOn": true,
+   "home": "air",
+   "checked": false
+  },
+  {
+   "id": "eggs-on-land",
+   "label": "Eggs laid on land",
+   "fromMa": 315.0,
+   "toMa": 0,
+   "goesOn": true,
+   "home": "land",
+   "fromEvent": "land-egg",
+   "checked": false
+  },
+  {
+   "id": "big-sea-reptiles",
+   "label": "Big sea reptiles",
+   "fromMa": 250,
+   "toMa": 66.04,
+   "home": "sea",
+   "toEvent": "the-asteroid",
+   "checked": false
+  },
+  {
+   "id": "dinosaurs",
+   "label": "Dinosaurs",
+   "fromMa": 233.0,
+   "toMa": 66.04,
+   "home": "land",
+   "fromEvent": "dinosaurs",
+   "toEvent": "the-asteroid",
+   "checked": false
+  },
+  {
+   "id": "flying-reptiles",
+   "label": "Flying reptiles",
+   "fromMa": 228,
+   "toMa": 66.04,
+   "home": "air",
+   "toEvent": "the-asteroid",
+   "checked": false
+  },
+  {
+   "id": "mammals",
+   "label": "Mammals",
+   "fromMa": 205,
+   "toMa": 0,
+   "goesOn": true,
+   "home": "land",
+   "checked": false
+  },
+  {
+   "id": "birds",
+   "label": "Birds",
+   "fromMa": 149.0,
+   "toMa": 0,
+   "goesOn": true,
+   "home": "air",
+   "fromEvent": "archaeopteryx",
+   "checked": false
+  },
+  {
+   "id": "flowers",
+   "label": "Flowers",
+   "fromMa": 125.0,
+   "toMa": 0,
+   "goesOn": true,
+   "home": "land",
+   "fromEvent": "flowers",
+   "checked": false
+  },
+  {
+   "id": "whales",
+   "label": "Whales",
+   "fromMa": 49.0,
+   "toMa": 0,
+   "goesOn": true,
+   "home": "sea",
+   "fromEvent": "pakicetus",
+   "checked": false
+  },
+  {
+   "id": "grasslands",
+   "label": "Grasslands",
+   "fromMa": 22.0,
+   "toMa": 0,
+   "goesOn": true,
+   "home": "land",
+   "fromEvent": "grasslands",
+   "checked": false
+  }
+ ]
+}

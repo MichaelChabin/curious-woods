@@ -1,6 +1,6 @@
 {
- "_about": "The composers band of the time band bench (experiments/time-band.html), step 1, 1 Dec 2026. Taken whole from the chat sketch CWVault/claude/Sketches-2026-12-01/composers-select-expand.html (its lists C, D and E). EVERY RECORD IS FROM MEMORY AND UNCHECKED (checked: false, as the event store marks an event); Byrd's year of birth is approximate (bornAbout). In the store's form as far as it fits: an event has id, label, year (the astronomer's year), summary opening on its date, weight (the sketch's rank 1 is weight 3, rank 2 weight 2), yearAbout and precision where the date is approximate, and checked. Not the store's: strand (music, or the wider world), which the store has no field for; the store's kind is a closed list and is not used. lives: born, died, bornIn (the country of birth, which is the colour on the band; colours gives each). lasted: a thing that lasted a while (from, to); it is a mark on the line at its start until it is wide enough to hold its name, then a block in the band's last lane. No ma is written: the page works it out from year, so the file does not go stale.",
- "version": "2026-12-01",
+ "_about": "The composers band of the time band bench (experiments/time-band.html), step 1, 1 Dec 2026. Taken whole from the chat sketch CWVault/claude/Sketches-2026-12-01/composers-select-expand.html (its lists C, D and E). EVERY RECORD IS FROM MEMORY AND UNCHECKED (checked: false, as the event store marks an event); Byrd's year of birth is approximate (bornAbout). In the store's form as far as it fits: an event has id, label, year (the astronomer's year), summary opening on its date, weight (the sketch's rank 1 is weight 3, rank 2 weight 2), yearAbout and precision where the date is approximate, and checked. Not the store's: strand (music, or the wider world), which the store has no field for; the store's kind is a closed list and is not used. lives: born, died, bornIn (the country of birth, which is the colour on the band; colours gives each). lasted: a thing that lasted a while (from, to); it is a mark on the line at its start until it is wide enough to hold its name, then a block in the band's last lane. No ma is written: the page works it out from year, so the file does not go stale. Step 2 (2 Dec 2026): each event of the music strand names the life it belongs to (belongsTo, a life's id), so that a life tapped shows its events in copper on the line, and so that later a person she adds can bring their events with them.",
+ "version": "2026-12-02",
  "band": {
   "id": "composers",
   "name": "Composers",
@@ -261,6 +261,7 @@
    "year": 1607,
    "summary": "1607. Monteverdi's opera Orfeo is first performed.",
    "strand": "music",
+   "belongsTo": "monteverdi",
    "weight": 3,
    "checked": false
   },
@@ -281,6 +282,7 @@
    "year": 1725,
    "summary": "1725. Vivaldi's Four Seasons is published.",
    "strand": "music",
+   "belongsTo": "vivaldi",
    "weight": 3,
    "checked": false
   },
@@ -290,6 +292,7 @@
    "year": 1742,
    "summary": "1742. Handel's Messiah is first performed, in Dublin.",
    "strand": "music",
+   "belongsTo": "handel",
    "weight": 3,
    "checked": false
   },
@@ -299,6 +302,7 @@
    "year": 1787,
    "summary": "1787. Mozart's Don Giovanni is first performed, in Prague.",
    "strand": "music",
+   "belongsTo": "mozart",
    "weight": 3,
    "checked": false
   },
@@ -308,6 +312,7 @@
    "year": 1824,
    "summary": "1824. Beethoven's Ninth Symphony is first performed, in Vienna.",
    "strand": "music",
+   "belongsTo": "beethoven",
    "weight": 3,
    "checked": false
   },
@@ -317,6 +322,7 @@
    "year": 1876,
    "summary": "1876. Wagner's Ring is first performed complete, at Bayreuth.",
    "strand": "music",
+   "belongsTo": "wagner",
    "weight": 3,
    "checked": false
   },
@@ -335,6 +341,7 @@
    "year": 1894,
    "summary": "1894. Debussy's Prelude to the Afternoon of a Faun is first performed.",
    "strand": "music",
+   "belongsTo": "debussy",
    "weight": 3,
    "checked": false
   },
@@ -344,6 +351,7 @@
    "year": 1928,
    "summary": "1928. Ravel's Boléro is first performed.",
    "strand": "music",
+   "belongsTo": "ravel",
    "weight": 3,
    "checked": false
   },
@@ -362,6 +370,7 @@
    "year": 1610,
    "summary": "1610. Monteverdi's Vespers is published.",
    "strand": "music",
+   "belongsTo": "monteverdi",
    "weight": 2,
    "checked": false
   },
@@ -382,6 +391,7 @@
    "precision": "decade",
    "summary": "About 1689. Purcell's Dido and Aeneas is performed.",
    "strand": "music",
+   "belongsTo": "purcell",
    "weight": 2,
    "checked": false
   },
@@ -391,6 +401,7 @@
    "year": 1717,
    "summary": "1717. Handel's Water Music is played on the Thames.",
    "strand": "music",
+   "belongsTo": "handel",
    "weight": 2,
    "checked": false
   },
@@ -400,6 +411,7 @@
    "year": 1721,
    "summary": "1721. Bach sends off his six Brandenburg Concertos.",
    "strand": "music",
+   "belongsTo": "bach",
    "weight": 2,
    "checked": false
   },
@@ -409,6 +421,7 @@
    "year": 1727,
    "summary": "1727. Bach's St Matthew Passion is first performed, in Leipzig.",
    "strand": "music",
+   "belongsTo": "bach",
    "weight": 2,
    "checked": false
   },
@@ -427,6 +440,7 @@
    "year": 1762,
    "summary": "1762. Mozart, aged six, plays for the empress in Vienna.",
    "strand": "music",
+   "belongsTo": "mozart",
    "weight": 2,
    "checked": false
   },
@@ -445,6 +459,7 @@
    "year": 1786,
    "summary": "1786. Mozart's Marriage of Figaro is first performed, in Vienna.",
    "strand": "music",
+   "belongsTo": "mozart",
    "weight": 2,
    "checked": false
   },
@@ -454,6 +469,7 @@
    "year": 1791,
    "summary": "1791. Mozart's Magic Flute is first performed, ten weeks before he dies.",
    "strand": "music",
+   "belongsTo": "mozart",
    "weight": 2,
    "checked": false
   },
@@ -463,6 +479,7 @@
    "year": 1798,
    "summary": "1798. Haydn's Creation is first performed.",
    "strand": "music",
+   "belongsTo": "haydn",
    "weight": 2,
    "checked": false
   },
@@ -472,6 +489,7 @@
    "year": 1808,
    "summary": "1808. Beethoven's Fifth Symphony is first performed, in Vienna.",
    "strand": "music",
+   "belongsTo": "beethoven",
    "weight": 2,
    "checked": false
   },
@@ -490,6 +508,7 @@
    "year": 1830,
    "summary": "1830. Berlioz's Symphonie fantastique is first performed.",
    "strand": "music",
+   "belongsTo": "berlioz",
    "weight": 2,
    "checked": false
   },
@@ -499,6 +518,7 @@
    "year": 1853,
    "summary": "1853. Verdi's La Traviata is first performed, in Venice.",
    "strand": "music",
+   "belongsTo": "verdi",
    "weight": 2,
    "checked": false
   },
@@ -517,6 +537,7 @@
    "year": 1877,
    "summary": "1877. Tchaikovsky's Swan Lake is first performed, in Moscow.",
    "strand": "music",
+   "belongsTo": "tchaikovsky",
    "weight": 2,
    "checked": false
   },
@@ -535,6 +556,7 @@
    "year": 1893,
    "summary": "1893. Dvořák's New World Symphony is first performed, in New York.",
    "strand": "music",
+   "belongsTo": "dvorak",
    "weight": 2,
    "checked": false
   },

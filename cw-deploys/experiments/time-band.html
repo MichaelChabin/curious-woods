@@ -6,22 +6,24 @@
 <link rel="icon" type="image/png" href="../art/icons/time-machine-icon-256.png">
 <link rel="apple-touch-icon" href="../art/icons/time-machine-icon-256.png">
 <title>Time Band — Curious Woods</title>
-<!-- The time band bench, step 1 (1 Dec 2026; Michael's prompt CWVault/claude/Prompt-Build-Time-Band-Bench-01.md, from the
-     "Time view" chat; the design is CWVault/claude/Worknote-Time-Band-01.md, the behaviour the chat's sketch
-     Sketches-2026-12-01/composers-select-expand.html). A bench of its own: experiments/time-lab.html is not changed and
-     no shared script is touched. The past shown with two objects that always cover the same span of years: the time
-     band, the things that lasted (periods, lives, the time a war went on), over the timeline, the things that happened
-     (the lab's events). Read straight down from a life and you find what struck it.
-     Top to bottom: a small Earth (its box about a third of the lab's Time view's, the Earth at the handle's year, as the
-     lab's is) with room beside it for text; the band, in place of the lab's tiles and in their colours and look (glass in
-     a came frame, near-black lead between the panes, each pane graded along its length and wandering a little in shade
-     as handmade glass does); the timeline, the lab's own (its handle, its events and their names, its panels and Mores),
-     as wide as the band and directly under it. Two bands, one at a time, chosen under Show: Complex life (the lab's own
-     fifteen periods, 720 Ma to now, events from stories/deep-time-events.json) and Composers (22 lives, 1500 to 1937,
-     coloured by the country each was born in, from stories/band-composers.json; all of it from memory and unchecked).
-     The line holds the heaviest events in view, fifteen at most, spread across the span. The span changes three ways,
-     the band and the line together: the lab's arrows, moved up to the ends of the band; a stretch marked by dragging
-     along the band and tapped; a period or a life tapped once (lit, its panel) and tapped again. back steps out. -->
+<!-- The time band bench. Step 1 (1 Dec 2026; CWVault/claude/Prompt-Build-Time-Band-Bench-01.md) built the page; step 2
+     (2 Dec 2026; Michael's prompt CWVault/claude/Prompt-Revise-Time-Band-Bench-02-01.md, after his first use of it, and
+     CWVault/claude/Worknote-Time-Band-02.md) changes five things: the page uses its full width; an arrow shows wherever
+     there is time to grow into (missing only at now and at 4.6 billion years ago); a thing that lasted is a thin ribbon
+     of colour with its name in a gap, and the glass tiles go; a list to choose from (Show) closes once she has chosen;
+     and the deep-time band shows things, each from when it began to when it ended, in place of the lab's periods.
+     A bench of its own: experiments/time-lab.html is not changed and no shared script is touched. The past shown with
+     two objects that always cover the same span of years: the time band, the things that lasted (living things, lives,
+     the time a war went on), over the timeline, the things that happened (the lab's events). Read straight down from a
+     ribbon and you find what struck it.
+     Top to bottom: the title and the words in one row; a small Earth (its box about a third of the lab's Time view's,
+     the Earth at the handle's year) with the band's name, span and year beside it; the band; the timeline, the lab's own
+     (its handle, its events and their names, its panels and Mores), as wide as the band and directly under it. Two
+     bands, one at a time, chosen under Show: Life (22 things, from stories/band-life.json, events from
+     stories/deep-time-events.json; opens on 720 Ma to now) and Composers (22 lives, coloured by the country each was
+     born in, from stories/band-composers.json; opens on 1500 to 1937). All of both from memory and unchecked.
+     What is on the band and what span it shows are separate: Show changes what, and sets that band's opening span; the
+     arrows, a marked stretch and a second tap change only the span, anywhere from 4.6 billion years ago to now. -->
 <script>document.documentElement.classList.add('earthwait');</script>
 <script src="../js/cw-style.js?v=2026-10-27b"></script>
 <script src="../js/cw-time.js?v=2026-11-17"></script>
@@ -42,18 +44,16 @@
   body {
     background: var(--cw-parchment, #f4f1e8); color: var(--cw-ink, #2a241c);
     font-family: var(--cw-font, Georgia, serif); font-size: 17px; line-height: 1.5;
-    padding-left: max(16px, env(safe-area-inset-left, 0px)); padding-right: max(16px, env(safe-area-inset-right, 0px));
-    padding-top: 22px; padding-bottom: 40px;
+    padding-left: max(12px, env(safe-area-inset-left, 0px)); padding-right: max(12px, env(safe-area-inset-right, 0px));
+    padding-top: 10px; padding-bottom: 24px;
     user-select: none; -webkit-user-select: none;
   }
   .tm-more { user-select: text; -webkit-user-select: text; }
   html.panel-drag, html.panel-drag * { user-select: none !important; -webkit-user-select: none !important; }
   .cw-map-window { touch-action: pan-y; }
-  .wide { max-width: 1180px; margin: 0 auto; }
-  h1 { font-weight: normal; font-size: 1.5rem; line-height: 1.2; margin: 0 0 10px; letter-spacing: 0.01em; }
-  /* the left column, the lab's: the title, then the words that open panels */
-  .bench { display: grid; grid-template-columns: 160px minmax(0, 1fr); gap: 18px 24px; align-items: start; position: relative; }
-  .left { display: flex; flex-direction: column; gap: 6px; align-items: flex-start; }
+  h1 { font-weight: normal; font-size: 1.4rem; line-height: 1.2; margin: 0 8px 0 0; letter-spacing: 0.01em; }
+  /* the title and the words that open panels, in one row at the top, at every width (step 2: the left column is gone) */
+  .words { display: flex; flex-wrap: wrap; gap: 2px 22px; align-items: baseline; margin: 0 0 4px; }
   .word {
     background: none; border: 0; padding: 2px 0; color: var(--cw-payne, #546A80); font: inherit; cursor: pointer;
     border-bottom: 1px solid transparent; text-align: left; transition: opacity 300ms ease-in-out;
@@ -63,10 +63,10 @@
   .word.absent { opacity: 0; pointer-events: none; }
   .cmd { font-style: italic; font-size: 15px; }
   .cmd[aria-pressed="true"] { color: var(--cw-copper, #b5652b); }
-  .credit { margin: 14px 0 0; font-size: 12px; line-height: 1.4; color: var(--cw-ink-soft, #6b655a); max-width: 160px; }
-  .main { min-width: 0; position: relative; }
-  /* 1. the small Earth, and the room beside it */
-  .top { display: flex; gap: 18px; align-items: flex-start; margin: 0 0 6px; min-height: 206px; }   /* the room beside the Earth holds a panel, so a panel opened there stays clear of the band */
+  .credit { margin: 6px 0 0; font-size: 11px; line-height: 1.4; color: var(--cw-ink-soft, #6b655a); }
+  /* 1. the small Earth, and beside it the band's name, its span and the year. The band starts directly under this row:
+     no room is held for a panel, which lies over whatever is beside the Earth */
+  .top { display: flex; gap: 16px; align-items: flex-start; margin: 0; }
   .earth { flex: none; position: relative; }
   .stage { position: relative; width: 180px; height: 169px; overflow: hidden; touch-action: none; background: var(--cw-parchment, #f4f1e8); transition: opacity 300ms ease-in; }
   html.earthwait .stage { opacity: 0; }   /* the lab's rule (step 12): the Earth is not shown until it stands at the page's year */
@@ -74,13 +74,14 @@
   #still { display: none; width: 180px; height: 169px; }
   #still img { display: block; height: 100%; width: auto; margin: 0 auto; }
   .scene-words { display: none; }
-  .beside { flex: 1 1 auto; min-width: 0; padding-top: 10px; }
+  .beside { flex: 1 1 auto; min-width: 0; padding-top: 8px; }
   .beside p { margin: 0; }
   .beside .b-name { font-size: 20px; line-height: 1.25; }
   .beside .b-span { font-size: 13px; color: var(--cw-ink-soft, #6b655a); font-variant-numeric: tabular-nums; margin-top: 2px; }
-  .beside .b-year { font-size: 14px; line-height: 1.45; margin-top: 10px; max-width: 300px; font-variant-numeric: tabular-nums; }
+  .beside .b-year { font-size: 14px; line-height: 1.45; margin-top: 8px; max-width: 300px; font-variant-numeric: tabular-nums; }
   .beside .b-year .yr { color: var(--cw-copper-deep, #8f4a1c); }
-  /* 2 and 3. the band and the timeline: one column, the band's ends over the line's ends (the gutters hold the arrows) */
+  /* 2 and 3. the band and the timeline: the full width of the window, less the gutters that hold the arrows; the band's
+     ends over the line's ends */
   .band-col { position: relative; }
   .band-wrap { position: relative; }
   canvas.band { display: block; width: 100%; touch-action: none; cursor: crosshair; position: relative; z-index: 0; }
@@ -88,7 +89,7 @@
   canvas.over { position: absolute; top: 0; pointer-events: none; z-index: 1; }
   .band-wrap .word.back { position: absolute; left: 0; z-index: 3; font-size: 15px; line-height: 18px; font-style: italic; padding: 0; white-space: nowrap; }
   .now-word { position: absolute; z-index: 2; font-size: 11px; line-height: 14px; color: var(--cw-grey-word, #7d7a72); pointer-events: none; white-space: nowrap; }
-  /* the arrows (the lab's, step 11), moved from the line up to the ends of the band */
+  /* the arrows (the lab's, step 11), at the ends of the band */
   .arrow { position: absolute; top: 0; width: 30px; height: 14px; cursor: ew-resize; z-index: 3; touch-action: none; }
   .arrow svg { display: block; width: 30px; height: 14px; fill: var(--cw-copper, #b5652b); pointer-events: none; }
   .arrow::after { content: ""; position: absolute; top: -15px; bottom: -15px; left: -9px; right: -9px; }
@@ -107,19 +108,20 @@
   svg.events .mark { pointer-events: auto; cursor: pointer; }
   svg.events text { font-family: var(--cw-font, Georgia, serif); }
   svg.events .mark line, svg.events .mark text { pointer-events: none; }
+  svg.events .mark.own text { fill: var(--cw-copper, #b5652b); }   /* an event that belongs to the tapped ribbon */
+  svg.events .mark.own line { stroke: var(--cw-copper, #b5652b); stroke-width: 1.4px; opacity: 1; }
   svg.events .mark.sel text { fill: var(--cw-copper-deep, #8f4a1c); font-weight: bold; }
   svg.events .mark.sel line { stroke: var(--cw-copper, #b5652b); stroke-width: 1.8px; opacity: 1; }
   svg.events .halo { paint-order: stroke; stroke: var(--cw-parchment, #f4f1e8); stroke-width: 4px; stroke-linejoin: round; }
   svg.events .world text { font-style: italic; }
   /* the key, under the line */
-  .key { min-height: 18px; font-size: 12px; line-height: 18px; color: var(--cw-ink-soft, #6b655a); text-align: center; margin-top: 2px; }
-  .key .sw { display: inline-block; width: 16px; height: 9px; border-radius: 1px; margin: 0 4px 0 10px; vertical-align: -1px; box-shadow: inset 0 0 0 0.6px #141416; }
+  .key { min-height: 18px; font-size: 12px; line-height: 18px; color: var(--cw-ink-soft, #6b655a); text-align: center; margin-top: 0; }
+  .key .sw { display: inline-block; width: 18px; height: 4px; margin: 0 4px 0 10px; vertical-align: 3px; }
   .key .stem { display: inline-block; width: 0; height: 11px; margin: 0 5px 0 12px; vertical-align: -1px; border-left: 1.2px solid var(--cw-ink, #2a241c); }
   .key .stem.world { border-left-style: dashed; }
   /* the panel's words, the lab's */
   .lab-text { font-size: 14px; line-height: 1.45; color: var(--cw-ink, #2a241c); }
   .lab-text p { margin: 0; }
-  .lab-text .of { font-size: 11px; line-height: 1.3; font-variant: small-caps; letter-spacing: 0.06em; margin: 0 0 4px; color: var(--cw-payne, #546A80); }
   .lab-text .first { font-size: 13px; color: var(--cw-ink-soft, #6b655a); font-variant-numeric: tabular-nums; margin: 0 0 2px; }
   .lab-text .know { font-size: 12px; line-height: 1.35; color: var(--cw-copper, #b5652b); font-style: italic; margin: 6px 0 0; }
   .lab-text .unchecked { font-size: 12px; line-height: 1.35; color: var(--cw-grey-word, #7d7a72); font-style: italic; margin: 6px 0 0; }
@@ -141,59 +143,55 @@
   .cw-pic .cap { font-size: 14px; line-height: 1.4; color: var(--cw-ink, #2a241c); margin: 6px 0 0; }
   .cw-pic .cred { font-size: 12px; line-height: 1.45; color: var(--cw-ink-soft, #6b655a); margin: 2px 0 0; }
   .cw-pic-large figure img { width: auto; height: auto; max-width: min(700px, calc(100vw - 56px)); max-height: calc(100vh - 230px); }
-  /* How This Works and Show: cw-panel's window with a title at the head of its bar, as the lab's World has them */
+  /* How This Works: a panel she reads, cw-panel's window (rounded, shadowed, a close word, moves), with a title at the
+     head of its bar, as the lab's World has them */
   .titled .t-title { font: 15px/1.3 var(--cw-font, Georgia, serif); color: var(--cw-ink, #2a241c); margin-right: auto; }
   .titled .panel-text { font-size: 13px; line-height: 1.5; color: var(--cw-ink, #2a241c); }
   .titled .panel-text p { margin: 0 0 8px; }
   .titled .panel-text i { color: var(--cw-copper, #b5652b); }
-  .titled .tools { display: flex; flex-direction: column; align-items: flex-start; margin-top: 2px; }
-  .titled .tools .word { font-size: 15px; line-height: 18px; padding: 4px 0; font-style: italic; }
-  .titled .tools .word[aria-pressed="true"] { color: var(--cw-copper, #b5652b); }
   .titled .readout { font-size: 11px; color: var(--cw-grey-word, #7d7a72); margin: 8px 0 0; padding-top: 6px; border-top: 1px solid #e0d8c6; line-height: 1.4; white-space: pre-line; user-select: text; -webkit-user-select: text; }
+  /* Show: a list to choose from (step 2). It closes once she has chosen, or on her next tap anywhere. It has no close
+     word and does not move, and it looks a little different from a panel she reads: square corners, no shadow, the
+     column's deeper paper, hanging straight down from its word with no title, its words only */
+  .choice { position: fixed; z-index: 610; display: none; flex-direction: column; align-items: flex-start; padding: 4px 14px 6px 12px;
+            background: var(--cw-parchment-deep, #ece6d6); border: 0.5px solid var(--cw-rule, #c8b89a); border-top: 0; }
+  .choice.up { display: flex; }
+  .choice .word { font-size: 15px; line-height: 18px; padding: 5px 0; font-style: italic; white-space: nowrap; }
+  .choice .word[aria-pressed="true"] { color: var(--cw-copper, #b5652b); }
   #fail { color: var(--cw-vermilion, #c84830); display: none; margin: 12px 0 0; white-space: pre-wrap; font-size: 13px; }
-  /* narrower than 900 px (an upright iPad, 768 to 834 px): one column, the words in a row over the Earth, the band the full width */
-  @media (max-width: 900px) {
-    .bench { grid-template-columns: 1fr; gap: 10px; }
-    .left { flex-direction: row; flex-wrap: wrap; gap: 4px 22px; align-items: baseline; }
-    .left h1 { margin: 0 8px 0 0; }
-    .credit { display: none; }
-  }
 </style>
 </head>
 <body>
-<div class="wide">
-  <div class="bench">
-    <div class="left" id="words">
-      <h1 id="title">Time Band</h1>
-      <button class="word cmd" id="wHtw" type="button">How this works</button>
-      <button class="word cmd" id="wShow" type="button">Show</button>
-      <p class="credit" id="credit"></p>
-    </div>
-    <div class="main" id="main">
-      <div class="top" id="top">
-        <div class="earth" id="earthBox"><div id="stage3d" class="stage"></div><div id="still"><img alt="The Earth, a still picture" src="../art/globe/earth-3d-still.webp"></div><div class="scene-words" id="sceneWords"></div></div>
-        <div class="beside" id="beside"><p class="b-name" id="bName"></p><p class="b-span" id="bSpan"></p><p class="b-year" id="bYear"></p></div>
-      </div>
-      <div class="band-col" id="bandCol">
-        <canvas class="over" id="overCv" aria-hidden="true"></canvas>
-        <div class="band-wrap" id="bandWrap">
-          <canvas class="band" id="bandCv" aria-label="The time band: the things that lasted, each a block of colour from its start to its end"></canvas>
-          <button class="word back absent" id="wBack" type="button">back</button>
-          <span class="now-word" id="nowWord">now</span>
-          <div class="arrow" id="arrowA" title="drag for more years or fewer"><svg viewBox="0 0 30 14" aria-hidden="true"><path d="M0.5 7 L8.5 1 V5 H21.5 V1 L29.5 7 L21.5 13 V9 H8.5 V13 Z"></path></svg></div>
-          <div class="arrow" id="arrowB" title="drag for more years or fewer"><svg viewBox="0 0 30 14" aria-hidden="true"><path d="M0.5 7 L8.5 1 V5 H21.5 V1 L29.5 7 L21.5 13 V9 H8.5 V13 Z"></path></svg></div>
-        </div>
-        <div class="stretch-track" id="stretchTrack" aria-label="The timeline: the same years as the band; the copper dot is the year"><div class="stretch-line" id="stretchLine"></div><div class="handle" id="handle" title="the year"></div><span class="end-label" id="labelA"></span><span class="end-label" id="labelB"></span><span class="end-label handle-label" id="labelH"></span><span class="span-word" id="spanWord"></span></div>
-        <svg class="events" id="events" aria-label="The events of the span"><defs><linearGradient id="tl-tail" x1="0" x2="1" y1="0" y2="0"><stop offset="0" stop-color="#2a241c" stop-opacity="0"></stop><stop offset="1" stop-color="#2a241c" stop-opacity="0.32"></stop></linearGradient></defs></svg>
-        <div class="key" id="key"></div>
-      </div>
-    </div>
-  </div>
-  <p id="fail"></p>
+<div class="words" id="words">
+  <h1 id="title">Time Band</h1>
+  <button class="word cmd" id="wHtw" type="button">How this works</button>
+  <button class="word cmd" id="wShow" type="button" aria-haspopup="true">Show</button>
 </div>
+<div class="choice" id="showList" role="menu" aria-label="Show"></div>
+<div class="main" id="main">
+  <div class="top" id="top">
+    <div class="earth" id="earthBox"><div id="stage3d" class="stage"></div><div id="still"><img alt="The Earth, a still picture" src="../art/globe/earth-3d-still.webp"></div><div class="scene-words" id="sceneWords"></div></div>
+    <div class="beside" id="beside"><p class="b-name" id="bName"></p><p class="b-span" id="bSpan"></p><p class="b-year" id="bYear"></p></div>
+  </div>
+  <div class="band-col" id="bandCol">
+    <canvas class="over" id="overCv" aria-hidden="true"></canvas>
+    <div class="band-wrap" id="bandWrap">
+      <canvas class="band" id="bandCv" aria-label="The time band: the things that lasted, each a ribbon of colour from its start to its end"></canvas>
+      <button class="word back absent" id="wBack" type="button">back</button>
+      <span class="now-word" id="nowWord">now</span>
+      <div class="arrow" id="arrowA" title="drag for more years or fewer"><svg viewBox="0 0 30 14" aria-hidden="true"><path d="M0.5 7 L8.5 1 V5 H21.5 V1 L29.5 7 L21.5 13 V9 H8.5 V13 Z"></path></svg></div>
+      <div class="arrow" id="arrowB" title="drag for more years or fewer"><svg viewBox="0 0 30 14" aria-hidden="true"><path d="M0.5 7 L8.5 1 V5 H21.5 V1 L29.5 7 L21.5 13 V9 H8.5 V13 Z"></path></svg></div>
+    </div>
+    <div class="stretch-track" id="stretchTrack" aria-label="The timeline: the same years as the band; the copper dot is the year"><div class="stretch-line" id="stretchLine"></div><div class="handle" id="handle" title="the year"></div><span class="end-label" id="labelA"></span><span class="end-label" id="labelB"></span><span class="end-label handle-label" id="labelH"></span><span class="span-word" id="spanWord"></span></div>
+    <svg class="events" id="events" aria-label="The events of the span"><defs><linearGradient id="tl-tail" x1="0" x2="1" y1="0" y2="0"><stop offset="0" stop-color="#2a241c" stop-opacity="0"></stop><stop offset="1" stop-color="#2a241c" stop-opacity="0.32"></stop></linearGradient></defs></svg>
+    <div class="key" id="key"></div>
+  </div>
+  <p class="credit" id="credit"></p>
+</div>
+<p id="fail"></p>
 
 <script>
-  const CW_VERSION = '2026-12-01 8486d06 · time-band step 1';   // date + short commit hash; bump in the same commit as any change
+  const CW_VERSION = '2026-12-02 a89d270 · time-band step 2';   // date + short commit hash; bump in the same commit as any change
   console.log('time-band', CW_VERSION);
   const $ = id => document.getElementById(id);
   const S = window.CW && window.CW.STYLE;
@@ -203,19 +201,15 @@
   const fmt = n => n.toLocaleString('en');
   const EPS = 1e-12;
   const EARTH_AGE = 4567;
+  const MAX_MA = 4600;   // the earliest time the app holds (the lab's LINE_END): 4.6 billion years ago. The left arrow is missing only here, the right only at now
 
   // ======== THE TABLE: sizes, colours and words. A change is one line. ========
   const LOOK = {
-    // the glass, the lab's tiles' (time-lab.html's LOOK): the came round the band, the lead between panes, the handmade shading
-    came: '#949ca0', frame: 3, line: '#141416', lead: 0.8, tileLine: 0.6, tileLineA: 0.32, clear: '#e6e8e4',
-    shadeL: 0.07, shadeS: 0.06, gradient: 0.10, backlitL: 0.22, backlitS: 0.18, goldMix: 0.75, lift: 0.06,
-    tilePx: 7,                // the least width of a pane of glass along a block: the panes are a round number of years, at least this many px
-    dim: 0.45,              // a life not in progress at the handle's year: its colour this far toward the ink; its name in light letters
+    ribbon: { thin: 4, thick: 8, gapPad: 3, stub: 3 },   // px: a ribbon; one in progress at the handle's year (twice as thick); the room each side of a name in its gap; the least stub of ribbon a name may leave on each side, or it goes beside the ribbon (3 and 3 keep Mozart's and Tchaikovsky's names at an upright iPad's width, where 4 and 5 left them off)
+    lane: 15,                 // px: a lane is as tall as a line of type (12 px Georgia) and no taller
+    nameFont: 12,
     gutter: 50,               // px each side of the band and the line, where the arrows stand
-    parentH: 16, labelRow: 20, bandTop: 42,   // the parent strip's height; the row over the band where a marked stretch is named; the band's top inside its frame
-    lane: { one: 32, many: 21, manyShort: 19 },   // px: a band of one lane; a lane of a band of many (manyShort under 700 px of window height)
-    nameFont: 12, nameFontOne: 13,
-    lastedPad: 8,             // px a thing that lasted needs beyond its name before it leaves the line for the band: the margin a block's name is fitted with, so it moves up exactly when its name would show on it
+    parentH: 16, labelRow: 18,   // the parent strip's height; the row between it and the band where a marked stretch is named
     arrow: { gap: 10, w: 30, edge: 28, double: 1000 },   // the lab's: px between an end of the band and its arrow; its length; px from the window's edge within which a finger dragging outward keeps adding years; ms held there for the span to double
     glideMs: 520,             // the band and the line restretch to a new span
     tapSlop: 3, tapSlopTouch: 8,   // px a press may wander and still be a tap (the lab's); past it, a drag along the band marks a stretch
@@ -223,26 +217,32 @@
     maxEvents: 15,            // Michael: ten to fifteen events for whatever span is on the line
     evLine: 12, evRow: 13, evRows: 4, evTick: 7, evThin: 3,   // the events under the line, the lab's: the line to the first label row, a row's height, rows at most, a short line's length, marks closer than this one dropped
     panelW: 252, panelPad: 8, moreLeast: 240,
-    earthBox: { w: 180, h: 169 }   // the small Earth's box (set in the styles): a third of the lab's Time view's height, where the box is 808 × 507 at 1,024 × 768 and the Earth fills its height
+    earthBox: { w: 180, h: 169 }   // the small Earth's box (set in the styles): a third of the lab's Time view's height
   };
   const WORDS = {
     now: 'now', more: 'More', back: 'back', show: 'Show', htwTitle: 'How This Works',
-    tapToExpand: 'tap to expand', to: ' to ',
+    tapToExpand: 'tap to expand',
     earthShown: 'The Earth shown here:',
     unchecked: 'From memory, not yet checked.',
     bornIn: 'born in', music: 'a first performance', world: 'the wider world',
+    lived: 'lived', homes: { sea: 'in the sea', land: 'on land', air: 'in the air' },
+    // the year beside the Earth: the chat's draft; Michael's to revise
+    alive: n => n === 0 ? 'none of them is alive.' : n === 1 ? 'one of them is alive.' : n + ' of them are alive.',
+    here: n => n === 0 ? 'none of them is here yet.' : n === 1 ? 'one of them is here.' : n + ' of them are here.',
+    // a thing's panel: what there is
+    lasted: len => 'It lasted ' + len + '.', stillHere: 'Still here.',
     // How this works: the chat's draft for this page; Michael's to revise. *…* names a word on the page
     htw: [
-      'The coloured band shows things that lasted: the periods of the Earth’s history, or the lives of composers. The line under it shows things that happened. The two always cover the same years, so whatever is on the band above a mark on the line was there when it happened.',
-      'Drag the round marker along the line to choose a year. The small Earth goes to that year. On the composers’ band, the people alive that year are lit, with their age.',
-      'Tap a period or a life to read about it, and tap it again to fill the band with it. Or drag along the band to mark any stretch of years, then tap the stretch. *back* steps out again.',
-      'Drag an arrow at either end of the band to see more years or fewer.',
+      'The band shows things that lasted, each a ribbon from when it began to when it ended: living things over the last 720 million years, or the lives of composers. A ribbon that reaches *now* is still here. The line under the band shows things that happened. The two always cover the same years, so whatever is on the band above a mark on the line was there when it happened.',
+      'Drag the round marker along the line to choose a year. The small Earth goes to that year. Whatever is there that year has a thicker ribbon, and a composer alive then has their age.',
+      'Tap a ribbon to read about it: what belongs to it turns copper on the line. Tap it again to fill the band with it. Or drag along the band to mark any stretch of years, then tap the stretch. *back* steps out again.',
+      'Drag an arrow at either end of the band to see more years or fewer. There is an arrow wherever there are more years to see.',
       '*Show* chooses another band.'
     ]
   };
   const BAND_DEFS = [
-    { id: 'life', word: 'Complex life', limits: [0, 720], floorMa: 10, opening: 'First trilobites' },   // floor: ten million years, the least span the lab's arrows give on Complex life (ten of its tiles)
-    { id: 'composers', word: 'Composers', floorYears: 10, opening: 'Don Giovanni' }   // limits from the data file (1500 to 1937); floor: Michael's ten years
+    { id: 'life', word: 'Life', file: '../stories/band-life.json', floorMa: 10, opening: 'First trilobites' },   // floor: ten million years, as step 1
+    { id: 'composers', word: 'Composers', file: '../stories/band-composers.json', floorYears: 10, opening: 'Don Giovanni' }   // floor: Michael's ten years
   ];
   // ======== end of the table ========
 
@@ -288,33 +288,22 @@
     const p = Math.pow(10, Math.floor(Math.log10(y)) - 1);
     return (Math.round(y / p) * p).toLocaleString('en', { maximumFractionDigits: 1 }) + ' years';
   }
-  function lengthWord(p) {   // a period's length, as the lab says it
-    if (p.lenWords) return cap(p.lenWords) + (p.toMa <= 1e-9 ? ', so far.' : '.');
-    return cap(yearsWord((p.fromMa - Math.max(0, p.toMa)) * 1e6)) + (p.toMa <= 1e-9 ? ', so far.' : '.');
-  }
 
-  // ---------- colours: the lab's ----------
+  // ---------- colours ----------
   const hex2rgb = h => { const n = parseInt(h.slice(1), 16); return [n >> 16 & 255, n >> 8 & 255, n & 255]; };
   const rgbStr = (c, a) => a == null ? 'rgb(' + Math.round(c[0]) + ',' + Math.round(c[1]) + ',' + Math.round(c[2]) + ')' : 'rgba(' + Math.round(c[0]) + ',' + Math.round(c[1]) + ',' + Math.round(c[2]) + ',' + a + ')';
-  const mix = (a, b, t) => [a[0] + (b[0] - a[0]) * t, a[1] + (b[1] - a[1]) * t, a[2] + (b[2] - a[2]) * t];
-  function rgb2hsl(c) { const r = c[0] / 255, g = c[1] / 255, b = c[2] / 255, mx = Math.max(r, g, b), mn = Math.min(r, g, b), l = (mx + mn) / 2; if (mx === mn) return [0, 0, l]; const d = mx - mn, s = l > 0.5 ? d / (2 - mx - mn) : d / (mx + mn); let h = mx === r ? (g - b) / d + (g < b ? 6 : 0) : mx === g ? (b - r) / d + 2 : (r - g) / d + 4; return [h / 6, s, l]; }
-  function hsl2rgb(c) { const [h, s, l] = c; if (s === 0) return [l * 255, l * 255, l * 255]; const q = l < 0.5 ? l * (1 + s) : l + s - l * s, p = 2 * l - q; const f = t => { t = (t + 1) % 1; return t < 1 / 6 ? p + (q - p) * 6 * t : t < 1 / 2 ? q : t < 2 / 3 ? p + (q - p) * (2 / 3 - t) * 6 : p; }; return [f(h + 1 / 3) * 255, f(h) * 255, f(h - 1 / 3) * 255]; }
-  const shade = (c, dl, ds) => { const h = rgb2hsl(c); h[2] = clamp(h[2] + dl, 0, 1); h[1] = clamp(h[1] + (ds || 0), 0, 1); return hsl2rgb(h); };
-  const backlit = (c, base) => rgb2hsl(base || c)[2] > 0.68 ? mix(c, hex2rgb('#f0c84a'), LOOK.goldMix) : shade(c, LOOK.backlitL, LOOK.backlitS);   // the lab's light; base: the block's own colour decides, so every pane of a block is lit the same way
-  const hash = (i, k) => { let h = (i * 2654435761 + k * 40503 + 12345) >>> 0; h ^= h >>> 13; h = Math.imul(h, 0x5bd1e995) >>> 0; h ^= h >>> 15; return (h % 10000) / 10000; };
-  const luma = c => (0.2126 * c[0] + 0.7152 * c[1] + 0.0722 * c[2]) / 255;
   const cssToRgb = (() => { const c = document.createElement('canvas').getContext('2d'); return css => { c.fillStyle = '#000'; c.fillStyle = css; return hex2rgb(c.fillStyle); }; })();
-  const INK = hex2rgb(S.ink || '#2a241c'), PARCH = hex2rgb(S.parchment || '#f4f1e8'), CAME = hex2rgb(LOOK.came), CLEAR = hex2rgb(LOOK.clear);
-  const COPPER = S.copper || '#b5652b';
+  const INK = hex2rgb(S.ink || '#2a241c'), PARCH = hex2rgb(S.parchment || '#f4f1e8');
+  const COPPER = S.copper || '#b5652b', COPPER_DEEP = '#8f4a1c';
 
   // ---------- the state: one band at a time; the span on the band and the line (STR, the lab's: a the recent end, b the older, in million years ago); the year ----------
   const STR = { a: 0, b: 720, anim: null, target: null };
   const lab = { ma: 0, rough: false, ofEvent: false, earth: null };
-  const UI = { sel: null, hover: null, mark: null, marking: null, hist: [], drag: null };   // sel: the lit block; mark: { a, b } a marked stretch; marking: a drag along the band; hist: the spans back returns to; drag: an arrow under her finger
+  const UI = { sel: null, hover: null, mark: null, marking: null, hist: [], drag: null };   // sel: the tapped ribbon; mark: { a, b } a marked stretch; marking: a drag along the band; hist: the spans back returns to; drag: an arrow under her finger
   const know = { event: null };
   const BANDS = {};
   let band = null;   // the band on show
-  let storeEvents = [], periodRecs = null, treeDoc = null;
+  let storeEvents = [];
 
   // ---------- the geometry: the band's and the line's ends are the same pixels ----------
   const bandCol = $('bandCol'), bandWrap = $('bandWrap'), bandCv = $('bandCv'), overCv = $('overCv'), track = $('stretchTrack'), evSvg = $('events');
@@ -324,18 +313,23 @@
   const xOf = ma => (STR.b - ma) / (STR.b - STR.a) * lineW();   // past at the left, as the lab's line
   const maOf = x => STR.b - clamp(x / lineW(), 0, 1) * (STR.b - STR.a);
   const dpr = () => window.devicePixelRatio || 1;
-  const GEO = { laneH: 21, lanes: 1, bandH: 21, top: LOOK.bandTop, wrapH: 0 };
+  const GEO = { laneH: LOOK.lane, lanes: 1, bandH: LOOK.lane, top: 0, wrapH: 0 };
+  // the years a device pixel stands for, rounded up to 1, 2 or 5 times a power of ten, and never less than a year
   function pixelStep() { const p = Math.max(1, (STR.b - STR.a) * 1e6 / (lineW() * dpr())), e = Math.pow(10, Math.floor(Math.log10(p))); return [1, 2, 5, 10].map(k => k * e).find(v => v >= p - 1e-9); }
-  const isFull = () => STR.a <= band.a0 + 1e-12 && STR.b >= band.b0 - 1e-12;
+  // a year from a pixel: whole calendar years where a pixel is a year or less (so an age is an age), else the pixel's step, as the lab's line rounds
+  function snapMa(ma) {
+    const st = pixelStep();
+    ma = st <= 1 ? maOfYear(Math.round(CW.maToYear(ma))) : Math.round(ma / (st / 1e6)) * (st / 1e6);
+    return clamp(ma, 0, MAX_MA);
+  }
+  const holdsOpening = () => STR.a <= band.open[0] + 1e-12 && STR.b >= band.open[1] - 1e-12;
 
   function layout() {
     if (!band) return;
-    const many = band.lanes > 1;
-    GEO.lanes = band.lanes;
-    GEO.laneH = many ? (window.innerHeight < 700 ? LOOK.lane.manyShort : LOOK.lane.many) : LOOK.lane.one;
+    GEO.lanes = band.lanes; GEO.laneH = LOOK.lane;
     GEO.bandH = GEO.lanes * GEO.laneH;
-    GEO.top = LOOK.bandTop;
-    GEO.wrapH = GEO.top + GEO.bandH + LOOK.frame + 6;
+    GEO.top = LOOK.parentH + LOOK.labelRow;
+    GEO.wrapH = GEO.top + GEO.bandH + 2;
     const W = colW(), d = dpr();
     bandCv.style.height = GEO.wrapH + 'px';
     if (bandCv.width !== Math.round(W * d) || bandCv.height !== Math.round(GEO.wrapH * d)) { bandCv.width = Math.round(W * d); bandCv.height = Math.round(GEO.wrapH * d); }
@@ -344,89 +338,93 @@
     const r = bandCol.getBoundingClientRect(), vw = document.documentElement.clientWidth, h = bandCol.offsetHeight;
     overCv.style.left = (-r.left) + 'px'; overCv.style.width = vw + 'px'; overCv.style.height = h + 'px';
     if (overCv.width !== Math.round(vw * d) || overCv.height !== Math.round(h * d)) { overCv.width = Math.round(vw * d); overCv.height = Math.round(h * d); }
-    $('wBack').style.top = (Math.round(LOOK.parentH / 2) - 7) + 'px';
+    $('wBack').style.top = (Math.round(LOOK.parentH / 2) - 9) + 'px';
   }
 
-  // ---------- the band ----------
-  // A block for each thing that lasted, from its start to its end, in its lane: glass in the lab's look. The band's frame
-  // is came; the empty glass is clear; each block is cut into panes a round number of years long (at least LOOK.tilePx
-  // wide), with near-black lead between them and round the block, each pane graded along the block (darker at its
-  // older end) and wandering a little in shade, as the lab's tiles are. Its name is written on the colour, centred on
-  // the part in view; a name that does not fit is left off. Lit (selected): backlit, as the lab lights a marked span.
-  // On the composers' band a life not in progress at the handle's year dims toward the ink, its name kept in light letters.
+  // ---------- the band: ribbons ----------
+  // Michael's drawing (2 Dec): a thin band of colour from start to end, broken by a gap that holds the name in ordinary
+  // dark type. No panes, no lead, no glass, no frame round the band; the colours kept. A ribbon in progress at the
+  // handle's year is twice as thick, and a life's age follows its name (Mozart 31). Tapped: the name in bold copper. The
+  // name is centred on the part in view and never dims. A short ribbon, where the name would leave less than a stub on
+  // each side, has its name just after its end (before its start at the right edge); if a neighbour in the lane is in
+  // the way, the name is left off. A ribbon narrower than a pixel is not drawn.
   const bctx = bandCv.getContext('2d');
-  function tileYears() { const p = LOOK.tilePx * (STR.b - STR.a) * 1e6 / lineW(), e = Math.pow(10, Math.floor(Math.log10(Math.max(p, 1e-9)))); return [1, 2, 5, 10].map(k => k * e).find(v => v >= p - 1e-9); }
-  function fitText(c, list, w) { for (const t of list) if (t && c.measureText(t).width <= w) return t; return ''; }
-  function itemState(it) {   // 'lit' | 'dim' | 'full', and whether the year is inside it
-    if (UI.sel === it) return 'lit';
-    if (band.dims && (it.kind === 'life' || it.kind === 'lasted')) { const y = yearOf(lab.ma); return y >= it.y0 && y <= it.y1 ? 'full' : 'dim'; }
-    return 'full';
+  const FONT = (bold) => (bold ? 'bold ' : '') + LOOK.nameFont + 'px ' + (S.font || 'Georgia, serif');
+  const RIB = { vis: [], off: [] };   // the ribbons last drawn (for a tap), and the names left off
+  function itemThick(it) {   // in progress, or there, at the handle's year
+    if (it.y0 != null) { const y = yearOf(lab.ma); return y >= it.y0 && y <= it.y1; }
+    return lab.ma <= it.from + 1e-12 && lab.ma >= it.to - 1e-12;
   }
-  function lastedInBand(it) {   // wide enough on screen to hold its own name
-    bctx.font = LOOK.nameFont + 'px ' + (S.font || 'Georgia, serif');
-    return (xOf(it.to) - xOf(it.from)) >= bctx.measureText(it.label).width + LOOK.lastedPad;
+  function nameOf(it) {   // the words in its gap: a life in progress has its age after its name
+    if (it.kind === 'life' && itemThick(it)) { const age = yearOf(lab.ma) - it.y0; return [it.label + ' ' + age, it.label]; }
+    return [it.label];
   }
-  function shownItems() { return band.items.filter(it => it.kind !== 'lasted' || lastedInBand(it)); }
-  function drawBlock(c, it, x0, x1, y, h, state, ty, hover) {
-    const a = Math.max(x0, 0), b = Math.min(x1, lineW()); if (b - a < 0.3) return;
-    const ox = G();
-    c.fillStyle = LOOK.line; c.fillRect(ox + a - LOOK.lead / 2, y, b - a + LOOK.lead, h);   // the lead round the block
-    const base = it.col, step = ty * 1e-6, span = it.from - it.to;
-    // the panes: boundaries at round numbers of years ago, so a pane keeps its years as the span changes
-    let t = Math.floor(it.from / step + 1e-9) * step;
-    if (t >= it.from - 1e-15) t -= step;
-    let left = x0;
-    const lineA = LOOK.tileLineA;
-    for (let k = 0; left < b && k < 4000; k++) {
-      const edgeMa = Math.max(it.to, t), right = Math.min(x1, xOf(edgeMa));
-      if (right > a) {
-        const mid = (Math.max(left, a) + Math.min(right, b)) / 2, u = clamp01((xOf(it.from) - mid) / -(xOf(it.from) - xOf(it.to) || 1));
-        const idx = Math.round(t / step);
-        let col = shade(base, -LOOK.gradient / 2 + LOOK.gradient * u + (hash(idx + it.seed, 1) - 0.5) * LOOK.shadeL, (hash(idx + it.seed, 2) - 0.5) * LOOK.shadeS);
-        if (state === 'lit') col = it.kind === 'period' ? backlit(col, base) : shade(col, 0.08, 0.06); else if (hover) col = shade(col, LOOK.lift, 0);
-        if (state === 'dim') col = mix(col, INK, LOOK.dim);
-        const pa = Math.max(left, a), pb = Math.min(right, b);
-        c.fillStyle = rgbStr(col); c.fillRect(ox + pa + LOOK.lead / 2, y + LOOK.lead, Math.max(0.5, pb - pa - LOOK.lead), h - 2 * LOOK.lead);
-        if (right < b - 0.5 && right > a + 0.5) { c.fillStyle = rgbStr(hex2rgb(LOOK.line), lineA); c.fillRect(ox + right - LOOK.tileLine / 2, y + LOOK.lead, LOOK.tileLine, h - 2 * LOOK.lead); }
-      }
-      left = right; t -= step;
-      if (edgeMa <= it.to + 1e-15) break;
-    }
-    // the name, centred on the part in view
-    const fs = band.lanes > 1 ? LOOK.nameFont : LOOK.nameFontOne;
-    c.font = fs + 'px ' + (S.font || 'Georgia, serif'); c.textAlign = 'center'; c.textBaseline = 'middle';
-    let list = [it.label];
-    const yr = yearOf(lab.ma);
-    if (it.kind === 'life' && band.dims && yr >= it.y0 && yr <= it.y1) { const age = yr - it.y0; list = [it.label + ', ' + age, it.label, String(age)]; }   // an age only while the life is in progress (a lit life at another year has its name alone)
-    const txt = fitText(c, list, b - a - 8);
-    if (!txt) return;
-    const lit = state === 'lit' ? (it.kind === 'period' ? backlit(base) : shade(base, 0.08, 0.06)) : base;
-    if (state === 'dim') c.fillStyle = rgbStr(PARCH, 0.9);
-    else c.fillStyle = luma(lit) > 0.52 ? rgbStr(INK) : rgbStr(hex2rgb('#fbf7ec'));
-    c.fillText(txt, ox + (a + b) / 2, y + h / 2 + 0.5);
+  function lastedInBand(it) {   // a thing that lasted (a war) leaves the line for the band when it is wide enough to hold its own name in its gap (step 1's rule)
+    bctx.font = FONT(false);
+    return (xOf(it.to) - xOf(it.from)) >= bctx.measureText(it.label).width + 2 * (LOOK.ribbon.gapPad + LOOK.ribbon.stub);
+  }
+  function ribbonsInView() {
+    const bw = lineW(), out = [];
+    band.items.forEach(it => {
+      if (it.kind === 'lasted' && !lastedInBand(it)) return;
+      const x0 = xOf(it.from), x1 = xOf(it.to), a = Math.max(x0, 0), b = Math.min(x1, bw);
+      if (b - a < 1) return;   // narrower than a pixel, or out of view
+      out.push({ it, x0, x1, a, b, lab: null, gaps: null });
+    });
+    return out;
+  }
+  function placeNames(vis) {   // which name goes where: in its gap, beside its ribbon, or off. The tapped ribbon is placed first in its lane and always keeps its name
+    const c = bctx, bw = lineW(), R = LOOK.ribbon, off = [], lanes = {};
+    const first = (p, q) => (q.it === UI.sel) - (p.it === UI.sel);
+    vis.forEach(v => (lanes[v.it.lane] = lanes[v.it.lane] || []).push(v));
+    Object.values(lanes).forEach(L => {
+      L.sort(first);
+      L.forEach(v => {   // in the gap, centred on the part in view
+        c.font = FONT(UI.sel === v.it);
+        for (const t of nameOf(v.it)) {
+          const tw = c.measureText(t).width;
+          if (v.b - v.a >= tw + 2 * (R.gapPad + R.stub)) { const m = (v.a + v.b) / 2; v.lab = { t, x: m, align: 'center', r: [m - tw / 2, m + tw / 2] }; break; }
+        }
+      });
+      const taken = L.filter(v => v.lab).map(v => v.lab.r);
+      L.forEach(v => {   // a short ribbon: its name just after its end, or before its start at the right edge
+        if (v.lab) return;
+        const sel = UI.sel === v.it;
+        c.font = FONT(sel);
+        for (const t of nameOf(v.it)) {
+          const tw = c.measureText(t).width;
+          let r = [v.x1 + R.gapPad, v.x1 + R.gapPad + tw], align = 'left';
+          if (r[1] > bw) { r = [v.x0 - R.gapPad - tw, v.x0 - R.gapPad]; align = 'right'; }
+          if (r[0] < 0 || r[1] > bw) continue;
+          const hit = L.some(u => u !== v && r[1] > u.a - 2 && r[0] < u.b + 2) || taken.some(q => r[1] > q[0] - 4 && r[0] < q[1] + 4);
+          if (hit) continue;
+          v.lab = { t, x: align === 'left' ? r[0] : r[1], align, r }; taken.push(r); break;
+        }
+        if (!v.lab && sel) {   // the tapped one, with no room by the rule: centred on its ribbon all the same, and its neighbours' ribbons give way round it
+          const t = nameOf(v.it)[0], tw = c.measureText(t).width, m = clamp((v.a + v.b) / 2, tw / 2, bw - tw / 2);
+          v.lab = { t, x: m, align: 'center', r: [m - tw / 2, m + tw / 2] }; taken.push(v.lab.r);
+        }
+        if (!v.lab) off.push(v.it.label);
+      });
+      // each ribbon in the lane is cut where a name stands on its line, so no ribbon runs through a name
+      L.forEach(v => { v.gaps = taken.filter(q => q[1] + R.gapPad > v.a && q[0] - R.gapPad < v.b).map(q => [q[0] - R.gapPad, q[1] + R.gapPad]); });
+    });
+    return off;
   }
   function drawBand() {
     if (!band) return;
-    const c = bctx, d = dpr(), W = colW(), bw = lineW(), ox = G(), F = LOOK.frame, y0 = GEO.top, H = GEO.bandH;
+    const c = bctx, d = dpr(), W = colW(), bw = lineW(), ox = G(), y0 = GEO.top, H = GEO.bandH, R = LOOK.ribbon;
     c.setTransform(d, 0, 0, d, 0, 0); c.clearRect(0, 0, W, GEO.wrapH);
-    // the parent: the whole band, shrunk to a thin strip, the stretch on show outlined
-    if (!isFull()) drawParent(c, ox, bw);
-    // the frame of came, and the clear glass
-    c.fillStyle = rgbStr(CAME); c.fillRect(ox - F, y0 - F, bw + 2 * F, H + 2 * F);
-    c.fillStyle = LOOK.line; c.fillRect(ox - 0.5, y0 - 0.5, bw + 1, H + 1);
-    c.fillStyle = rgbStr(CLEAR); c.fillRect(ox + 0.5, y0 + 0.5, bw - 1, H - 1);
-    const ty = tileYears();
+    if (!holdsOpening()) drawParent(c, ox, bw);   // the parent: the opening span, shrunk to a thin strip, the stretch on show outlined; not when the span on show holds all of it (widened, it would say nothing)
+    const vis = ribbonsInView();
+    RIB.off = placeNames(vis); RIB.vis = vis;
     c.save(); c.beginPath(); c.rect(ox, y0, bw, H); c.clip();
-    shownItems().forEach(it => {
-      if (it.to > STR.b || it.from < STR.a) return;
-      drawBlock(c, it, xOf(it.from), xOf(it.to), y0 + it.lane * GEO.laneH, GEO.laneH, itemState(it), ty, UI.hover === it);
+    vis.forEach(v => {
+      const it = v.it, h = itemThick(it) ? R.thick : R.thin, yc = y0 + it.lane * GEO.laneH + GEO.laneH / 2;
+      c.fillStyle = rgbStr(it.col);
+      const seg = (p, q) => { if (q - p > 0.05) c.fillRect(ox + p, yc - h / 2, q - p, h); };
+      let x = v.a; (v.gaps || []).slice().sort((p, q) => p[0] - q[0]).forEach(g => { seg(x, Math.min(v.b, g[0])); x = Math.max(x, g[1]); }); seg(x, v.b);
     });
-    // a lit life keeps its country's colour (the lab's light would turn a pale one gold): it is lifted, and ringed in copper
-    const L = UI.sel;
-    if (L && L.kind !== 'period' && shownItems().includes(L) && L.to <= STR.b && L.from >= STR.a) {
-      const a = Math.max(0, xOf(L.from)), b = Math.min(bw, xOf(L.to)), y = y0 + L.lane * GEO.laneH;
-      c.strokeStyle = COPPER; c.lineWidth = 2; c.strokeRect(ox + a + 1, y + 1, Math.max(2, b - a - 2), GEO.laneH - 2);
-    }
     // an arrow dragged inward: the years she is giving up, veiled until she lets go
     const dr = UI.drag;
     if (dr && dr.end && dr.end.out < 0) {
@@ -435,6 +433,14 @@
       if (dr.i === 1) c.fillRect(ox, y0, xe, H); else c.fillRect(ox + xe, y0, bw - xe, H);
     }
     c.restore();
+    // the names, in the page's ink; the tapped one in bold copper
+    c.textBaseline = 'middle';
+    vis.forEach(v => {
+      if (!v.lab) return;
+      const sel = UI.sel === v.it, yc = y0 + v.it.lane * GEO.laneH + GEO.laneH / 2;
+      c.font = FONT(sel); c.fillStyle = sel ? COPPER_DEEP : rgbStr(INK); c.textAlign = v.lab.align;
+      c.fillText(v.lab.t, ox + v.lab.x, yc + 0.5);
+    });
     // the marked stretch, named over the band
     const m = UI.marking || UI.mark;
     c.textBaseline = 'alphabetic';
@@ -443,25 +449,24 @@
       const words = spanName(m.b, m.a) + (UI.mark && !UI.marking ? '  ·  ' + WORDS.tapToExpand : '');
       c.font = '14px ' + (S.font || 'Georgia, serif'); c.fillStyle = COPPER;
       const sw = c.measureText(words).width; c.textAlign = 'center';
-      c.fillText(words, clamp((xs + xe) / 2, ox + sw / 2, ox + bw - sw / 2), y0 - F - 6);
+      c.fillText(words, clamp((xs + xe) / 2, ox + sw / 2, ox + bw - sw / 2), y0 - 5);
     }
     if (dr && dr.end) {   // the year at the end being dragged, over the band, at the arrow
       const xe = dr.end.out > 0 ? (dr.i === 1 ? -Math.min(dr.end.out, dr.room) : bw + Math.min(dr.end.out, dr.room)) : xOf(dr.end.ma);
       c.font = '13px ' + (S.font || 'Georgia, serif'); c.fillStyle = COPPER; const t = endWord(dr.end.ma), tw = c.measureText(t).width;
-      c.textAlign = 'center'; c.fillText(t, clamp(ox + xe, tw / 2 + 2, W - tw / 2 - 2), y0 - F - 6);
+      c.textAlign = 'center'; c.fillText(t, clamp(ox + xe, tw / 2 + 2, W - tw / 2 - 2), y0 - 5);
     }
   }
-  function drawParent(c, ox, bw) {
-    const ph = LOOK.parentH, py = 0, a0 = band.a0, b0 = band.b0, X = ma => ox + (b0 - ma) / (b0 - a0) * bw, lh = ph / band.lanes;
-    c.fillStyle = rgbStr(CLEAR); c.fillRect(ox, py, bw, ph);
-    band.items.forEach(it => { if (it.kind === 'lasted') return; c.fillStyle = rgbStr(it.col); c.fillRect(X(it.from), py + it.lane * lh, Math.max(1, X(it.to) - X(it.from)), Math.max(1, lh - (band.lanes > 1 ? 0.4 : 0))); });
+  function drawParent(c, ox, bw) {   // the opening span (and the span on show, where it reaches further), the same ribbons, thin
+    const ph = LOOK.parentH, py = 0, a0 = Math.min(band.open[0], STR.a), b0 = Math.max(band.open[1], STR.b), X = ma => ox + (b0 - ma) / (b0 - a0) * bw, lh = ph / band.lanes;
+    c.fillStyle = 'rgba(42,36,28,0.04)'; c.fillRect(ox, py, bw, ph);
+    band.items.forEach(it => { if (it.kind === 'lasted') return; const xa = X(it.from), xb = X(it.to); if (xb - xa < 0.5) return; c.fillStyle = rgbStr(it.col); c.fillRect(xa, py + it.lane * lh + lh / 2 - Math.max(0.5, lh * 0.35), xb - xa, Math.max(1, lh * 0.7)); });
     const xa = X(STR.b), xb = X(STR.a);
     c.fillStyle = rgbStr(PARCH, 0.62); c.fillRect(ox, py, xa - ox, ph); c.fillRect(xb, py, ox + bw - xb, ph);
-    c.strokeStyle = rgbStr(CAME); c.lineWidth = 1; c.strokeRect(ox + 0.5, py + 0.5, bw - 1, ph - 1);
     c.strokeStyle = COPPER; c.lineWidth = 1.5; c.strokeRect(Math.round(xa) - 0.25, py - 0.75, Math.max(3, xb - xa) + 0.5, ph + 1.5);
   }
-  const endWord = ma => ma <= 1e-9 ? WORDS.now : yearWord(ma, pixelStep() > 1 && !band.calendar ? pixelStep() : null);
-  function spanName(older, newer) { return band.calendar ? yearOf(older) + ' to ' + yearOf(newer) : yearSpan(older, newer); }
+  const endWord = ma => ma <= 1e-9 ? WORDS.now : yearWord(ma, pixelStep() > 1 ? pixelStep() : null);
+  const spanName = (older, newer) => yearSpan(older, newer);
 
   // ---------- over the band and the line: the year, one line through both; the marked stretch; an arrow dragged outward ----------
   const octx = overCv.getContext('2d');
@@ -469,7 +474,7 @@
     const c = octx, d = dpr(), W = overCv.width / d, H = overCv.height / d;
     c.setTransform(d, 0, 0, d, 0, 0); c.clearRect(0, 0, W, H);
     if (!band) return;
-    const r = bandCol.getBoundingClientRect(), ox = r.left + G(), yTop = GEO.top - LOOK.frame, yLine = track.offsetTop + 45;
+    const r = bandCol.getBoundingClientRect(), ox = r.left + G(), yTop = GEO.top - 2, yLine = track.offsetTop + 45;
     const m = UI.marking || UI.mark;
     if (m) {
       const xs = ox + xOf(m.b), xe = ox + xOf(m.a);
@@ -477,7 +482,7 @@
       c.strokeStyle = COPPER; c.lineWidth = 1.5; c.beginPath(); c.moveTo(xs, yTop - 4); c.lineTo(xs, yLine + 8); c.moveTo(xe, yTop - 4); c.lineTo(xe, yLine + 8); c.stroke();
     } else if (!STR.anim) {
       const x = Math.round(ox + handleX()) + 0.5;   // the handle's year, straight up through the band
-      c.strokeStyle = rgbStr(INK, 0.38); c.lineWidth = 1; c.beginPath(); c.moveTo(x, yTop); c.lineTo(x, yLine - 6); c.stroke();
+      c.strokeStyle = rgbStr(INK, 0.32); c.lineWidth = 1; c.beginPath(); c.moveTo(x, yTop); c.lineTo(x, yLine - 6); c.stroke();
     }
     const dr = UI.drag;
     if (dr && dr.end && dr.end.out > 0) {   // outward: the years being taken in, at the line's present scale, out to her finger
@@ -488,29 +493,29 @@
     }
   }
 
-  // ---------- the arrows at the ends of the band (the lab's, step 11, moved up from the line) ----------
+  // ---------- the arrows at the ends of the band (the lab's, step 11) ----------
   // Drag one outward for more years, inward for fewer. While she drags, the end goes with her finger: inward, the years
   // given up are veiled; outward, the years taken in are outlined out to her finger, and a finger held within
   // LOOK.arrow.edge px of the window's edge keeps adding them, the span doubling every LOOK.arrow.double ms. The year at
-  // that end reads out over the band. When she lets go, the band and the line restretch together. An arrow shows only
-  // where there is room to grow: none at the band's limits (720 Ma and now; 1500 and 1937).
+  // that end reads out over the band. When she lets go, the band and the line restretch together. Step 2 (Michael): an
+  // arrow shows whenever there is time to grow into; it is missing only at the right end when that end is now, and at
+  // the left end when that end is 4.6 billion years ago, the earliest time the app holds. A band has no limits of its own.
   const AR = LOOK.arrow, arrowEls = [$('arrowB'), $('arrowA')];   // [0] the recent end (right), [1] the older (left)
   function roomOut(i) { const r = bandCol.getBoundingClientRect(); return Math.max(0, (i === 1 ? r.left + G() : document.documentElement.clientWidth - r.right + G()) - 6); }
   function dragEnd(d) {
     const span = STR.b - STR.a, perPx = span / lineW(), out = d.i === 1 ? -d.dx : d.dx;
     let ma = d.i === 1 ? STR.b + out * perPx : STR.a - out * perPx;
     if (out > 0 && d.zoneT > 0) { const grow = (span + out * perPx) * (Math.pow(2, d.zoneT / AR.double) - 1); ma += d.i === 1 ? grow : -grow; }
-    ma = clamp(ma, band.a0, band.b0);
+    ma = clamp(ma, 0, MAX_MA);
     ma = d.i === 1 ? Math.max(ma, STR.a + band.floor) : Math.min(ma, STR.b - band.floor);
-    if (band.calendar) ma = maOfYear(Math.round(CW.maToYear(ma)));   // the composers' band: whole years
-    else { const st = pixelStep() / 1e6; ma = Math.round(ma / st) * st; }   // else to the pixel's step, as the lab's line rounds a year from a pixel
-    ma = clamp(ma, band.a0, band.b0);
+    ma = snapMa(ma);
     return { ma, out };
   }
+  const roomLeft = () => STR.b < MAX_MA - 1e-9, roomRight = () => STR.a > 1e-12;
   function placeArrows() {
     const top = GEO.top + GEO.bandH / 2 - 7, d = UI.drag, bw = lineW(), ox = G();
     arrowEls.forEach((el, i) => {
-      const room = i === 1 ? STR.b < band.b0 - 1e-12 : STR.a > band.a0 + 1e-12, held = !!d && d.i === i;
+      const room = i === 1 ? roomLeft() : roomRight(), held = !!d && d.i === i;
       el.classList.toggle('gone', !(room || held)); el.classList.toggle('held', held);
       let x = i === 1 ? ox - AR.gap - AR.w : ox + bw + AR.gap;
       if (held && d.end) {
@@ -519,7 +524,7 @@
       }
       el.style.left = x + 'px'; el.style.top = top + 'px';
     });
-    const nw = $('nowWord'); nw.style.display = STR.a <= 1e-12 && band.a0 <= 1e-12 ? '' : 'none';
+    const nw = $('nowWord'); nw.style.display = STR.a <= 1e-12 ? '' : 'none';
     nw.style.left = (ox + bw + 6) + 'px'; nw.style.top = (GEO.top + GEO.bandH / 2 - 7) + 'px';
   }
   function arrowMove(i, dx, cx) {
@@ -573,9 +578,9 @@
     renderAll();
   }
   function finishStretch() { if (!STR.anim) return; cancelAnimationFrame(STR.anim); const t = STR.target; landStretch(t[0], t[1]); }
-  function fitSpan(a, b) {   // within the band's limits, and never shorter than its floor
-    a = clamp(a, band.a0, band.b0); b = clamp(b, band.a0, band.b0);
-    if (b - a < band.floor) { const m = (a + b) / 2; a = m - band.floor / 2; b = m + band.floor / 2; if (a < band.a0) { b += band.a0 - a; a = band.a0; } if (b > band.b0) { a -= b - band.b0; b = band.b0; } a = Math.max(a, band.a0); }
+  function fitSpan(a, b) {   // within now and 4.6 billion years ago, and never shorter than the band's floor
+    a = clamp(a, 0, MAX_MA); b = clamp(b, 0, MAX_MA);
+    if (b - a < band.floor) { const m = (a + b) / 2; a = m - band.floor / 2; b = m + band.floor / 2; if (a < 0) { b -= a; a = 0; } if (b > MAX_MA) { a -= b - MAX_MA; b = MAX_MA; } a = Math.max(a, 0); }
     return [a, b];
   }
   function goSpan(a, b, remember) {
@@ -595,20 +600,24 @@
   // A press that stays within LOOK.tapSlop px (by finger LOOK.tapSlopTouch) is a tap; one that moves further along
   // the band is a drag, and marks a stretch. The arrows and the line's handle are their own elements, with their own
   // room for a finger, so a press on them never reaches the band. A tap: on a marked stretch, expands to it; anywhere
-  // else, lets it go (and does nothing more). With nothing marked, a tap on a block lights it and opens its panel; a
-  // second tap on the lit block expands to it; a tap on the clear glass lets the lit block go.
+  // else, lets it go (and does nothing more). With nothing marked, a tap on a ribbon (its lane, along its length, or on
+  // its name beside it) lights its name and opens its panel; a second tap on it expands to it; a tap on the empty band
+  // lets it go.
   function hitBlock(px, py) {
     const y = py - GEO.top; if (y < 0 || y >= GEO.bandH) return null;
     const lane = Math.floor(y / GEO.laneH), x = px - G();
     let best = null;
-    shownItems().forEach(it => { if (it.lane !== lane) return; const x0 = xOf(it.from), x1 = xOf(it.to); if (x >= x0 - 2 && x <= x1 + 2 && x0 < lineW() && x1 > 0) { const dd = x < x0 ? x0 - x : x > x1 ? x - x1 : 0; if (!best || dd < best.d) best = { it, d: dd }; } });
+    RIB.vis.forEach(v => {
+      if (v.it.lane !== lane) return;
+      let dd = x < v.a ? v.a - x : x > v.b ? x - v.b : 0;
+      if (v.lab && x >= v.lab.r[0] - 2 && x <= v.lab.r[1] + 2) dd = 0;
+      if (dd <= 3 && (!best || dd < best.d)) best = { it: v.it, d: dd };
+    });
     return best && best.it;
   }
   const bandPos = e => { const r = bandCv.getBoundingClientRect(); return { x: e.clientX - r.left, y: e.clientY - r.top }; };
-  const markYears = (x0, x1) => {   // a dragged stretch, in years, at the pixel's step (whole years on the composers' band)
-    let a = maOf(Math.max(x0, x1) - G()), b = maOf(Math.min(x0, x1) - G());
-    if (band.calendar) { a = maOfYear(yearOf(a)); b = maOfYear(yearOf(b)); }
-    else { const st = pixelStep() / 1e6; a = Math.round(a / st) * st; b = Math.round(b / st) * st; }
+  const markYears = (x0, x1) => {   // a dragged stretch, in years, at the pixel's step (whole years where a pixel is a year or less)
+    const a = snapMa(maOf(Math.max(x0, x1) - G())), b = snapMa(maOf(Math.min(x0, x1) - G()));
     return { a: clamp(a, STR.a, STR.b), b: clamp(b, STR.a, STR.b) };
   };
   let bPtr = null;
@@ -621,7 +630,7 @@
   });
   bandCv.addEventListener('pointermove', e => {
     const p = bandPos(e);
-    if (!bPtr) { if (e.pointerType === 'mouse') { const h = hitBlock(p.x, p.y); if (h !== UI.hover) { UI.hover = h; bandCv.classList.toggle('over-block', !!h); drawBand(); } } return; }
+    if (!bPtr) { if (e.pointerType === 'mouse') { const h = hitBlock(p.x, p.y); if (h !== UI.hover) { UI.hover = h; bandCv.classList.toggle('over-block', !!h); } } return; }
     if (e.pointerId !== bPtr.id) return;
     const slop = bPtr.touch ? LOOK.tapSlopTouch : LOOK.tapSlop;
     if (!bPtr.moved && Math.abs(p.x - bPtr.x0) > slop) { bPtr.moved = true; UI.mark = null; UI.hover = null; }
@@ -638,32 +647,32 @@
       renderAll(); return;
     }
     if (UI.mark) {   // a tap with a stretch marked: inside it, expand; anywhere else, let it go
-      const x = p.x - G(), inside = x >= xOf(UI.mark.b) - 4 && x <= xOf(UI.mark.a) + 4 && p.y >= GEO.top - LOOK.labelRow - LOOK.frame;
+      const x = p.x - G(), inside = x >= xOf(UI.mark.b) - 4 && x <= xOf(UI.mark.a) + 4 && p.y >= GEO.top - LOOK.labelRow;
       const m = UI.mark; UI.mark = null;
       if (inside) goSpan(m.a, m.b, true); else renderAll();
       return;
     }
     const it = hitBlock(p.x, p.y);
-    if (!it) { if (UI.sel) { UI.sel = null; renderAll(); } return; }
+    if (!it) { if (UI.sel) { UI.sel = null; LINE_CACHE.key = ''; renderAll(); } return; }
     if (UI.sel === it) { goSpan(it.to, it.from, true); return; }   // the second tap: the band and the line expand to it
-    UI.sel = it; showPanel({ kind: it.kind, it }); renderAll();
+    UI.sel = it; LINE_CACHE.key = ''; showPanel({ kind: it.kind, it }); renderAll();
   });
   bandCv.addEventListener('pointercancel', () => { bPtr = null; UI.marking = null; renderAll(); });
-  bandCv.addEventListener('pointerleave', e => { if (e.pointerType === 'mouse' && UI.hover) { UI.hover = null; bandCv.classList.remove('over-block'); drawBand(); } });
+  bandCv.addEventListener('pointerleave', e => { if (e.pointerType === 'mouse' && UI.hover) { UI.hover = null; bandCv.classList.remove('over-block'); } });
   // a tap anywhere else lets a marked stretch go
   document.addEventListener('pointerdown', e => { if (UI.mark && e.target !== bandCv) { UI.mark = null; renderAll(); } }, true);
 
   // ---------- the line: the lab's track, its handle and its labels ----------
   const labelEls = [$('labelB'), $('labelA')], labelH = $('labelH'), spanWord = $('spanWord'), handleEl = $('handle');
   const handleX = () => clamp(xOf(clamp(lab.ma, STR.a, STR.b)), 0, lineW());
-  const handleWord = () => band && band.calendar ? (lab.ma <= 1e-9 ? WORDS.now : String(yearOf(lab.ma))) : lab.rough ? yearWord(lab.ma, pixelStep()) : yearWord(lab.ma, null, lab.ofEvent);
+  const handleWord = () => lab.rough ? yearWord(lab.ma, pixelStep()) : yearWord(lab.ma, null, lab.ofEvent);
   function placeLabels() {
     const show = !STR.anim;
     [labelEls[0], labelEls[1], labelH, spanWord].forEach(el => { el.style.display = show ? 'block' : 'none'; });
     if (!show) return;
     const W = lineW(), xR = W, xL = 0, xH = handleX(), c0 = -G() + 2, c1 = W + G() - 2;
-    labelEls[0].textContent = STR.a <= 1e-9 ? WORDS.now : band.calendar ? String(yearOf(STR.a)) : yearWord(STR.a);
-    labelEls[1].textContent = band.calendar ? String(yearOf(STR.b)) : yearWord(STR.b);
+    labelEls[0].textContent = STR.a <= 1e-9 ? WORDS.now : yearWord(STR.a);
+    labelEls[1].textContent = yearWord(STR.b);
     spanWord.textContent = yearsWord((STR.b - STR.a) * 1e6);
     const wR = labelEls[0].offsetWidth, wL = labelEls[1].offsetWidth, wG = spanWord.offsetWidth, wH = labelH.offsetWidth;
     labelH.style.left = clamp(xH - wH / 2, c0, c1 - wH) + 'px';
@@ -696,7 +705,7 @@
     if (x <= 1.5) { setYear(STR.b, false); return; }
     if (x >= lineW() - 1.5) { setYear(STR.a, false); return; }
     let ma = maOf(x);
-    if (band.calendar) ma = maOfYear(yearOf(ma));   // the composers' band: whole years, so an age is an age
+    if (pixelStep() <= 1) ma = maOfYear(yearOf(ma));   // where a pixel is a year or less, whole years, so an age is an age
     setYear(ma, true);
   }
   const sUp = e => {
@@ -707,11 +716,10 @@
 
   // ---------- the year: one door, the handle's; the Earth follows it ----------
   function setYear(ma, rough, ofEvent) {
-    lab.ma = clamp(ma, 0, 4600); lab.rough = !!rough; lab.ofEvent = !!ofEvent;
+    lab.ma = clamp(ma, 0, MAX_MA); lab.rough = !!rough; lab.ofEvent = !!ofEvent;
     if (lab.earth) lab.earth.setTime(Math.min(EARTH_AGE, lab.ma));
     renderTrack(); tellBeside(); tellCredit();
-    if (band && band.dims) drawBand();
-    drawOver();
+    drawBand(); drawOver();
   }
 
   // ---------- the events on the line ----------
@@ -719,21 +727,24 @@
   // more of one weight are in view than there is room for, the ones shown are spread across the span: each next one is
   // the one farthest from those already chosen (and from the line's ends), so the line fills evenly, never from the
   // earliest. A mark within LOOK.evThin px of one already chosen is dropped, as the lab drops it. The selected event is
-  // chosen first, so it always has its name. On the composers' band a thing that lasted is an event at its start until
-  // it is wide enough to hold its name on the band.
+  // chosen first, so it always has its name; then (step 2) the events that belong to the tapped ribbon, whatever their
+  // weight, which show in copper. On the composers' band a thing that lasted is an event at its start until it is wide
+  // enough to hold its name on the band.
   function candidates() {
     const out = band.events.filter(e => e.ma <= STR.b + 1e-15 && e.ma >= STR.a - 1e-15);
     band.items.forEach(it => { if (it.kind === 'lasted' && it.ev.ma <= STR.b + 1e-15 && it.ev.ma >= STR.a - 1e-15 && !lastedInBand(it)) out.push(it.ev); });
     return out;
   }
+  const own = e => !!(UI.sel && UI.sel.evIds && UI.sel.evIds.includes(e.id));
   let LINE_CACHE = { key: '', list: [] };
   function lineEvents() {
-    const key = STR.a + ':' + STR.b + ':' + lineW() + ':' + (know.event && know.event.id) + ':' + band.id;
+    const key = STR.a + ':' + STR.b + ':' + lineW() + ':' + (know.event && know.event.id) + ':' + band.id + ':' + (UI.sel && UI.sel.id);
     if (LINE_CACHE.key === key) return LINE_CACHE.list;
     const all = candidates(), W = lineW(), chosen = [], xs = [];
     const take = e => { chosen.push(e); xs.push(xOf(e.ma)); };
     const clear = e => { const x = xOf(e.ma); return !xs.some(v => Math.abs(v - x) < LOOK.evThin); };
     if (know.event && all.includes(know.event)) take(know.event);
+    all.filter(e => own(e) && !chosen.includes(e)).sort((p, q) => q.ma - p.ma).forEach(take);   // a tapped ribbon's own events, whatever their weight
     const weights = [...new Set(all.map(e => e.weight))].sort((p, q) => q - p);
     for (const w of weights) {
       if (chosen.length >= LOOK.maxEvents) break;
@@ -754,7 +765,8 @@
   const PREC = { decade: 10, century: 100, millennium: 1000 };
   function placeEvents() {   // which marks get a label, and in which row; the rest are short lines (the lab's)
     const rows = [], labels = [], ticks = [];
-    const list = lineEvents().slice().sort((p, q) => (p === know.event ? -1 : q === know.event ? 1 : (q.weight - p.weight) || (q.ma - p.ma)));
+    const rank = e => e === know.event ? 2 : own(e) ? 1 : 0;
+    const list = lineEvents().slice().sort((p, q) => (rank(q) - rank(p)) || (q.weight - p.weight) || (q.ma - p.ma));
     list.forEach(e => {
       const mx = xOf(e.ma), lw = e.label.length * 5.6 + 8, lx0 = mx - lw / 2, lx1 = mx + lw / 2; let placed = false;
       for (let r = 0; r < LOOK.evRows && !placed; r++) {
@@ -773,17 +785,18 @@
     if (x1 - x0 < 2) return;
     sel('rect', { x: x0, y: tailY, width: x1 - x0, height: 3, rx: 1.5, fill: S.ink, opacity: 0.12 }, evSvg);
   }
-  const markTitle = e => e.label + ' · ' + (band.calendar ? String(yearOf(e.ma)) : agoWord(e.ma, null, true));
+  const markTitle = e => e.label + ' · ' + agoWord(e.ma, null, true);
   function wireMark(mg, e) { mg.addEventListener('pointerdown', ev => { ev.stopPropagation(); }); mg.addEventListener('click', ev => { ev.stopPropagation(); tapEvent(e); }); }
   function drawEvents() {
     while (evSvg.lastChild && evSvg.lastChild.tagName !== 'defs') evSvg.removeChild(evSvg.lastChild);
     if (!band) return;
     const { labels, ticks } = placeEvents();
     const dash = e => e.strand === 'world' ? '2.5 2' : null;   // the wider world: a broken stem and its name in italics; a first performance: the lab's own mark
+    const cls = e => 'mark' + (e === know.event ? ' sel' : own(e) ? ' own' : '') + (e.strand === 'world' ? ' world' : '');
     labels.forEach(l => {
       const e = l.e, ly = LOOK.evLine + l.row * LOOK.evRow + 9;
       drawStretch(e, l.mx);
-      const mg = sel('g', { 'class': 'mark' + (e === know.event ? ' sel' : '') + (e.strand === 'world' ? ' world' : '') }, evSvg);
+      const mg = sel('g', { 'class': cls(e) }, evSvg);
       sel('line', { x1: l.mx, y1: 0, x2: l.mx, y2: ly - 10, stroke: S.ink, 'stroke-width': e.strand === 'world' ? 1 : 0.8, 'stroke-dasharray': dash(e) }, mg);
       sel('text', { x: l.mx, y: ly, 'font-size': 11, fill: S.inkSoft, 'text-anchor': 'middle', 'class': 'halo' }, mg, e.label);
       sel('rect', { x: l.mx - 11, y: 1, width: 22, height: ly + 3, fill: 'transparent' }, mg);
@@ -795,7 +808,7 @@
     ticks.forEach(t => {
       const e = t.e, len = LOOK.evTick + 2;
       drawStretch(e, t.mx);
-      const mg = sel('g', { 'class': 'mark' + (e === know.event ? ' sel' : '') + (e.strand === 'world' ? ' world' : '') }, evSvg);
+      const mg = sel('g', { 'class': cls(e) }, evSvg);
       sel('line', { x1: t.mx, y1: 0, x2: t.mx, y2: len, stroke: S.ink, 'stroke-width': 0.8, opacity: 0.9, 'stroke-dasharray': dash(e) }, mg);
       sel('rect', { x: t.mx - 9, y: 1, width: 18, height: len + 8, fill: 'transparent' }, mg);
       sel('title', {}, mg, markTitle(e));
@@ -813,22 +826,18 @@
     if (!band) return;
     $('bName').textContent = band.word;
     $('bSpan').textContent = spanName(STR.b, STR.a) + ' · ' + yearsWord((STR.b - STR.a) * 1e6);
-    let h = '';
-    if (band.calendar) {
-      const y = yearOf(lab.ma), n = band.items.filter(it => it.kind === 'life' && y >= it.y0 && y <= it.y1).length;
-      h = '<span class="yr">' + y + '</span>: ' + (n === 0 ? 'none of them is alive.' : n === 1 ? 'one of them is alive.' : n + ' of them are alive.');
-    } else {
-      const p = band.items.find(it => lab.ma <= it.from + 1e-12 && lab.ma > it.to + 1e-12) || band.items.find(it => lab.ma <= it.from && lab.ma >= it.to);
-      h = '<span class="yr">' + esc(handleWord()) + '</span>' + (p ? ': ' + esc(p.label) + '.' : '');
-    }
-    $('bYear').innerHTML = h;
+    const n = band.items.filter(it => it.kind !== 'lasted' && itemThick(it)).length;
+    $('bYear').innerHTML = '<span class="yr">' + esc(handleWord()) + '</span>: ' + (band.people ? WORDS.alive(n) : WORDS.here(n));
   }
   function tellCredit() { const g = lab.earth && lab.earth.grade ? lab.earth.grade() : null; $('credit').textContent = g ? g.credit : ''; }
   function tellKey() {
+    const sw = col => '<span class="sw" style="background:' + col + '"></span>';
     let h = '';
-    if (band.calendar) {
-      h = WORDS.bornIn + band.countries.map(k => '<span class="sw" style="background:' + band.colours[k] + '"></span>' + esc(k)).join('');
+    if (band.people) {
+      h = WORDS.bornIn + band.keys.map(k => sw(band.colours[k]) + esc(k)).join('');
       h += '<br><span class="stem"></span>' + WORDS.music + '<span class="stem world"></span><i>' + WORDS.world + '</i>';
+    } else {
+      h = WORDS.lived + band.keys.map(k => sw(band.colours[k]) + esc(WORDS.homes[k] || k)).join('');
     }
     $('key').innerHTML = h;
   }
@@ -862,18 +871,16 @@
   const sentence = label => { const t = cap(label.trim()); return /[.!?]$/.test(t) ? t : t + '.'; };
   const moreWord = ' <span class="more-word" role="button" tabindex="0">' + WORDS.more + '</span>';
   const knowWordAt = ma => { const g = lab.earth && lab.earth.gradeAt ? lab.earth.gradeAt(Math.min(EARTH_AGE, ma)) : null; return g ? ({ ground: 'measured', measured: 'measured', inferred: 'inferred', fitted: 'inferred', guessed: 'guessed', invented: 'guessed' })[g.grade] || '' : ''; };
-  const periodOf = ma => band && band.id === 'life' ? band.items.find(it => ma <= it.from + 1e-12 && ma > it.to + 1e-12) || null : null;
   const uncheckedLine = '<p class="unchecked">' + esc(WORDS.unchecked) + '</p>';
   function panelHTML(s) {
     if (s.kind === 'event') {
-      const e = s.e, p = periodOf(e.ma), kw = band.calendar ? '' : knowWordAt(e.ma);
-      return (p ? '<p class="of"><span class="period-word" role="button" tabindex="0">' + esc(p.label) + '</span></p>' : '') +
-        '<p class="first">' + esc(eventDate(e)) + '</p><p class="body' + (e.rec.more ? ' tap' : '') + '"><b>' + esc(sentence(e.rec.label)) + '</b> ' + cwDeepTime.prose(eventParts(e).rest) + (e.rec.more ? moreWord : '') + '</p>' +
+      const e = s.e, kw = band.people ? '' : knowWordAt(e.ma);
+      return '<p class="first">' + esc(eventDate(e)) + '</p><p class="body' + (e.rec.more ? ' tap' : '') + '"><b>' + esc(sentence(e.rec.label)) + '</b> ' + cwDeepTime.prose(eventParts(e).rest) + (e.rec.more ? moreWord : '') + '</p>' +
         (kw ? '<p class="know">' + esc(WORDS.earthShown) + ' ' + esc(kw) + '</p>' : '') + (e.rec.checked === false ? uncheckedLine : '');
     }
-    if (s.kind === 'period') {
-      const it = s.it, p = it.p;
-      return '<p class="first">' + esc(yearSpan(p.fromMa, p.toMa) + ' · ' + lengthWord(p).replace(/\.$/, '').toLowerCase()) + '</p><p class="body"><b>' + esc(sentence(p.n)) + '</b> ' + cwDeepTime.prose(p.t) + (p.more ? moreWord : '') + '</p>';
+    if (s.kind === 'thing') {   // a thing of the Life band: what there is (step 2)
+      const it = s.it;
+      return '<p class="first">' + esc(yearSpan(it.from, it.to)) + '</p><p class="body"><b>' + esc(sentence(it.label)) + '</b> ' + esc(it.goesOn ? WORDS.stillHere : WORDS.lasted(yearsWord((it.from - it.to) * 1e6))) + '</p>' + uncheckedLine;
     }
     if (s.kind === 'life') {   // there is no text for lives yet: what there is
       const it = s.it, ab = it.bornAbout ? 'about ' : '';
@@ -890,13 +897,13 @@
   function renderPanel() { if (PANEL.show) info.body.innerHTML = '<div class="lab-text">' + panelHTML(PANEL.show) + '</div>'; }
   const keepInWindow = (el, x, y) => { const pad = LOOK.panelPad; return { x: Math.round(Math.max(pad, Math.min(window.innerWidth - el.offsetWidth - pad, x))), y: Math.round(Math.max(pad, Math.min(window.innerHeight - el.offsetHeight - pad, y))) }; };
   const panelEl = () => PANEL.more ? PANEL.more.window : info.el;
-  function panelHome(w) {   // beside the Earth: the right of the room beside it, level with the Earth's top
+  function panelHome(w) {   // beside the Earth: the right of the room beside it, level with the Earth's top; it lies over whatever is there
     const b = $('beside').getBoundingClientRect(), e = $('earthBox').getBoundingClientRect();
     return { x: Math.max(e.right + 12, b.right - w), y: Math.max(LOOK.panelPad, e.top) };
   }
   function fitMore() { const win = PANEL.more.window, pad = LOOK.panelPad, top = PANEL.pos ? Math.max(pad, PANEL.pos.y) : panelHome(0).y; win.style.maxHeight = Math.max(LOOK.moreLeast, window.innerHeight - pad - top) + 'px'; }
-  function fitPanel() {   // the panel beside the Earth is never taller than the room there (its words scroll inside it), unless she has moved it
-    const room = Math.round(bandCol.getBoundingClientRect().top - Math.max(LOOK.panelPad, $('earthBox').getBoundingClientRect().top) - 4);
+  function fitPanel() {   // the panel beside the Earth reaches no lower than the band's first lane (it may lie over the parent strip's row), its words scrolling inside it, unless she has moved it
+    const room = Math.round(bandCol.getBoundingClientRect().top + GEO.top - Math.max(LOOK.panelPad, $('earthBox').getBoundingClientRect().top) - 4);
     info.body.style.maxHeight = PANEL.pos ? '' : Math.max(120, room - 34) + 'px'; info.body.style.overflowY = 'auto';
   }
   function placeOne() { const el = panelEl(); if (PANEL.more) fitMore(); else fitPanel(); const p = PANEL.pos || panelHome(el.offsetWidth), c = keepInWindow(el, p.x, p.y); PANEL.at = c; el.style.left = c.x + 'px'; el.style.top = c.y + 'px'; }
@@ -927,14 +934,6 @@
     placeOne();
   }
   function openMore(rec) { const box = document.createElement('div'); box.className = 'tm-more'; box.innerHTML = cwDeepTime.moreHTML(rec); standMore(box); cwDeepTime.wirePictures(box); }
-  function openPeriodMore(p) {
-    const rec = p.more, box = document.createElement('div'); box.className = 'tm-more';
-    let h = '<h3>' + esc(p.n) + '</h3>' + (rec.officialName ? '<p class="known"><i>' + cwDeepTime.prose(rec.officialName) + '</i></p>' : '') + '<div class="stepped"><div>' + esc(rec.more.spanLine || cap(yearSpan(p.fromMa, p.toMa))) + '</div></div>';
-    h += cwDeepTime.moreBody('period-' + rec.id, rec.more.paragraphs || []);
-    if (rec.knownFrom) h += '<p class="known"><i>Known from</i> ' + esc(rec.knownFrom) + '.</p>';
-    if (rec.references && rec.references.length) h += '<div class="refs">' + rec.references.map(x => '<div>' + cwDeepTime.prose(x) + '</div>').join('') + '</div>';
-    box.innerHTML = h; standMore(box); cwDeepTime.wirePictures(box);
-  }
   // a panel's drag, guarded (the lab's step 12): never out of the window, never selecting the page's text
   const GUARD = { el: null, id: null };
   function guardDrag(el, grip) {
@@ -956,12 +955,10 @@
   info.el.addEventListener('pointerup', () => dropped(info.el)); info.el.addEventListener('pointercancel', () => dropped(info.el));
   info.body.addEventListener('click', ev => {
     const sh = PANEL.show; if (!sh || !ev.target.closest) return;
-    if (sh.kind === 'event' && ev.target.closest('.period-word')) { const p = periodOf(sh.e.ma); if (p) { UI.sel = p; showPanel({ kind: 'period', it: p }); renderAll(); } return; }
     if (sh.kind === 'event' && sh.e.rec.more && ev.target.closest('.body')) openMore(sh.e.rec);
-    else if (sh.kind === 'period' && sh.it.p.more && ev.target.closest('.more-word')) openPeriodMore(sh.it.p);
   });
 
-  // ---------- How This Works and Show: words that open panels, as in the lab ----------
+  // ---------- How This Works: a panel she reads (it stays, has close, and moves, as the lab's) ----------
   function titledPanel(width, title, onClose) {
     const pn = CW.createInfoPanel({ width, onClose }), bar = pn.el.firstChild, t = document.createElement('span');
     pn.el.classList.add('titled'); pn.el.style.zIndex = '600'; guardDrag(pn.el);
@@ -979,68 +976,81 @@
   function toggleHtw() {
     if (HTW.up) { htw.hide(); HTW.up = false; return; }
     const el = htw.el; el.style.visibility = 'hidden'; el.style.display = '';
-    const w = $('wHtw').getBoundingClientRect(), p = HTW.at || { x: Math.max(LOOK.panelPad, w.left - 14), y: LOOK.panelPad }, c = keepInWindow(el, p.x, p.y);
+    const w = $('wHtw').getBoundingClientRect(), p = HTW.at || { x: Math.max(LOOK.panelPad, w.left - 14), y: w.bottom + 6 }, c = keepInWindow(el, p.x, p.y);
     htw.setPosition(c.x, c.y); el.style.visibility = ''; htw.show(); HTW.up = true; readout();
   }
   $('wHtw').addEventListener('click', toggleHtw);
-  // Show: the bands, one tap each; the one on show in copper. A third band is only more data (BAND_DEFS and a file).
-  const showP = titledPanel(170, WORDS.show, () => { SHOWP.up = false; });
-  const SHOWP = { up: false, words: {} };
-  {
-    const tools = document.createElement('div'); tools.className = 'tools';
-    BAND_DEFS.forEach(d => { const b = document.createElement('button'); b.className = 'word'; b.type = 'button'; b.textContent = d.word; b.addEventListener('click', () => { if (BANDS[d.id]) setBand(d.id); }); tools.appendChild(b); SHOWP.words[d.id] = b; });
-    showP.body.appendChild(tools);
-  }
-  function tellShow() { Object.keys(SHOWP.words).forEach(id => SHOWP.words[id].setAttribute('aria-pressed', band && band.id === id ? 'true' : 'false')); $('wShow').setAttribute('aria-pressed', SHOWP.up ? 'true' : 'false'); }
-  function toggleShow() {
-    if (SHOWP.up) { showP.hide(); SHOWP.up = false; tellShow(); return; }
-    const el = showP.el; el.style.visibility = 'hidden'; el.style.display = '';
-    const w = $('wShow').getBoundingClientRect(), narrow = window.innerWidth <= 900;
-    const c = keepInWindow(el, narrow ? w.left - 14 : w.right + 14, narrow ? w.bottom + 6 : w.top - 14);
-    showP.setPosition(c.x, c.y); el.style.visibility = ''; showP.show(); SHOWP.up = true; tellShow();
-  }
-  $('wShow').addEventListener('click', toggleShow);
+
+  // ---------- Show: a list to choose from (step 2, Michael's rule: it closes once she has chosen, or on her next tap anywhere) ----------
+  // The tap that closes it does nothing else, as a tap that lets a marked stretch go does nothing else. Escape closes it.
+  // A third band is only more data (BAND_DEFS and a file).
+  const showList = $('showList'), SHOWP = { up: false, words: {}, swallow: 0 };
+  BAND_DEFS.forEach(d => { const b = document.createElement('button'); b.className = 'word'; b.type = 'button'; b.setAttribute('role', 'menuitem'); b.textContent = d.word; b.addEventListener('click', () => { closeShow(); if (BANDS[d.id] && (!band || band.id !== d.id)) setBand(d.id); }); showList.appendChild(b); SHOWP.words[d.id] = b; });
+  function tellShow() { Object.keys(SHOWP.words).forEach(id => SHOWP.words[id].setAttribute('aria-pressed', band && band.id === id ? 'true' : 'false')); $('wShow').setAttribute('aria-pressed', SHOWP.up ? 'true' : 'false'); $('wShow').setAttribute('aria-expanded', SHOWP.up ? 'true' : 'false'); }
+  function openShow() { const w = $('wShow').getBoundingClientRect(); showList.style.left = Math.max(4, Math.round(w.left - 12)) + 'px'; showList.style.top = Math.round(w.bottom + 2) + 'px'; showList.classList.add('up'); SHOWP.up = true; tellShow(); }
+  function closeShow() { if (!SHOWP.up) return; showList.classList.remove('up'); SHOWP.up = false; tellShow(); }
+  $('wShow').addEventListener('click', () => { if (SHOWP.up) closeShow(); else openShow(); });
+  document.addEventListener('pointerdown', e => {
+    if (!SHOWP.up || showList.contains(e.target) || $('wShow').contains(e.target)) return;
+    closeShow(); SHOWP.swallow = performance.now(); e.stopImmediatePropagation(); e.stopPropagation(); e.preventDefault();
+  }, true);
+  document.addEventListener('click', e => { if (SHOWP.swallow && performance.now() - SHOWP.swallow < 1000) { SHOWP.swallow = 0; e.stopImmediatePropagation(); e.stopPropagation(); e.preventDefault(); } }, true);
+  document.addEventListener('keydown', e => { if (e.key === 'Escape' && SHOWP.up) closeShow(); });
+  window.addEventListener('resize', closeShow);
 
   // ---------- the bands: built from the files, one shape for all (a third band is only more data) ----------
-  // An item: { kind: period | life | lasted, label, from, to (million years ago, older first), lane, col, seed }.
-  // An event: the lab's ({ id, label, ma, weight, tail, precision, rec }) and, on a band of strands, its strand.
-  function buildLife(def) {
-    const node = (name, n) => { if (!n) return null; if (n.name === name) return n; for (const c of n.chunks || []) { const f = node(name, c); if (f) return f; } return null; };
-    const TC = { 'First dinosaurs': '#6e4a7e', 'Heat': '#a83018', 'Cooling': '#3b4f7a' };   // the lab's three changed colours (time-lab.html's LOOK.treeColours)
-    const root = node('Animals', treeDoc), open = ['Trilobites', 'Dinosaurs', 'Mammals'], out = [];
-    const walk = n => (n.chunks || []).forEach(c => { if (open.includes(c.name) && c.chunks && c.chunks.length) walk(c); else out.push(c); });
-    if (root) walk(root);
-    const items = out.map((c, k) => {
-      const rec = periodRecs.find(x => x.name === c.name); if (!rec) return null;
-      const p = { n: rec.name, fromMa: rec.from, toMa: rec.to, lenWords: rec.length ? String(rec.length).replace(/\s*\(.*\)\s*$/, '') : null, t: rec.summary, more: rec.more && rec.more.paragraphs ? rec : null };
-      return { kind: 'period', id: rec.id, label: rec.name, from: rec.from, to: rec.to, lane: 0, col: hex2rgb(TC[c.name] || c.colour || '#c4bfae'), seed: k * 7919, p, rec };
-    }).filter(Boolean);
-    return { id: def.id, word: def.word, a0: def.limits[0], b0: def.limits[1], floor: def.floorMa, lanes: 1, items, events: storeEvents, opening: def.opening, calendar: false, dims: false };
+  // An item: { kind: thing | life | lasted, label, from, to (million years ago, older first), lane, col, evIds (the
+  // events that belong to it) }. An event: the lab's ({ id, label, ma, weight, tail, precision, rec }) and, on a band of
+  // strands, its strand. The lanes: in order of beginning, the earliest at the top; a thing that has ended may share a
+  // lane with one that ended before it began (step 1's rule, first come first placed); a thing that goes on has a lane
+  // to itself.
+  function packLanes(list) {   // list sorted by beginning; each { from, to, goesOn }; sets .lane; returns the number of lanes
+    const lanes = [];   // each: the ma its last occupant ended, or null for a lane held by a thing that goes on
+    list.forEach(p => {
+      let l = 0;
+      if (!p.goesOn) while (l < lanes.length && !(lanes[l] != null && p.from < lanes[l] - 1e-12)) l++;
+      else l = lanes.length;
+      lanes[l] = p.goesOn ? null : p.to; p.lane = l;
+    });
+    return lanes.length;
+  }
+  function buildThings(def, data) {
+    const byId = {}; storeEvents.forEach(e => { byId[e.id] = e; });
+    const colours = data.band.colours;
+    const things = data.things.map(t => {
+      const s = t.fromEvent && byId[t.fromEvent], e = t.toEvent && byId[t.toEvent];
+      return { kind: 'thing', id: t.id, label: t.label, from: s ? s.ma : t.fromMa, to: t.goesOn ? 0 : e ? e.ma : t.toMa, goesOn: !!t.goesOn, home: t.home,
+               col: cssToRgb(colours[t.home] || '#8a8a7a'), evIds: [t.fromEvent, t.toEvent].filter(Boolean), rec: t };
+    }).sort((p, q) => q.from - p.from);
+    const lanes = packLanes(things);
+    const keys = []; things.forEach(t => { if (!keys.includes(t.home)) keys.push(t.home); });
+    return { id: def.id, word: def.word, open: [data.band.to, data.band.from], floor: def.floorMa, lanes, items: things, events: storeEvents, opening: def.opening, people: false, colours, keys };
   }
   function buildComposers(def, data) {
     const yToMa = y => maOfYear(y);
     const lives = data.lives.slice().sort((p, q) => p.born - q.born), end = [];
     lives.forEach(p => { let l = 0; while (l < end.length && !(p.born > end[l])) l++; end[l] = p.died; p.lane = l; });   // as few lanes as will hold them: two lives share one only if they never overlap
     const NL = end.length, colours = data.band.colours, lastedCol = cssToRgb(data.band.lastedColour);
-    const items = lives.map((p, k) => ({ kind: 'life', id: p.id, label: p.label, from: yToMa(p.born), to: yToMa(p.died), y0: p.born, y1: p.died, bornIn: p.bornIn, bornAbout: !!p.bornAbout, lane: p.lane, col: cssToRgb(colours[p.bornIn] || '#c4bfae'), seed: 1000 + k * 7919, rec: p }));
+    const evIdsOf = id => data.events.filter(e => e.belongsTo === id).map(e => e.id);
+    const items = lives.map((p, k) => ({ kind: 'life', id: p.id, label: p.label, from: yToMa(p.born), to: yToMa(p.died), y0: p.born, y1: p.died, bornIn: p.bornIn, bornAbout: !!p.bornAbout, lane: p.lane, col: cssToRgb(colours[p.bornIn] || '#c4bfae'), evIds: evIdsOf(p.id), rec: p }));
     data.lasted.forEach((d, k) => {
-      const it = { kind: 'lasted', id: d.id, label: d.label, from: yToMa(d.from), to: yToMa(d.to), y0: d.from, y1: d.to, lane: NL, col: lastedCol, seed: 5000 + k * 7919, rec: d };
+      const it = { kind: 'lasted', id: d.id, label: d.label, from: yToMa(d.from), to: yToMa(d.to), y0: d.from, y1: d.to, lane: NL, col: lastedCol, evIds: [], rec: d };
       it.ev = { id: 'lasted-' + d.id, label: d.label, ma: yToMa(d.from), weight: d.weight || 3, strand: d.strand || 'world', tail: null, precision: null, rec: Object.assign({ side: 'band' }, d), lasted: it };
       items.push(it);
     });
     const events = data.events.map(e => ({ id: e.id, label: e.label, ma: yToMa(e.year), weight: e.weight || 1, strand: e.strand, tail: null, precision: e.precision || null, rec: Object.assign({ side: 'band' }, e) }));
-    const countries = []; lives.forEach(p => { if (!countries.includes(p.bornIn)) countries.push(p.bornIn); });
-    return { id: def.id, word: def.word, a0: yToMa(data.band.to), b0: yToMa(data.band.from), floor: def.floorYears / 1e6, lanes: NL + 1, items, events, opening: def.opening, calendar: true, dims: true, colours, countries };
+    const keys = []; lives.forEach(p => { if (!keys.includes(p.bornIn)) keys.push(p.bornIn); });
+    return { id: def.id, word: def.word, open: [yToMa(data.band.to), yToMa(data.band.from)], floor: def.floorYears / 1e6, lanes: NL + 1, items, events, opening: def.opening, people: true, colours, keys };
   }
   function setBand(id, first) {
     const B = BANDS[id]; if (!B) return;
     if (STR.anim) { cancelAnimationFrame(STR.anim); STR.anim = null; STR.target = null; }
-    band = B; STR.a = B.a0; STR.b = B.b0; UI.hist = []; UI.sel = null; UI.mark = null; UI.marking = null; UI.hover = null;
+    band = B; STR.a = B.open[0]; STR.b = B.open[1]; UI.hist = []; UI.sel = null; UI.mark = null; UI.marking = null; UI.hover = null;
     if (!first) closePanel();
     LINE_CACHE.key = '';
     layout(); tellKey(); tellShow();
     const e = B.events.find(x => x.label === B.opening);
-    if (e) { setYear(e.ma, false, true); setSelected(e); if (EARTHWAIT.done) faceEvent(e, false); } else { setSelected(null); setYear(B.b0); }
+    if (e) { setYear(e.ma, false, true); setSelected(e); if (EARTHWAIT.done) faceEvent(e, false); } else { setSelected(null); setYear(B.open[1]); }
     layout(); renderAll(); revealEarth();
   }
 
@@ -1073,23 +1083,17 @@
     const evs = lineEvents(), byW = {}; evs.forEach(e => { byW[e.weight] = (byW[e.weight] || 0) + 1; });
     const st = $('stage3d').getBoundingClientRect();
     el.textContent = 'bench: ' + band.word + ' · ' + spanName(STR.b, STR.a) + '\non the line: ' + evs.length + ' events (' + Object.keys(byW).sort((p, q) => q - p).map(w => byW[w] + ' of weight ' + w).join(', ') + ') of ' + candidates().length + ' in view' +
-      '\nthe band: ' + band.lanes + (band.lanes === 1 ? ' lane' : ' lanes') + ' of ' + GEO.laneH + ' px; panes of ' + yearsWord(tileYears()) +
+      '\nthe band: ' + band.lanes + (band.lanes === 1 ? ' lane' : ' lanes') + ' of ' + GEO.laneH + ' px; ' + RIB.vis.length + ' ribbons in view, ' + RIB.off.length + (RIB.off.length === 1 ? ' name' : ' names') + ' left off' +
       '\nthe Earth’s box ' + Math.round(st.width) + ' × ' + Math.round(st.height) + (lab.earth && lab.earth.view ? ' · ' + lab.earth.view.backend + ' · tier ' + lab.earth.view.tier : ' · no 3D view');
   }
   setInterval(() => { if (HTW.up) readout(); }, 600);
 
   // ---------- the data, then the first drawing ----------
   async function loadAll() {
-    const [ev, per, tree, comp] = await Promise.all([
-      fetch('../stories/deep-time-events.json').then(r => r.json()),
-      fetch('../stories/deep-time-periods.json').then(r => r.json()),
-      fetch('../stories/deep-time.json').then(r => r.json()),
-      fetch('../stories/band-composers.json').then(r => r.json())
-    ]);
-    treeDoc = tree; periodRecs = Object.values(per.periods || {});
+    const [ev, ...files] = await Promise.all([fetch('../stories/deep-time-events.json').then(r => r.json())].concat(BAND_DEFS.map(d => fetch(d.file).then(r => r.json()))));
     storeEvents = ev.events.map(e => ({ id: e.id, label: e.label, ma: e.ma != null ? e.ma : CW.yearToMa(e.year), side: e.side, weight: e.weight || 1, tail: e.tail && e.tail.ma != null ? e.tail.ma : null, precision: e.precision || null, rec: e })).filter(e => e.ma != null && !isNaN(e.ma));
-    BANDS.life = buildLife(BAND_DEFS[0]);
-    BANDS.composers = buildComposers(BAND_DEFS[1], comp);
+    BANDS.life = buildThings(BAND_DEFS[0], files[0]);
+    BANDS.composers = buildComposers(BAND_DEFS[1], files[1]);
     cwDeepTime.pictures('../art/stories/deep/manifest.json');
   }
   loadAll().then(() => {
@@ -1103,11 +1107,15 @@
   // ---------- for the bench's own checks (the browser pane) ----------
   window.cwBand = {
     LOOK, STR, UI, lab, know, BANDS, band: () => band, setBand, goSpan, goBack, finish: finishStretch, setYear, year: () => yearOf(lab.ma), ma: () => lab.ma,
-    onLine: () => lineEvents().map(e => e.label + ' (' + e.weight + ')'), count: () => lineEvents().length, inView: () => candidates().length,
-    shown: () => shownItems().filter(it => it.to <= STR.b && it.from >= STR.a).map(it => it.label), inBand: () => band.items.filter(it => it.kind === 'lasted' && lastedInBand(it)).map(it => it.label),
+    onLine: () => lineEvents().map(e => e.label + ' (' + e.weight + ')' + (own(e) ? ' own' : '')), count: () => lineEvents().length, inView: () => candidates().length,
+    shown: () => RIB.vis.map(v => v.it.label), thick: () => RIB.vis.filter(v => itemThick(v.it)).map(v => v.it.label), namesOff: () => RIB.off.slice(), names: () => RIB.vis.filter(v => v.lab).map(v => v.lab.t + (v.lab.align === 'center' ? '' : ' (' + v.lab.align + ')')),
+    inBand: () => band.items.filter(it => it.kind === 'lasted' && lastedInBand(it)).map(it => it.label),
+    lanes: () => band.items.map(it => it.lane + ' ' + it.label),
     tapEvent: label => { const e = band.events.find(x => x.label === label) || band.items.filter(it => it.ev).map(it => it.ev).find(x => x.label === label); if (e) tapEvent(e); return !!e; },
-    item: label => band.items.find(it => it.label === label), xOf, maOf, G, lineW, GEO, yearToX: y => G() + xOf(maOfYear(y)),
+    item: label => band.items.find(it => it.label === label), xOf, maOf, G, lineW, GEO, yearToX: y => G() + xOf(maOfYear(y)), maToX: ma => G() + xOf(ma),
+    ribbonAt: label => { const it = band.items.find(x => x.label === label), r = bandCv.getBoundingClientRect(), v = RIB.vis.find(q => q.it === it); if (!v) return null; const x = v.lab && v.lab.align === 'center' ? (v.a + v.b) / 2 : (v.a + v.b) / 2; return { x: r.left + G() + x, y: r.top + GEO.top + it.lane * GEO.laneH + GEO.laneH / 2 }; },
     panel: { open: () => PANEL.up, text: () => PANEL.show ? info.body.innerText : '', el: info.el, close: closePanel, more: () => !!PANEL.more },
+    show: { open: () => SHOWP.up, el: showList },
     arrow: { hold: (i, dx) => { arrowMove(i, dx, null); return UI.drag && Object.assign({}, UI.drag.end); }, release: () => releaseArrow(false), shown: () => arrowEls.map(el => !el.classList.contains('gone')) },
     renderAll, readout, lineEvents,
     attachEarth: api => { lab.earth = api; setYear(lab.ma, lab.rough, lab.ofEvent); renderPanel(); revealEarth(); },
