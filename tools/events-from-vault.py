@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """events-from-vault.py — the timeline events, from the vault to the site.
 
-Reads the event batches written to Timeline-Stories.md (CWVault/claude/Events-Batch-01.md to -10.md
+Reads the event batches written to Timeline-Stories.md (CWVault/claude/Events-Batch-01.md to -11.md
 and the two worked samples in Timeline-Samples.md) and writes cw-deploys/stories/timeline-events.json
 for the Time Machine (active/time-machine.html). tools/deep-events-from-vault.py imports this file's
 parser and folds the same records into stories/deep-time-events.json, the one store of Deep Time
@@ -40,6 +40,7 @@ SOURCES = [
     ('CWVault/claude/Events-Batch-08.md', 'batch-08'),
     ('CWVault/claude/Events-Batch-09.md', 'batch-09'),
     ('CWVault/claude/Events-Batch-10.md', 'batch-10'),
+    ('CWVault/claude/Events-Batch-11.md', 'batch-11'),
     ('CWVault/claude/Timeline-Samples.md', 'samples'),
 ]
 OUT = 'cw-deploys/stories/timeline-events.json'
@@ -103,6 +104,10 @@ WEIGHTS = {
     # batch 10 (editor pass 13, 30 Nov 2026): all proposed at 2, as batch 9's were
     'desert-kites': 2, 'reed-boat': 2, 'nasca-lines': 2, 'bengal-giraffe': 2, 'sao-jose-wreck': 2,
     'erebus-and-terror': 2, 'taung-child': 2, 'raman-effect': 2, 'los-33': 2, 'mirzakhani': 2,
+    # batch 11 (editor pass 14, 3 Dec 2026): all proposed at 2, as batch 10's were
+    'caribou-lanes': 2, 'kuk-swamp': 2, 'drilled-teeth': 2, 'godawaya-wreck': 2, 'phanom-surin-ship': 2,
+    'lalibela': 2, 'guaman-poma': 2, 'merian-in-suriname': 2, 'bendego-meteorite': 2, 'endurance': 2,
+    'lake-nyos': 2, 'saola': 2, 'liang-bua': 2, 'oumuamua': 2, 'hunga-volcano': 2,
 }
 
 

@@ -22,9 +22,9 @@ Note, 17 Nov 2026: Events-Daily-2026-11-16-03.md replaces Events-Daily-2026-11-1
 
 2026-11-19 · Mpemba's ice cream · 1963 · recent · not · dropped 12
 2026-11-19 · Deep-sea vents · 1977 · recent · not (a find from the sea floor) · dropped 12
-2026-11-19 · Merian in Suriname · 1699 · printing · not · checked
+2026-11-19 · Merian in Suriname · 1699 · printing · not · dropped 14
 2026-11-19 · Skuldelev ships · about 1070 · iron · shipwreck · checked
-2026-11-19 · Kuk Swamp · about 5000 BCE · deep · not · checked
+2026-11-19 · Kuk Swamp · about 5000 BCE · deep · not · dropped 14
 
 Note, 19 Nov 2026: the task fired twice that night. The five lines above are the first run's; its file, Events-Daily-2026-11-19.md, was written over by the second run in error and is missing until restored from that run's chat or a backup. The five lines below are the second run's, in Events-Daily-2026-11-19-02.md. Mpemba's question is the same event as Mpemba's ice cream, and Deep-sea springs the same as Deep-sea vents: keep one of each pair.
 
@@ -67,3 +67,39 @@ Note, 2026-11-27: Events-Daily-2026-11-26-02.md replaces Events-Daily-2026-11-26
 2026-11-29 · Desert kites · about 7000 BCE · deep · not · read 13
 
 Note, 2026-11-30: Events-Daily-2026-11-29-03.md replaces Events-Daily-2026-11-29.md (the same five events, rechecked by the early-morning retry). Read the new file and leave the old one unread.
+
+2026-11-30 · Saola · 1992 · recent · not · read 14
+2026-11-30 · ʻOumuamua · 2017 · recent · not · read 14
+2026-11-30 · Merian in Suriname · 1699 · printing · not · read 14
+2026-11-30 · Phanom-Surin ship · about 800 · iron · shipwreck · read 14
+2026-11-30 · Kuk Swamp · about 5000 BCE · deep · not · read 14
+
+Note, 2026-11-30: Merian in Suriname and Kuk Swamp are two of the three events lost on 19 Nov, written again from fresh research under their old labels; the lines of 19 Nov for those two point at the missing file and are replaced by these. Skuldelev ships is still held.
+
+Note, 2026-12-01: Events-Daily-2026-11-30-02.md replaces Events-Daily-2026-11-30.md (the same five events, rechecked by the early-morning retry). Read the new file and leave the old one unread.
+
+2026-12-01 · Liang Bua · 2003 · recent · not · read 14
+2026-12-01 · Hunga volcano · 2022 · recent · not · read 14
+2026-12-01 · Guaman Poma · 1615 · printing · not · read 14
+2026-12-01 · Godawaya wreck · about 100 BCE · iron · shipwreck · read 14
+2026-12-01 · Drilled teeth · about 5000 BCE · deep · not · read 14
+
+Note, 2026-12-02: Events-Daily-2026-12-01-02.md replaces Events-Daily-2026-12-01.md (the same five events, rechecked by the early-morning retry). Read the new file and leave the old one unread.
+
+2026-12-02 · Endurance · 1915 · recent · shipwreck · read 14
+2026-12-02 · Lake Nyos · 1986 · recent · not · read 14
+2026-12-02 · Bendegó meteorite · 1784 · printing · not · read 14
+2026-12-02 · Lalibela · about 1200 · iron · not · read 14
+2026-12-02 · Caribou lanes · about 7000 BCE · deep · not (a find from the lake floor) · read 14
+
+Note, 2026-12-03: Events-Daily-2026-12-02-02.md replaces Events-Daily-2026-12-02.md (the same five events, rechecked by the early-morning retry). Read the new file and leave the old one unread.
+
+2026-12-03 · Gombe chimpanzees · 1960 · recent · not · checked
+2026-12-03 · Wollemi pine · 1994 · recent · not · checked
+2026-12-03 · Orphan tsunami · 1700 · printing · not · checked
+2026-12-03 · Skuldelev ships · about 1070 · iron · shipwreck · checked
+2026-12-03 · Burnt City eye · about 2850 BCE · deep · not · checked
+
+Note, 2026-12-03: Skuldelev ships is the third of the events lost on 19 Nov, written again from fresh research under its old label; the line of 19 Nov for it points at a file that no longer exists.
+
+Note, 2026-12-04: Events-Daily-2026-12-03-02.md replaces Events-Daily-2026-12-03.md (the same five events, rechecked by the early-morning retry). Read the new file and leave the old one unread.
