@@ -1,5 +1,5 @@
 ---
-status: Report, 3 Dec 2026, by a Claude Code session, on Michael's prompt "Small leftovers" (3 Dec), then his word "A: add a Before form" the same day. COMMITTED on his word, "Yes, commit", 3 Dec 2026 (`7f151acb`); not pushed.
+status: Report, 3 Dec 2026, by a Claude Code session, on Michael's prompt "Small leftovers" (3 Dec), then his word "A: add a Before form" the same day. COMMITTED on his word, "Yes, commit", 3 Dec 2026 (`7f151acb`); PUSHED on his word, "Push it", 6 Dec 2026; live.
 role: What changed for the three leftovers of Report-Loose-Ends-01.md (points 1, 2 and 4), file by file, and what didn't match the prompt.
 related: Report-Loose-Ends-01.md, Report-Build-Brain-Bench-01.md, Events-Batch-04.md, Schema-Elements.md, Ruling-Dates-01.md, 00-BOARD.md
 updated: 2026-12-03
@@ -13,7 +13,7 @@ All three are done. The Olmec heads say one date everywhere: "Before 900 BCE (mo
 
 The Olmec line took more than the prompt expected. The stores don't keep the date line as text, and nothing could write "more than". So, on your word "A: add a Before form", there is now a Before form. It is in the tool, in the shared script, in the two pages' own copies of the years-ago sum, and in the dates ruling.
 
-Committed on your word (`7f151acb`), apart from editor pass 14's uncommitted work in the same files; see *Committing* at the end. Not pushed.
+Committed on your word (`7f151acb`), apart from editor pass 14's uncommitted work in the same files; see *Committing* at the end. Pushed on your word, 6 Dec, and checked live.
 
 ## 1. The switchboard stays dark: done
 
@@ -84,3 +84,16 @@ If editor pass 14 is committed first, all of this is a plain commit.
 **Done, 3 Dec, on Michael's word "Yes, commit": `7f151acb`.** It was built on a temporary index: HEAD, plus this session's whole files, plus this session's hunks of the shared files, taken as the difference from the snapshot of editor pass 14's files. The real index was empty before and is empty after. Editor pass 14's changes are still in the working tree, uncommitted and as they were. Checked in a worktree of `7f151acb`: the committed tools rebuild the committed stores, record for record. The one line that differs is the deep store's `version` field, the build date. It stays "2026-11-30" in this commit, because that line is in editor pass 14's hunk, which already says "2026-12-03". No page reads it.
 
 Files this session changed: `CWVault/00-BOARD.md` (two hunks, neither on line 4), `CWVault/claude/Report-Build-Brain-Bench-01.md`, `CWVault/claude/Schema-Elements.md`, `CWVault/claude/Events-Batch-04.md`, `CWVault/claude/Ruling-Dates-01.md`, `tools/events-from-vault.py`, `cw-deploys/js/deep-time.js`, `cw-deploys/experiments/time-lab.html`, `cw-deploys/experiments/time-band.html`, `cw-deploys/active/time-machine.html`, both stores, `cw-deploys/MANIFEST.md`, and this report (new). Everything else uncommitted in the tree is other sessions' work, left as found.
+
+## Pushed
+
+On Michael's word, "Push it", 6 Dec 2026: `6a086e0d..aeb6940a`. The push carried three commits, not two. Beneath this session's two was `eeedadfb`, the time band session's "say pushed" record of 3 Dec, which had never been pushed itself. It changes only the board, that session's report and MANIFEST, so no page changed with it.
+
+Checked on curiouswoods.org once Netlify had deployed:
+
+- `js/deep-time.js` is the new file.
+- The Time lab, the time band and the Time Machine carry `deep-time.js?v=2026-12-03` and `CW_VERSION` `2026-12-03 eeedadf · Before dates`.
+- Both stores hold the new Olmec record. The deep store has 231 events, so batch 11 is not live, as intended.
+- In the live Time lab, the Olmec heads' panel shows "Before 900 BCE (more than 2,900 years ago)" once, and the Oranjemund wreck still reads "Probably 1533 (about 490 years ago)".
+
+Not checked on the iPad.
