@@ -1,6 +1,6 @@
 {
- "_about": "The composers band of the time band bench (experiments/time-band.html), step 1, 1 Dec 2026. Taken whole from the chat sketch CWVault/claude/Sketches-2026-12-01/composers-select-expand.html (its lists C, D and E). EVERY RECORD IS FROM MEMORY AND UNCHECKED (checked: false, as the event store marks an event); Byrd's year of birth is approximate (bornAbout). In the store's form as far as it fits: an event has id, label, year (the astronomer's year), summary opening on its date, weight (the sketch's rank 1 is weight 3, rank 2 weight 2), yearAbout and precision where the date is approximate, and checked. Not the store's: strand (music, or the wider world), which the store has no field for; the store's kind is a closed list and is not used. lives: born, died, bornIn (the country of birth, which is the colour on the band; colours gives each). lasted: a thing that lasted a while (from, to); it is a mark on the line at its start until it is wide enough to hold its name, then a block in the band's last lane. No ma is written: the page works it out from year, so the file does not go stale. Step 2 (2 Dec 2026): each event of the music strand names the life it belongs to (belongsTo, a life's id), so that a life tapped shows its events in copper on the line, and so that later a person she adds can bring their events with them.",
- "version": "2026-12-02",
+ "_about": "The composers band of the time band bench (experiments/time-band.html), step 1, 1 Dec 2026. Taken whole from the chat sketch CWVault/claude/Sketches-2026-12-01/composers-select-expand.html (its lists C, D and E). EVERY RECORD IS FROM MEMORY AND UNCHECKED (checked: false, as the event store marks an event); Byrd's year of birth is approximate (bornAbout). In the store's form as far as it fits: an event has id, label, year (the astronomer's year), summary opening on its date, weight (the sketch's rank 1 is weight 3, rank 2 weight 2), yearAbout and precision where the date is approximate, and checked. Not the store's: strand (music, or the wider world), which the store has no field for; the store's kind is a closed list and is not used. lives: born, died, bornIn (the country of birth, which is the colour on the band; colours gives each). lasted: a thing that lasted a while (from, to); it is a mark on the line at its start until it is wide enough to hold its name, then a block in the band's last lane. No ma is written: the page works it out from year, so the file does not go stale. Step 2 (2 Dec 2026): each event of the music strand names the life it belongs to (belongsTo, a life's id), so that a life tapped shows its events in copper on the line, and so that later a person she adds can bring their events with them. Step 3 (6 Dec 2026, Michael's word of 3 Dec): the colours are the tool's standard colours, the ones the lab's period tiles use (stories/deep-time.json's tree, with the lab's own three changes), since the pastels were too faint as thin lines: Italy Giants' green, England Heat's red, Germany Grass's yellow, Austria Flowers' pink, France Crowded seas' blue, Poland Soft bodies' teal, Hungary First dinosaurs' purple, Russia One continent's orange, Bohemia Coal forests' brown; the wars Recovery's grey. On the page each life now has a row of its own, as each kind on the Life band does.",
+ "version": "2026-12-06",
  "band": {
   "id": "composers",
   "name": "Composers",
@@ -8,17 +8,17 @@
   "to": 1937,
   "colourBy": "bornIn",
   "colours": {
-   "Italy": "hsl(140,50%,60%)",
-   "England": "hsl(0,68%,69%)",
-   "Germany": "hsl(45,88%,63%)",
-   "Austria": "hsl(305,48%,72%)",
-   "France": "hsl(210,75%,69%)",
-   "Poland": "hsl(180,55%,58%)",
-   "Hungary": "hsl(265,60%,75%)",
-   "Russia": "hsl(20,82%,62%)",
-   "Bohemia": "hsl(85,55%,62%)"
+   "Italy": "#1a6a2a",
+   "England": "#a83018",
+   "Germany": "#c8a800",
+   "Austria": "#c84878",
+   "France": "#1a4a9a",
+   "Poland": "#2a8a8a",
+   "Hungary": "#6e4a7e",
+   "Russia": "#c86820",
+   "Bohemia": "#8a6018"
   },
-  "lastedColour": "hsl(40,14%,66%)"
+  "lastedColour": "#8a8a7a"
  },
  "lives": [
   {

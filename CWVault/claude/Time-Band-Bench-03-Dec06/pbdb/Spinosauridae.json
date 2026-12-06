@@ -1,0 +1,6 @@
+{
+"elapsed_time":0.00679,
+"records": [
+{"orig_no":"38595","taxon_no":"38595","record_type":"txn","taxon_rank":"family","taxon_name":"Spinosauridae","taxon_attr":"Stromer 1915","accepted_no":"38595","accepted_rank":"family","accepted_name":"Spinosauridae","parent_no":"57247","reference_no":"7054","is_extant":"extinct","n_occs":172,"firstapp_max_ma":168.2,"firstapp_min_ma":165.3,"lastapp_max_ma":83.6,"lastapp_min_ma":66,"early_interval":"Bathonian","late_interval":"Maastrichtian"}
+]
+}

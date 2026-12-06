@@ -1,0 +1,6 @@
+{
+"elapsed_time":0.00449,
+"records": [
+{"orig_no":"38782","taxon_no":"38782","record_type":"txn","taxon_rank":"suborder","taxon_name":"Pachycephalosauria","taxon_attr":"(Maryańska and Osmólska 1974)","accepted_no":"38782","accepted_rank":"suborder","accepted_name":"Pachycephalosauria","parent_no":"52814","reference_no":"9908","is_extant":"extinct","n_occs":176,"firstapp_max_ma":119.57,"firstapp_min_ma":100.5,"lastapp_max_ma":72.2,"lastapp_min_ma":66,"early_interval":"Aptian","late_interval":"Maastrichtian"}
+]
+}

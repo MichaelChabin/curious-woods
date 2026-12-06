@@ -1,231 +1,844 @@
 {
- "_about": "The Life band of the time band bench (experiments/time-band.html), step 2, 2 Dec 2026. Michael's prompt CWVault/claude/Prompt-Revise-Time-Band-Bench-02-01.md, section 5: a band of deep time shows things, each from when it began to when it ended, in place of the lab's periods. The twenty-two things and their names are the chat's, from memory, and unruled; Michael will revise them. EVERY RECORD IS FROM MEMORY AND UNCHECKED (checked: false, as the event store marks an event). In the composers' form as far as it fits: a thing has id, label, fromMa and toMa (million years ago; toMa 0 with goesOn true for a thing that is still here, whose ribbon runs to now), home (sea, land or air, which is its colour on the band; colours gives each), and checked. Where its start or its end is one of the store's events (stories/deep-time-events.json), fromEvent or toEvent names it: the number written here is the store's on 2 Dec, and the page takes the store's number when it loads, so Michael's checked dates win. Those events belong to the thing: when it is tapped they show in copper on the line. The line itself holds the store's events, as on the lab.",
- "version": "2026-12-02",
+ "_about": "The Evidence of life band of the time band bench (experiments/time-band.html), step 3, 6 Dec 2026. Michael's prompt CWVault/claude/Prompt-Build-Time-Band-Bench-03.md; his rulings in CWVault/claude/Worknote-Time-Band-03.md. The tree, the names, the ribbons and the dates are the chat's sketch CWVault/claude/Sketches-2026-12-06/focus-and-roll-05.html (its TREE), carried over as they are, none corrected. EVERY RECORD IS FROM MEMORY AND UNCHECKED (checked: false, as the event store marks an event). THE SHAPE, one for any band (a flat list is a tree whose kinds have no kinds): band is the header (id, name, root: the first word of the line of words above a focused band, from and to: the opening span, unit, colourBy: what a ribbon's colour stands for, colours, opening: the kinds open on arrival and the event the handle stands on). kinds is a list; a kind has id (unique in the file), label, ribbons, events, checked, and kinds (its children), if any. A ribbon is one stretch of one colour: place (the key into colours), from and to in the band's unit (older first; to 0 with goesOn true for a ribbon still going now), and faint: true (hard to date all along) or faintBefore (hard to date before this, sure after). events names the store's events (stories/deep-time-events.json) for the kind's beginning, its crossings to another place, and its end, where the store has them; they show in copper on the line when the kind is tapped or focused. They do not set its dates: the dates are the sketch's. The page orders kinds by when they began, earliest first, at every level, and gives each kind one row.",
+ "version": "2026-12-06",
  "band": {
   "id": "life",
-  "name": "Life",
+  "name": "Evidence of life",
+  "root": "Life",
   "from": 720,
   "to": 0,
   "unit": "Ma",
-  "colourBy": "home",
+  "colourBy": "place",
   "colours": {
    "sea": "#1a4a9a",
    "land": "#1a6a2a",
    "air": "#c8780a"
   },
-  "_colours": "From the lab's own set (stories/deep-time.json's tree): sea is Oceans' and Crowded seas' blue, land is Giants' dark green, air is Oxygen's ochre. Each is dark enough to read as a thin line on the page; blue, dark green and ochre also differ in lightness, so they do not lean on hue alone."
+  "_colours": "From the lab's own set (stories/deep-time.json's tree): sea is Oceans' and Crowded seas' blue, land is Giants' dark green, air is Oxygen's ochre. Each is dark enough to read as a thin line on the page; blue, dark green and ochre also differ in lightness, so they do not lean on hue alone.",
+  "opening": {
+   "open": [
+    "animals"
+   ],
+   "event": "first-trilobites",
+   "_why": "Michael, 6 Dec 2026: 720 Ma to now, Animals open, the handle on First trilobites."
+  }
  },
- "things": [
+ "kinds": [
   {
-   "id": "fronds",
-   "label": "Fronds on the sea floor",
-   "fromMa": 574.0,
-   "toMa": 539.0,
-   "home": "sea",
-   "fromEvent": "mistaken-point",
-   "toEvent": "animals-kept",
+   "id": "cells",
+   "label": "Cells",
+   "ribbons": [
+    {
+     "place": "sea",
+     "from": 3500,
+     "to": 0,
+     "goesOn": true
+    },
+    {
+     "place": "land",
+     "from": 2700,
+     "to": 0,
+     "goesOn": true,
+     "faint": true
+    }
+   ],
+   "events": [
+    "stromatolites"
+   ],
+   "checked": false,
+   "kinds": [
+    {
+     "id": "bacteria",
+     "label": "Bacteria",
+     "ribbons": [
+      {
+       "place": "sea",
+       "from": 3500,
+       "to": 0,
+       "goesOn": true
+      },
+      {
+       "place": "land",
+       "from": 2700,
+       "to": 0,
+       "goesOn": true,
+       "faint": true
+      }
+     ],
+     "events": [
+      "stromatolites"
+     ],
+     "checked": false
+    },
+    {
+     "id": "light-eaters",
+     "label": "Light eaters",
+     "ribbons": [
+      {
+       "place": "sea",
+       "from": 2700,
+       "to": 0,
+       "goesOn": true
+      }
+     ],
+     "events": [
+      "cyanobacteria"
+     ],
+     "checked": false
+    },
+    {
+     "id": "cells-with-a-nucleus",
+     "label": "Cells with a nucleus",
+     "ribbons": [
+      {
+       "place": "sea",
+       "from": 1800,
+       "to": 0,
+       "goesOn": true,
+       "faintBefore": 1600
+      }
+     ],
+     "events": [
+      "cells-with-nuclei"
+     ],
+     "checked": false
+    },
+    {
+     "id": "quilted",
+     "label": "Quilted",
+     "ribbons": [
+      {
+       "place": "sea",
+       "from": 575,
+       "to": 539
+      }
+     ],
+     "events": [
+      "mistaken-point",
+      "animals-kept"
+     ],
+     "checked": false
+    }
+   ]
+  },
+  {
+   "id": "plants",
+   "label": "Plants",
+   "ribbons": [
+    {
+     "place": "sea",
+     "from": 1000,
+     "to": 0,
+     "goesOn": true
+    },
+    {
+     "place": "land",
+     "from": 470,
+     "to": 0,
+     "goesOn": true
+    }
+   ],
+   "events": [
+    "bangiomorpha",
+    "plants-ashore"
+   ],
+   "checked": false,
+   "kinds": [
+    {
+     "id": "seaweeds",
+     "label": "Seaweeds",
+     "ribbons": [
+      {
+       "place": "sea",
+       "from": 1000,
+       "to": 0,
+       "goesOn": true
+      }
+     ],
+     "events": [
+      "bangiomorpha"
+     ],
+     "checked": false
+    },
+    {
+     "id": "mosses",
+     "label": "Mosses",
+     "ribbons": [
+      {
+       "place": "land",
+       "from": 470,
+       "to": 0,
+       "goesOn": true
+      }
+     ],
+     "events": [
+      "plants-ashore"
+     ],
+     "checked": false
+    },
+    {
+     "id": "ferns",
+     "label": "Ferns",
+     "ribbons": [
+      {
+       "place": "land",
+       "from": 385,
+       "to": 0,
+       "goesOn": true
+      }
+     ],
+     "checked": false
+    },
+    {
+     "id": "conifers",
+     "label": "Conifers",
+     "ribbons": [
+      {
+       "place": "land",
+       "from": 310,
+       "to": 0,
+       "goesOn": true
+      }
+     ],
+     "checked": false
+    },
+    {
+     "id": "flowers",
+     "label": "Flowers",
+     "ribbons": [
+      {
+       "place": "land",
+       "from": 125,
+       "to": 0,
+       "goesOn": true
+      }
+     ],
+     "events": [
+      "flowers"
+     ],
+     "checked": false
+    }
+   ]
+  },
+  {
+   "id": "fungi",
+   "label": "Fungi",
+   "ribbons": [
+    {
+     "place": "sea",
+     "from": 1000,
+     "to": 0,
+     "goesOn": true,
+     "faint": true
+    },
+    {
+     "place": "land",
+     "from": 460,
+     "to": 0,
+     "goesOn": true
+    }
+   ],
    "checked": false
   },
   {
-   "id": "shells",
-   "label": "Animals with shells",
-   "fromMa": 539.0,
-   "toMa": 0,
-   "goesOn": true,
-   "home": "sea",
-   "fromEvent": "animals-kept",
-   "checked": false
-  },
-  {
-   "id": "trilobites",
-   "label": "Trilobites",
-   "fromMa": 521.0,
-   "toMa": 251.9,
-   "home": "sea",
-   "fromEvent": "first-trilobites",
-   "toEvent": "the-great-dying",
-   "checked": false
-  },
-  {
-   "id": "plants-on-land",
-   "label": "Plants on land",
-   "fromMa": 470.0,
-   "toMa": 0,
-   "goesOn": true,
-   "home": "land",
-   "fromEvent": "plants-ashore",
-   "checked": false
-  },
-  {
-   "id": "sea-scorpions",
-   "label": "Sea scorpions",
-   "fromMa": 467,
-   "toMa": 251.9,
-   "home": "sea",
-   "toEvent": "the-great-dying",
-   "checked": false
-  },
-  {
-   "id": "fish-with-jaws",
-   "label": "Fish with jaws",
-   "fromMa": 439.0,
-   "toMa": 0,
-   "goesOn": true,
-   "home": "sea",
-   "fromEvent": "jaws",
-   "checked": false
-  },
-  {
-   "id": "animals-on-land",
-   "label": "Animals on land",
-   "fromMa": 428.0,
-   "toMa": 0,
-   "goesOn": true,
-   "home": "land",
-   "fromEvent": "animals-ashore",
-   "checked": false
-  },
-  {
-   "id": "sharks",
-   "label": "Sharks",
-   "fromMa": 420,
-   "toMa": 0,
-   "goesOn": true,
-   "home": "sea",
-   "checked": false
-  },
-  {
-   "id": "ammonites",
-   "label": "Ammonites",
-   "fromMa": 409,
-   "toMa": 66.04,
-   "home": "sea",
-   "toEvent": "the-asteroid",
-   "checked": false
-  },
-  {
-   "id": "forests",
-   "label": "Forests",
-   "fromMa": 390.0,
-   "toMa": 0,
-   "goesOn": true,
-   "home": "land",
-   "fromEvent": "forests",
-   "checked": false
-  },
-  {
-   "id": "four-legged",
-   "label": "Four-legged animals",
-   "fromMa": 365.0,
-   "toMa": 0,
-   "goesOn": true,
-   "home": "land",
-   "fromEvent": "acanthostega",
-   "checked": false
-  },
-  {
-   "id": "coal-forests",
-   "label": "Coal forests",
-   "fromMa": 359,
-   "toMa": 299,
-   "home": "land",
-   "checked": false
-  },
-  {
-   "id": "flying-insects",
-   "label": "Flying insects",
-   "fromMa": 325,
-   "toMa": 0,
-   "goesOn": true,
-   "home": "air",
-   "checked": false
-  },
-  {
-   "id": "eggs-on-land",
-   "label": "Eggs laid on land",
-   "fromMa": 315.0,
-   "toMa": 0,
-   "goesOn": true,
-   "home": "land",
-   "fromEvent": "land-egg",
-   "checked": false
-  },
-  {
-   "id": "big-sea-reptiles",
-   "label": "Big sea reptiles",
-   "fromMa": 250,
-   "toMa": 66.04,
-   "home": "sea",
-   "toEvent": "the-asteroid",
-   "checked": false
-  },
-  {
-   "id": "dinosaurs",
-   "label": "Dinosaurs",
-   "fromMa": 233.0,
-   "toMa": 66.04,
-   "home": "land",
-   "fromEvent": "dinosaurs",
-   "toEvent": "the-asteroid",
-   "checked": false
-  },
-  {
-   "id": "flying-reptiles",
-   "label": "Flying reptiles",
-   "fromMa": 228,
-   "toMa": 66.04,
-   "home": "air",
-   "toEvent": "the-asteroid",
-   "checked": false
-  },
-  {
-   "id": "mammals",
-   "label": "Mammals",
-   "fromMa": 205,
-   "toMa": 0,
-   "goesOn": true,
-   "home": "land",
-   "checked": false
-  },
-  {
-   "id": "birds",
-   "label": "Birds",
-   "fromMa": 149.0,
-   "toMa": 0,
-   "goesOn": true,
-   "home": "air",
-   "fromEvent": "archaeopteryx",
-   "checked": false
-  },
-  {
-   "id": "flowers",
-   "label": "Flowers",
-   "fromMa": 125.0,
-   "toMa": 0,
-   "goesOn": true,
-   "home": "land",
-   "fromEvent": "flowers",
-   "checked": false
-  },
-  {
-   "id": "whales",
-   "label": "Whales",
-   "fromMa": 49.0,
-   "toMa": 0,
-   "goesOn": true,
-   "home": "sea",
-   "fromEvent": "pakicetus",
-   "checked": false
-  },
-  {
-   "id": "grasslands",
-   "label": "Grasslands",
-   "fromMa": 22.0,
-   "toMa": 0,
-   "goesOn": true,
-   "home": "land",
-   "fromEvent": "grasslands",
-   "checked": false
+   "id": "animals",
+   "label": "Animals",
+   "ribbons": [
+    {
+     "place": "sea",
+     "from": 700,
+     "to": 0,
+     "goesOn": true,
+     "faintBefore": 575
+    },
+    {
+     "place": "land",
+     "from": 428,
+     "to": 0,
+     "goesOn": true
+    },
+    {
+     "place": "air",
+     "from": 325,
+     "to": 0,
+     "goesOn": true
+    }
+   ],
+   "events": [
+    "animals-ashore"
+   ],
+   "checked": false,
+   "kinds": [
+    {
+     "id": "shells",
+     "label": "Shells",
+     "ribbons": [
+      {
+       "place": "sea",
+       "from": 540,
+       "to": 0,
+       "goesOn": true
+      },
+      {
+       "place": "land",
+       "from": 428,
+       "to": 0,
+       "goesOn": true
+      },
+      {
+       "place": "air",
+       "from": 325,
+       "to": 0,
+       "goesOn": true
+      }
+     ],
+     "events": [
+      "bites-and-shells",
+      "animals-ashore"
+     ],
+     "checked": false,
+     "kinds": [
+      {
+       "id": "clams-and-snails",
+       "label": "Clams and snails",
+       "ribbons": [
+        {
+         "place": "sea",
+         "from": 540,
+         "to": 0,
+         "goesOn": true
+        },
+        {
+         "place": "land",
+         "from": 350,
+         "to": 0,
+         "goesOn": true
+        }
+       ],
+       "checked": false,
+       "kinds": [
+        {
+         "id": "clams",
+         "label": "Clams",
+         "ribbons": [
+          {
+           "place": "sea",
+           "from": 510,
+           "to": 0,
+           "goesOn": true
+          }
+         ],
+         "checked": false
+        },
+        {
+         "id": "snails",
+         "label": "Snails",
+         "ribbons": [
+          {
+           "place": "sea",
+           "from": 500,
+           "to": 0,
+           "goesOn": true
+          },
+          {
+           "place": "land",
+           "from": 350,
+           "to": 0,
+           "goesOn": true
+          }
+         ],
+         "checked": false
+        },
+        {
+         "id": "ammonites",
+         "label": "Ammonites",
+         "ribbons": [
+          {
+           "place": "sea",
+           "from": 409,
+           "to": 66.04
+          }
+         ],
+         "events": [
+          "the-asteroid"
+         ],
+         "checked": false
+        }
+       ]
+      },
+      {
+       "id": "joints",
+       "label": "Joints",
+       "ribbons": [
+        {
+         "place": "sea",
+         "from": 521,
+         "to": 0,
+         "goesOn": true
+        },
+        {
+         "place": "land",
+         "from": 428,
+         "to": 0,
+         "goesOn": true
+        },
+        {
+         "place": "air",
+         "from": 325,
+         "to": 0,
+         "goesOn": true
+        }
+       ],
+       "events": [
+        "first-trilobites",
+        "animals-ashore"
+       ],
+       "checked": false,
+       "kinds": [
+        {
+         "id": "trilobites",
+         "label": "Trilobites",
+         "ribbons": [
+          {
+           "place": "sea",
+           "from": 521,
+           "to": 251.9
+          }
+         ],
+         "events": [
+          "first-trilobites",
+          "the-great-dying"
+         ],
+         "checked": false
+        },
+        {
+         "id": "shrimps",
+         "label": "Shrimps",
+         "ribbons": [
+          {
+           "place": "sea",
+           "from": 511,
+           "to": 0,
+           "goesOn": true
+          }
+         ],
+         "checked": false
+        },
+        {
+         "id": "sea-scorpions",
+         "label": "Sea scorpions",
+         "ribbons": [
+          {
+           "place": "sea",
+           "from": 467,
+           "to": 251.9
+          }
+         ],
+         "events": [
+          "the-great-dying"
+         ],
+         "checked": false
+        },
+        {
+         "id": "millipedes",
+         "label": "Millipedes",
+         "ribbons": [
+          {
+           "place": "land",
+           "from": 428,
+           "to": 0,
+           "goesOn": true
+          }
+         ],
+         "events": [
+          "animals-ashore"
+         ],
+         "checked": false
+        },
+        {
+         "id": "insects",
+         "label": "Insects",
+         "ribbons": [
+          {
+           "place": "land",
+           "from": 400,
+           "to": 0,
+           "goesOn": true
+          },
+          {
+           "place": "air",
+           "from": 325,
+           "to": 0,
+           "goesOn": true
+          }
+         ],
+         "checked": false
+        },
+        {
+         "id": "spiders",
+         "label": "Spiders",
+         "ribbons": [
+          {
+           "place": "land",
+           "from": 390,
+           "to": 0,
+           "goesOn": true
+          }
+         ],
+         "checked": false
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "id": "backbones",
+     "label": "Backbones",
+     "ribbons": [
+      {
+       "place": "sea",
+       "from": 520,
+       "to": 0,
+       "goesOn": true
+      },
+      {
+       "place": "land",
+       "from": 365,
+       "to": 0,
+       "goesOn": true
+      },
+      {
+       "place": "air",
+       "from": 228,
+       "to": 0,
+       "goesOn": true
+      }
+     ],
+     "events": [
+      "tiktaalik",
+      "acanthostega"
+     ],
+     "checked": false,
+     "kinds": [
+      {
+       "id": "jawless",
+       "label": "Jawless",
+       "ribbons": [
+        {
+         "place": "sea",
+         "from": 520,
+         "to": 0,
+         "goesOn": true
+        }
+       ],
+       "checked": false
+      },
+      {
+       "id": "plate-skins",
+       "label": "Plate-skins",
+       "ribbons": [
+        {
+         "place": "sea",
+         "from": 439,
+         "to": 359
+        }
+       ],
+       "checked": false
+      },
+      {
+       "id": "bony-fish",
+       "label": "Bony fish",
+       "ribbons": [
+        {
+         "place": "sea",
+         "from": 425,
+         "to": 0,
+         "goesOn": true
+        }
+       ],
+       "checked": false
+      },
+      {
+       "id": "sharks",
+       "label": "Sharks",
+       "ribbons": [
+        {
+         "place": "sea",
+         "from": 420,
+         "to": 0,
+         "goesOn": true
+        }
+       ],
+       "checked": false
+      },
+      {
+       "id": "amphibians",
+       "label": "Amphibians",
+       "ribbons": [
+        {
+         "place": "land",
+         "from": 365,
+         "to": 0,
+         "goesOn": true
+        }
+       ],
+       "events": [
+        "acanthostega"
+       ],
+       "checked": false
+      },
+      {
+       "id": "synapsids",
+       "label": "Synapsids",
+       "ribbons": [
+        {
+         "place": "land",
+         "from": 312,
+         "to": 120
+        }
+       ],
+       "checked": false
+      },
+      {
+       "id": "reptiles",
+       "label": "Reptiles",
+       "ribbons": [
+        {
+         "place": "land",
+         "from": 312,
+         "to": 0,
+         "goesOn": true
+        },
+        {
+         "place": "sea",
+         "from": 250,
+         "to": 66.04
+        },
+        {
+         "place": "air",
+         "from": 228,
+         "to": 66.04
+        }
+       ],
+       "events": [
+        "land-egg",
+        "the-asteroid"
+       ],
+       "checked": false
+      },
+      {
+       "id": "dinosaurs",
+       "label": "Dinosaurs",
+       "ribbons": [
+        {
+         "place": "land",
+         "from": 233,
+         "to": 66.04
+        },
+        {
+         "place": "air",
+         "from": 150,
+         "to": 0,
+         "goesOn": true
+        }
+       ],
+       "events": [
+        "dinosaurs",
+        "archaeopteryx",
+        "the-asteroid"
+       ],
+       "checked": false,
+       "kinds": [
+        {
+         "id": "long-necks",
+         "label": "Long-necks",
+         "ribbons": [
+          {
+           "place": "land",
+           "from": 228,
+           "to": 66.04
+          }
+         ],
+         "events": [
+          "the-asteroid"
+         ],
+         "checked": false
+        },
+        {
+         "id": "plated",
+         "label": "Plated",
+         "ribbons": [
+          {
+           "place": "land",
+           "from": 169,
+           "to": 113
+          }
+         ],
+         "checked": false
+        },
+        {
+         "id": "armoured",
+         "label": "Armoured",
+         "ribbons": [
+          {
+           "place": "land",
+           "from": 167,
+           "to": 66.04
+          }
+         ],
+         "events": [
+          "the-asteroid"
+         ],
+         "checked": false
+        },
+        {
+         "id": "tyrants",
+         "label": "Tyrants",
+         "ribbons": [
+          {
+           "place": "land",
+           "from": 167,
+           "to": 66.04
+          }
+         ],
+         "events": [
+          "the-asteroid"
+         ],
+         "checked": false
+        },
+        {
+         "id": "allosaurs",
+         "label": "Allosaurs",
+         "ribbons": [
+          {
+           "place": "land",
+           "from": 165,
+           "to": 93
+          }
+         ],
+         "checked": false
+        },
+        {
+         "id": "horned",
+         "label": "Horned",
+         "ribbons": [
+          {
+           "place": "land",
+           "from": 161,
+           "to": 66.04
+          }
+         ],
+         "events": [
+          "the-asteroid"
+         ],
+         "checked": false
+        },
+        {
+         "id": "sickle",
+         "label": "Sickle",
+         "ribbons": [
+          {
+           "place": "land",
+           "from": 135,
+           "to": 66.04
+          }
+         ],
+         "events": [
+          "the-asteroid"
+         ],
+         "checked": false
+        },
+        {
+         "id": "spinosaurs",
+         "label": "Spinosaurs",
+         "ribbons": [
+          {
+           "place": "land",
+           "from": 130,
+           "to": 94
+          }
+         ],
+         "checked": false
+        },
+        {
+         "id": "duckbills",
+         "label": "Duckbills",
+         "ribbons": [
+          {
+           "place": "land",
+           "from": 86,
+           "to": 66.04
+          }
+         ],
+         "events": [
+          "the-asteroid"
+         ],
+         "checked": false
+        },
+        {
+         "id": "domeheads",
+         "label": "Domeheads",
+         "ribbons": [
+          {
+           "place": "land",
+           "from": 85,
+           "to": 66.04
+          }
+         ],
+         "events": [
+          "the-asteroid"
+         ],
+         "checked": false
+        },
+        {
+         "id": "birds",
+         "label": "Birds",
+         "ribbons": [
+          {
+           "place": "air",
+           "from": 150,
+           "to": 0,
+           "goesOn": true
+          }
+         ],
+         "events": [
+          "archaeopteryx"
+         ],
+         "checked": false
+        }
+       ]
+      },
+      {
+       "id": "mammals",
+       "label": "Mammals",
+       "ribbons": [
+        {
+         "place": "land",
+         "from": 205,
+         "to": 0,
+         "goesOn": true
+        },
+        {
+         "place": "air",
+         "from": 52,
+         "to": 0,
+         "goesOn": true
+        },
+        {
+         "place": "sea",
+         "from": 49,
+         "to": 0,
+         "goesOn": true
+        }
+       ],
+       "events": [
+        "pakicetus"
+       ],
+       "checked": false
+      }
+     ]
+    }
+   ]
   }
  ]
 }

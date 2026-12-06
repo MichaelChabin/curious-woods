@@ -1,0 +1,6 @@
+{
+"elapsed_time":0.00437,
+"records": [
+{"orig_no":"18947","taxon_no":"18947","record_type":"txn","taxon_rank":"order","taxon_name":"Eurypterida","taxon_attr":"(Huxley 1857)","accepted_no":"18947","accepted_rank":"order","accepted_name":"Eurypterida","parent_no":"91508","reference_no":"6930","is_extant":"extinct","n_occs":618,"firstapp_max_ma":469.4,"firstapp_min_ma":458.2,"lastapp_max_ma":254.14,"lastapp_min_ma":251.902,"early_interval":"Darriwilian","late_interval":"Changhsingian"}
+]
+}
