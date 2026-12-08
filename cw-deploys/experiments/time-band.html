@@ -35,7 +35,19 @@
      (drag up or down, or a wheel); an opened kind's heading sticks at the top while its children are in view. The key
      picks a place out. close all, the opening view and back sit in a row above the band. Over a billion years on
      view, every date is in Ga. The composers live under the same gestures, a flat band, one row each, in the tool's
-     standard colours. The parent strip and the sharing of lanes are gone. -->
+     standard colours. The parent strip and the sharing of lanes are gone.
+     Step 4 (8 Dec 2026; Michael's prompt CWVault/claude/Prompt-Build-Time-Band-Bench-04.md, the chat's sketch
+     CWVault/claude/Sketches-2026-12-08/focus-and-roll-10.html): Evidence of life becomes The Fossil Record. A ribbon runs
+     from the oldest fossil found to the youngest; nothing is faint, and the band stops at 720 Ma (its left arrow is
+     absent there). Every name sits just left of the start of its ribbon, right-aligned to it, in a margin down the
+     band's left side; a ribbon that began before the years on view fades in at the left. A class (its name in small
+     capitals) is one striped bar; a single kind keeps separate ribbons. A tap anywhere on a row reads it, and a class
+     also opens: its row gives way to its children, and its name stands at the left with a grey bracket beside them, its
+     years under it, a thin line to each name inside; brackets nest toward the margin, as a tree. A tap on an open
+     class's name folds it. focus and pin are words in the panel; focus widens the band to the class and hides the rest,
+     and the line of words above ends with the focused class and pin. The triangle, the second tap, the marking of a
+     stretch by a sideways drag, thick and thin ribbons and the stuck headings are gone. With nothing to roll, a finger
+     on the band scrolls the page. The arrows sit at the ends of the line, since the names now hold the band's left. -->
 <script>document.documentElement.classList.add('earthwait');</script>
 <script src="../js/cw-style.js?v=2026-10-27b"></script>
 <script src="../js/cw-time.js?v=2026-11-17"></script>
@@ -96,14 +108,14 @@
      ends over the line's ends */
   .band-col { position: relative; }
   .band-wrap { position: relative; }
-  canvas.band { display: block; width: 100%; touch-action: none; cursor: crosshair; position: relative; z-index: 0; }
+  canvas.band { display: block; width: 100%; touch-action: none; cursor: default; position: relative; z-index: 0; }   /* step 4: touch-action is set as the band is drawn: pan-y when it has nothing to roll, so a finger scrolls the page */
   canvas.band.over-block { cursor: pointer; }
   canvas.over { position: absolute; top: 0; pointer-events: none; z-index: 1; }
   /* step 3: close all, the opening view and back, in a row just above the band (back last, so nothing moves when it comes) */
   .cmds { display: flex; flex-wrap: wrap; gap: 0 20px; margin: 4px 0 0; padding-left: 20px; }
   .cmds .word { line-height: 20px; padding: 3px 0; white-space: nowrap; }
   .now-word { position: absolute; z-index: 2; font-size: 11px; line-height: 14px; color: var(--cw-grey-word, #7d7a72); pointer-events: none; white-space: nowrap; }
-  /* the arrows (the lab's, step 11), at the ends of the band */
+  /* the arrows (the lab's, step 11), at the ends of the line (step 4: the names now hold the band's left side) */
   .arrow { position: absolute; top: 0; width: 30px; height: 14px; cursor: ew-resize; z-index: 3; touch-action: none; }
   .arrow svg { display: block; width: 30px; height: 14px; fill: var(--cw-copper, #b5652b); pointer-events: none; }
   .arrow::after { content: ""; position: absolute; top: -15px; bottom: -15px; left: -9px; right: -9px; }
@@ -136,7 +148,7 @@
   /* step 3: a place in the key is a word she can tap: it picks that place out and dims the others */
   .key .pl { background: none; border: 0; font: inherit; color: inherit; cursor: pointer; padding: 6px 2px; margin: -6px 0; }
   .key .pl.on { color: var(--cw-ink, #2a241c); font-weight: bold; }
-  .key .sw.faint { background: var(--cw-ink-soft, #6b655a); opacity: 0.35; }
+  .key .note { display: block; margin-top: 2px; }   /* step 4: what a ribbon is, one line under the key */
   /* the panel's words, the lab's */
   .lab-text { font-size: 14px; line-height: 1.45; color: var(--cw-ink, #2a241c); }
   .lab-text p { margin: 0; }
@@ -152,9 +164,10 @@
   .lab-text .path b { font-weight: bold; }
   .lab-text .rib { font-size: 13px; color: var(--cw-ink, #2a241c); font-variant-numeric: tabular-nums; }
   .lab-text .still { margin-top: 3px; }
-  .lab-text .pinline { margin: 6px 0 0; }
-  .lab-text .pin-word { display: inline-block; font-style: italic; color: var(--cw-payne, #546A80); cursor: pointer; padding: 2px 10px 2px 0; }
-  .lab-text .pin-word:hover { color: var(--cw-payne-hover, #3D3D3A); }
+  .lab-text .pinline { margin: 4px 0 0; }
+  /* step 4: focus and pin, two words in copper (Michael, 7 Dec: the line of words' pin is italic copper) */
+  .lab-text .pin-word, .lab-text .focus-word { display: inline-block; font-style: italic; color: var(--cw-copper, #b5652b); cursor: pointer; padding: 4px 18px 4px 0; }
+  .lab-text .pin-word:hover, .lab-text .focus-word:hover { color: var(--cw-copper-deep, #8f4a1c); }
   .tm-more { width: 460px; max-width: 100%; font-size: 16px; line-height: 1.45; color: var(--cw-ink, #2a241c); padding-top: 6px; }
   .tm-more h3 { font-weight: normal; font-size: 21px; margin: 0 0 10px; line-height: 1.2; }
   .tm-more .stepped { font-size: 14px; color: var(--cw-ink-soft, #6b655a); margin: 0 0 14px; line-height: 1.5; }
@@ -208,7 +221,7 @@
   <div class="band-col" id="bandCol">
     <canvas class="over" id="overCv" aria-hidden="true"></canvas>
     <div class="band-wrap" id="bandWrap">
-      <canvas class="band" id="bandCv" aria-label="The time band: kinds of living things, or lives, each a row of ribbons from when it began to when it ended; drag sideways to mark years, up or down to roll"></canvas>
+      <canvas class="band" id="bandCv" aria-label="The time band: kinds of living things, or lives, each a row of ribbons from when it began to when it ended; tap a row to read it, drag up or down to roll"></canvas>
       <span class="now-word" id="nowWord">now</span>
       <div class="arrow" id="arrowA" title="drag for more years or fewer"><svg viewBox="0 0 30 14" aria-hidden="true"><path d="M0.5 7 L8.5 1 V5 H21.5 V1 L29.5 7 L21.5 13 V9 H8.5 V13 Z"></path></svg></div>
       <div class="arrow" id="arrowB" title="drag for more years or fewer"><svg viewBox="0 0 30 14" aria-hidden="true"><path d="M0.5 7 L8.5 1 V5 H21.5 V1 L29.5 7 L21.5 13 V9 H8.5 V13 Z"></path></svg></div>
@@ -222,7 +235,7 @@
 <p id="fail"></p>
 
 <script>
-  const CW_VERSION = '2026-12-06 6e93307 · time-band step 3';   // date + short commit hash; bump in the same commit as any change
+  const CW_VERSION = '2026-12-08 3942286 · time-band step 4';   // date + short commit hash; bump in the same commit as any change
   console.log('time-band', CW_VERSION);
   const $ = id => document.getElementById(id);
   const S = window.CW && window.CW.STYLE;
@@ -236,21 +249,24 @@
 
   // ======== THE TABLE: sizes, colours and words. A change is one line. ========
   const LOOK = {
-    ribbon: { thin: 4, thick: 8, gapPad: 3, stub: 3, faint: 0.32, hair: 1, hairAlpha: 0.7 },   // px: a ribbon; one there at the handle's year (twice as thick: Michael's 4 and 8, 3 Dec); the room each side of a name in a lived-in band's gap (the composers' wars); the least stub; a hard-to-date stretch's opacity (the sketch's); an opened kind's hairlines and their opacity (the sketch's)
-    row: { lane: 15, pitch: 9, headPitch: 3 },   // step 3, the sketch's: a row is one line of type (15 px) for one ribbon, 6 + 9 px a ribbon for two or three; an opened kind's hairlines 3 px apart
+    ribbon: { single: 6, stripe: 5, gapPad: 3, stub: 3 },   // step 4, the sketch's (Michael, 7 Dec): a single kind's ribbon is 6 px; a class's stripes 5 px; no ribbon thickens at the handle's year. gapPad and stub: the room a composers' war needs on the band (step 1's rule)
+    row: { lane: 15, pitch: 9, stripePitch: 6.5 },   // the sketch's: a row is one line of type (15 px) for one ribbon; a single kind 6 + 9 px a ribbon; a class 7 + 6.5 px a stripe (5 px and a 1.5 px hairline, so the middle colour shows)
     nameFont: 12,
-    gutter: 50,               // px each side of the band and the line, where the arrows stand
-    labelRow: 18,             // the row over the band where a marked stretch is named (step 3: the parent strip above it is gone)
+    margin: { wide: 124, narrow: 88, at: 700 },   // step 4, the sketch's: px down the band's left side for the names of kinds that begin at or before the left edge (124 at 700 px wide or more, 88 below); the line's left end moves in with it
+    nameGap: 7,               // px between a name's end and the start of its ribbon (the sketch's)
+    fadeIn: { w: 46, from: 0.08 },   // a ribbon that began before the years on view fades in over this many px at the left, from this opacity (the sketch's)
+    bracket: { gap: 10, label: 8, years: 34 },   // an open class: its bracket px left of the leftmost name inside it; its name px left of the bracket; the group's least height for its years under its name (the sketch's)
+    gutter: 50,               // px right of the band and the line, where the right arrow stands
+    labelRow: 18,             // the row over the band where the year at an arrow being dragged reads out (step 4: no stretch is marked any more)
     area: { min: 200, max: 400, below: 190, rollMin: 90 },   // step 3, the band's fixed height: the sketch's rule (the window's height less what else is on the page, between 200 and 400 px), with the bench's own page in place of the sketch's (px below the band: the line, its events, the key, the credit and the foot); the rolling part never less than rollMin, however many are pinned
     crumbH: 20, pinGap: 8,    // the line of words above a focused band; the room under the pinned rows, for the dotted rule
     dim: 0.13,                // a place not picked out in the key (the sketch's)
-    rollMs: 260,              // the band rolls to an opened kind (the sketch's)
-    dragSlop: { mouse: 5, touch: 8 },   // px before a press on the band is a drag; its first direction decides: sideways marks a stretch, up or down rolls (the sketch's 5; a finger's 8, the bench's)
-    touchReach: 10,           // px: a finger that lands in no target takes the nearest name, triangle or word within this
-    tri: { open: 20 },        // px: the width of a triangle's target, from 14 px left of it to the midpoint between it and its name; the name's target starts there
+    rollMs: 260,              // the band rolls to an opened class (the sketch's)
+    hop: { px: 34, back: 420 },   // step 4 (Michael, 7 Dec): entering a focus, the band rolls this far down and, after this many ms, back, only when there is more to roll to (the sketch's)
+    dragSlop: { mouse: 5, touch: 8 },   // px before a press on the band is a drag; up or down rolls, sideways does nothing (the sketch's 5; a finger's 8, the bench's)
+    touchReach: 10,           // px: a finger that lands in no target takes the nearest word in the line above within this (every row is its own target, the band's full width)
     arrow: { gap: 10, w: 30, edge: 28, double: 1000 },   // the lab's: px between an end of the band and its arrow; its length; px from the window's edge within which a finger dragging outward keeps adding years; ms held there for the span to double
     glideMs: 520,             // the band and the line restretch to a new span
-    tapSlop: 3, tapSlopTouch: 8,   // px a press may wander and still be a tap (the lab's); past it, a drag along the band marks a stretch
     handleReach: 14,
     maxEvents: 15,            // Michael: ten to fifteen events for whatever span is on the line
     evLine: 12, evRow: 13, evRows: 4, evTick: 7, evThin: 3,   // the events under the line, the lab's: the line to the first label row, a row's height, rows at most, a short line's length, marks closer than this one dropped
@@ -259,42 +275,41 @@
   };
   const WORDS = {
     now: 'now', more: 'More', back: 'back', show: 'Show', htwTitle: 'How This Works',
-    tapToExpand: 'tap to expand',
     earthShown: 'The Earth shown here:',
     unchecked: 'From memory, not yet checked.',
     bornIn: 'born in', music: 'a first performance', world: 'the wider world',
-    // step 3: the key's words are the sketch's (Michael, 5 Dec)
-    lived: 'lived', homes: { sea: 'in the ocean', land: 'on land', air: 'in the air' }, hardToDate: 'hard to date',
-    // the year beside the Earth (step 3: no count, Michael 3 Dec); the focus words are the chat's draft, Michael's to revise
+    // the key's words are the sketch's (Michael, 5 Dec); step 4: hard to date leaves the key, and one line under it says what a ribbon is (Michael, 8 Dec; his to revise)
+    lived: 'lived', homes: { sea: 'in the ocean', land: 'on land', air: 'in the air' },
+    keyNote: { life: 'A ribbon runs from the oldest fossil found to the youngest. Older ones may yet turn up.' },
+    // the year beside the Earth (step 3: no count, Michael 3 Dec); step 4: "and where it came from" goes (Michael, 8 Dec)
     yearOnLine: 'The year on the line is ',
-    showingOnly: (name, hasParent) => 'Showing only ' + name + (hasParent ? ' and where it came from.' : '.'),
-    // a kind's panel: its path, a line for each ribbon, pin
-    lasted: len => 'It lasted ' + len + '.', stillHere: 'Still here.', pin: 'pin', unpin: 'unpin',
+    showingOnly: name => 'Showing only ' + name + '.',
+    // a kind's panel: its path, a line for each ribbon, focus and pin (step 4: the chat's draft, Michael's to revise)
+    fossils: 'Fossils ', stillHere: 'Still here.', pin: 'pin', unpin: 'unpin', focus: 'focus',
+    checkedFrom: 'Dates: the Paleobiology Database.',
     moreAbove: 'more above', moreBelow: 'more below',
     // How this works: the chat's draft for this page; Michael's to revise. *…* names a word on the page.
-    // The gestures are the sketch's table (step 3: "This is a large part of How this works", Michael), and one row of the bench's own, the arrows
+    // Step 4: the gestures are the sketch's table, The gestures (its first row says the panel where the sketch says
+    // above, since focus and pin are in the panel here), and the bench's own row for the arrows
     htw: [
-      'The band shows evidence of things that lasted. On *Evidence of life* each kind of living thing is named once, with a ribbon for each place it lived. Blue is the ocean, green is land and ochre is the air. A faint ribbon is hard to date. On *Composers* each ribbon is a life. A ribbon that reaches *now* is still here.',
-      'The line under the band shows things that happened. The two always cover the same years, so whatever is on the band above a mark on the line was there when it happened. Whatever is there at the year on the line has a thicker ribbon.'
+      'The band shows things that lasted. On *The Fossil Record* each kind of living thing is named once, with a ribbon for each place it lived. Blue is the ocean, green is land and ochre is the air. A ribbon runs from the oldest fossil found to the youngest. A name in small capitals is a class: tap it and it opens into the kinds inside it. On *Composers* each ribbon is a life. A ribbon that reaches *now* is still here.',
+      'The line under the band shows things that happened. The two always cover the same years, so whatever is on the band above a mark on the line was there when it happened.'
     ],
     gesturesTitle: 'The gestures',
     gestures: [
-      ['Tap a name', 'Reads it, and offers *pin*.'],
-      ['Tap the same name again', 'Focuses: the band widens to that kind, opens it, and hides the rest.'],
-      ['Tap a triangle', 'Opens a kind in place, or folds it.'],
-      ['Drag sideways on the band', 'Selects a stretch of time.'],
-      ['Tap the selection', 'Widens the band to those years.'],
+      ['Tap a row', 'Reads it: its panel opens, with *focus* and *pin*. A class, its name in small capitals, also opens: its bar gives way to the kinds inside it, with its name beside them. Tap the name to fold it.'],
+      ['*focus*', 'The band widens to that class and hides the rest. The line of words above then says where you are; tap a word to step out to it.'],
+      ['*pin*', 'Keeps a row at the top, beside whatever you look at next.'],
       ['Drag up or down on the band', 'Rolls it.'],
       ['Drag the dot on the line', 'Moves the year.'],
-      ['Tap a word in the line above', 'Steps the focus out to that kind.'],
       ['Tap a place in the key', 'Picks that place out.'],
       ['*back*', 'Undoes the last focus or widening.'],
       ['Drag an arrow', 'Shows more years or fewer.']
     ],
-    htwAfter: ['*close all* folds every kind and lets a focus go. *the opening view* goes back to where the band began; anything pinned stays. *Show* chooses another band.']
+    htwAfter: ['*close all* folds every class and lets a focus go. *the opening view* goes back to where the band began; anything pinned stays. *Show* chooses another band.']
   };
   const BAND_DEFS = [
-    { id: 'life', word: 'Evidence of life', file: '../stories/band-life.json', floorMa: 10 },   // floor: ten million years, as step 1; its opening (the kinds open, the event) is in the file
+    { id: 'life', word: 'The Fossil Record', file: '../stories/band-life.json', floorMa: 10 },   // floor: ten million years, as step 1; its opening (the kinds open, the event) and its oldest year (720 Ma) are in the file
     { id: 'composers', word: 'Composers', file: '../stories/band-composers.json', floorYears: 10, opening: 'Don Giovanni' }   // floor: Michael's ten years
   ];
   // ======== end of the table ========
@@ -358,7 +373,7 @@
   // ---------- the state: one band at a time; the span on the band and the line (STR, the lab's: a the recent end, b the older, in million years ago); the year ----------
   const STR = { a: 0, b: 720, anim: null, target: null };
   const lab = { ma: 0, rough: false, ofEvent: false, earth: null };
-  const UI = { sel: null, hover: null, mark: null, marking: null, hist: [], drag: null };   // sel: the kind (or life) she has read; mark: { a, b } a marked stretch; marking: a drag along the band; hist: what back returns to (step 3: the span, the focus, the kinds open and the roll, together); drag: an arrow under her finger
+  const UI = { sel: null, hover: null, hist: [], drag: null, afterLand: null };   // sel: the kind (or life) she has read; hist: what back returns to (the span, the focus, the classes open, the roll, the name read and the year, together); drag: an arrow under her finger; afterLand: what back does once the span has landed
   const know = { event: null };
   const BANDS = {};
   let band = null;   // the band on show
@@ -366,12 +381,18 @@
 
   // ---------- the geometry: the band's and the line's ends are the same pixels ----------
   const bandCol = $('bandCol'), bandWrap = $('bandWrap'), bandCv = $('bandCv'), overCv = $('overCv'), track = $('stretchTrack'), evSvg = $('events');
-  const G = () => LOOK.gutter;
   const colW = () => bandCol.clientWidth || 1;
-  const lineW = () => Math.max(1, colW() - 2 * G());
+  // Step 4: a margin down the band's left side holds the names of the kinds that begin at or before the left edge, and
+  // the line's left end moves in with it (the sketch's 124 px at 700 px wide or more, 88 below). The right keeps the
+  // bench's gutter, where the right arrow stands.
+  const GL = () => colW() >= LOOK.margin.at ? LOOK.margin.wide : LOOK.margin.narrow;
+  const GR = () => LOOK.gutter;
+  const G = GL;   // the left end of the band and the line
+  const lineW = () => Math.max(1, colW() - GL() - GR());
   const xOf = ma => (STR.b - ma) / (STR.b - STR.a) * lineW();   // past at the left, as the lab's line
   const maOf = x => STR.b - clamp(x / lineW(), 0, 1) * (STR.b - STR.a);
   const dpr = () => window.devicePixelRatio || 1;
+  const oldest = () => band ? band.oldest : MAX_MA;   // step 4: the oldest year a band may show (The Fossil Record stops at 720 Ma)
   const GEO = { areaH: LOOK.area.min, bandH: LOOK.area.min, top: LOOK.labelRow, wrapH: 0 };   // areaH: the band's fixed height (the pinned, the line of words and the rolling rows together)
   // the years a device pixel stands for, rounded up to 1, 2 or 5 times a power of ten, and never less than a year
   function pixelStep() { const p = Math.max(1, (STR.b - STR.a) * 1e6 / (lineW() * dpr())), e = Math.pow(10, Math.floor(Math.log10(p))); return [1, 2, 5, 10].map(k => k * e).find(v => v >= p - 1e-9); }
@@ -379,7 +400,7 @@
   function snapMa(ma) {
     const st = pixelStep();
     ma = st <= 1 ? maOfYear(Math.round(CW.maToYear(ma))) : Math.round(ma / (st / 1e6)) * (st / 1e6);
-    return clamp(ma, 0, MAX_MA);
+    return clamp(ma, 0, oldest());
   }
 
   function layout() {
@@ -396,111 +417,133 @@
     const W = colW(), d = dpr();
     bandCv.style.height = GEO.wrapH + 'px';
     if (bandCv.width !== Math.round(W * d) || bandCv.height !== Math.round(GEO.wrapH * d)) { bandCv.width = Math.round(W * d); bandCv.height = Math.round(GEO.wrapH * d); }
-    track.style.margin = '0 ' + G() + 'px'; evSvg.style.width = lineW() + 'px'; evSvg.style.marginLeft = G() + 'px';
+    // step 4: with nothing to roll, a finger on the band scrolls the page; when it can roll, it rolls
+    const ta = maxScroll() > 0 ? 'none' : 'pan-y'; if (bandCv.style.touchAction !== ta) bandCv.style.touchAction = ta;
+    track.style.margin = '0 ' + GR() + 'px 0 ' + GL() + 'px'; evSvg.style.width = lineW() + 'px'; evSvg.style.marginLeft = GL() + 'px';
     // the over canvas: the band, the line and the gutters, out to the window's edges (an arrow dragged outward goes there)
     const r = bandCol.getBoundingClientRect(), vw = document.documentElement.clientWidth, h = bandCol.offsetHeight;
     overCv.style.left = (-r.left) + 'px'; overCv.style.width = vw + 'px'; overCv.style.height = h + 'px';
     if (overCv.width !== Math.round(vw * d) || overCv.height !== Math.round(h * d)) { overCv.width = Math.round(vw * d); overCv.height = Math.round(h * d); }
   }
 
-  // ---------- the band: kinds in rows (step 3; the sketch's layout and drawRow, on the bench's canvas) ----------
+  // ---------- the band: kinds in rows (step 4; the sketch's layout, drawRow and groups, on the bench's canvas) ----------
   // A kind is named once, in a row of its own, with a ribbon for each place it lived (blue in the ocean, green on land,
-  // ochre in the air), the earliest place on top; a row is one line of type for one ribbon, a little more for two or
-  // three. A stretch that is hard to date is faint. A ribbon there at the handle's year is thick. Kinds are ordered by
+  // ochre in the air), the earliest place on top. Its name sits just left of the start of its ribbon, right-aligned to
+  // it; a kind that began at or before the left edge has its name in the margin. A ribbon that began before the years
+  // on view fades in at the left. A class (its name in small capitals) is one striped bar, its ribbons 5 px with a
+  // hairline between; a single kind has separate ribbons, 6 px, 9 px apart. No ribbon thickens. Kinds are ordered by
   // when they began, earliest at the top, at every level, and a kind with nothing in the years on view takes no row.
-  // A kind with children carries a small copper triangle just left of its name, in the gap in its ribbon: pointing
-  // right, closed; pointing down, open. Opened, its ribbons thin to hairlines and the row becomes a heading, its name in
-  // the middle over its children, a bracket line down the left from where it began, in its first colour. Pinned kinds
-  // sit at the top above a dotted rule, on the band's own scale, with a copper dot in place of a triangle. Focused, the
-  // ancestors are a line of words above the band and only the focused kind (and its children) is drawn. The rows roll
-  // under a band of fixed height; an opened kind's heading sticks at the top while any of its children are in view.
+  // An open class has no row of its own: its children's rows stand where it stood, and its name stands at the left with
+  // a grey bracket beside them, its years under it, a thin grey line from the bracket to each name inside; brackets
+  // nest toward the margin, as a tree, and a class's name stays within the part of its group in view as the band
+  // rolls. Pinned kinds sit at the top above a dotted rule, with a copper dot. Focused, the line of words above the band
+  // names the way down, ending with the focused class and pin; the focused class's children stand flat.
   const bctx = bandCv.getContext('2d');
-  const FONT = (bold, italic) => (italic ? 'italic ' : '') + (bold ? 'bold ' : '') + LOOK.nameFont + 'px ' + (S.font || 'Georgia, serif');
+  const FAM = () => S.font || 'Georgia, serif';
+  const FONT = (bold, italic) => (italic ? 'italic ' : '') + (bold ? 'bold ' : '') + LOOK.nameFont + 'px ' + FAM();
+  const CLASS_FONT = bold => (bold ? 'bold ' : '') + 'small-caps ' + LOOK.nameFont + 'px ' + FAM();   // a class's name, in small capitals (Michael, 8 Dec)
+  const YEARS_FONT = () => '10px ' + FAM();
+  const nameFont = (n, bold) => n.children ? CLASS_FONT(bold) : FONT(bold);
   const LANE = LOOK.row.lane;
-  const VIEW = { open: new Set(), focus: null, scroll: 0, scrollAfter: null, place: null, pins: {} };   // open: the kinds opened in place; focus: the focused kind's id; scroll: px the rows are rolled; place: a place picked out in the key; pins: each band's pinned ids, in the order pinned
-  const ROWS = { P: [], R: [], yTop: [], contentH: 0, pinsH: 0, crumbH: 0, BH: 0, rollTop: 0, path: [], stuck: [] };
-  let HITS = [];   // what a tap may land on, as drawn: { act: open | name | crumb, n, x0, x1, y0, y1, pri }
+  const VIEW = { open: new Set(), focus: null, scroll: 0, scrollAfter: null, place: null, pins: {}, hop: false };   // open: the classes opened; focus: the focused id; scroll: px the rows are rolled; place: a place picked out in the key; pins: each band's pinned ids, in the order pinned; hop: the small roll owed on entering a focus
+  const ROWS = { P: [], R: [], GR: [], yTop: [], contentH: 0, pinsH: 0, crumbH: 0, BH: 0, rollTop: 0, path: [], inside: [] };
+  let HITS = [];   // what a tap may land on, as drawn: { act: row | crumb | pinfocus, n, x0, x1, y0, y1, pri }
   const pinsOf = () => (VIEW.pins[band.id] = VIEW.pins[band.id] || []);
   const isPinned = n => pinsOf().includes(n.id);
   const nodeInView = n => n.f > STR.a + 1e-12 && n.t < STR.b - 1e-12;
-  const rowH = r => r.head ? LANE : Math.max(LANE, 6 + r.n.ribbons.length * LOOK.row.pitch);
-  function ribbonThick(n, rb) {   // there at the handle's year: a life by its calendar years, so an age is an age
-    if (n.y0 != null) { const y = yearOf(lab.ma); return y >= n.y0 && y <= n.y1; }
-    return lab.ma <= rb.from + 1e-12 && lab.ma >= rb.to - 1e-12;
-  }
-  const nodeThick = n => n.ribbons.some(rb => ribbonThick(n, rb));
-  function nameOf(n) {   // a life in progress has its age after its name
-    if (n.kind === 'life' && nodeThick(n)) return [n.label + ' ' + (yearOf(lab.ma) - n.y0), n.label];
-    return [n.label];
-  }
-  function lastedInBand(n) {   // a thing that lasted (a war) leaves the line for the band when it is wide enough to hold its own name in its gap (step 1's rule)
-    bctx.font = FONT(false);
-    return (xOf(n.t) - xOf(n.f)) >= bctx.measureText(n.label).width + 2 * (LOOK.ribbon.gapPad + LOOK.ribbon.stub);
+  const rowH = r => r.n.children ? Math.max(LANE, 7 + r.n.ribbons.length * LOOK.row.stripePitch) : Math.max(LANE, 6 + r.n.ribbons.length * LOOK.row.pitch);
+  const inLife = n => { if (n.y0 == null) return false; const y = yearOf(lab.ma); return y >= n.y0 && y <= n.y1; };
+  const nameOf = n => n.kind === 'life' && inLife(n) ? n.label + ' ' + (yearOf(lab.ma) - n.y0) : n.label;   // a life in progress has its age after its name: Mozart 31
+  function measure(font, t) { bctx.font = font; return bctx.measureText(t).width; }
+  function lastedInBand(n) {   // a thing that lasted (a war) leaves the line for the band when it is wide enough to hold its own name (step 1's rule)
+    return (xOf(n.t) - xOf(n.f)) >= measure(FONT(false), n.label) + 2 * (LOOK.ribbon.gapPad + LOOK.ribbon.stub);
   }
   const order = list => list.filter(n => n.kind !== 'lasted').sort((p, q) => q.f - p.f).concat(list.filter(n => n.kind === 'lasted'));
   const colOf = key => band.rgb[key] || band.rgb._plain;
+  const groupYears = n => yearSpan(n.f, Math.max(n.t, 0));   // under an open class's name: 558 Ma to now
   function computeRows() {   // the sketch's layout()
-    const pins = pinsOf(), path = [];
+    const pins = pinsOf(), path = [], ox = GL(), X = ma => ox + xOf(ma);
     if (VIEW.focus && !band.all[VIEW.focus]) VIEW.focus = null;
     if (VIEW.focus) for (let p = band.all[VIEW.focus]; p; p = p.parent) path.unshift(p);
-    const P = pins.filter(id => id !== VIEW.focus && band.all[id]).map(id => ({ n: band.all[id], depth: 0, pin: true }));
-    const R = [];
-    (function build(list, pd, depth) {   // pd counts steps down the tree; depth is what is drawn
+    // a pinned kind out of the years on view takes no row (step 4)
+    const P = pins.map(id => band.all[id]).filter(n => n && n.id !== VIEW.focus && nodeInView(n)).map(n => ({ n, pin: true, grp: null }));
+    const R = [], GRP = [];
+    const nameLeft = n => Math.max(X(n.f), ox) - LOOK.nameGap - measure(nameFont(n), nameOf(n)) - 3;
+    const place = (n, grp) => { R.push({ n, grp }); if (grp) grp.left = Math.min(grp.left, nameLeft(n)); };
+    (function build(list, pd, grp) {   // pd counts steps down the tree; grp is the open class these rows sit inside, or null
       for (const n of order(list)) {
         if (n.kind === 'lasted' && !lastedInBand(n)) continue;
         if (path.length && path[pd] && n !== path[pd]) continue;   // focused: only the way down to it
-        if (path.length && pd < path.length - 1) { build(n.children || [], pd + 1, depth); continue; }   // an ancestor: named in the line of words, not drawn (step 3: before the pin test, so a pinned ancestor does not hide the focus)
+        if (path.length && pd < path.length - 1) { build(n.children || [], pd + 1, null); continue; }   // an ancestor: named in the line of words, not drawn
+        if (path.length && pd === path.length - 1 && n.children) { build(n.children, pd + 1, null); continue; }   // the focused class: not a group; its children stand flat, with the whole margin for their names
         if (pins.includes(n.id) && n.id !== VIEW.focus) continue;   // pinned: drawn at the top instead
-        if (!nodeInView(n)) continue;   // a kind with nothing in these years takes no row
-        if (n.children && VIEW.open.has(n.id)) { const r = { n, depth, head: true }; R.push(r); build(n.children, pd + 1, depth + 1); r.end = R.length; }
-        else R.push({ n, depth });
+        const inView = nodeInView(n);
+        if (n.children && VIEW.open.has(n.id)) {
+          const g = { n, from: R.length, kids: [], left: Infinity };
+          build(n.children, pd + 1, g); g.to = R.length;
+          if (g.to === g.from) { if (inView) place(n, grp); continue; }   // nothing inside it in these years: it stays a bar
+          // the bracket sits just left of the leftmost name inside it, and never so far left that its own name falls off the page
+          const lw = Math.max(measure(CLASS_FONT(true), n.label), measure(YEARS_FONT(), groupYears(n)));
+          g.x = Math.max(g.left - LOOK.bracket.gap, lw + 16); g.labelLeft = g.x - LOOK.bracket.label - lw;
+          GRP.push(g); if (grp) { grp.kids.push(g); grp.left = Math.min(grp.left, g.labelLeft - 3); }
+        } else if (inView) place(n, grp);
       }
-    })(band.roots, 0, 0);
+    })(band.roots, 0, null);
     const yTop = []; let acc = 0; R.forEach(r => { yTop.push(acc); acc += rowH(r); });
     const pinsH = P.reduce((a, r) => a + rowH(r), 0) + (P.length ? LOOK.pinGap : 0);
     const crumbH = path.length ? LOOK.crumbH : 0;
     const BH = Math.max(LOOK.area.rollMin, (GEO.areaH || LOOK.area.min) - pinsH - crumbH);
-    Object.assign(ROWS, { P, R, yTop, contentH: acc, pinsH, crumbH, BH, path, rollTop: LOOK.labelRow + pinsH + crumbH });
+    Object.assign(ROWS, { P, R, GR: GRP, yTop, contentH: acc, pinsH, crumbH, BH, path, rollTop: LOOK.labelRow + pinsH + crumbH });
     VIEW.scroll = clamp(VIEW.scroll, 0, maxScroll());
   }
   const maxScroll = () => Math.max(0, ROWS.contentH - ROWS.BH);
+  const GREY = 'rgba(107,101,90,0.75)', BRANCH = 'rgba(107,101,90,0.55)';
 
   function drawBand() {
     if (!band) return;
-    const c = bctx, d = dpr(), W = colW(), bw = lineW(), ox = G(), y0 = GEO.top;
+    const c = bctx, d = dpr(), W = colW(), bw = lineW(), ox = GL(), y0 = GEO.top;
     c.setTransform(d, 0, 0, d, 0, 0); c.clearRect(0, 0, W, GEO.wrapH);
-    HITS = [];
-    const { P, R, yTop, BH, rollTop } = ROWS, sc = VIEW.scroll;
+    HITS = []; ROWS.inside = [];
+    const { P, R, GR: GRP, yTop, BH, rollTop } = ROWS, sc = VIEW.scroll;
     const bottom = i => yTop[i] + rowH(R[i]);
-    // which opened headings stick at the top while their children are in view
-    const stuck = [];
-    R.forEach((r, j) => { if (!r.head || r.end <= j + 1) return; const pos = stuck.length * LANE; if (yTop[j] - sc < pos && bottom(r.end - 1) - sc > pos + LANE) stuck.push(j); });
-    ROWS.stuck = stuck;
-    const stickyH = stuck.length * LANE;
     c.textBaseline = 'middle';
     // the pinned, above a dotted rule
     let py = y0;
-    P.forEach(r => { const h = rowH(r); drawRow(c, r, py + h / 2, 0, py, py + h); py += h; });
+    P.forEach(r => { const h = rowH(r); drawRow(c, r, py + h / 2, py, py + h); py += h; });
     if (P.length) { const ry = Math.round(y0 + ROWS.pinsH - 4) + 0.25; c.strokeStyle = 'rgba(107,101,90,0.9)'; c.lineWidth = 0.5; c.setLineDash([2, 3]); c.beginPath(); c.moveTo(0, ry); c.lineTo(W, ry); c.stroke(); c.setLineDash([]); }
     // the line of words: where she is
     if (ROWS.path.length) drawCrumbs(c, y0 + ROWS.pinsH);
     // the rows, rolled
-    c.save(); c.beginPath(); c.rect(0, rollTop + stickyH, W, BH - stickyH); c.clip();
+    c.save(); c.beginPath(); c.rect(0, rollTop, W, BH); c.clip();
     R.forEach((r, i) => {
       const yt = rollTop + yTop[i] - sc, h = rowH(r);
-      if (yt + h < rollTop + stickyH || yt > rollTop + BH) return;
-      drawRow(c, r, yt + h / 2, (r.head && r.end > i + 1) ? rollTop + bottom(r.end - 1) - sc - 2 : 0, Math.max(yt, rollTop + stickyH), Math.min(yt + h, rollTop + BH));
+      if (yt + h < rollTop || yt > rollTop + BH) return;
+      drawRow(c, r, yt + h / 2, Math.max(yt, rollTop), Math.min(yt + h, rollTop + BH));
+    });
+    // each open class: its name at the left, a bracket beside it, its children inside, a branch to each class inside it
+    const parentOf = new Map(); GRP.forEach(g => g.kids.forEach(k => parentOf.set(k, g)));
+    GRP.forEach(g => {
+      const top = yTop[g.from], bot = bottom(g.to - 1); if (bot - sc < 0 || top - sc > BH) return;
+      const T = rollTop - sc;
+      c.strokeStyle = GREY; c.lineWidth = 1.2; c.beginPath(); c.moveTo(g.x + 6, T + top + 2); c.lineTo(g.x, T + top + 2); c.lineTo(g.x, T + bot - 2); c.lineTo(g.x + 6, T + bot - 2); c.stroke();
+      const yrs = bot - top >= LOOK.bracket.years;   // room for the years under the name
+      // the name stays within the part of its group in view, clear of the faded edges (the sketch's 9 px, and room for the fade)
+      const vt = Math.max(top + 9, sc + (yrs ? 13 : 8) + (sc > 0.5 ? 9 : 0)), vb = Math.min(bot - 9, sc + BH - (yrs ? 14 : 6) - (maxScroll() - sc > 0.5 ? 9 : 0));
+      const yc = Math.min(Math.max((top + bot) / 2, vt), Math.max(vt, vb)), sel = UI.sel === g.n, lx = g.x - LOOK.bracket.label;
+      const par = parentOf.get(g);
+      if (par && g.labelLeft - 4 > par.x + 2) { c.strokeStyle = BRANCH; c.lineWidth = 0.7; line(c, par.x, T + yc, g.labelLeft - 4, T + yc); }
+      c.textAlign = 'right'; c.textBaseline = 'alphabetic';
+      c.font = CLASS_FONT(sel); c.fillStyle = sel ? COPPER_DEEP : rgbStr(INK); c.fillText(g.n.label, lx, T + yc + (yrs ? -2 : 4));
+      if (yrs) { c.font = YEARS_FONT(); c.fillStyle = S.inkSoft; c.fillText(groupYears(g.n), lx, T + yc + 10); }
+      c.textBaseline = 'middle';
+      const ya = Math.max(T + yc - 12, rollTop), yb = Math.min(T + yc + (yrs ? 14 : 12), rollTop + BH);
+      if (yb - ya > 2) HITS.push({ act: 'row', n: g.n, x0: g.labelLeft - 6, x1: lx + 6, y0: ya, y1: yb, pri: 3 });   // a tap on its name folds it
     });
     c.restore();
-    stuck.forEach((j, i) => {
-      const r = R[j], yt = rollTop + i * LANE;
-      c.fillStyle = rgbStr(PARCH); c.fillRect(0, yt, W, LANE);
-      drawRow(c, r, yt + LANE / 2, Math.min(rollTop + BH, rollTop + bottom(r.end - 1) - sc - 2), yt, yt + LANE);
-    });
     // more above, more below: a faded edge and the words
     const fade = (yA, down) => { const g = c.createLinearGradient(0, yA, 0, yA + 16); g.addColorStop(down ? 0 : 1, rgbStr(PARCH, 1)); g.addColorStop(down ? 1 : 0, rgbStr(PARCH, 0)); c.fillStyle = g; c.fillRect(0, yA, W, 16); };
-    c.font = 'italic 11px ' + (S.font || 'Georgia, serif'); c.textAlign = 'right'; c.textBaseline = 'alphabetic';
-    if (sc > 0.5) { fade(rollTop + stickyH, true); c.fillStyle = S.inkSoft; c.fillText(WORDS.moreAbove, W - 4, rollTop + stickyH + 11); }
+    c.font = 'italic 11px ' + FAM(); c.textAlign = 'right'; c.textBaseline = 'alphabetic';
+    if (sc > 0.5) { fade(rollTop, true); c.fillStyle = S.inkSoft; c.fillText(WORDS.moreAbove, W - 4, rollTop + 11); }
     if (maxScroll() - sc > 0.5) { fade(rollTop + BH - 16, false); c.fillStyle = S.inkSoft; c.fillText(WORDS.moreBelow, W - 4, rollTop + BH - 3); }
     // an arrow dragged inward: the years she is giving up, veiled until she lets go
     const dr = UI.drag;
@@ -509,129 +552,80 @@
       c.fillStyle = rgbStr(PARCH, 0.72);
       if (dr.i === 1) c.fillRect(ox, y0, xe, GEO.bandH); else c.fillRect(ox + xe, y0, bw - xe, GEO.bandH);
     }
-    // the marked stretch, named over the band
-    const m = UI.marking || UI.mark;
-    c.textBaseline = 'alphabetic';
-    if (m) {
-      const xs = ox + xOf(m.b), xe = ox + xOf(m.a);
-      const words = spanName(m.b, m.a) + (UI.mark && !UI.marking ? '  ·  ' + WORDS.tapToExpand : '');
-      c.font = '14px ' + (S.font || 'Georgia, serif'); c.fillStyle = COPPER;
-      const sw = c.measureText(words).width; c.textAlign = 'center';
-      c.fillText(words, clamp((xs + xe) / 2, ox + sw / 2, ox + bw - sw / 2), y0 - 5);
-    }
     if (dr && dr.end) {   // the year at the end being dragged, over the band, at the arrow
       const xe = dr.end.out > 0 ? (dr.i === 1 ? -Math.min(dr.end.out, dr.room) : bw + Math.min(dr.end.out, dr.room)) : xOf(dr.end.ma);
-      c.font = '13px ' + (S.font || 'Georgia, serif'); c.fillStyle = COPPER; const t = endWord(dr.end.ma), tw = c.measureText(t).width;
+      c.font = '13px ' + FAM(); c.fillStyle = COPPER; const t = endWord(dr.end.ma), tw = c.measureText(t).width;
       c.textAlign = 'center'; c.fillText(t, clamp(ox + xe, tw / 2 + 2, W - tw / 2 - 2), y0 - 5);
     }
   }
   function line(c, xa, ya, xb, yb) { c.beginPath(); c.moveTo(xa, ya); c.lineTo(xb, yb); c.stroke(); }
-  function drawRow(c, r, y, lineTo, hy0, hy1) {   // the sketch's drawRow: one row at y (its middle); hy0 and hy1 the part of it she can see and tap
-    const n = r.n, k = n.ribbons.length, W = colW(), ox = G(), x1 = ox + lineW(), RB = LOOK.ribbon;
+  function drawRow(c, r, y, hy0, hy1) {   // the sketch's drawRow: one row at y (its middle); hy0 and hy1 the part of it she can see and tap
+    const n = r.n, k = n.ribbons.length, W = colW(), ox = GL(), x1 = ox + lineW(), RB = LOOK.ribbon, cls = !!n.children;
     const X = ma => ox + xOf(ma), cl = x => clamp(x, ox, x1);
     const xs = cl(X(n.f)), xe = Math.max(cl(X(n.t)), xs + 2), sel = UI.sel === n;
     const dim = key => VIEW.place && VIEW.place !== key ? LOOK.dim : 1;
-    const hit = (act, xa, xb, pri) => { if (hy1 - hy0 > 2 && xb > xa) HITS.push({ act, n, x0: xa, x1: xb, y0: hy0, y1: hy1, pri }); };
-    const ink = sel ? COPPER_DEEP : rgbStr(INK);
-    if (r.head) {
-      // an opened kind: its name and triangle in the middle, above its children; a line down the left, from where the
-      // kind began, joined to the heading's hairline, so the two read as a bracket round the children
-      c.font = FONT(sel); const tw = c.measureText(n.label).width, began = X(n.f);
-      const vx = (began - 18 >= 4 && began <= x1) ? began - 18 : 7 + r.depth * 7;
-      const col0 = colOf(n.ribbons[0].key);
-      c.strokeStyle = rgbStr(col0, 0.55); c.lineWidth = 1.5;
-      if (lineTo > y + 6) line(c, vx, y, vx, lineTo);
-      if (xs > vx) line(c, vx, y, xs, y);
-      const cx = Math.min(Math.max((xs + xe) / 2 + 7, vx + tw / 2 + 28), W - tw / 2 - 8);   // the middle of the name
-      const tx = cx - tw / 2 - 10, g0 = tx - 9, g1 = cx + tw / 2 + 6;   // the triangle, and the gap the hairlines leave for both
-      n.ribbons.forEach((rb, j) => {
-        if (!(rb.from > STR.a && rb.to < STR.b)) return;
-        const a = cl(X(rb.from)), b = cl(X(rb.to)), yy = y + (j - (k - 1) / 2) * LOOK.row.headPitch;
-        c.fillStyle = rgbStr(colOf(rb.key), RB.hairAlpha * dim(rb.key));
-        const piece = (p, q) => { if (q - p > 0.05) c.fillRect(p, yy - RB.hair / 2, q - p, RB.hair); };
-        if (b <= g0 || a >= g1) piece(a, b); else { piece(a, Math.min(b, g0)); piece(Math.max(a, g1), b); }
-      });
-      c.fillStyle = COPPER; c.beginPath(); c.moveTo(tx - 4.5, y - 3); c.lineTo(tx + 4.5, y - 3); c.lineTo(tx, y + 4); c.closePath(); c.fill();
-      c.font = FONT(sel); c.fillStyle = ink; c.textAlign = 'center'; c.textBaseline = 'middle'; c.fillText(n.label, cx, y + 0.5);
-      const mid = tx + 5.5;   // between the triangle's right corner and the name
-      hit('open', mid - LOOK.tri.open, mid, 3); hit('name', mid, cx + tw / 2 + 4, 2); hit('name', Math.min(vx, xs), Math.max(xe, cx + tw / 2 + 4), 1);
-      return;
-    }
-    if (!nodeInView(n)) return;   // a pinned kind with nothing in these years: its row is kept, empty
-    const hasMark = !!n.children && !r.pin;   // the triangle stays beside the name, open or closed
-    const m = hasMark ? 13 : 0, names = nameOf(n);
-    c.font = FONT(sel);
-    let t = names[0], nameW = c.measureText(t).width;
-    for (const cand of names) { const w = c.measureText(cand).width; if (xe - xs >= w + 12 + m) { t = cand; nameW = w; break; } }
-    const tw = nameW + 6 + m;
-    let g0 = null, g1 = null, tx;
-    if (xe - xs >= tw + 6) { const cc = (xs + xe) / 2; g0 = cc - tw / 2; g1 = cc + tw / 2; tx = g0 + 3 + m; }   // in its gap, centred on the part in view
-    else if (xe + 4 + tw < W - 2) tx = xe + 5 + m;   // a short ribbon: just after its end
-    else tx = xs - 5 - nameW - (r.pin ? 14 : 0);   // at the right edge: before its start
-    const ys = [];
+    if (hy1 - hy0 > 2) HITS.push({ act: 'row', n, x0: 0, x1: W, y0: hy0, y1: hy1, pri: 1 });   // the whole row is the target, at its full height and the band's full width
+    const label = nameOf(n), nameW = measure(nameFont(n, sel), label);
+    const gx = r.grp ? r.grp.x : 0, dotW = r.pin ? 12 : 0;
+    // the name sits just left of the start of its ribbon, right-aligned to it, inside the class it belongs to, a thin
+    // line joining it to the class's bracket. With no room there, it sits just inside the ribbon's start
+    let tx, align = 'right', g0 = null, g1 = null;
+    if (xs - LOOK.nameGap - nameW - dotW >= gx + 5) {
+      tx = xs - LOOK.nameGap;
+      if (r.grp && tx - nameW - 5 > gx + 2) { c.strokeStyle = BRANCH; c.lineWidth = 0.7; line(c, gx, y, tx - nameW - 5, y); }
+    } else if (xe - xs >= nameW + 24) { tx = xs + 8; align = 'left'; g0 = xs + 3; g1 = xs + nameW + 13; ROWS.inside.push(label); }
+    else { tx = xe + 6; align = 'left'; ROWS.inside.push(label + ' (after its end)'); }
+    const step = cls ? LOOK.row.stripePitch : LOOK.row.pitch, sw = cls ? RB.stripe : RB.single;   // a class: stripes close together, read as one bar
     n.ribbons.forEach((rb, j) => {
       if (!(rb.from > STR.a && rb.to < STR.b)) return;
-      const a = cl(X(rb.from)), b = Math.max(cl(X(rb.to)), a + 2), yy = y + (j - (k - 1) / 2) * LOOK.row.pitch;
-      const h = ribbonThick(n, rb) ? RB.thick : RB.thin, col = colOf(rb.key), op = dim(rb.key);
-      const xsure = rb.faintAll ? b : rb.faintBefore != null ? clamp(cl(X(rb.faintBefore)), a, b) : a;   // hard to date before this
-      const piece = (p, q) => {
-        if (q - p <= 0.05) return;
-        if (p < xsure) { c.fillStyle = rgbStr(col, RB.faint * op); c.fillRect(p, yy - h / 2, Math.min(q, xsure) - p, h); }
-        if (q > xsure) { const p2 = Math.max(p, xsure); c.fillStyle = rgbStr(col, op); c.fillRect(p2, yy - h / 2, q - p2, h); }
-      };
-      if (g0 === null || b <= g0 || a >= g1) piece(a, b); else { ys.push(yy); piece(a, Math.min(b, g0)); piece(Math.max(a, g1), b); }
+      const a = cl(X(rb.from)), b = Math.max(cl(X(rb.to)), a + 2), yy = y + (j - (k - 1) / 2) * step, col = colOf(rb.key), op = dim(rb.key);
+      if (rb.from > STR.b + 1e-9) {   // it began before the years on view: it fades in at the left
+        const gr = c.createLinearGradient(ox, 0, ox + LOOK.fadeIn.w, 0); gr.addColorStop(0, rgbStr(col, LOOK.fadeIn.from * op)); gr.addColorStop(1, rgbStr(col, op)); c.fillStyle = gr;
+      } else c.fillStyle = rgbStr(col, op);
+      const piece = (p, q) => { if (q - p > 0.05) c.fillRect(p, yy - sw / 2, q - p, sw); };
+      if (g0 === null || b <= g0 || a >= g1) piece(a, b); else { piece(a, Math.min(b, g0)); piece(Math.max(a, g1), b); }
     });
-    const ty = ys.length ? ys.reduce((p, q) => p + q, 0) / ys.length : y;
-    c.fillStyle = ink; c.textAlign = 'left'; c.textBaseline = 'middle'; c.fillText(t, tx, ty + 0.5);
-    if (r.pin) {   // a pinned kind: a copper dot in place of a triangle; it does not open
-      const mx = xs - 10; c.fillStyle = COPPER; c.beginPath(); c.arc(mx, y, 3.2, 0, 2 * Math.PI); c.fill();
-      hit('name', mx - 8, mx + 6, 2);
-    }
-    if (hasMark) {
-      const kx = tx - 9; c.fillStyle = COPPER; c.beginPath(); c.moveTo(kx - 3, ty - 4.5); c.lineTo(kx + 4, ty); c.lineTo(kx - 3, ty + 4.5); c.closePath(); c.fill();
-      const mid = kx + 6.5;   // between the triangle's tip and the name
-      hit('open', mid - LOOK.tri.open, mid, 3); hit('name', mid, tx + nameW + 4, 2);
-    } else hit('name', tx - 4, tx + nameW + 4, 2);
-    hit('name', xs - 3, xe + 3, 1);   // anywhere along its ribbons reads it too (the bench's way)
+    c.font = nameFont(n, sel); c.fillStyle = sel ? COPPER_DEEP : rgbStr(INK); c.textAlign = align; c.textBaseline = 'middle'; c.fillText(label, tx, y + 0.5);
+    if (r.pin) { const mx = align === 'right' ? tx - nameW - 9 : xs - 8; c.fillStyle = COPPER; c.beginPath(); c.arc(mx, y, 3.2, 0, 2 * Math.PI); c.fill(); }   // a pinned kind: a copper dot
   }
-  function drawCrumbs(c, yr) {   // the ancestors, one line of words above the band: Life › Animals › Backbones ›. A tap on one steps the focus out to it
-    const path = ROWS.path, cy = yr + LANE / 2 + 2;
-    let cx = G() - 30;
-    const word = (label, n) => {
-      c.font = FONT(false, true); const tw = c.measureText(label).width;
-      c.fillStyle = S.payne || '#546A80'; c.textAlign = 'left'; c.textBaseline = 'middle'; c.fillText(label, cx, cy);
-      HITS.push({ act: 'crumb', n, x0: cx - 5, x1: cx + tw + 5, y0: yr, y1: yr + LOOK.crumbH, pri: 2 });
-      cx += tw; c.font = FONT(false); c.fillStyle = S.inkSoft; c.fillText('›', cx + 5, cy); cx += 16;
+  function drawCrumbs(c, yr) {   // the line of words: All › Animals › Backbones › Dinosaurs  pin. A tap on a word steps out to it; the last is where she is
+    const path = ROWS.path, cy = yr + LANE / 2 + 2, here = path[path.length - 1];
+    let cx = 2;
+    c.textAlign = 'left'; c.textBaseline = 'middle';
+    const word = (label, n, last) => {
+      c.font = last ? FONT(true) : FONT(false, true); const tw = c.measureText(label).width;
+      c.fillStyle = last ? COPPER_DEEP : (S.payne || '#546A80'); c.fillText(label, cx, cy);
+      if (!last) HITS.push({ act: 'crumb', n, x0: cx - 5, x1: cx + tw + 5, y0: yr, y1: yr + LOOK.crumbH, pri: 4 });
+      cx += tw;
+      if (!last) { c.font = FONT(false); c.fillStyle = S.inkSoft; c.fillText('›', cx + 5, cy); cx += 16; }
     };
-    word(band.root, null); path.slice(0, -1).forEach(p => word(p.label, p));   // the focused kind itself is the heading just below
+    word(band.root, null, false); path.forEach((p, i) => word(p.label, p, i === path.length - 1));
+    const pl = isPinned(here) ? WORDS.unpin : WORDS.pin, px = cx + 22;   // then a gap, then pin, in italic copper
+    c.font = FONT(false, true); const pw = c.measureText(pl).width; c.fillStyle = COPPER; c.fillText(pl, px, cy);
+    HITS.push({ act: 'pinfocus', n: here, x0: px - 8, x1: px + pw + 8, y0: yr, y1: yr + LOOK.crumbH, pri: 4 });
   }
-  // what a tap lands on: the target it falls inside, the most particular first (a triangle, then a name or a word, then
-  // a row's ribbons); a finger that lands in none takes the nearest triangle, name or word within LOOK.touchReach
+  // what a tap lands on: the target it falls inside, the most particular first (a word in the line above, then an open
+  // class's name, then a row); a finger that lands in none takes the nearest word within LOOK.touchReach
   function hitAt(x, y, touch) {
     let best = null;
     HITS.forEach(h => { if (x >= h.x0 && x <= h.x1 && y >= h.y0 && y <= h.y1 && (!best || h.pri > best.pri)) best = h; });
     if (best || !touch) return best;
     let bd = LOOK.touchReach;
-    HITS.forEach(h => { if (h.pri < 2) return; const dx = Math.max(h.x0 - x, 0, x - h.x1), dy = Math.max(h.y0 - y, 0, y - h.y1), dd = Math.hypot(dx, dy); if (dd <= bd) { bd = dd; best = h; } });
+    HITS.forEach(h => { if (h.pri < 3) return; const dx = Math.max(h.x0 - x, 0, x - h.x1), dy = Math.max(h.y0 - y, 0, y - h.y1), dd = Math.hypot(dx, dy); if (dd <= bd) { bd = dd; best = h; } });
     return best;
   }
   const endWord = ma => ma <= 1e-9 ? WORDS.now : yearWord(ma, pixelStep() > 1 ? pixelStep() : null);
   const spanName = (older, newer) => yearSpan(older, newer);
 
-  // ---------- over the band and the line: the year, one line through both; the marked stretch; an arrow dragged outward ----------
+  // ---------- over the band and the line: the year, one line through both; an arrow dragged outward ----------
   const octx = overCv.getContext('2d');
   function drawOver() {
     const c = octx, d = dpr(), W = overCv.width / d, H = overCv.height / d;
     c.setTransform(d, 0, 0, d, 0, 0); c.clearRect(0, 0, W, H);
     if (!band) return;
-    const r = bandCol.getBoundingClientRect(), ox = r.left + G(), yTop = GEO.top - 2, yLine = track.offsetTop + 45;
-    const m = UI.marking || UI.mark;
-    if (m) {
-      const xs = ox + xOf(m.b), xe = ox + xOf(m.a);
-      c.fillStyle = 'rgba(181,101,43,0.13)'; c.fillRect(xs, yTop, xe - xs, yLine + 8 - yTop);
-      c.strokeStyle = COPPER; c.lineWidth = 1.5; c.beginPath(); c.moveTo(xs, yTop - 4); c.lineTo(xs, yLine + 8); c.moveTo(xe, yTop - 4); c.lineTo(xe, yLine + 8); c.stroke();
-    } else if (!STR.anim) {
-      const x = Math.round(ox + handleX()) + 0.5;   // the handle's year, straight up through the band
+    const r = bandCol.getBoundingClientRect(), ox = r.left + GL(), yTop = GEO.top - 2, yLine = track.offsetTop + 45;
+    if (!STR.anim) {
+      const x = Math.round(ox + handleX()) + 0.5;   // the handle's year, straight up through the band: it still shows what ends there
       c.strokeStyle = rgbStr(INK, 0.32); c.lineWidth = 1; c.beginPath(); c.moveTo(x, yTop); c.lineTo(x, yLine - 6); c.stroke();
     }
     const dr = UI.drag;
@@ -643,27 +637,28 @@
     }
   }
 
-  // ---------- the arrows at the ends of the band (the lab's, step 11) ----------
+  // ---------- the arrows at the ends of the line (the lab's, step 11) ----------
   // Drag one outward for more years, inward for fewer. While she drags, the end goes with her finger: inward, the years
   // given up are veiled; outward, the years taken in are outlined out to her finger, and a finger held within
   // LOOK.arrow.edge px of the window's edge keeps adding them, the span doubling every LOOK.arrow.double ms. The year at
   // that end reads out over the band. When she lets go, the band and the line restretch together. Step 2 (Michael): an
-  // arrow shows whenever there is time to grow into; it is missing only at the right end when that end is now, and at
-  // the left end when that end is 4.6 billion years ago, the earliest time the app holds. A band has no limits of its own.
+  // arrow shows whenever there is time to grow into; it is missing at the right end when that end is now, and at the
+  // left end at the band's oldest year: 4.6 billion years ago for the composers, 720 Ma for The Fossil Record (step 4).
+  // Step 4: they sit level with the line, at its ends, since the names now hold the band's left side.
   const AR = LOOK.arrow, arrowEls = [$('arrowB'), $('arrowA')];   // [0] the recent end (right), [1] the older (left)
-  function roomOut(i) { const r = bandCol.getBoundingClientRect(); return Math.max(0, (i === 1 ? r.left + G() : document.documentElement.clientWidth - r.right + G()) - 6); }
+  function roomOut(i) { const r = bandCol.getBoundingClientRect(); return Math.max(0, (i === 1 ? r.left + GL() : document.documentElement.clientWidth - r.right + GR()) - 6); }
   function dragEnd(d) {
     const span = STR.b - STR.a, perPx = span / lineW(), out = d.i === 1 ? -d.dx : d.dx;
     let ma = d.i === 1 ? STR.b + out * perPx : STR.a - out * perPx;
     if (out > 0 && d.zoneT > 0) { const grow = (span + out * perPx) * (Math.pow(2, d.zoneT / AR.double) - 1); ma += d.i === 1 ? grow : -grow; }
-    ma = clamp(ma, 0, MAX_MA);
+    ma = clamp(ma, 0, oldest());
     ma = d.i === 1 ? Math.max(ma, STR.a + band.floor) : Math.min(ma, STR.b - band.floor);
     ma = snapMa(ma);
     return { ma, out };
   }
-  const roomLeft = () => STR.b < MAX_MA - 1e-9, roomRight = () => STR.a > 1e-12;
+  const roomLeft = () => STR.b < oldest() - 1e-9, roomRight = () => STR.a > 1e-12;
   function placeArrows() {
-    const top = GEO.top + GEO.bandH / 2 - 7, d = UI.drag, bw = lineW(), ox = G();
+    const top = track.offsetTop - bandWrap.offsetTop + 45 - 7, d = UI.drag, bw = lineW(), ox = GL();
     arrowEls.forEach((el, i) => {
       const room = i === 1 ? roomLeft() : roomRight(), held = !!d && d.i === i;
       el.classList.toggle('gone', !(room || held)); el.classList.toggle('held', held);
@@ -679,7 +674,7 @@
   }
   function arrowMove(i, dx, cx) {
     let d = UI.drag;
-    if (!d) { UI.mark = null; d = UI.drag = { i, dx: 0, zoneT: 0, room: roomOut(i), raf: null, last: 0, edge: false, end: null }; }
+    if (!d) d = UI.drag = { i, dx: 0, zoneT: 0, room: roomOut(i), raf: null, last: 0, edge: false, end: null };
     d.dx = dx; const out = i === 1 ? -dx : dx;
     if (out <= 0) d.zoneT = 0;
     d.edge = out > 0 && cx != null && (i === 1 ? cx <= AR.edge : cx >= window.innerWidth - AR.edge);
@@ -709,9 +704,12 @@
   function settleHandle() { if (lab.ma < STR.a - 1e-15) setYear(STR.a); else if (lab.ma > STR.b + 1e-15) setYear(STR.b); }
   function spanSettled() { if (know.event && !lineEvents().includes(know.event)) setSelected(null); }
   function landStretch(a1, b1) {
-    STR.anim = null; STR.target = null; STR.a = a1; STR.b = b1; settleHandle(); spanSettled();
+    STR.anim = null; STR.target = null; STR.a = a1; STR.b = b1;
+    const after = UI.afterLand; UI.afterLand = null; if (after) after();   // back: the year and the event she had
+    settleHandle(); spanSettled();
     if (VIEW.scrollAfter != null) { layout(); VIEW.scroll = clamp(VIEW.scrollAfter, 0, maxScroll()); VIEW.scrollAfter = null; }
     renderAll(); renderPanel();   // a panel's dates follow the span (in Ga over a billion years)
+    if (VIEW.hop) hopRoll();
   }
   function glideStretch(a1, b1) {
     if (STR.anim) cancelAnimationFrame(STR.anim); STR.anim = null;
@@ -732,48 +730,46 @@
     renderAll();
   }
   function finishStretch() { if (!STR.anim) return; cancelAnimationFrame(STR.anim); const t = STR.target; landStretch(t[0], t[1]); }
-  function fitSpan(a, b) {   // within now and 4.6 billion years ago, and never shorter than the band's floor
-    a = clamp(a, 0, MAX_MA); b = clamp(b, 0, MAX_MA);
-    if (b - a < band.floor) { const m = (a + b) / 2; a = m - band.floor / 2; b = m + band.floor / 2; if (a < 0) { b -= a; a = 0; } if (b > MAX_MA) { a -= b - MAX_MA; b = MAX_MA; } a = Math.max(a, 0); }
+  function fitSpan(a, b) {   // within now and the band's oldest year, and never shorter than the band's floor
+    const top = oldest();
+    a = clamp(a, 0, top); b = clamp(b, 0, top);
+    if (b - a < band.floor) { const m = (a + b) / 2; a = m - band.floor / 2; b = m + band.floor / 2; if (a < 0) { b -= a; a = 0; } if (b > top) { a -= b - top; b = top; } a = Math.max(a, 0); }
     return [a, b];
   }
   function goSpan(a, b, remember) {   // true when the span moves
     [a, b] = fitSpan(a, b);
     if (Math.abs(a - STR.a) < 1e-15 && Math.abs(b - STR.b) < 1e-15) return false;
     if (remember) pushHist();
-    UI.mark = null;
     glideStretch(a, b);
     return true;
   }
-  function goBack() {   // back: undoes the last focus or widening: the span, the rows and the roll together
+  function goBack() {   // back: undoes the last focus or widening: the span, the rows, the roll, the name being read and the handle's year together
     if (STR.anim || !UI.hist.length) return;
-    const h = UI.hist.pop(); UI.mark = null; cancelRoll();
+    const h = UI.hist.pop(); cancelRoll(); VIEW.hop = false;
     VIEW.focus = h.focus; VIEW.open = new Set(h.open); LINE_CACHE.key = '';
-    UI.sel = h.sel; if (PANEL.show && PANEL.show.kind === 'node' && h.sel) showPanel({ kind: 'node', n: h.sel });   // what she was reading comes back with it
-    if (Math.abs(h.a - STR.a) < 1e-15 && Math.abs(h.b - STR.b) < 1e-15) { VIEW.scroll = h.scroll; layout(); VIEW.scroll = clamp(h.scroll, 0, maxScroll()); renderAll(); }
-    else { VIEW.scrollAfter = h.scroll; glideStretch(h.a, h.b); }
+    UI.sel = h.sel;
+    if (h.sel) showPanel({ kind: 'node', n: h.sel }); else if (PANEL.show && PANEL.show.kind === 'node') closePanel();
+    const year = () => { lab.ma = h.ma; setYear(h.ma, h.rough, h.ofEvent); setSelected(h.ev); };
+    if (Math.abs(h.a - STR.a) < 1e-15 && Math.abs(h.b - STR.b) < 1e-15) { year(); layout(); VIEW.scroll = clamp(h.scroll, 0, maxScroll()); renderAll(); }
+    else { VIEW.scrollAfter = h.scroll; UI.afterLand = year; glideStretch(h.a, h.b); }
   }
   $('wBack').addEventListener('click', goBack);
 
-  // ---------- the pointer on the band (step 3) ----------
-  // The first few pixels of a drag decide what she means, as the sketch does: sideways marks a stretch of time (step
-  // 1's), up or down rolls the band. A press that moves less is a tap. The arrows and the line's handle are their own
-  // elements, so a press on them never reaches the band. A tap: with a stretch marked, inside it widens the band to it
-  // and anywhere else lets it go (and does nothing more). Otherwise, on a triangle it opens the kind in place or folds
-  // it; on a name (or along a kind's ribbons) it reads it, and a second tap on the same name focuses; on a word in the
-  // line above it steps the focus out; on the empty band it lets the reading go.
+  // ---------- the pointer on the band (step 4) ----------
+  // The first few pixels of a drag decide what she means: up or down rolls the band, when it has more to roll to; a
+  // sideways drag does nothing (Michael, 7 Dec: no stretch is marked by dragging any more). A press that moves less is a
+  // tap. With nothing to roll, the band lets a finger scroll the page (its touch-action, set in layout). The arrows and
+  // the line's handle are their own elements, so a press on them never reaches the band. A tap anywhere on a row reads
+  // it, and a class also opens; a tap on an open class's name folds it; a word in the line above steps the focus out,
+  // and pin there pins the focused class; on the empty band a tap lets the reading go.
   const bandPos = e => { const r = bandCv.getBoundingClientRect(); return { x: e.clientX - r.left, y: e.clientY - r.top }; };
-  const markYears = (x0, x1) => {   // a dragged stretch, in years, at the pixel's step (whole years where a pixel is a year or less)
-    const a = snapMa(maOf(Math.max(x0, x1) - G())), b = snapMa(maOf(Math.min(x0, x1) - G()));
-    return { a: clamp(a, STR.a, STR.b), b: clamp(b, STR.a, STR.b) };
-  };
   let bPtr = null;
   bandCv.addEventListener('pointerdown', e => {
     if (STR.anim || bPtr || (e.button && e.button > 0)) return;
     const p = bandPos(e); cancelRoll();
     bPtr = { id: e.pointerId, x0: p.x, y0: p.y, touch: e.pointerType !== 'mouse', mode: 'wait', s0: VIEW.scroll };
     try { bandCv.setPointerCapture(e.pointerId); } catch (err) {}
-    e.preventDefault();
+    if (!bPtr.touch) e.preventDefault();
   });
   bandCv.addEventListener('pointermove', e => {
     const p = bandPos(e);
@@ -782,24 +778,16 @@
     const dx = p.x - bPtr.x0, dy = p.y - bPtr.y0;
     if (bPtr.mode === 'wait') {
       if (Math.hypot(dx, dy) <= (bPtr.touch ? LOOK.dragSlop.touch : LOOK.dragSlop.mouse)) return;
-      bPtr.mode = Math.abs(dx) > Math.abs(dy) ? 'mark' : maxScroll() > 0 ? 'roll' : 'none';
-      if (bPtr.mode === 'mark') { UI.mark = null; UI.hover = null; }
+      bPtr.mode = Math.abs(dy) >= Math.abs(dx) && maxScroll() > 0 ? 'roll' : 'none';
     }
-    if (bPtr.mode === 'mark') { UI.marking = markYears(bPtr.x0, clamp(p.x, G(), G() + lineW())); drawBand(); drawOver(); }
-    else if (bPtr.mode === 'roll') { VIEW.scroll = clamp(bPtr.s0 - dy, 0, maxScroll()); drawBand(); }
+    if (bPtr.mode === 'roll') { VIEW.scroll = clamp(bPtr.s0 - dy, 0, maxScroll()); drawBand(); }
   });
   bandCv.addEventListener('pointerup', e => {
     if (!bPtr || e.pointerId !== bPtr.id) return;
     const p = bandPos(e), q = bPtr; bPtr = null;
-    if (q.mode === 'mark') {   // let go: the stretch is marked, never shorter than the band's floor
-      const m = UI.marking; UI.marking = null;
-      if (m) { const [a, b] = fitSpan(m.a, m.b); UI.mark = { a, b }; }
-      renderAll(); return;
-    }
-    if (q.mode !== 'wait') { renderAll(); return; }
-    tapBand(p.x, p.y, q.touch);
+    if (q.mode === 'wait') tapBand(p.x, p.y, q.touch);
   });
-  bandCv.addEventListener('pointercancel', () => { bPtr = null; UI.marking = null; renderAll(); });
+  bandCv.addEventListener('pointercancel', () => { bPtr = null; });   // a finger the page took for a scroll
   bandCv.addEventListener('pointerleave', e => { if (e.pointerType === 'mouse' && UI.hover) { UI.hover = null; bandCv.classList.remove('over-block'); } });
   // a wheel, or two fingers on a trackpad, over the rolling rows rolls them (and the page, once they can roll no further)
   bandCv.addEventListener('wheel', e => {
@@ -810,56 +798,60 @@
     e.preventDefault(); cancelRoll(); VIEW.scroll = next; drawBand();
   }, { passive: false });
   function tapBand(x, y, touch) {
-    if (UI.mark) {   // a tap with a stretch marked: inside it, widen; anywhere else, let it go
-      const xx = x - G(), inside = xx >= xOf(UI.mark.b) - 4 && xx <= xOf(UI.mark.a) + 4;
-      const m = UI.mark; UI.mark = null;
-      if (inside) goSpan(m.a, m.b, true); else renderAll();
-      return;
-    }
     const h = hitAt(x, y, touch);
     if (!h) { if (UI.sel) { UI.sel = null; LINE_CACHE.key = ''; renderAll(); } return; }
-    if (h.act === 'open') { toggleOpen(h.n); return; }
     if (h.act === 'crumb') { stepOut(h.n); return; }
-    const n = h.n;
-    if (UI.sel === n && VIEW.focus !== n.id) { focusOn(n); return; }   // the second tap on the same name: focus
-    UI.sel = n; LINE_CACHE.key = ''; showPanel({ kind: 'node', n }); renderAll();
+    if (h.act === 'pinfocus') { togglePin(h.n); return; }
+    readRow(h.n);
+  }
+  function readRow(n) {   // a tap on a row: read it (the name turns bold copper, its panel opens); a class also opens, or folds when open
+    UI.sel = n; LINE_CACHE.key = ''; showPanel({ kind: 'node', n });
+    if (n.children && !isPinned(n) && VIEW.focus !== n.id) {
+      if (VIEW.open.has(n.id)) { VIEW.open.delete(n.id); renderAll(); } else { VIEW.open.add(n.id); rollToOpened(n.id); }
+    } else renderAll();
   }
 
-  // ---------- opening, focus, the line of words, pin, close all, the opening view (step 3) ----------
-  function toggleOpen(n) {
-    if (VIEW.open.has(n.id)) { VIEW.open.delete(n.id); renderAll(); return; }
-    VIEW.open.add(n.id); rollToOpened(n.id);
-  }
-  function pushHist() { const [a, b] = STR.anim && STR.target ? STR.target : [STR.a, STR.b]; UI.hist.push({ a, b, focus: VIEW.focus, open: [...VIEW.open], scroll: VIEW.scroll, sel: UI.sel }); }
-  function spanOf(n) { return [Math.max(n.t, 0), n.f]; }
-  function focusOn(n) {   // the band widens to the kind's whole span, opens it if it has children, and hides everything but its children and what is pinned
+  // ---------- focus, the line of words, pin, close all, the opening view ----------
+  function pushHist() { const [a, b] = STR.anim && STR.target ? STR.target : [STR.a, STR.b]; UI.hist.push({ a, b, focus: VIEW.focus, open: [...VIEW.open], scroll: VIEW.scroll, sel: UI.sel, ma: lab.ma, rough: lab.rough, ofEvent: lab.ofEvent, ev: know.event }); }
+  function spanOf(n) { return [Math.max(n.t, 0), Math.min(n.f, oldest())]; }
+  const canFocus = n => VIEW.focus !== n.id && (!!n.children || band.people);   // focus shows for a class; on a flat band (the composers) for any row
+  function focusOn(n) {   // focus: the band widens to the class, opens it, and hides the rest; then one small roll down and back
     pushHist();
-    VIEW.focus = n.id; if (n.children) VIEW.open.add(n.id); VIEW.scroll = 0; UI.sel = n; UI.mark = null; LINE_CACHE.key = '';
+    VIEW.focus = n.id; if (n.children) VIEW.open.add(n.id); VIEW.scroll = 0; UI.sel = n; LINE_CACHE.key = ''; VIEW.hop = true;
     const [a, b] = spanOf(n);
-    if (!goSpan(a, b, false)) renderAll();
-    renderPanel();
+    if (!goSpan(a, b, false)) { renderAll(); hopRoll(); }
+    showPanel({ kind: 'node', n });
   }
-  function stepOut(n) {   // a word in the line above: the focus steps out to that kind; the band's root returns to everything, at the opening span
+  function hopRoll() {   // Michael, 7 Dec: one small roll down and back, only when there is more to roll to, to say the band rolls
+    VIEW.hop = false;
+    if (reduced()) return;
+    layout(); const room = maxScroll(); if (room <= 8) return;
+    const hop = Math.min(LOOK.hop.px, room); rollTo(hop);
+    setTimeout(() => { if (!bPtr && VIEW.scroll > 0 && VIEW.scroll <= hop + 1) rollTo(0); }, LOOK.hop.back);
+  }
+  function stepOut(n) {   // a word in the line above: the focus steps out to that class; All steps out to everything, at the opening span
+    if (n) { focusOn(n); return; }
     pushHist();
-    VIEW.scroll = 0; UI.mark = null; LINE_CACHE.key = '';
-    let a, b;
-    if (!n) { VIEW.focus = null; UI.sel = null; [a, b] = band.open; }
-    else { VIEW.focus = n.id; VIEW.open.add(n.id); UI.sel = n; [a, b] = spanOf(n); showPanel({ kind: 'node', n }); }
-    if (!goSpan(a, b, false)) renderAll();
+    VIEW.focus = null; VIEW.scroll = 0; dropRead();
+    if (!goSpan(band.open[0], band.open[1], false)) renderAll();
   }
   function togglePin(n) {
     const pins = pinsOf(), i = pins.indexOf(n.id);
     if (i >= 0) pins.splice(i, 1); else pins.push(n.id);
     renderPanel(); renderAll();
   }
-  function closeAll() {   // folds every kind and lets a focus go; the span stays
-    VIEW.open = new Set(); VIEW.focus = null; VIEW.scroll = 0; UI.sel = null; UI.mark = null; LINE_CACHE.key = ''; cancelRoll(); renderAll();
+  function dropRead() {   // the name being read goes, and its panel with it (step 4: a panel never stands for a row that is not copper)
+    UI.sel = null; LINE_CACHE.key = '';
+    if (PANEL.show && PANEL.show.kind === 'node') closePanel();
+  }
+  function closeAll() {   // folds every class and lets a focus go; the span stays
+    VIEW.open = new Set(); VIEW.focus = null; VIEW.scroll = 0; dropRead(); cancelRoll(); renderAll();
   }
   function openingView() {   // the band as it opened; anything pinned stays (Michael: "this might be the correct thing to do")
     if (STR.anim) finishStretch();
     cancelRoll();
-    VIEW.open = new Set(band.opening.open); VIEW.focus = null; VIEW.scroll = 0; VIEW.place = null;
-    UI.hist = []; UI.sel = null; UI.mark = null; LINE_CACHE.key = ''; tellKey();
+    VIEW.open = new Set(band.opening.open); VIEW.focus = null; VIEW.scroll = 0; VIEW.place = null; VIEW.hop = false;
+    UI.hist = []; dropRead(); tellKey();
     const e = band.openEv;
     if (e) { setYear(e.ma, false, true); setSelected(e); if (EARTHWAIT.done) faceEvent(e); }
     glideStretch(band.open[0], band.open[1]);
@@ -868,28 +860,25 @@
   $('wCloseAll').addEventListener('click', closeAll);
   $('wOpening').addEventListener('click', openingView);
 
-  // ---------- rolling to an opened kind: it and its children into view, near the middle if they fit (the sketch's) ----------
-  let rollRaf = 0;
+  // ---------- rolling to an opened class: it and its children into view, near the middle if they fit (the sketch's) ----------
+  let rollRaf = 0, rollId = 0;
   function cancelRoll() { if (rollRaf) cancelAnimationFrame(rollRaf); rollRaf = 0; }
   function rollTo(target) {
-    cancelRoll();
+    cancelRoll(); const id = ++rollId;
     if (reduced()) { VIEW.scroll = target; renderAll(); return; }
     const from = VIEW.scroll, t0 = performance.now();
     renderAll();
     const step = now => { const k = Math.min((now - t0) / LOOK.rollMs, 1), e = 1 - Math.pow(1 - k, 3); VIEW.scroll = clamp(from + (target - from) * e, 0, maxScroll()); drawBand(); rollRaf = k < 1 ? requestAnimationFrame(step) : 0; };
     rollRaf = requestAnimationFrame(step);
-    setTimeout(() => { if (rollRaf && performance.now() - t0 > LOOK.rollMs + 300) { cancelRoll(); VIEW.scroll = clamp(target, 0, maxScroll()); drawBand(); } }, LOOK.rollMs + 400);   // a page running no frames lands all the same
+    setTimeout(() => { if (rollId === id && rollRaf && performance.now() - t0 > LOOK.rollMs + 300) { cancelRoll(); VIEW.scroll = clamp(target, 0, maxScroll()); drawBand(); } }, LOOK.rollMs + 400);   // a page running no frames lands all the same (only this roll: step 4's hop is two rolls in a row)
   }
   function rollToOpened(id) {
     layout();
-    const { R, yTop, BH } = ROWS, i = R.findIndex(r => r.head && r.n.id === id);
-    if (i < 0) { renderAll(); return; }
-    const r = R[i], last = Math.max(r.end - 1, i), block = yTop[last] + rowH(R[last]) - yTop[i], above = r.depth * LANE, avail = BH - above;
-    const target = block <= avail ? yTop[i] - above - (avail - block) / 2 : yTop[i] - above;
-    rollTo(clamp(target, 0, maxScroll()));
+    const g = ROWS.GR.find(q => q.n.id === id);
+    if (!g) { renderAll(); return; }
+    const { R, yTop, BH } = ROWS, top = yTop[g.from], last = g.to - 1, block = yTop[last] + rowH(R[last]) - top;
+    rollTo(clamp(block <= BH ? top - (BH - block) / 2 : top, 0, maxScroll()));
   }
-  // a tap anywhere else lets a marked stretch go
-  document.addEventListener('pointerdown', e => { if (UI.mark && e.target !== bandCv) { UI.mark = null; renderAll(); } }, true);
 
   // ---------- the line: the lab's track, its handle and its labels ----------
   const labelEls = [$('labelB'), $('labelA')], labelH = $('labelH'), spanWord = $('spanWord'), handleEl = $('handle');
@@ -899,7 +888,7 @@
     const show = !STR.anim;
     [labelEls[0], labelEls[1], labelH, spanWord].forEach(el => { el.style.display = show ? 'block' : 'none'; });
     if (!show) return;
-    const W = lineW(), xR = W, xL = 0, xH = handleX(), c0 = -G() + 2, c1 = W + G() - 2;
+    const W = lineW(), xR = W, xL = 0, xH = handleX(), c0 = -GL() + 2, c1 = W + GR() - 2;
     labelEls[0].textContent = STR.a <= 1e-9 ? WORDS.now : yearWord(STR.a);
     labelEls[1].textContent = yearWord(STR.b);
     spanWord.textContent = yearsWord((STR.b - STR.a) * 1e6);
@@ -1057,7 +1046,7 @@
     $('bName').textContent = band.word;
     $('bSpan').textContent = spanName(STR.b, STR.a) + ' · ' + yearsWord((STR.b - STR.a) * 1e6);
     const f = focused();   // step 3: no count (Michael, 3 Dec); when focused, what is shown
-    $('bYear').innerHTML = esc(WORDS.yearOnLine) + '<span class="yr">' + esc(handleWord()) + '</span>.' + (f ? ' ' + esc(WORDS.showingOnly(f.label, !!f.parent)) : '');
+    $('bYear').innerHTML = esc(WORDS.yearOnLine) + '<span class="yr">' + esc(handleWord()) + '</span>.' + (f ? ' ' + esc(WORDS.showingOnly(f.label)) : '');
   }
   function tellCredit() { const g = lab.earth && lab.earth.grade ? lab.earth.grade() : null; $('credit').textContent = g ? g.credit : ''; }
   function tellKey() {   // step 3: a place in the key is a word: a tap picks that place out and dims the others; a second tap lets it go
@@ -1068,7 +1057,8 @@
       h = WORDS.bornIn + ' ' + band.keys.map(k => word(k, k)).join(' ');
       h += '<br><span class="stem"></span>' + WORDS.music + '<span class="stem world"></span><i>' + WORDS.world + '</i>';
     } else {
-      h = WORDS.lived + ' ' + band.keys.map(k => word(k, WORDS.homes[k] || k)).join(' ') + ' ' + sw(null, 'faint') + WORDS.hardToDate;
+      h = WORDS.lived + ' ' + band.keys.map(k => word(k, WORDS.homes[k] || k)).join(' ');
+      if (WORDS.keyNote[band.id]) h += '<span class="note">' + esc(WORDS.keyNote[band.id]) + '</span>';   // step 4: what a ribbon is
     }
     $('key').innerHTML = h;
   }
@@ -1124,20 +1114,21 @@
     }
     return '';
   }
-  // a kind's panel (step 3): its path (Animals › Backbones › Dinosaurs), a line for each ribbon, Still here. where that is
-  // true, From memory, not yet checked., and pin
+  // a kind's panel: its path (Animals › Backbones › Dinosaurs), a line for each ribbon, Still here. where that is true,
+  // where its dates come from, and focus and pin (step 4: two words in copper; focus only for a class, or any row of a
+  // flat band, and not for the one already focused)
   function kindHTML(n) {
     const anc = []; for (let p = n.parent; p; p = p.parent) anc.unshift(p.label);
     const path = '<p class="path">' + anc.map(a => esc(a) + ' › ').join('') + '<b>' + esc(n.label) + '</b></p>';
     const lines = n.ribbons.map((rb, j) => {
-      let t = (WORDS.homes[rb.key] || rb.key) + ' from ' + yearWord(rb.from) + (rb.goesOn ? '' : ' to ' + yearWord(rb.to));
-      if (rb.faintAll) t += ' (' + WORDS.hardToDate + ')'; else if (rb.faintBefore != null) t += ' (' + WORDS.hardToDate + ' before ' + yearWord(rb.faintBefore) + ')';
+      let t = (j ? '' : WORDS.fossils) + (WORDS.homes[rb.key] || rb.key) + ' from ' + yearWord(rb.from) + (rb.goesOn ? '' : ' to ' + yearWord(rb.to));
       t += j < n.ribbons.length - 1 ? ';' : '.';
-      return '<p class="rib">' + esc(j ? t : cap(t)) + '</p>';
+      return '<p class="rib">' + esc(t) + '</p>';
     }).join('');
-    return path + lines + (n.t <= 0 ? '<p class="rib still">' + esc(WORDS.stillHere) + '</p>' : '') + uncheckedLine + pinLine(n);
+    const whence = n.rec && n.rec.checked ? '<p class="unchecked">' + esc(WORDS.checkedFrom) + '</p>' : uncheckedLine;
+    return path + lines + (n.t <= 0 ? '<p class="rib still">' + esc(WORDS.stillHere) + '</p>' : '') + whence + pinLine(n);
   }
-  const pinLine = n => '<p class="pinline"><span class="pin-word" role="button" tabindex="0">' + (isPinned(n) ? WORDS.unpin : WORDS.pin) + '</span></p>';
+  const pinLine = n => '<p class="pinline">' + (canFocus(n) ? '<span class="focus-word" role="button" tabindex="0">' + WORDS.focus + '</span>' : '') + '<span class="pin-word" role="button" tabindex="0">' + (isPinned(n) ? WORDS.unpin : WORDS.pin) + '</span></p>';
   const info = CW.createInfoPanel({ width: LOOK.panelW, onClose: () => { PANEL.show = null; PANEL.up = false; } });
   info.el.style.zIndex = '550';
   function renderPanel() { if (PANEL.show) info.body.innerHTML = '<div class="lab-text">' + panelHTML(PANEL.show) + '</div>'; }
@@ -1203,6 +1194,7 @@
     const sh = PANEL.show; if (!sh || !ev.target.closest) return;
     if (sh.kind === 'event' && sh.e.rec.more && ev.target.closest('.body')) openMore(sh.e.rec);
     if (sh.kind === 'node' && ev.target.closest('.pin-word')) togglePin(sh.n);   // pin, or unpin
+    if (sh.kind === 'node' && ev.target.closest('.focus-word')) focusOn(sh.n);   // focus (step 4: a word in the panel, in place of the second tap)
   });
 
   // ---------- How This Works: a panel she reads (it stays, has close, and moves, as the lab's) ----------
@@ -1250,7 +1242,7 @@
   // ---------- the bands: built from the files, one shape for all (a third band is only more data) ----------
   // Step 3: a band is a tree of nodes (a flat band is a tree with no children). A node: { kind: kind | life | lasted,
   // id, label, ribbons: [{ key (its colour in the key: a place, a country), from, to (million years ago, older first),
-  // goesOn, faintBefore, faintAll }], children, parent, f (its earliest from), t (its latest to), evIds (the events
+  // goesOn }], children, parent, f (its earliest from), t (its latest to), evIds (the events
   // that belong to it) }. An event: the lab's ({ id, label, ma, weight, tail, precision, rec }) and, on a band of
   // strands, its strand.
   function rgbMap(colours) { const m = { _plain: cssToRgb(S.band || '#cdbfa3') }; Object.keys(colours).forEach(k => { m[k] = cssToRgb(colours[k]); }); return m; }
@@ -1259,7 +1251,7 @@
     const all = {}, colours = data.band.colours;
     const make = (k, parent, depth) => {
       const n = finish({ kind: 'kind', id: k.id, label: k.label, parent, depth, evIds: k.events || [], rec: k, children: null,
-        ribbons: k.ribbons.map(r => ({ key: r.place, from: r.from, to: r.goesOn ? 0 : r.to, goesOn: !!r.goesOn, faintBefore: r.faintBefore != null ? r.faintBefore : null, faintAll: !!r.faint })).sort((p, q) => q.from - p.from) });
+        ribbons: k.ribbons.map(r => ({ key: r.place, from: r.from, to: r.goesOn ? 0 : r.to, goesOn: !!r.goesOn })).sort((p, q) => q.from - p.from) });
       if (all[n.id]) console.warn('time-band: two kinds share the id', n.id);
       all[n.id] = n;
       if (k.kinds && k.kinds.length) n.children = k.kinds.map(c => make(c, n, depth + 1));
@@ -1269,7 +1261,7 @@
     const keys = []; Object.values(all).forEach(n => n.ribbons.forEach(r => { if (!keys.includes(r.key)) keys.push(r.key); }));
     ['sea', 'land', 'air'].slice().reverse().forEach(k => { const i = keys.indexOf(k); if (i > 0) { keys.splice(i, 1); keys.unshift(k); } });
     const op = data.band.opening || {}, openEv = storeEvents.find(e => e.id === op.event) || null;
-    return { id: def.id, word: data.band.name || def.word, root: data.band.root || def.word, open: [data.band.to, data.band.from], floor: def.floorMa, roots, all, lasted: [], events: storeEvents,
+    return { id: def.id, word: data.band.name || def.word, root: data.band.root || 'All', open: [data.band.to, data.band.from], oldest: data.band.oldest || MAX_MA, floor: def.floorMa, roots, all, lasted: [], events: storeEvents,
              opening: { open: op.open || [] }, openEv, people: false, colours, rgb: rgbMap(colours), keys };
   }
   function buildComposers(def, data) {
@@ -1277,24 +1269,24 @@
     const colours = Object.assign({}, data.band.colours, { _lasted: data.band.lastedColour });
     const evIdsOf = id => data.events.filter(e => e.belongsTo === id).map(e => e.id);
     const lives = data.lives.slice().sort((p, q) => p.born - q.born).map(p => finish({ kind: 'life', id: p.id, label: p.label, parent: null, depth: 0, children: null,
-      ribbons: [{ key: p.bornIn, from: yToMa(p.born), to: yToMa(p.died), goesOn: false, faintBefore: null, faintAll: false }],
+      ribbons: [{ key: p.bornIn, from: yToMa(p.born), to: yToMa(p.died), goesOn: false }],
       y0: p.born, y1: p.died, bornIn: p.bornIn, bornAbout: !!p.bornAbout, evIds: evIdsOf(p.id), rec: p }));
     const lasted = data.lasted.map(d => {
-      const n = finish({ kind: 'lasted', id: d.id, label: d.label, parent: null, depth: 0, children: null, ribbons: [{ key: '_lasted', from: yToMa(d.from), to: yToMa(d.to), goesOn: false, faintBefore: null, faintAll: false }], y0: d.from, y1: d.to, evIds: [], rec: d });
+      const n = finish({ kind: 'lasted', id: d.id, label: d.label, parent: null, depth: 0, children: null, ribbons: [{ key: '_lasted', from: yToMa(d.from), to: yToMa(d.to), goesOn: false }], y0: d.from, y1: d.to, evIds: [], rec: d });
       n.ev = { id: 'lasted-' + d.id, label: d.label, ma: yToMa(d.from), weight: d.weight || 3, strand: d.strand || 'world', tail: null, precision: null, rec: Object.assign({ side: 'band' }, d), lasted: n };
       return n;
     });
     lives.concat(lasted).forEach(n => { all[n.id] = n; });
     const events = data.events.map(e => ({ id: e.id, label: e.label, ma: yToMa(e.year), weight: e.weight || 1, strand: e.strand, tail: null, precision: e.precision || null, rec: Object.assign({ side: 'band' }, e) }));
     const keys = []; lives.forEach(n => { if (!keys.includes(n.bornIn)) keys.push(n.bornIn); });
-    return { id: def.id, word: data.band.name || def.word, root: data.band.name || def.word, open: [yToMa(data.band.to), yToMa(data.band.from)], floor: def.floorYears / 1e6, roots: lives.concat(lasted), all, lasted, events,
+    return { id: def.id, word: data.band.name || def.word, root: 'All', open: [yToMa(data.band.to), yToMa(data.band.from)], oldest: MAX_MA, floor: def.floorYears / 1e6, roots: lives.concat(lasted), all, lasted, events,
              opening: { open: [] }, openEv: events.find(x => x.label === def.opening) || null, people: true, colours, rgb: rgbMap(colours), keys };
   }
   function setBand(id, first) {
     const B = BANDS[id]; if (!B) return;
     if (STR.anim) { cancelAnimationFrame(STR.anim); STR.anim = null; STR.target = null; }
-    band = B; STR.a = B.open[0]; STR.b = B.open[1]; UI.hist = []; UI.sel = null; UI.mark = null; UI.marking = null; UI.hover = null;
-    cancelRoll(); VIEW.open = new Set(B.opening.open); VIEW.focus = null; VIEW.scroll = 0; VIEW.scrollAfter = null; VIEW.place = null;   // each band keeps its own pins
+    band = B; STR.a = B.open[0]; STR.b = B.open[1]; UI.hist = []; UI.sel = null; UI.hover = null; UI.afterLand = null;
+    cancelRoll(); VIEW.open = new Set(B.opening.open); VIEW.focus = null; VIEW.scroll = 0; VIEW.scrollAfter = null; VIEW.place = null; VIEW.hop = false;   // each band keeps its own pins
     if (!first) closePanel();
     LINE_CACHE.key = '';
     layout(); tellKey(); tellShow();
@@ -1357,18 +1349,18 @@
   window.cwBand = {
     LOOK, STR, UI, lab, know, BANDS, band: () => band, setBand, goSpan, goBack, finish: finishStretch, setYear, year: () => yearOf(lab.ma), ma: () => lab.ma,
     onLine: () => lineEvents().map(e => e.label + ' (' + e.weight + ')' + (own(e) ? ' own' : '')), count: () => lineEvents().length, inView: () => candidates().length,
-    rows: () => ROWS.R.map(r => '  '.repeat(r.depth) + (r.head ? '▾ ' : r.n.children ? '▸ ' : '') + r.n.label), pins: () => pinsOf().slice(), focus: () => VIEW.focus, VIEW, ROWS, maxScroll,
-    thick: () => ROWS.R.filter(r => !r.head && nodeThick(r.n)).map(r => r.n.label),
+    rows: () => ROWS.R.map(r => (r.grp ? '  ' : '') + (r.n.children ? r.n.label.toUpperCase() : r.n.label)), groups: () => ROWS.GR.map(g => g.n.label + ' [' + ROWS.R.slice(g.from, g.to).map(r => r.n.label).join(', ') + ']'),
+    inside: () => ROWS.inside.slice(), pins: () => pinsOf().slice(), focus: () => VIEW.focus, VIEW, ROWS, maxScroll, rowHeights: () => [...new Set(ROWS.R.map(rowH))].sort((p, q) => p - q),
     inBand: () => band.lasted.filter(n => lastedInBand(n)).map(n => n.label),
     tapEvent: label => { const e = band.events.find(x => x.label === label) || band.lasted.map(n => n.ev).find(x => x.label === label); if (e) tapEvent(e); return !!e; },
     node: label => Object.values(band.all).find(n => n.label === label), xOf, maOf, G, lineW, GEO, yearToX: y => G() + xOf(maOfYear(y)), maToX: ma => G() + xOf(ma),
-    // a kind's targets as drawn, in the window's pixels: { open, name, nameRow } each { x, y, x0, x1, y0, y1 }
-    at: label => { const r = bandCv.getBoundingClientRect(), out = {}; HITS.filter(h => h.n && h.n.label === label).forEach(h => { const k = h.act + (h.pri === 1 ? 'Row' : ''); if (!out[k]) out[k] = { x: r.left + (h.x0 + h.x1) / 2, y: r.top + (h.y0 + h.y1) / 2, x0: r.left + h.x0, x1: r.left + h.x1, y0: r.top + h.y0, y1: r.top + h.y1 }; }); return out; },
-    crumb: label => { const r = bandCv.getBoundingClientRect(), h = HITS.find(q => q.act === 'crumb' && (q.n ? q.n.label : band.root) === label); return h ? { x: r.left + (h.x0 + h.x1) / 2, y: r.top + (h.y0 + h.y1) / 2 } : null; },
+    // a kind's targets as drawn, in the window's pixels: { row (its whole row), name (an open class's name) } each { x, y, x0, x1, y0, y1 }; x is the middle of the ribbons' part
+    at: label => { const r = bandCv.getBoundingClientRect(), out = {}; HITS.filter(h => h.n && h.n.label === label && h.act === 'row').forEach(h => { const k = h.pri === 3 ? 'name' : 'row'; if (!out[k]) out[k] = { x: r.left + (k === 'row' ? GL() + lineW() / 2 : (h.x0 + h.x1) / 2), y: r.top + (h.y0 + h.y1) / 2, x0: r.left + h.x0, x1: r.left + h.x1, y0: r.top + h.y0, y1: r.top + h.y1 }; }); return out; },
+    crumb: label => { const r = bandCv.getBoundingClientRect(), h = HITS.find(q => (q.act === 'crumb' && (q.n ? q.n.label : band.root) === label) || (label === 'pin' && q.act === 'pinfocus')); return h ? { x: r.left + (h.x0 + h.x1) / 2, y: r.top + (h.y0 + h.y1) / 2 } : null; },
     tapAt: (x, y, touch) => { const r = bandCv.getBoundingClientRect(); tapBand(x - r.left, y - r.top, !!touch); },
     hitAt: (x, y, touch) => { const r = bandCv.getBoundingClientRect(), h = hitAt(x - r.left, y - r.top, !!touch); return h ? h.act + ' ' + (h.n ? h.n.label : band.root) : null; },
     pin: label => { const n = Object.values(band.all).find(q => q.label === label); if (n) togglePin(n); }, focusOn: label => { const n = Object.values(band.all).find(q => q.label === label); if (n) focusOn(n); },
-    toggleOpen: label => { const n = Object.values(band.all).find(q => q.label === label); if (n) toggleOpen(n); }, closeAll, openingView, goBack, stepOut,
+    read: label => { const n = Object.values(band.all).find(q => q.label === label); if (n) readRow(n); }, closeAll, openingView, goBack, stepOut, GL, GR,
     roll: v => { VIEW.scroll = clamp(v, 0, maxScroll()); drawBand(); return VIEW.scroll; },
     panel: { open: () => PANEL.up, text: () => PANEL.show ? info.body.innerText : '', el: info.el, close: closePanel, more: () => !!PANEL.more },
     show: { open: () => SHOWP.up, el: showList },

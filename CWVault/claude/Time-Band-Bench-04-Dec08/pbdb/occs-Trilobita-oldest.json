@@ -1,0 +1,9 @@
+{
+"elapsed_time":1.01,
+"records": [
+{"occurrence_no":"1227","record_type":"occ","collection_no":"181","identified_name":"Atops sp.","identified_rank":"genus","accepted_name":"Atops","accepted_rank":"genus","accepted_no":"20317","early_interval":"Caerfai","max_ma":538.8,"min_ma":506.5,"reference_no":"32649","cc":"US","state":"New York","latlng_basis":"based on nearby landmark","latlng_precision":"seconds","primary_name":"Atops","species_name":"sp."},
+{"occurrence_no":"1228","record_type":"occ","collection_no":"181","identified_name":"Elliptocephala sp.","identified_rank":"genus","accepted_name":"Elliptocephala","accepted_rank":"genus","accepted_no":"366989","early_interval":"Caerfai","max_ma":538.8,"min_ma":506.5,"reference_no":"32649","cc":"US","state":"New York","latlng_basis":"based on nearby landmark","latlng_precision":"seconds","primary_name":"Elliptocephala","species_name":"sp."},
+{"occurrence_no":"1230","record_type":"occ","collection_no":"181","identified_name":"Rimouskia sp.","identified_rank":"genus","accepted_name":"Rimouskia","accepted_rank":"genus","accepted_no":"20928","early_interval":"Caerfai","max_ma":538.8,"min_ma":506.5,"reference_no":"32649","cc":"US","state":"New York","latlng_basis":"based on nearby landmark","latlng_precision":"seconds","primary_name":"Rimouskia","species_name":"sp."},
+{"occurrence_no":"1256","record_type":"occ","collection_no":"184","identified_name":"Bonniopsis sp.","identified_rank":"genus","accepted_name":"Bonniopsis","accepted_rank":"genus","accepted_no":"19508","early_interval":"Caerfai","max_ma":538.8,"min_ma":506.5,"reference_no":"61234","formation":"Police Post","cc":"CA","state":"Nunavut","latlng_basis":"based on political unit","latlng_precision":"2","primary_name":"Bonniopsis","species_name":"sp."}
+]
+}

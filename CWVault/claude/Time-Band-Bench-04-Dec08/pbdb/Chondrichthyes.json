@@ -1,0 +1,6 @@
+{
+"elapsed_time":0.00289,
+"records": [
+{"orig_no":"34422","taxon_no":"34422","record_type":"txn","taxon_rank":"class","taxon_name":"Chondrichthyes","taxon_attr":"Huxley 1880","accepted_no":"34422","accepted_rank":"class","accepted_name":"Chondrichthyes","parent_no":"67344","reference_no":"32625","is_extant":"extant","n_occs":27792,"firstapp_max_ma":469.4,"firstapp_min_ma":458.2,"lastapp_max_ma":0.0117,"lastapp_min_ma":0,"early_interval":"Darriwilian","late_interval":"Holocene"}
+]
+}

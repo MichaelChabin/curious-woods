@@ -1,0 +1,6 @@
+{
+"elapsed_time":0.0025,
+"records": [
+{"orig_no":"16005","taxon_no":"16005","record_type":"txn","taxon_rank":"class","taxon_name":"Bivalvia","taxon_attr":"Linnaeus 1758","accepted_no":"16005","accepted_rank":"class","accepted_name":"Bivalvia","parent_no":"7805","reference_no":"12782","is_extant":"extant","n_occs":212244,"firstapp_max_ma":538.8,"firstapp_min_ma":521,"lastapp_max_ma":0.0117,"lastapp_min_ma":0,"early_interval":"Fortunian","late_interval":"Holocene"}
+]
+}
