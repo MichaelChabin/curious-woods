@@ -1,5 +1,5 @@
 ---
-status: Report, 8 Dec 2026. Step 4 of the time band bench, built on `3942286c` (step 3 committed as `5639dfcd` and pushed). Checked in the pane at 1,024 × 768, 768 × 1,024, 1,180 × 820 and 600 wide with a mouse, and with real taps on the iPad Air simulator, upright and on its side. Reported first, as the prompt asks; NOT committed. Commit and push wait for Michael's word.
+status: Report, 8 Dec 2026. Step 4 of the time band bench, built on `3942286c` (step 3 committed as `5639dfcd` and pushed). Checked in the pane at 1,024 × 768, 768 × 1,024, 1,180 × 820 and 600 wide with a mouse, and with real taps on the iPad Air simulator, upright and on its side. Reported first, as the prompt asks; committed (`83d57654`) and pushed on Michael's word "Yes please push step 4", 8 Dec.
 role: What step 4 built (`experiments/time-band.html`, `stories/band-life.json`), the fourteen checked dates and the rule behind them, the class dates that changed, the database's answer for the other thirty-one kinds, the checks, every place I chose, and what needs Michael's eye.
 related: Prompt-Build-Time-Band-Bench-04.md (Michael's prompt, as it arrived), Prompt-Revise-Time-Band-Bench-04-01.md (the chat's copy of it), Sketches-2026-12-08/focus-and-roll-10.html (the sketch built here), Report-Time-Band-Bench-03.md (step 3), Review-Time-Band-Cold-01.md (the cold review)
 updated: 2026-12-08
@@ -21,7 +21,7 @@ updated: 2026-12-08
 - **The simulator found one fault, now fixed.** *the opening view* and *close all* cleared the copper name but left its panel open. Step 3 had the same fault. They now close the panel too.
 - **The composers work under the same gestures.** The age after a name stays (*Mozart 31*), with no thickening.
 - **The lab's page and the shared scripts are unchanged.** `git diff` is empty for `experiments/time-lab.html` and `js/`.
-- **Not committed.** It waits for your word.
+- **Committed (`83d57654`) and pushed** on your word, 8 Dec.
 
 ## Against the reports
 
