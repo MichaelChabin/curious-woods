@@ -6,54 +6,114 @@
 <link rel="icon" type="image/png" href="../art/icons/time-machine-icon-256.png">
 <link rel="apple-touch-icon" href="../art/icons/time-machine-icon-256.png">
 <title>Time Band — Curious Woods</title>
-<!-- The time band bench. Step 1 (1 Dec 2026; CWVault/claude/Prompt-Build-Time-Band-Bench-01.md) built the page; step 2
-     (2 Dec 2026; Michael's prompt CWVault/claude/Prompt-Revise-Time-Band-Bench-02-01.md, after his first use of it, and
-     CWVault/claude/Worknote-Time-Band-02.md) changes five things: the page uses its full width; an arrow shows wherever
-     there is time to grow into (missing only at now and at 4.6 billion years ago); a thing that lasted is a thin ribbon
-     of colour with its name in a gap, and the glass tiles go; a list to choose from (Show) closes once she has chosen;
-     and the deep-time band shows things, each from when it began to when it ended, in place of the lab's periods.
-     A bench of its own: experiments/time-lab.html is not changed and no shared script is touched. The past shown with
-     two objects that always cover the same span of years: the time band, the things that lasted (living things, lives,
-     the time a war went on), over the timeline, the things that happened (the lab's events). Read straight down from a
-     ribbon and you find what struck it.
-     Top to bottom: the title and the words in one row; a small Earth (its box about a third of the lab's Time view's,
-     the Earth at the handle's year) with the band's name, span and year beside it; the band; the timeline, the lab's own
-     (its handle, its events and their names, its panels and Mores), as wide as the band and directly under it. Two
-     bands, one at a time, chosen under Show: Life (22 things, from stories/band-life.json, events from
-     stories/deep-time-events.json; opens on 720 Ma to now) and Composers (22 lives, coloured by the country each was
-     born in, from stories/band-composers.json; opens on 1500 to 1937). All of both from memory and unchecked.
-     What is on the band and what span it shows are separate: Show changes what, and sets that band's opening span; the
-     arrows, a marked stretch and a second tap change only the span, anywhere from 4.6 billion years ago to now.
-     Step 3 (6 Dec 2026; Michael's prompt CWVault/claude/Prompt-Build-Time-Band-Bench-03.md, his rulings in
-     CWVault/claude/Worknote-Time-Band-03.md, the chat's sketch CWVault/claude/Sketches-2026-12-06/focus-and-roll-05.html):
-     Life becomes Evidence of life, a tree of kinds. A kind is named once, in a row of its own, with a ribbon for each
-     place it lived (blue in the ocean, green on land, ochre in the air), faint where it is hard to date. A copper
-     triangle beside a name opens the kind in place: it becomes a heading over its children, with a bracket line down
-     the left. A tap on a name reads it; a second tap focuses (the band widens to the kind, opens it, and hides
-     everything but its children and what is pinned; the ancestors become a line of words above the band). A kind's
-     panel carries pin: a pinned kind stays at the top above a dotted rule. The band has a fixed height and rolls
-     (drag up or down, or a wheel); an opened kind's heading sticks at the top while its children are in view. The key
-     picks a place out. close all, the opening view and back sit in a row above the band. Over a billion years on
-     view, every date is in Ga. The composers live under the same gestures, a flat band, one row each, in the tool's
-     standard colours. The parent strip and the sharing of lanes are gone.
-     Step 4 (8 Dec 2026; Michael's prompt CWVault/claude/Prompt-Build-Time-Band-Bench-04.md, the chat's sketch
-     CWVault/claude/Sketches-2026-12-08/focus-and-roll-10.html): Evidence of life becomes The Fossil Record. A ribbon runs
-     from the oldest fossil found to the youngest; nothing is faint, and the band stops at 720 Ma (its left arrow is
-     absent there). Every name sits just left of the start of its ribbon, right-aligned to it, in a margin down the
-     band's left side; a ribbon that began before the years on view fades in at the left. A class (its name in small
-     capitals) is one striped bar; a single kind keeps separate ribbons. A tap anywhere on a row reads it, and a class
-     also opens: its row gives way to its children, and its name stands at the left with a grey bracket beside them, its
-     years under it, a thin line to each name inside; brackets nest toward the margin, as a tree. A tap on an open
-     class's name folds it. focus and pin are words in the panel; focus widens the band to the class and hides the rest,
-     and the line of words above ends with the focused class and pin. The triangle, the second tap, the marking of a
-     stretch by a sideways drag, thick and thin ribbons and the stuck headings are gone. With nothing to roll, a finger
-     on the band scrolls the page. The arrows sit at the ends of the line, since the names now hold the band's left. -->
+<!-- The time band bench (experiments/time-band.html). How it came to be is in CWVault/claude/Report-Time-Band-Bench-01
+     to -05; this says what it is now. A bench of its own: experiments/time-lab.html is not changed and no shared script
+     is touched.
+     The past shown with two objects that always cover the same years: the band, things that lasted, over the line, things
+     that happened (the store's events, stories/deep-time-events.json). Read straight down from a ribbon to what struck it.
+     Top to bottom: the title and its words (How this works, Show); a small Earth at the handle's year, with the band's
+     name, span and year beside it; close all, the opening view and back; the band; the line with its handle, arrows and
+     events; the key; a line in copper when the bands' data has faults.
+     Two bands, one at a time, chosen under Show. The Fossil Record (stories/band-life.json) is a tree of kinds: a ribbon
+     for each place a kind lived, from the oldest fossil found to the youngest; a class (its name in small capitals) is one
+     striped bar that opens into the kinds inside it, its name beside them with a grey bracket. The page keeps a class's
+     dates: in each place its ribbon runs at least from its earliest child to its latest. Composers
+     (stories/band-composers.json) is flat, a life a row. Names sit just left of where their ribbons begin.
+     A tap on a row reads it (bold copper, and its panel); on a class it also opens or folds it. focus and pin are words in
+     the panel. The band has a fixed height and rolls; with nothing to roll, a finger on it scrolls the page. The arrows
+     change the span; The Fossil Record stops at 720 Ma.
+     The rules for the bands' data are in the script marked band-check; tools/check-deploys.sh runs the same rules. A kind
+     at fault is left out and the rest is drawn. -->
 <script>document.documentElement.classList.add('earthwait');</script>
 <script src="../js/cw-style.js?v=2026-10-27b"></script>
 <script src="../js/cw-time.js?v=2026-11-17"></script>
 <script src="../js/cw-panel.js?v=2026-10-01b"></script>
 <script src="../js/map.js?v=2026-10-24-pinch"></script>
 <script src="../js/deep-time.js?v=2026-12-03"></script>
+<script id="band-check">
+  // ---------- the check of a band's data (step 5): written once, run by the page as it loads and by
+  // tools/check-bands.mjs (from tools/check-deploys.sh), which reads this block out of the page. No DOM, no page state.
+  // cwCheckBand(data, storeIds) takes a band's file as parsed and the ids of the store's events, and returns
+  // { faults: [plain sentences], data: a copy with every kind at fault left out }. A fault never stops the page.
+  // The Fossil Record's shape: every id once; every kind with a ribbon, or kinds inside it that have one; every ribbon's
+  // from older than its to (to may be left out where goesOn), in a place the band's colours name; every event a kind
+  // names in the store; no class left with nothing inside it and no ribbon. The composers' shape: every id once; every
+  // life born before it died, in a place the band knows; every thing that lasted begun before it ended; every event
+  // belonging to a life in the file.
+  var cwCheckBand = function (data, storeIds) {
+    var faults = [], seen = {}, store = {};
+    (storeIds || []).forEach(function (id) { store[id] = true; });
+    var places = Object.keys((data.band && data.band.colours) || {});
+    var placeList = places.join(', ');
+    var q = function (t) { return '“' + t + '”'; };
+    var num = function (v) { return typeof v === 'number' && isFinite(v); };
+    var named = function (k) { return k.label ? q(k.label) : 'The kind ' + q(k.id); };
+    var idOnce = function (k, what) {
+      if (k.id == null || k.id === '') { faults.push('A ' + what + ' with no id' + (k.label ? ' (' + q(k.label) + ')' : '') + ' is left out.'); return false; }
+      if (seen[k.id]) { faults.push(named(k) + ' has the id ' + q(k.id) + ', which ' + q(seen[k.id]) + ' already has. The second is left out.'); return false; }
+      seen[k.id] = k.label || k.id;
+      if (!k.label) { faults.push('The ' + what + ' ' + q(k.id) + ' has no label. It is left out.'); return false; }
+      return true;
+    };
+    if (data.kinds) {   // The Fossil Record: a tree of kinds, in million years ago
+      var ribbonFault = function (k, r) {
+        var its = 'its ' + (r.place ? r.place + ' ' : '') + 'ribbon';
+        if (places.indexOf(r.place) < 0) return named(k) + ': a ribbon’s place ' + q(r.place) + ' is not one this band knows (' + placeList + ').';
+        if (!num(r.from)) return named(k) + ': ' + its + ' has no from.';
+        if (!r.goesOn && !num(r.to)) return named(k) + ': ' + its + ' has no to, and does not go on.';
+        var to = r.goesOn ? 0 : r.to;
+        if (!(r.from > to)) return named(k) + ': ' + its + ' runs from ' + r.from + ' Ma to ' + to + ' Ma, the wrong way round.';
+        return null;
+      };
+      var clean = function (list) {
+        var out = [];
+        (list || []).forEach(function (k) {
+          if (!k || typeof k !== 'object') { faults.push('An entry in a list of kinds is not a kind. It is left out.'); return; }
+          if (!idOnce(k, 'kind')) return;
+          var bad = (k.ribbons || []).map(function (r) { return ribbonFault(k, r || {}); }).filter(Boolean);
+          var missing = (k.events || []).filter(function (id) { return !store[id]; });
+          var hasKinds = !!(k.kinds && k.kinds.length);
+          if (!(k.ribbons && k.ribbons.length) && !hasKinds) { faults.push(named(k) + ' has no ribbon, and no kinds inside it that have one. It is left out.'); return; }
+          if (bad.length) { bad.forEach(function (f) { faults.push(f + ' It is left out' + (hasKinds ? ', with the kinds inside it.' : '.')); }); return; }
+          if (missing.length) { missing.forEach(function (id) { faults.push(named(k) + ' names the event ' + q(id) + ', which is not in the store. It is left out' + (hasKinds ? ', with the kinds inside it.' : '.')); }); return; }
+          var c = Object.assign({}, k);
+          if (hasKinds) {
+            c.kinds = clean(k.kinds);
+            if (!c.kinds.length && !(k.ribbons && k.ribbons.length)) { faults.push(named(k) + ' has nothing left inside it and no ribbon of its own. It is left out.'); return; }
+            if (!c.kinds.length) delete c.kinds;
+          }
+          out.push(c);
+        });
+        return out;
+      };
+      var kinds = clean(data.kinds);
+      return { faults: faults, data: Object.assign({}, data, { kinds: kinds }) };
+    }
+    if (data.lives) {   // Composers: lives, things that lasted, and events, in calendar years
+      var lives = data.lives.filter(function (p) {
+        if (!idOnce(p, 'life')) return false;
+        if (!num(p.born) || !num(p.died)) { faults.push(named(p) + ' has no ribbon: its born or died year is missing. It is left out.'); return false; }
+        if (places.indexOf(p.bornIn) < 0) { faults.push(named(p) + ': its place ' + q(p.bornIn) + ' is not one this band knows (' + placeList + '). It is left out.'); return false; }
+        if (!(p.born < p.died)) { faults.push(named(p) + ': its life runs from ' + p.born + ' to ' + p.died + ', the wrong way round. It is left out.'); return false; }
+        return true;
+      });
+      var lifeIds = {}; lives.forEach(function (p) { lifeIds[p.id] = true; });
+      var lasted = (data.lasted || []).filter(function (d) {
+        if (!idOnce(d, 'thing that lasted')) return false;
+        if (!num(d.from) || !num(d.to) || !(d.from < d.to)) { faults.push(named(d) + ': it runs from ' + d.from + ' to ' + d.to + ', the wrong way round. It is left out.'); return false; }
+        return true;
+      });
+      var events = (data.events || []).filter(function (e) {
+        if (!idOnce(e, 'event')) return false;
+        if (!num(e.year)) { faults.push(named(e) + ' has no year. It is left out.'); return false; }
+        if (e.belongsTo != null && !lifeIds[e.belongsTo]) { faults.push(named(e) + ' belongs to ' + q(e.belongsTo) + ', which is not a life in this file. It is left out.'); return false; }
+        return true;
+      });
+      return { faults: faults, data: Object.assign({}, data, { lives: lives, lasted: lasted, events: events }) };
+    }
+    return { faults: ['The file has neither kinds nor lives.'], data: null };
+  };
+</script>
 <script type="importmap">
 { "imports": {
   "three":        "../js/vendor/three-r186/three.webgpu.js",
@@ -149,6 +209,11 @@
   .key .pl { background: none; border: 0; font: inherit; color: inherit; cursor: pointer; padding: 6px 2px; margin: -6px 0; }
   .key .pl.on { color: var(--cw-ink, #2a241c); font-weight: bold; }
   .key .note { display: block; margin-top: 2px; }   /* step 4: what a ribbon is, one line under the key */
+  /* step 5: when the bands' data has faults, one line under the band, in copper; a tap opens a panel listing them */
+  .faults { display: block; margin: 4px auto 0; background: none; border: 0; padding: 3px 0; font: inherit; font-size: 13px; line-height: 18px; color: var(--cw-copper, #b5652b); cursor: pointer; }
+  .faults[hidden] { display: none; }
+  .faults:hover { color: var(--cw-copper-deep, #8f4a1c); }
+  .lab-text .fault { margin: 0 0 4px; }
   /* the panel's words, the lab's */
   .lab-text { font-size: 14px; line-height: 1.45; color: var(--cw-ink, #2a241c); }
   .lab-text p { margin: 0; }
@@ -164,6 +229,7 @@
   .lab-text .path b { font-weight: bold; }
   .lab-text .rib { font-size: 13px; color: var(--cw-ink, #2a241c); font-variant-numeric: tabular-nums; }
   .lab-text .still { margin-top: 3px; }
+  .lab-text .ktext { margin: 0 0 5px; }   /* step 5: a kind's text, in the type the store's summaries use (.body), under its name */
   .lab-text .pinline { margin: 4px 0 0; }
   /* step 4: focus and pin, two words in copper (Michael, 7 Dec: the line of words' pin is italic copper) */
   .lab-text .pin-word, .lab-text .focus-word { display: inline-block; font-style: italic; color: var(--cw-copper, #b5652b); cursor: pointer; padding: 4px 18px 4px 0; }
@@ -229,13 +295,14 @@
     <div class="stretch-track" id="stretchTrack" aria-label="The timeline: the same years as the band; the copper dot is the year"><div class="stretch-line" id="stretchLine"></div><div class="handle" id="handle" title="the year"></div><span class="end-label" id="labelA"></span><span class="end-label" id="labelB"></span><span class="end-label handle-label" id="labelH"></span><span class="span-word" id="spanWord"></span></div>
     <svg class="events" id="events" aria-label="The events of the span"><defs><linearGradient id="tl-tail" x1="0" x2="1" y1="0" y2="0"><stop offset="0" stop-color="#2a241c" stop-opacity="0"></stop><stop offset="1" stop-color="#2a241c" stop-opacity="0.32"></stop></linearGradient></defs></svg>
     <div class="key" id="key"></div>
+    <button class="faults" id="faults" type="button" hidden></button>
   </div>
   <p class="credit" id="credit"></p>
 </div>
 <p id="fail"></p>
 
 <script>
-  const CW_VERSION = '2026-12-08 3942286 · time-band step 4';   // date + short commit hash; bump in the same commit as any change
+  const CW_VERSION = '2026-12-08 2d1d5a0 · time-band step 5';   // date + short commit hash; bump in the same commit as any change
   console.log('time-band', CW_VERSION);
   const $ = id => document.getElementById(id);
   const S = window.CW && window.CW.STYLE;
@@ -243,21 +310,21 @@
   const Q = new URLSearchParams(location.search);
   const THIS_YEAR = CW.THIS_YEAR;
   const fmt = n => n.toLocaleString('en');
-  const EPS = 1e-12;
   const EARTH_AGE = 4567;
   const MAX_MA = 4600;   // the earliest time the app holds (the lab's LINE_END): 4.6 billion years ago. The left arrow is missing only here, the right only at now
 
   // ======== THE TABLE: sizes, colours and words. A change is one line. ========
   const LOOK = {
-    ribbon: { single: 6, stripe: 5, gapPad: 3, stub: 3 },   // step 4, the sketch's (Michael, 7 Dec): a single kind's ribbon is 6 px; a class's stripes 5 px; no ribbon thickens at the handle's year. gapPad and stub: the room a composers' war needs on the band (step 1's rule)
+    ribbon: { single: 6, stripe: 5, gapPad: 3, stub: 3 },   // step 4, the sketch's (Michael, 7 Dec): a single kind's ribbon is 6 px; a class's stripes 5 px; gapPad and stub: the room a composers' war needs on the band (step 1's rule)
     row: { lane: 15, pitch: 9, stripePitch: 6.5 },   // the sketch's: a row is one line of type (15 px) for one ribbon; a single kind 6 + 9 px a ribbon; a class 7 + 6.5 px a stripe (5 px and a 1.5 px hairline, so the middle colour shows)
     nameFont: 12,
     margin: { wide: 124, narrow: 88, at: 700 },   // step 4, the sketch's: px down the band's left side for the names of kinds that begin at or before the left edge (124 at 700 px wide or more, 88 below); the line's left end moves in with it
     nameGap: 7,               // px between a name's end and the start of its ribbon (the sketch's)
+    name: { dot: 12, edge: 5 },   // step 5, nameBox: the room a pinned name's copper dot takes; the least px between a name and the band's left edge
     fadeIn: { w: 46, from: 0.08 },   // a ribbon that began before the years on view fades in over this many px at the left, from this opacity (the sketch's)
-    bracket: { gap: 10, label: 8, years: 34 },   // an open class: its bracket px left of the leftmost name inside it; its name px left of the bracket; the group's least height for its years under its name (the sketch's)
+    bracket: { gap: 10, label: 8, years: 34, toName: 6 },   // an open class: its bracket gap + 3 px left of a class's name inside it; its name px left of the bracket; the group's least height for its years under its name (the sketch's); step 5: its bracket toName px left of the widest (bold) name inside it
     gutter: 50,               // px right of the band and the line, where the right arrow stands
-    labelRow: 18,             // the row over the band where the year at an arrow being dragged reads out (step 4: no stretch is marked any more)
+    labelRow: 18,             // the row over the band where the year at an arrow being dragged reads out
     area: { min: 200, max: 400, below: 190, rollMin: 90 },   // step 3, the band's fixed height: the sketch's rule (the window's height less what else is on the page, between 200 and 400 px), with the bench's own page in place of the sketch's (px below the band: the line, its events, the key, the credit and the foot); the rolling part never less than rollMin, however many are pinned
     crumbH: 20, pinGap: 8,    // the line of words above a focused band; the room under the pinned rows, for the dotted rule
     dim: 0.13,                // a place not picked out in the key (the sketch's)
@@ -270,11 +337,10 @@
     handleReach: 14,
     maxEvents: 15,            // Michael: ten to fifteen events for whatever span is on the line
     evLine: 12, evRow: 13, evRows: 4, evTick: 7, evThin: 3,   // the events under the line, the lab's: the line to the first label row, a row's height, rows at most, a short line's length, marks closer than this one dropped
-    panelW: 252, panelPad: 8, moreLeast: 240,
-    earthBox: { w: 180, h: 169 }   // the small Earth's box (set in the styles): a third of the lab's Time view's height
+    panelW: 252, panelPad: 8, moreLeast: 240
   };
   const WORDS = {
-    now: 'now', more: 'More', back: 'back', show: 'Show', htwTitle: 'How This Works',
+    now: 'now', more: 'More', htwTitle: 'How This Works',
     earthShown: 'The Earth shown here:',
     unchecked: 'From memory, not yet checked.',
     bornIn: 'born in', music: 'a first performance', world: 'the wider world',
@@ -287,6 +353,9 @@
     // a kind's panel: its path, a line for each ribbon, focus and pin (step 4: the chat's draft, Michael's to revise)
     fossils: 'Fossils ', stillHere: 'Still here.', pin: 'pin', unpin: 'unpin', focus: 'focus',
     checkedFrom: 'Dates: the Paleobiology Database.',
+    // step 5: the line under the band when the bands' data has faults, and its panel (the chat's draft)
+    faultsLine: n => 'The data has ' + n + (n === 1 ? ' fault' : ' faults'),
+    faultsAfter: 'A kind at fault is left out, and the rest is drawn. tools/check-deploys.sh finds the same faults.',
     moreAbove: 'more above', moreBelow: 'more below',
     // How this works: the chat's draft for this page; Michael's to revise. *…* names a word on the page.
     // Step 4: the gestures are the sketch's table, The gestures (its first row says the panel where the sketch says
@@ -349,10 +418,9 @@
     }
   }
   function agoSpan(a, b) { const m = a.match(/^(.*) (Ga|Ma|ka|BCE)$/), n = b.match(/^(.*) (Ga|Ma|ka|BCE)$/); return m && n && m[2] === n[2] ? m[1] + ' to ' + b : a + ' to ' + b; }
-  const yearWord = agoWord, yearPhrase = ma => agoWord(ma);
   const yearSpan = (older, newer) => agoSpan(agoWord(older), newer <= 1e-9 ? WORDS.now : agoWord(newer));
   const AGO_WORDS = /(\d[\d,.]*)(?: to (\d[\d,.]*))? (billion |million )?years ago/;
-  function shortDate(d) { return d.replace(AGO_WORDS, (all, a, b, u) => { const k = u === 'billion ' ? 1000 : u === 'million ' ? 1 : 1e-6, ma = t => parseFloat(t.replace(/,/g, '')) * k; return b ? yearSpan(ma(a), ma(b)) : yearPhrase(ma(a)); }); }
+  function shortDate(d) { return d.replace(AGO_WORDS, (all, a, b, u) => { const k = u === 'billion ' ? 1000 : u === 'million ' ? 1 : 1e-6, ma = t => parseFloat(t.replace(/,/g, '')) * k; return b ? yearSpan(ma(a), ma(b)) : agoWord(ma(a)); }); }
   const yearOf = ma => Math.floor(THIS_YEAR - ma * 1e6 + 1e-4);   // the calendar year a moment falls in
   const maOfYear = y => CW.yearToMa(y);
   function yearsWord(y) {
@@ -376,6 +444,7 @@
   const UI = { sel: null, hover: null, hist: [], drag: null, afterLand: null };   // sel: the kind (or life) she has read; hist: what back returns to (the span, the focus, the classes open, the roll, the name read and the year, together); drag: an arrow under her finger; afterLand: what back does once the span has landed
   const know = { event: null };
   const BANDS = {};
+  const WIDENED = [], FAULTS = [];   // step 5: the class dates the page widened; the faults found in the bands' files, by file
   let band = null;   // the band on show
   let storeEvents = [];
 
@@ -387,7 +456,6 @@
   // bench's gutter, where the right arrow stands.
   const GL = () => colW() >= LOOK.margin.at ? LOOK.margin.wide : LOOK.margin.narrow;
   const GR = () => LOOK.gutter;
-  const G = GL;   // the left end of the band and the line
   const lineW = () => Math.max(1, colW() - GL() - GR());
   const xOf = ma => (STR.b - ma) / (STR.b - STR.a) * lineW();   // past at the left, as the lab's line
   const maOf = x => STR.b - clamp(x / lineW(), 0, 1) * (STR.b - STR.a);
@@ -431,7 +499,7 @@
   // ochre in the air), the earliest place on top. Its name sits just left of the start of its ribbon, right-aligned to
   // it; a kind that began at or before the left edge has its name in the margin. A ribbon that began before the years
   // on view fades in at the left. A class (its name in small capitals) is one striped bar, its ribbons 5 px with a
-  // hairline between; a single kind has separate ribbons, 6 px, 9 px apart. No ribbon thickens. Kinds are ordered by
+  // hairline between; a single kind has separate ribbons, 6 px, 9 px apart. Kinds are ordered by
   // when they began, earliest at the top, at every level, and a kind with nothing in the years on view takes no row.
   // An open class has no row of its own: its children's rows stand where it stood, and its name stands at the left with
   // a grey bracket beside them, its years under it, a thin grey line from the bracket to each name inside; brackets
@@ -455,6 +523,16 @@
   const inLife = n => { if (n.y0 == null) return false; const y = yearOf(lab.ma); return y >= n.y0 && y <= n.y1; };
   const nameOf = n => n.kind === 'life' && inLife(n) ? n.label + ' ' + (yearOf(lab.ma) - n.y0) : n.label;   // a life in progress has its age after its name: Mozart 31
   function measure(font, t) { bctx.font = font; return bctx.measureText(t).width; }
+  // Step 5: one rule for where a name sits (the audit's item 4). The layout asks it where to put a class's bracket, and
+  // the drawing asks it whether the name fits there. A name is right-aligned LOOK.nameGap px before the start of its
+  // ribbon (or the band's left edge). The room it takes is its widest: bold, as when it is read, and the copper dot
+  // when pinned, so reading or pinning a name never moves a bracket or drops the name into its ribbon.
+  function nameBox(n, pin) {
+    const ox = GL(), label = nameOf(n), right = clamp(ox + xOf(n.f), ox, ox + lineW()) - LOOK.nameGap;
+    const w = Math.max(measure(nameFont(n, false), label), measure(nameFont(n, true), label)) + (pin ? LOOK.name.dot : 0);
+    return { label, right, left: right - w, w };
+  }
+  const nameFits = (box, grp) => box.left >= (grp ? grp.x + LOOK.bracket.toName : LOOK.name.edge) - 1e-6;   // room at the left: right of its class's bracket, or of the band's edge
   function lastedInBand(n) {   // a thing that lasted (a war) leaves the line for the band when it is wide enough to hold its own name (step 1's rule)
     return (xOf(n.t) - xOf(n.f)) >= measure(FONT(false), n.label) + 2 * (LOOK.ribbon.gapPad + LOOK.ribbon.stub);
   }
@@ -468,8 +546,7 @@
     // a pinned kind out of the years on view takes no row (step 4)
     const P = pins.map(id => band.all[id]).filter(n => n && n.id !== VIEW.focus && nodeInView(n)).map(n => ({ n, pin: true, grp: null }));
     const R = [], GRP = [];
-    const nameLeft = n => Math.max(X(n.f), ox) - LOOK.nameGap - measure(nameFont(n), nameOf(n)) - 3;
-    const place = (n, grp) => { R.push({ n, grp }); if (grp) grp.left = Math.min(grp.left, nameLeft(n)); };
+    const place = (n, grp) => { R.push({ n, grp }); if (grp) grp.reach = Math.min(grp.reach, nameBox(n, false).left - LOOK.bracket.toName); };   // reach: how far right the class's bracket may stand
     (function build(list, pd, grp) {   // pd counts steps down the tree; grp is the open class these rows sit inside, or null
       for (const n of order(list)) {
         if (n.kind === 'lasted' && !lastedInBand(n)) continue;
@@ -479,13 +556,13 @@
         if (pins.includes(n.id) && n.id !== VIEW.focus) continue;   // pinned: drawn at the top instead
         const inView = nodeInView(n);
         if (n.children && VIEW.open.has(n.id)) {
-          const g = { n, from: R.length, kids: [], left: Infinity };
+          const g = { n, from: R.length, kids: [], reach: Infinity };
           build(n.children, pd + 1, g); g.to = R.length;
           if (g.to === g.from) { if (inView) place(n, grp); continue; }   // nothing inside it in these years: it stays a bar
           // the bracket sits just left of the leftmost name inside it, and never so far left that its own name falls off the page
           const lw = Math.max(measure(CLASS_FONT(true), n.label), measure(YEARS_FONT(), groupYears(n)));
-          g.x = Math.max(g.left - LOOK.bracket.gap, lw + 16); g.labelLeft = g.x - LOOK.bracket.label - lw;
-          GRP.push(g); if (grp) { grp.kids.push(g); grp.left = Math.min(grp.left, g.labelLeft - 3); }
+          g.x = Math.max(g.reach, lw + 16); g.labelLeft = g.x - LOOK.bracket.label - lw;
+          GRP.push(g); if (grp) { grp.kids.push(g); grp.reach = Math.min(grp.reach, g.labelLeft - 3 - LOOK.bracket.gap); }
         } else if (inView) place(n, grp);
       }
     })(band.roots, 0, null);
@@ -565,15 +642,15 @@
     const xs = cl(X(n.f)), xe = Math.max(cl(X(n.t)), xs + 2), sel = UI.sel === n;
     const dim = key => VIEW.place && VIEW.place !== key ? LOOK.dim : 1;
     if (hy1 - hy0 > 2) HITS.push({ act: 'row', n, x0: 0, x1: W, y0: hy0, y1: hy1, pri: 1 });   // the whole row is the target, at its full height and the band's full width
-    const label = nameOf(n), nameW = measure(nameFont(n, sel), label);
-    const gx = r.grp ? r.grp.x : 0, dotW = r.pin ? 12 : 0;
+    const box = nameBox(n, r.pin), label = box.label, nameW = measure(nameFont(n, sel), label);   // nameW: as drawn now; box: the room the rule gives it
+    const gx = r.grp ? r.grp.x : 0;
     // the name sits just left of the start of its ribbon, right-aligned to it, inside the class it belongs to, a thin
     // line joining it to the class's bracket. With no room there, it sits just inside the ribbon's start
     let tx, align = 'right', g0 = null, g1 = null;
-    if (xs - LOOK.nameGap - nameW - dotW >= gx + 5) {
-      tx = xs - LOOK.nameGap;
+    if (nameFits(box, r.grp)) {
+      tx = box.right;
       if (r.grp && tx - nameW - 5 > gx + 2) { c.strokeStyle = BRANCH; c.lineWidth = 0.7; line(c, gx, y, tx - nameW - 5, y); }
-    } else if (xe - xs >= nameW + 24) { tx = xs + 8; align = 'left'; g0 = xs + 3; g1 = xs + nameW + 13; ROWS.inside.push(label); }
+    } else if (xe - xs >= box.w + 24) { tx = xs + 8; align = 'left'; g0 = xs + 3; g1 = xs + nameW + 13; ROWS.inside.push(label); }
     else { tx = xe + 6; align = 'left'; ROWS.inside.push(label + ' (after its end)'); }
     const step = cls ? LOOK.row.stripePitch : LOOK.row.pitch, sw = cls ? RB.stripe : RB.single;   // a class: stripes close together, read as one bar
     n.ribbons.forEach((rb, j) => {
@@ -614,8 +691,7 @@
     HITS.forEach(h => { if (h.pri < 3) return; const dx = Math.max(h.x0 - x, 0, x - h.x1), dy = Math.max(h.y0 - y, 0, y - h.y1), dd = Math.hypot(dx, dy); if (dd <= bd) { bd = dd; best = h; } });
     return best;
   }
-  const endWord = ma => ma <= 1e-9 ? WORDS.now : yearWord(ma, pixelStep() > 1 ? pixelStep() : null);
-  const spanName = (older, newer) => yearSpan(older, newer);
+  const endWord = ma => ma <= 1e-9 ? WORDS.now : agoWord(ma, pixelStep() > 1 ? pixelStep() : null);
 
   // ---------- over the band and the line: the year, one line through both; an arrow dragged outward ----------
   const octx = overCv.getContext('2d');
@@ -757,7 +833,7 @@
 
   // ---------- the pointer on the band (step 4) ----------
   // The first few pixels of a drag decide what she means: up or down rolls the band, when it has more to roll to; a
-  // sideways drag does nothing (Michael, 7 Dec: no stretch is marked by dragging any more). A press that moves less is a
+  // sideways drag does nothing (Michael, 7 Dec). A press that moves less is a
   // tap. With nothing to roll, the band lets a finger scroll the page (its touch-action, set in layout). The arrows and
   // the line's handle are their own elements, so a press on them never reaches the band. A tap anywhere on a row reads
   // it, and a class also opens; a tap on an open class's name folds it; a word in the line above steps the focus out,
@@ -799,7 +875,7 @@
   }, { passive: false });
   function tapBand(x, y, touch) {
     const h = hitAt(x, y, touch);
-    if (!h) { if (UI.sel) { UI.sel = null; LINE_CACHE.key = ''; renderAll(); } return; }
+    if (!h) { if (UI.sel || (PANEL.show && PANEL.show.kind === 'node')) { dropRead(); renderAll(); } return; }   // step 5 (Michael, 8 Dec): a tap on nothing lets the name go and closes its panel, as the other three do
     if (h.act === 'crumb') { stepOut(h.n); return; }
     if (h.act === 'pinfocus') { togglePin(h.n); return; }
     readRow(h.n);
@@ -840,7 +916,7 @@
     if (i >= 0) pins.splice(i, 1); else pins.push(n.id);
     renderPanel(); renderAll();
   }
-  function dropRead() {   // the name being read goes, and its panel with it (step 4: a panel never stands for a row that is not copper)
+  function dropRead() {   // she is reading nothing: the name being read goes, its copper events on the line with it, and its panel (step 4: a panel never stands for a row that is not copper). Used by close all, the opening view, All in the line of words, and (step 5) a tap on the empty band
     UI.sel = null; LINE_CACHE.key = '';
     if (PANEL.show && PANEL.show.kind === 'node') closePanel();
   }
@@ -883,14 +959,14 @@
   // ---------- the line: the lab's track, its handle and its labels ----------
   const labelEls = [$('labelB'), $('labelA')], labelH = $('labelH'), spanWord = $('spanWord'), handleEl = $('handle');
   const handleX = () => clamp(xOf(clamp(lab.ma, STR.a, STR.b)), 0, lineW());
-  const handleWord = () => lab.rough ? yearWord(lab.ma, pixelStep()) : yearWord(lab.ma, null, lab.ofEvent);
+  const handleWord = () => lab.rough ? agoWord(lab.ma, pixelStep()) : agoWord(lab.ma, null, lab.ofEvent);
   function placeLabels() {
     const show = !STR.anim;
     [labelEls[0], labelEls[1], labelH, spanWord].forEach(el => { el.style.display = show ? 'block' : 'none'; });
     if (!show) return;
     const W = lineW(), xR = W, xL = 0, xH = handleX(), c0 = -GL() + 2, c1 = W + GR() - 2;
-    labelEls[0].textContent = STR.a <= 1e-9 ? WORDS.now : yearWord(STR.a);
-    labelEls[1].textContent = yearWord(STR.b);
+    labelEls[0].textContent = STR.a <= 1e-9 ? WORDS.now : agoWord(STR.a);
+    labelEls[1].textContent = agoWord(STR.b);
     spanWord.textContent = yearsWord((STR.b - STR.a) * 1e6);
     const wR = labelEls[0].offsetWidth, wL = labelEls[1].offsetWidth, wG = spanWord.offsetWidth, wH = labelH.offsetWidth;
     labelH.style.left = clamp(xH - wH / 2, c0, c1 - wH) + 'px';
@@ -1044,11 +1120,16 @@
   function tellBeside() {
     if (!band) return;
     $('bName').textContent = band.word;
-    $('bSpan').textContent = spanName(STR.b, STR.a) + ' · ' + yearsWord((STR.b - STR.a) * 1e6);
+    $('bSpan').textContent = yearSpan(STR.b, STR.a) + ' · ' + yearsWord((STR.b - STR.a) * 1e6);
     const f = focused();   // step 3: no count (Michael, 3 Dec); when focused, what is shown
     $('bYear').innerHTML = esc(WORDS.yearOnLine) + '<span class="yr">' + esc(handleWord()) + '</span>.' + (f ? ' ' + esc(WORDS.showingOnly(f.label)) : '');
   }
   function tellCredit() { const g = lab.earth && lab.earth.grade ? lab.earth.grade() : null; $('credit').textContent = g ? g.credit : ''; }
+  function tellFaults() {   // step 5: one line under the band when there is any fault; nothing when there is none
+    const el = $('faults'), total = FAULTS.reduce((a, f) => a + f.faults.length, 0);
+    el.hidden = !total; el.textContent = total ? WORDS.faultsLine(total) : '';
+  }
+  $('faults').addEventListener('click', () => { if (PANEL.show && PANEL.show.kind === 'faults') closePanel(); else showPanel({ kind: 'faults' }); });
   function tellKey() {   // step 3: a place in the key is a word: a tap picks that place out and dims the others; a second tap lets it go
     const sw = (col, cls) => '<span class="sw' + (cls ? ' ' + cls : '') + '"' + (col ? ' style="background:' + col + '"' : '') + '></span>';
     const word = (k, words) => '<button class="pl' + (VIEW.place === k ? ' on' : '') + '" type="button" data-key="' + esc(k) + '" aria-pressed="' + (VIEW.place === k) + '">' + sw(band.colours[k]) + esc(words) + '</button>';
@@ -1100,6 +1181,10 @@
       return '<p class="first">' + esc(eventDate(e)) + '</p><p class="body' + (e.rec.more ? ' tap' : '') + '"><b>' + esc(sentence(e.rec.label)) + '</b> ' + cwDeepTime.prose(eventParts(e).rest) + (e.rec.more ? moreWord : '') + '</p>' +
         (kw ? '<p class="know">' + esc(WORDS.earthShown) + ' ' + esc(kw) + '</p>' : '') + (e.rec.checked === false ? uncheckedLine : '');
     }
+    if (s.kind === 'faults') {   // step 5: the faults in the bands' files, in the same sentences check-deploys.sh prints
+      const total = FAULTS.reduce((a, f) => a + f.faults.length, 0);
+      return '<p class="path"><b>' + esc(WORDS.faultsLine(total)) + '</b></p>' + FAULTS.map(f => '<p class="first">' + esc(f.band) + ', ' + esc(f.file) + '</p>' + f.faults.map(t => '<p class="rib fault">' + esc(t) + '</p>').join('')).join('') + '<p class="unchecked">' + esc(WORDS.faultsAfter) + '</p>';
+    }
     if (s.kind === 'node') {
       const n = s.n;
       if (n.kind === 'kind') return kindHTML(n);
@@ -1114,19 +1199,20 @@
     }
     return '';
   }
-  // a kind's panel: its path (Animals › Backbones › Dinosaurs), a line for each ribbon, Still here. where that is true,
+  // a kind's panel: its path (Animals › Backbones › Dinosaurs), its text if it has one (step 5), a line for each ribbon, Still here. where that is true,
   // where its dates come from, and focus and pin (step 4: two words in copper; focus only for a class, or any row of a
   // flat band, and not for the one already focused)
   function kindHTML(n) {
     const anc = []; for (let p = n.parent; p; p = p.parent) anc.unshift(p.label);
     const path = '<p class="path">' + anc.map(a => esc(a) + ' › ').join('') + '<b>' + esc(n.label) + '</b></p>';
     const lines = n.ribbons.map((rb, j) => {
-      let t = (j ? '' : WORDS.fossils) + (WORDS.homes[rb.key] || rb.key) + ' from ' + yearWord(rb.from) + (rb.goesOn ? '' : ' to ' + yearWord(rb.to));
+      let t = (j ? '' : WORDS.fossils) + (WORDS.homes[rb.key] || rb.key) + ' from ' + agoWord(rb.from) + (rb.goesOn ? '' : ' to ' + agoWord(rb.to));
       t += j < n.ribbons.length - 1 ? ';' : '.';
       return '<p class="rib">' + esc(t) + '</p>';
     }).join('');
     const whence = n.rec && n.rec.checked ? '<p class="unchecked">' + esc(WORDS.checkedFrom) + '</p>' : uncheckedLine;
-    return path + lines + (n.t <= 0 ? '<p class="rib still">' + esc(WORDS.stillHere) + '</p>' : '') + whence + pinLine(n);
+    const text = n.rec && typeof n.rec.text === 'string' && n.rec.text.trim() ? '<p class="body ktext">' + cwDeepTime.prose(n.rec.text.trim()) + '</p>' : '';   // step 5: a kind's own short text, Michael's to write; none yet
+    return path + text + lines + (n.t <= 0 ? '<p class="rib still">' + esc(WORDS.stillHere) + '</p>' : '') + whence + pinLine(n);
   }
   const pinLine = n => '<p class="pinline">' + (canFocus(n) ? '<span class="focus-word" role="button" tabindex="0">' + WORDS.focus + '</span>' : '') + '<span class="pin-word" role="button" tabindex="0">' + (isPinned(n) ? WORDS.unpin : WORDS.pin) + '</span></p>';
   const info = CW.createInfoPanel({ width: LOOK.panelW, onClose: () => { PANEL.show = null; PANEL.up = false; } });
@@ -1139,9 +1225,10 @@
     return { x: Math.max(e.right + 12, b.right - w), y: Math.max(LOOK.panelPad, e.top) };
   }
   function fitMore() { const win = PANEL.more.window, pad = LOOK.panelPad, top = PANEL.pos ? Math.max(pad, PANEL.pos.y) : panelHome(0).y; win.style.maxHeight = Math.max(LOOK.moreLeast, window.innerHeight - pad - top) + 'px'; }
-  function fitPanel() {   // the panel beside the Earth reaches no lower than the band's first lane (it may lie over the parent strip's row), its words scrolling inside it, unless she has moved it
+  function fitPanel() {   // the panel beside the Earth reaches no lower than the band's top, its words scrolling inside it, unless she has moved it
     const room = Math.round(bandCol.getBoundingClientRect().top + GEO.top - Math.max(LOOK.panelPad, $('earthBox').getBoundingClientRect().top) - 4);
-    info.body.style.maxHeight = PANEL.pos ? '' : Math.max(120, room - 34) + 'px'; info.body.style.overflowY = 'auto';
+    const over = PANEL.show && PANEL.show.kind === 'faults';   // step 5: the list of faults may lie over the band, to be read whole
+    info.body.style.maxHeight = PANEL.pos ? '' : Math.max(120, over ? window.innerHeight - Math.max(LOOK.panelPad, $('earthBox').getBoundingClientRect().top) - LOOK.panelPad - 34 : room - 34) + 'px'; info.body.style.overflowY = 'auto';
   }
   function placeOne() { const el = panelEl(); if (PANEL.more) fitMore(); else fitPanel(); const p = PANEL.pos || panelHome(el.offsetWidth), c = keepInWindow(el, p.x, p.y); PANEL.at = c; el.style.left = c.x + 'px'; el.style.top = c.y + 'px'; }
   function closeMore(quiet) { const m = PANEL.more; if (!m) return; if (quiet) PANEL.more = null; m.close(); }
@@ -1194,7 +1281,7 @@
     const sh = PANEL.show; if (!sh || !ev.target.closest) return;
     if (sh.kind === 'event' && sh.e.rec.more && ev.target.closest('.body')) openMore(sh.e.rec);
     if (sh.kind === 'node' && ev.target.closest('.pin-word')) togglePin(sh.n);   // pin, or unpin
-    if (sh.kind === 'node' && ev.target.closest('.focus-word')) focusOn(sh.n);   // focus (step 4: a word in the panel, in place of the second tap)
+    if (sh.kind === 'node' && ev.target.closest('.focus-word')) focusOn(sh.n);   // focus (step 4: a word in the panel)
   });
 
   // ---------- How This Works: a panel she reads (it stays, has close, and moves, as the lab's) ----------
@@ -1223,8 +1310,7 @@
   $('wHtw').addEventListener('click', toggleHtw);
 
   // ---------- Show: a list to choose from (step 2, Michael's rule: it closes once she has chosen, or on her next tap anywhere) ----------
-  // The tap that closes it does nothing else, as a tap that lets a marked stretch go does nothing else. Escape closes it.
-  // A third band is only more data (BAND_DEFS and a file).
+  // The tap that closes it does nothing else. Escape closes it.
   const showList = $('showList'), SHOWP = { up: false, words: {}, swallow: 0 };
   BAND_DEFS.forEach(d => { const b = document.createElement('button'); b.className = 'word'; b.type = 'button'; b.setAttribute('role', 'menuitem'); b.textContent = d.word; b.addEventListener('click', () => { closeShow(); if (BANDS[d.id] && (!band || band.id !== d.id)) setBand(d.id); }); showList.appendChild(b); SHOWP.words[d.id] = b; });
   function tellShow() { Object.keys(SHOWP.words).forEach(id => SHOWP.words[id].setAttribute('aria-pressed', band && band.id === id ? 'true' : 'false')); $('wShow').setAttribute('aria-pressed', SHOWP.up ? 'true' : 'false'); $('wShow').setAttribute('aria-expanded', SHOWP.up ? 'true' : 'false'); }
@@ -1239,7 +1325,9 @@
   document.addEventListener('keydown', e => { if (e.key === 'Escape' && SHOWP.up) closeShow(); });
   window.addEventListener('resize', closeShow);
 
-  // ---------- the bands: built from the files, one shape for all (a third band is only more data) ----------
+  // ---------- the bands: built from the files into one shape, a tree of rows with ribbons ----------
+  // A third band is not only more data (Report-Audit-Time-Band-Bench-01, section 3): it needs a line in BAND_DEFS and
+  // in loadAll, a builder if it is shaped like neither of these, and its words, which sit in WORDS and in kindHTML.
   // Step 3: a band is a tree of nodes (a flat band is a tree with no children). A node: { kind: kind | life | lasted,
   // id, label, ribbons: [{ key (its colour in the key: a place, a country), from, to (million years ago, older first),
   // goesOn }], children, parent, f (its earliest from), t (its latest to), evIds (the events
@@ -1249,15 +1337,30 @@
   function finish(n) { n.f = Math.max(...n.ribbons.map(r => r.from)); n.t = Math.min(...n.ribbons.map(r => r.to)); return n; }
   function buildTree(def, data) {
     const all = {}, colours = data.band.colours;
-    const make = (k, parent, depth) => {
-      const n = finish({ kind: 'kind', id: k.id, label: k.label, parent, depth, evIds: k.events || [], rec: k, children: null,
-        ribbons: k.ribbons.map(r => ({ key: r.place, from: r.from, to: r.goesOn ? 0 : r.to, goesOn: !!r.goesOn })).sort((p, q) => q.from - p.from) });
-      if (all[n.id]) console.warn('time-band: two kinds share the id', n.id);
+    // Step 5 (Michael, 8 Dec): the page keeps a class's dates, from the bottom up, at every depth. In each place a class's
+    // ribbon runs at least from its earliest child to its latest: the wider of its own dates in the file (never narrowed)
+    // and its children's at each end. It has a ribbon in a place if it says so or any child does, and goes on there if it
+    // says so or any child does. A class with no ribbons in the file is drawn from its children alone. What widened is
+    // kept in WIDENED, for the bench's checks.
+    const make = (k, parent) => {
+      const own = (k.ribbons || []).map(r => ({ key: r.place, from: r.from, to: r.goesOn ? 0 : r.to, goesOn: !!r.goesOn }));
+      const n = { kind: 'kind', id: k.id, label: k.label, parent, evIds: k.events || [], rec: k, children: null, ribbons: own };
       all[n.id] = n;
-      if (k.kinds && k.kinds.length) n.children = k.kinds.map(c => make(c, n, depth + 1));
-      return n;
+      if (k.kinds && k.kinds.length) {
+        n.children = k.kinds.map(c => make(c, n));
+        const byPlace = new Map(own.map(r => [r.key, Object.assign({}, r)]));
+        n.children.forEach(c => c.ribbons.forEach(r => {
+          const m = byPlace.get(r.key);
+          if (!m) { byPlace.set(r.key, Object.assign({}, r)); return; }
+          m.from = Math.max(m.from, r.from); m.to = Math.min(m.to, r.to); m.goesOn = m.goesOn || r.goesOn; if (m.goesOn) m.to = 0;
+        }));
+        n.ribbons = [...byPlace.values()];
+        n.ribbons.forEach(r => { const o = own.find(q => q.key === r.key); if (!o || o.from !== r.from || o.to !== r.to || o.goesOn !== r.goesOn) WIDENED.push({ id: n.id, label: n.label, place: r.key, was: o ? [o.from, o.goesOn ? 'now' : o.to] : null, now: [r.from, r.goesOn ? 'now' : r.to] }); });
+      }
+      n.ribbons.sort((p, q) => q.from - p.from);
+      return finish(n);
     };
-    const roots = data.kinds.map(k => make(k, null, 0));
+    const roots = data.kinds.map(k => make(k, null));
     const keys = []; Object.values(all).forEach(n => n.ribbons.forEach(r => { if (!keys.includes(r.key)) keys.push(r.key); }));
     ['sea', 'land', 'air'].slice().reverse().forEach(k => { const i = keys.indexOf(k); if (i > 0) { keys.splice(i, 1); keys.unshift(k); } });
     const op = data.band.opening || {}, openEv = storeEvents.find(e => e.id === op.event) || null;
@@ -1268,11 +1371,11 @@
     const yToMa = y => maOfYear(y), all = {};
     const colours = Object.assign({}, data.band.colours, { _lasted: data.band.lastedColour });
     const evIdsOf = id => data.events.filter(e => e.belongsTo === id).map(e => e.id);
-    const lives = data.lives.slice().sort((p, q) => p.born - q.born).map(p => finish({ kind: 'life', id: p.id, label: p.label, parent: null, depth: 0, children: null,
+    const lives = data.lives.slice().sort((p, q) => p.born - q.born).map(p => finish({ kind: 'life', id: p.id, label: p.label, parent: null, children: null,
       ribbons: [{ key: p.bornIn, from: yToMa(p.born), to: yToMa(p.died), goesOn: false }],
       y0: p.born, y1: p.died, bornIn: p.bornIn, bornAbout: !!p.bornAbout, evIds: evIdsOf(p.id), rec: p }));
     const lasted = data.lasted.map(d => {
-      const n = finish({ kind: 'lasted', id: d.id, label: d.label, parent: null, depth: 0, children: null, ribbons: [{ key: '_lasted', from: yToMa(d.from), to: yToMa(d.to), goesOn: false }], y0: d.from, y1: d.to, evIds: [], rec: d });
+      const n = finish({ kind: 'lasted', id: d.id, label: d.label, parent: null, children: null, ribbons: [{ key: '_lasted', from: yToMa(d.from), to: yToMa(d.to), goesOn: false }], y0: d.from, y1: d.to, evIds: [], rec: d });
       n.ev = { id: 'lasted-' + d.id, label: d.label, ma: yToMa(d.from), weight: d.weight || 3, strand: d.strand || 'world', tail: null, precision: null, rec: Object.assign({ side: 'band' }, d), lasted: n };
       return n;
     });
@@ -1323,22 +1426,35 @@
     const el = $('readout'); if (!el || !band) return;
     const evs = lineEvents(), byW = {}; evs.forEach(e => { byW[e.weight] = (byW[e.weight] || 0) + 1; });
     const st = $('stage3d').getBoundingClientRect();
-    el.textContent = 'bench: ' + band.word + ' · ' + spanName(STR.b, STR.a) + '\non the line: ' + evs.length + ' events (' + Object.keys(byW).sort((p, q) => q - p).map(w => byW[w] + ' of weight ' + w).join(', ') + ') of ' + candidates().length + ' in view' +
+    el.textContent = 'bench: ' + band.word + ' · ' + yearSpan(STR.b, STR.a) + '\non the line: ' + evs.length + ' events (' + Object.keys(byW).sort((p, q) => q - p).map(w => byW[w] + ' of weight ' + w).join(', ') + ') of ' + candidates().length + ' in view' +
       '\nthe band: ' + GEO.areaH + ' px tall; ' + ROWS.R.length + ' rows, ' + ROWS.P.length + ' pinned; rolled ' + Math.round(VIEW.scroll) + ' of ' + Math.round(maxScroll()) + ' px' + (VIEW.focus ? '; focused on ' + band.all[VIEW.focus].label : '') +
       '\nthe Earth’s box ' + Math.round(st.width) + ' × ' + Math.round(st.height) + (lab.earth && lab.earth.view ? ' · ' + lab.earth.view.backend + ' · tier ' + lab.earth.view.tier : ' · no 3D view');
   }
   setInterval(() => { if (HTW.up) readout(); }, 600);
 
   // ---------- the data, then the first drawing ----------
+  // Step 5: each band's file is checked as it loads (cwCheckBand, above). A kind at fault is left out and the rest is
+  // drawn; a file that does not load or read is a fault too, and its band is left out of Show. For the bench's checks,
+  // ?life=name.json reads The Fossil Record from another file in stories/ (a copy with faults, or with a kind added).
   async function loadAll() {
-    const [ev, ...files] = await Promise.all([fetch('../stories/deep-time-events.json').then(r => r.json())].concat(BAND_DEFS.map(d => fetch(d.file).then(r => r.json()))));
+    const lifeFile = /^[\w.-]+\.json$/.test(Q.get('life') || '') ? '../stories/' + Q.get('life') : null;
+    const fileOf = d => d.id === 'life' && lifeFile ? lifeFile : d.file;
+    const [ev, ...files] = await Promise.all([fetch('../stories/deep-time-events.json').then(r => r.json())].concat(BAND_DEFS.map(d => fetch(fileOf(d)).then(r => { if (!r.ok) throw new Error('it did not load (' + r.status + ')'); return r.json(); }).catch(e => ({ failed: e.message })))));
     storeEvents = ev.events.map(e => ({ id: e.id, label: e.label, ma: e.ma != null ? e.ma : CW.yearToMa(e.year), side: e.side, weight: e.weight || 1, tail: e.tail && e.tail.ma != null ? e.tail.ma : null, precision: e.precision || null, rec: e })).filter(e => e.ma != null && !isNaN(e.ma));
-    BANDS.life = buildTree(BAND_DEFS[0], files[0]);
-    BANDS.composers = buildComposers(BAND_DEFS[1], files[1]);
+    const ids = ev.events.map(e => e.id);
+    BAND_DEFS.forEach((d, i) => {
+      const where = fileOf(d).replace('../', ''), f = files[i];
+      if (f.failed) { FAULTS.push({ band: d.word, file: where, faults: ['The file could not be read: ' + f.failed + '.'] }); return; }
+      const r = cwCheckBand(f, ids);
+      if (r.faults.length) { FAULTS.push({ band: (f.band && f.band.name) || d.word, file: where, faults: r.faults }); r.faults.forEach(t => console.warn('time-band: ' + where + ': ' + t)); }
+      if (r.data) BANDS[d.id] = d.id === 'composers' ? buildComposers(d, r.data) : buildTree(d, r.data);
+    });
     cwDeepTime.pictures('../art/stories/deep/manifest.json');
   }
   loadAll().then(() => {
-    setBand(Q.get('band') === 'composers' ? 'composers' : 'life', true);
+    tellFaults();
+    const want = Q.get('band') === 'composers' ? 'composers' : 'life', first = BANDS[want] ? want : Object.keys(BANDS)[0];
+    if (first) setBand(first, true); else { $('fail').style.display = 'block'; $('fail').textContent = 'No band’s data could be read.'; }
   }).catch(e => { console.error(e); $('fail').style.display = 'block'; $('fail').textContent = 'The bands’ data did not load: ' + e.message; });
   function relayout() { layout(); LINE_CACHE.key = ''; renderAll(); if (PANEL.show && !PANEL.pos) placeOne(); }
   window.addEventListener('resize', relayout);
@@ -1353,7 +1469,7 @@
     inside: () => ROWS.inside.slice(), pins: () => pinsOf().slice(), focus: () => VIEW.focus, VIEW, ROWS, maxScroll, rowHeights: () => [...new Set(ROWS.R.map(rowH))].sort((p, q) => p - q),
     inBand: () => band.lasted.filter(n => lastedInBand(n)).map(n => n.label),
     tapEvent: label => { const e = band.events.find(x => x.label === label) || band.lasted.map(n => n.ev).find(x => x.label === label); if (e) tapEvent(e); return !!e; },
-    node: label => Object.values(band.all).find(n => n.label === label), xOf, maOf, G, lineW, GEO, yearToX: y => G() + xOf(maOfYear(y)), maToX: ma => G() + xOf(ma),
+    node: label => Object.values(band.all).find(n => n.label === label), xOf, maOf, G: GL, lineW, GEO, yearToX: y => GL() + xOf(maOfYear(y)), maToX: ma => GL() + xOf(ma),   // G: the hooks' old name for GL, kept for the checks
     // a kind's targets as drawn, in the window's pixels: { row (its whole row), name (an open class's name) } each { x, y, x0, x1, y0, y1 }; x is the middle of the ribbons' part
     at: label => { const r = bandCv.getBoundingClientRect(), out = {}; HITS.filter(h => h.n && h.n.label === label && h.act === 'row').forEach(h => { const k = h.pri === 3 ? 'name' : 'row'; if (!out[k]) out[k] = { x: r.left + (k === 'row' ? GL() + lineW() / 2 : (h.x0 + h.x1) / 2), y: r.top + (h.y0 + h.y1) / 2, x0: r.left + h.x0, x1: r.left + h.x1, y0: r.top + h.y0, y1: r.top + h.y1 }; }); return out; },
     crumb: label => { const r = bandCv.getBoundingClientRect(), h = HITS.find(q => (q.act === 'crumb' && (q.n ? q.n.label : band.root) === label) || (label === 'pin' && q.act === 'pinfocus')); return h ? { x: r.left + (h.x0 + h.x1) / 2, y: r.top + (h.y0 + h.y1) / 2 } : null; },
@@ -1366,6 +1482,8 @@
     show: { open: () => SHOWP.up, el: showList },
     arrow: { hold: (i, dx) => { arrowMove(i, dx, null); return UI.drag && Object.assign({}, UI.drag.end); }, release: () => releaseArrow(false), shown: () => arrowEls.map(el => !el.classList.contains('gone')) },
     renderAll, readout, lineEvents,
+    widened: () => WIDENED.map(w => w.label + ' ' + w.place + ': ' + (w.was ? w.was.join('–') : 'none') + ' → ' + w.now.join('–')), faults: () => FAULTS.map(f => f.file + ': ' + f.faults.join(' | ')),   // step 5
+    tapNothing: () => { const r = bandCv.getBoundingClientRect(); tapBand(r.width / 2, GEO.top + GEO.bandH - 2, false); },   // step 5: a tap below the rows
     attachEarth: api => { lab.earth = api; setYear(lab.ma, lab.rough, lab.ofEvent); renderPanel(); revealEarth(); },
     noEarth: () => { EARTHWAIT.none = true; revealEarth(); }
   };

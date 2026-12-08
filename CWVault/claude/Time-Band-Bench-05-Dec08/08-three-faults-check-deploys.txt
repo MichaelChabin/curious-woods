@@ -1,0 +1,23 @@
+$ tools/check-deploys.sh    (8 Dec 2026, with a copy of band-life.json holding three faults placed for this run as cw-deploys/stories/band-zz-step5-three-faults.json)
+warn  cw-deploys/active/glass-multiplication.html: no tab icon
+ERROR cw-deploys/experiments/simple_rules/dragon-dots-bench-01.html: no-stamp
+ERROR cw-deploys/experiments/simple_rules/dragon-folds-bench-01.html: no-stamp
+ERROR cw-deploys/stories/band-zz-step5-three-faults.json: “Ferns” has the id “mosses”, which “Mosses” already has. The second is left out.
+ERROR cw-deploys/stories/band-zz-step5-three-faults.json: “Trilobites” names the event “first-trilobitez”, which is not in the store. It is left out.
+ERROR cw-deploys/stories/band-zz-step5-three-faults.json: “Sharks”: its sea ribbon runs from -5 Ma to 10 Ma, the wrong way round. It is left out.
+check-bands: 3 fault(s) in the bands’ data; the bench leaves those kinds out
+warn  untracked under cw-deploys/ (public if ever added; not deployed now):
+      cw-deploys/art/palette/Gaudi Fire and Sunlight.heic
+      cw-deploys/art/palette/Gaudi Full.jpeg
+      cw-deploys/art/palette/Gaudi Sea and Forrest.jpeg
+      cw-deploys/experiments/simple_rules/claude_Handoff-Dragon-Curve.md
+      cw-deploys/experiments/simple_rules/dragon-dots-bench-01.html
+      cw-deploys/experiments/simple_rules/dragon-folds-bench-01.html
+      cw-deploys/experiments/zz-compare.html
+      cw-deploys/experiments/zz-time-band-step4-baseline.html
+      cw-deploys/stories/band-zz-step5-three-faults.json
+      cw-deploys/stories/zz-step5-text.json
+      cw-deploys/stories/zz-step5-three-deep.json
+      cw-deploys/stories/zz-step5-three-faults.json
+check-deploys: 5 error(s), 2 warning(s)
+(exit status 1)

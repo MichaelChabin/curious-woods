@@ -1,0 +1,860 @@
+{
+ "_about": "The Fossil Record band of the time band bench (experiments/time-band.html), step 4, 8 Dec 2026. Michael's prompt CWVault/claude/Prompt-Build-Time-Band-Bench-04.md. Step 3's Evidence of life, renamed (Michael, 8 Dec: \"this part of the app should be called 'The Fossil Record' because that is actually the story we are telling\"). A RIBBON RUNS FROM THE OLDEST FOSSIL FOUND TO THE YOUNGEST, in that place; no fossil, no ribbon, so nothing is faint any more. The tree and the dates are the chat's sketch CWVault/claude/Sketches-2026-12-08/focus-and-roll-10.html (its TREE), except: the fourteen kinds marked checked: true take their dates from the Paleobiology Database (each says how, in _dates: a beginning is the middle of the oldest record's layer; an end is the middle of the youngest record's layer, or the store's asteroid, 66.04, where that layer reaches 66 Ma, or the store's 251.9 where it reaches the Great Dying); and every class then spans its children, place by place (a class's ribbon runs at least from its earliest child to its latest). Every other record is from memory and unchecked (checked: false). THE SHAPE is step 3's (a flat list is a tree whose kinds have no kinds): band is the header (name, root: the first word of the line of words above a focused band, from and to: the opening span, oldest: the oldest year this band may show (720: older life will be a tool of its own), colours, opening: the kinds open on arrival and the event the handle stands on). kinds is a list; a kind has id (unique in the file), label, ribbons, events, checked, source (where checked), kinds (its children), if any, and text (step 5: one short paragraph for its panel, Michael's to write; none yet). A ribbon is one stretch of one colour: place (the key into colours), from and to in the band's unit (older first; to 0 with goesOn true for a ribbon still going now). events names the store's events (stories/deep-time-events.json) for the kind's beginning, its crossings and its end; they show in copper on the line when the kind is tapped or focused, and do not set its dates. STEP 5 (8 Dec 2026, CWVault/claude/Prompt-Revise-Time-Band-Bench-05-01.md): the page keeps a class's dates. In each place, a class's ribbon runs at least from its earliest child to its latest, at every depth; dates a class carries here are widened by its children, never narrowed; a class may carry no ribbons at all and take its children's. A class goes on in a place if it says so or any child does. The page checks this file as it loads (every id once; every kind with a ribbon or kinds inside it that have one; every ribbon's from older than its to, in a place the band knows; every event named in the store; no class left empty), leaves a kind at fault out, and says so in copper under the band; tools/check-deploys.sh runs the same rules.",
+ "version": "2026-12-08, step 5",
+ "band": {
+  "name": "The Fossil Record",
+  "root": "All",
+  "from": 720,
+  "to": 0,
+  "oldest": 720,
+  "_oldest": "Michael, 8 Dec: The Fossil Record stops at 720 Ma; its left arrow is absent there. Older life will be a separate tool, reached from this one (the chat's reading of his answer; not yet his word).",
+  "colours": {
+   "sea": "#1a4a9a",
+   "land": "#1a6a2a",
+   "air": "#c8780a"
+  },
+  "_colours": "From the lab's own set (stories/deep-time.json's tree): sea is Oceans' and Crowded seas' blue, land is Giants' dark green, air is Oxygen's ochre. Each is dark enough to read as a thin line on the page; blue, dark green and ochre also differ in lightness, so they do not lean on hue alone.",
+  "opening": {
+   "open": [
+    "animals"
+   ],
+   "event": "first-trilobites",
+   "_why": "Michael, 6 Dec 2026: 720 Ma to now, Animals open, the handle on First trilobites."
+  }
+ },
+ "kinds": [
+  {
+   "id": "quilted",
+   "label": "Quilted",
+   "ribbons": [
+    {
+     "place": "sea",
+     "from": 575,
+     "to": 539
+    }
+   ],
+   "events": [
+    "mistaken-point",
+    "animals-kept"
+   ],
+   "checked": false
+  },
+  {
+   "id": "plants",
+   "label": "Plants",
+   "ribbons": [
+    {
+     "place": "sea",
+     "from": 1000,
+     "to": 0,
+     "goesOn": true
+    },
+    {
+     "place": "land",
+     "from": 470,
+     "to": 0,
+     "goesOn": true
+    }
+   ],
+   "events": [
+    "bangiomorpha",
+    "plants-ashore"
+   ],
+   "checked": false,
+   "kinds": [
+    {
+     "id": "seaweeds",
+     "label": "Seaweeds",
+     "ribbons": [
+      {
+       "place": "sea",
+       "from": 1000,
+       "to": 0,
+       "goesOn": true
+      }
+     ],
+     "events": [
+      "bangiomorpha"
+     ],
+     "checked": false
+    },
+    {
+     "id": "mosses",
+     "label": "Mosses",
+     "ribbons": [
+      {
+       "place": "land",
+       "from": 470,
+       "to": 0,
+       "goesOn": true
+      }
+     ],
+     "events": [
+      "plants-ashore"
+     ],
+     "checked": false
+    },
+    {
+     "id": "ferns",
+     "label": "Ferns",
+     "ribbons": [
+      {
+       "place": "land",
+       "from": 385,
+       "to": 0,
+       "goesOn": true
+      }
+     ],
+     "events": [],
+     "checked": false
+    },
+    {
+     "id": "conifers",
+     "label": "Conifers",
+     "ribbons": [
+      {
+       "place": "land",
+       "from": 310,
+       "to": 0,
+       "goesOn": true
+      }
+     ],
+     "events": [],
+     "checked": false
+    },
+    {
+     "id": "flowers",
+     "label": "Flowers",
+     "ribbons": [
+      {
+       "place": "land",
+       "from": 125,
+       "to": 0,
+       "goesOn": true
+      }
+     ],
+     "events": [
+      "flowers"
+     ],
+     "checked": false
+    }
+   ]
+  },
+  {
+   "id": "fungi",
+   "label": "Fungi",
+   "ribbons": [
+    {
+     "place": "land",
+     "from": 410,
+     "to": 0,
+     "goesOn": true
+    }
+   ],
+   "events": [],
+   "checked": false
+  },
+  {
+   "id": "animals",
+   "label": "Animals",
+   "ribbons": [
+    {
+     "place": "sea",
+     "from": 558,
+     "to": 0,
+     "goesOn": true
+    },
+    {
+     "place": "land",
+     "from": 428,
+     "to": 0,
+     "goesOn": true
+    },
+    {
+     "place": "air",
+     "from": 325,
+     "to": 0,
+     "goesOn": true
+    }
+   ],
+   "events": [
+    "animals-ashore"
+   ],
+   "checked": false,
+   "kinds": [
+    {
+     "id": "shells",
+     "label": "Shells",
+     "ribbons": [
+      {
+       "place": "sea",
+       "from": 540,
+       "to": 0,
+       "goesOn": true
+      },
+      {
+       "place": "land",
+       "from": 428,
+       "to": 0,
+       "goesOn": true
+      },
+      {
+       "place": "air",
+       "from": 325,
+       "to": 0,
+       "goesOn": true
+      }
+     ],
+     "events": [
+      "bites-and-shells",
+      "animals-ashore"
+     ],
+     "checked": false,
+     "kinds": [
+      {
+       "id": "clams-and-snails",
+       "label": "Clams and snails",
+       "ribbons": [
+        {
+         "place": "sea",
+         "from": 540,
+         "to": 0,
+         "goesOn": true
+        },
+        {
+         "place": "land",
+         "from": 350,
+         "to": 0,
+         "goesOn": true
+        }
+       ],
+       "events": [],
+       "checked": false,
+       "kinds": [
+        {
+         "id": "clams",
+         "label": "Clams",
+         "ribbons": [
+          {
+           "place": "sea",
+           "from": 510,
+           "to": 0,
+           "goesOn": true
+          }
+         ],
+         "events": [],
+         "checked": false
+        },
+        {
+         "id": "snails",
+         "label": "Snails",
+         "ribbons": [
+          {
+           "place": "sea",
+           "from": 500,
+           "to": 0,
+           "goesOn": true
+          },
+          {
+           "place": "land",
+           "from": 350,
+           "to": 0,
+           "goesOn": true
+          }
+         ],
+         "events": [],
+         "checked": false
+        },
+        {
+         "id": "ammonites",
+         "label": "Ammonites",
+         "_dates": "The database's Ammonoidea: begins at 415.12 Ma, the middle of the oldest record's layer (Lochkovian, 419.62 to 410.62 Ma); the youngest record's layer (Paleocene (Danian to Thanetian), 66 to 56 Ma) reaches 66 Ma, so it ends at the store's asteroid, 66.04. Before: 409 to 66.04 Ma (the sketch's).",
+         "ribbons": [
+          {
+           "place": "sea",
+           "from": 415.12,
+           "to": 66.04
+          }
+         ],
+         "events": [
+          "the-asteroid"
+         ],
+         "checked": true,
+         "source": "the Paleobiology Database (paleobiodb.org, data service 1.2, CC BY 4.0), first and last appearances fetched 6 Dec 2026 (CWVault/claude/Time-Band-Bench-03-Dec06/pbdb/)"
+        }
+       ]
+      },
+      {
+       "id": "joints",
+       "label": "Joints",
+       "ribbons": [
+        {
+         "place": "sea",
+         "from": 529.9,
+         "to": 0,
+         "goesOn": true
+        },
+        {
+         "place": "land",
+         "from": 428,
+         "to": 0,
+         "goesOn": true
+        },
+        {
+         "place": "air",
+         "from": 325,
+         "to": 0,
+         "goesOn": true
+        }
+       ],
+       "events": [
+        "first-trilobites",
+        "animals-ashore"
+       ],
+       "checked": false,
+       "kinds": [
+        {
+         "id": "trilobites",
+         "label": "Trilobites",
+         "_dates": "The database's Trilobita: begins at 529.9 Ma, the middle of the oldest record's layer (Fortunian, 538.8 to 521 Ma); the youngest record's layer (Changhsingian, 254.14 to 251.902 Ma) reaches the Great Dying, so it ends at the store's 251.9. Before: 521 to 251.9 Ma (the sketch's).",
+         "ribbons": [
+          {
+           "place": "sea",
+           "from": 529.9,
+           "to": 251.9
+          }
+         ],
+         "events": [
+          "first-trilobites",
+          "the-great-dying"
+         ],
+         "checked": true,
+         "source": "the Paleobiology Database (paleobiodb.org, data service 1.2, CC BY 4.0), first and last appearances fetched 6 Dec 2026 (CWVault/claude/Time-Band-Bench-03-Dec06/pbdb/)",
+         "text": "A test text, not Michael's: trilobites were sea animals with jointed legs and a hard shell in three lobes. They lasted almost 300 million years, and their *eyes* were made of crystal."
+        },
+        {
+         "id": "shrimps",
+         "label": "Shrimps",
+         "ribbons": [
+          {
+           "place": "sea",
+           "from": 511,
+           "to": 0,
+           "goesOn": true
+          }
+         ],
+         "events": [],
+         "checked": false
+        },
+        {
+         "id": "sea-scorpions",
+         "label": "Sea scorpions",
+         "_dates": "The database's Eurypterida: begins at 463.8 Ma, the middle of the oldest record's layer (Darriwilian, 469.4 to 458.2 Ma); the youngest record's layer (Changhsingian, 254.14 to 251.902 Ma) reaches the Great Dying, so it ends at the store's 251.9. Before: 467 to 251.9 Ma (the sketch's).",
+         "ribbons": [
+          {
+           "place": "sea",
+           "from": 463.8,
+           "to": 251.9
+          }
+         ],
+         "events": [
+          "the-great-dying"
+         ],
+         "checked": true,
+         "source": "the Paleobiology Database (paleobiodb.org, data service 1.2, CC BY 4.0), first and last appearances fetched 6 Dec 2026 (CWVault/claude/Time-Band-Bench-03-Dec06/pbdb/)"
+        },
+        {
+         "id": "millipedes",
+         "label": "Millipedes",
+         "ribbons": [
+          {
+           "place": "land",
+           "from": 428,
+           "to": 0,
+           "goesOn": true
+          }
+         ],
+         "events": [
+          "animals-ashore"
+         ],
+         "checked": false
+        },
+        {
+         "id": "insects",
+         "label": "Insects",
+         "ribbons": [
+          {
+           "place": "land",
+           "from": 400,
+           "to": 0,
+           "goesOn": true
+          },
+          {
+           "place": "air",
+           "from": 325,
+           "to": 0,
+           "goesOn": true
+          }
+         ],
+         "events": [],
+         "checked": false
+        },
+        {
+         "id": "spiders",
+         "label": "Spiders",
+         "ribbons": [
+          {
+           "place": "land",
+           "from": 390,
+           "to": 0,
+           "goesOn": true
+          }
+         ],
+         "events": [],
+         "checked": false
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "id": "backbones",
+     "label": "Backbones",
+     "ribbons": [
+      {
+       "place": "sea",
+       "from": 520,
+       "to": 0,
+       "goesOn": true
+      },
+      {
+       "place": "land",
+       "from": 365,
+       "to": 0,
+       "goesOn": true
+      },
+      {
+       "place": "air",
+       "from": 228,
+       "to": 0,
+       "goesOn": true
+      }
+     ],
+     "events": [
+      "tiktaalik",
+      "acanthostega"
+     ],
+     "checked": false,
+     "kinds": [
+      {
+       "id": "jawless",
+       "label": "Jawless",
+       "ribbons": [
+        {
+         "place": "sea",
+         "from": 520,
+         "to": 0,
+         "goesOn": true
+        }
+       ],
+       "events": [],
+       "checked": false
+      },
+      {
+       "id": "plate-skins",
+       "label": "Plate-skins",
+       "_dates": "The database's Placodermi: begins at 435.75 Ma, the middle of the oldest record's layer (Telychian, 438.6 to 432.9 Ma); ends at 359 Ma, as the sketch had it: the database's youngest record (Rhaetian, 205.7 to 201.4 Ma) is an error (Report 03). Before: 439 to 359 Ma (the sketch's).",
+       "ribbons": [
+        {
+         "place": "sea",
+         "from": 435.75,
+         "to": 359
+        }
+       ],
+       "events": [],
+       "checked": true,
+       "source": "the Paleobiology Database (paleobiodb.org, data service 1.2, CC BY 4.0), first and last appearances fetched 6 Dec 2026 (CWVault/claude/Time-Band-Bench-03-Dec06/pbdb/)"
+      },
+      {
+       "id": "bony-fish",
+       "label": "Bony fish",
+       "ribbons": [
+        {
+         "place": "sea",
+         "from": 425,
+         "to": 0,
+         "goesOn": true
+        }
+       ],
+       "events": [],
+       "checked": false
+      },
+      {
+       "id": "sharks",
+       "label": "Sharks",
+       "ribbons": [
+        {
+         "place": "sea",
+         "from": 420,
+         "to": 0,
+         "goesOn": true
+        }
+       ],
+       "events": [],
+       "checked": false
+      },
+      {
+       "id": "amphibians",
+       "label": "Amphibians",
+       "ribbons": [
+        {
+         "place": "land",
+         "from": 365,
+         "to": 0,
+         "goesOn": true
+        }
+       ],
+       "events": [
+        "acanthostega"
+       ],
+       "checked": false
+      },
+      {
+       "id": "synapsids",
+       "label": "Synapsids",
+       "ribbons": [
+        {
+         "place": "land",
+         "from": 312,
+         "to": 0,
+         "goesOn": true
+        },
+        {
+         "place": "air",
+         "from": 52,
+         "to": 0,
+         "goesOn": true
+        },
+        {
+         "place": "sea",
+         "from": 49,
+         "to": 0,
+         "goesOn": true
+        }
+       ],
+       "events": [],
+       "checked": false,
+       "kinds": [
+        {
+         "id": "sail-backs",
+         "label": "Sail-backs",
+         "ribbons": [
+          {
+           "place": "land",
+           "from": 300,
+           "to": 272
+          }
+         ],
+         "events": [],
+         "checked": false
+        },
+        {
+         "id": "dicynodonts",
+         "label": "Dicynodonts",
+         "ribbons": [
+          {
+           "place": "land",
+           "from": 270,
+           "to": 201
+          }
+         ],
+         "events": [],
+         "checked": false
+        },
+        {
+         "id": "gorgons",
+         "label": "Gorgons",
+         "ribbons": [
+          {
+           "place": "land",
+           "from": 265,
+           "to": 251.9
+          }
+         ],
+         "events": [],
+         "checked": false
+        },
+        {
+         "id": "mammals",
+         "label": "Mammals",
+         "ribbons": [
+          {
+           "place": "land",
+           "from": 205,
+           "to": 0,
+           "goesOn": true
+          },
+          {
+           "place": "air",
+           "from": 52,
+           "to": 0,
+           "goesOn": true
+          },
+          {
+           "place": "sea",
+           "from": 49,
+           "to": 0,
+           "goesOn": true
+          }
+         ],
+         "events": [
+          "pakicetus"
+         ],
+         "checked": false
+        }
+       ]
+      },
+      {
+       "id": "reptiles",
+       "label": "Reptiles",
+       "ribbons": [
+        {
+         "place": "land",
+         "from": 312,
+         "to": 0,
+         "goesOn": true
+        },
+        {
+         "place": "sea",
+         "from": 250,
+         "to": 66.04
+        },
+        {
+         "place": "air",
+         "from": 228,
+         "to": 66.04
+        }
+       ],
+       "events": [
+        "land-egg",
+        "the-asteroid"
+       ],
+       "checked": false
+      },
+      {
+       "id": "dinosaurs",
+       "label": "Dinosaurs",
+       "ribbons": [
+        {
+         "place": "land",
+         "from": 244.23,
+         "to": 66.04
+        },
+        {
+         "place": "air",
+         "from": 150,
+         "to": 0,
+         "goesOn": true
+        }
+       ],
+       "events": [
+        "dinosaurs",
+        "archaeopteryx",
+        "the-asteroid"
+       ],
+       "checked": false,
+       "kinds": [
+        {
+         "id": "long-necks",
+         "label": "Long-necks",
+         "_dates": "The database's Sauropodomorpha: begins at 244.23 Ma, the middle of the oldest record's layer (Anisian, 247 to 241.464 Ma); the youngest record's layer (Maastrichtian, 72.2 to 66 Ma) reaches 66 Ma, so it ends at the store's asteroid, 66.04. Before: 228 to 66.04 Ma (the sketch's).",
+         "ribbons": [
+          {
+           "place": "land",
+           "from": 244.23,
+           "to": 66.04
+          }
+         ],
+         "events": [
+          "the-asteroid"
+         ],
+         "checked": true,
+         "source": "the Paleobiology Database (paleobiodb.org, data service 1.2, CC BY 4.0), first and last appearances fetched 6 Dec 2026 (CWVault/claude/Time-Band-Bench-03-Dec06/pbdb/)"
+        },
+        {
+         "id": "plated",
+         "label": "Plated",
+         "_dates": "The database's Stegosauria: begins at 179.45 Ma, the middle of the oldest record's layer (Toarcian, 184.2 to 174.7 Ma); the youngest record's layer (Maastrichtian, 72.2 to 66 Ma) reaches 66 Ma, so it ends at the store's asteroid, 66.04. Before: 169 to 113 Ma (the sketch's).",
+         "ribbons": [
+          {
+           "place": "land",
+           "from": 179.45,
+           "to": 66.04
+          }
+         ],
+         "events": [
+          "the-asteroid"
+         ],
+         "checked": true,
+         "source": "the Paleobiology Database (paleobiodb.org, data service 1.2, CC BY 4.0), first and last appearances fetched 6 Dec 2026 (CWVault/claude/Time-Band-Bench-03-Dec06/pbdb/)"
+        },
+        {
+         "id": "armoured",
+         "label": "Armoured",
+         "_dates": "The database's Ankylosauria: begins at 188.55 Ma, the middle of the oldest record's layer (Pliensbachian, 192.9 to 184.2 Ma); the youngest record's layer (Maastrichtian, 72.2 to 66 Ma) reaches 66 Ma, so it ends at the store's asteroid, 66.04. Before: 167 to 66.04 Ma (the sketch's).",
+         "ribbons": [
+          {
+           "place": "land",
+           "from": 188.55,
+           "to": 66.04
+          }
+         ],
+         "events": [
+          "the-asteroid"
+         ],
+         "checked": true,
+         "source": "the Paleobiology Database (paleobiodb.org, data service 1.2, CC BY 4.0), first and last appearances fetched 6 Dec 2026 (CWVault/claude/Time-Band-Bench-03-Dec06/pbdb/)"
+        },
+        {
+         "id": "tyrants",
+         "label": "Tyrants",
+         "_dates": "The database's Tyrannosauroidea: begins at 171.45 Ma, the middle of the oldest record's layer (Aalenian to Bajocian, 174.7 to 168.2 Ma); the youngest record's layer (Maastrichtian, 72.2 to 66 Ma) reaches 66 Ma, so it ends at the store's asteroid, 66.04. Before: 167 to 66.04 Ma (the sketch's).",
+         "ribbons": [
+          {
+           "place": "land",
+           "from": 171.45,
+           "to": 66.04
+          }
+         ],
+         "events": [
+          "the-asteroid"
+         ],
+         "checked": true,
+         "source": "the Paleobiology Database (paleobiodb.org, data service 1.2, CC BY 4.0), first and last appearances fetched 6 Dec 2026 (CWVault/claude/Time-Band-Bench-03-Dec06/pbdb/)"
+        },
+        {
+         "id": "allosaurs",
+         "label": "Allosaurs",
+         "_dates": "The database's Allosauroidea: begins at 174.5 Ma, the middle of the oldest record's layer (Toarcian to Bajocian, 180.4 to 168.6 Ma); the youngest record's layer (Maastrichtian, 72.2 to 66 Ma) reaches 66 Ma, so it ends at the store's asteroid, 66.04. Before: 165 to 93 Ma (the sketch's).",
+         "ribbons": [
+          {
+           "place": "land",
+           "from": 174.5,
+           "to": 66.04
+          }
+         ],
+         "events": [
+          "the-asteroid"
+         ],
+         "checked": true,
+         "source": "the Paleobiology Database (paleobiodb.org, data service 1.2, CC BY 4.0), first and last appearances fetched 6 Dec 2026 (CWVault/claude/Time-Band-Bench-03-Dec06/pbdb/)"
+        },
+        {
+         "id": "horned",
+         "label": "Horned",
+         "_dates": "The database's Ceratopsia: begins at 158.15 Ma, the middle of the oldest record's layer (Oxfordian, 161.5 to 154.8 Ma); the youngest record's layer (Maastrichtian, 72.2 to 66 Ma) reaches 66 Ma, so it ends at the store's asteroid, 66.04. Before: 161 to 66.04 Ma (the sketch's).",
+         "ribbons": [
+          {
+           "place": "land",
+           "from": 158.15,
+           "to": 66.04
+          }
+         ],
+         "events": [
+          "the-asteroid"
+         ],
+         "checked": true,
+         "source": "the Paleobiology Database (paleobiodb.org, data service 1.2, CC BY 4.0), first and last appearances fetched 6 Dec 2026 (CWVault/claude/Time-Band-Bench-03-Dec06/pbdb/)"
+        },
+        {
+         "id": "sickle",
+         "label": "Sickle",
+         "_dates": "The database's Dromaeosauridae: begins at 177.55 Ma, the middle of the oldest record's layer (Toarcian to Aalenian, 184.2 to 170.9 Ma); the youngest record's layer (Maastrichtian to Danian, 72.2 to 61.66 Ma) reaches 66 Ma, so it ends at the store's asteroid, 66.04. Before: 135 to 66.04 Ma (the sketch's).",
+         "ribbons": [
+          {
+           "place": "land",
+           "from": 177.55,
+           "to": 66.04
+          }
+         ],
+         "events": [
+          "the-asteroid"
+         ],
+         "checked": true,
+         "source": "the Paleobiology Database (paleobiodb.org, data service 1.2, CC BY 4.0), first and last appearances fetched 6 Dec 2026 (CWVault/claude/Time-Band-Bench-03-Dec06/pbdb/)"
+        },
+        {
+         "id": "spinosaurs",
+         "label": "Spinosaurs",
+         "_dates": "The database's Spinosauridae: begins at 166.75 Ma, the middle of the oldest record's layer (Bathonian, 168.2 to 165.3 Ma); the youngest record's layer (Campanian to Maastrichtian, 83.6 to 66 Ma) reaches 66 Ma, so it ends at the store's asteroid, 66.04. Before: 130 to 94 Ma (the sketch's).",
+         "ribbons": [
+          {
+           "place": "land",
+           "from": 166.75,
+           "to": 66.04
+          }
+         ],
+         "events": [
+          "the-asteroid"
+         ],
+         "checked": true,
+         "source": "the Paleobiology Database (paleobiodb.org, data service 1.2, CC BY 4.0), first and last appearances fetched 6 Dec 2026 (CWVault/claude/Time-Band-Bench-03-Dec06/pbdb/)"
+        },
+        {
+         "id": "duckbills",
+         "label": "Duckbills",
+         "_dates": "The database's Hadrosauridae: begins at 121.8 Ma, the middle of the oldest record's layer (Early Cretaceous (occurrence 487435, Baiying Bologai Formation, Mongolia: the oldest after the doubtful Aalenian to Bajocian \"? Trachodontidae indet.\", occurrence 1108357, Ziliujing Formation, China, which is not used), 143.1 to 100.5 Ma); the youngest record's layer (Maastrichtian, 72.2 to 66 Ma) reaches 66 Ma, so it ends at the store's asteroid, 66.04. Before: 86 to 66.04 Ma (the sketch's).",
+         "ribbons": [
+          {
+           "place": "land",
+           "from": 121.8,
+           "to": 66.04
+          }
+         ],
+         "events": [
+          "the-asteroid"
+         ],
+         "checked": true,
+         "source": "the Paleobiology Database (paleobiodb.org, data service 1.2, CC BY 4.0), first and last appearances fetched 6 Dec 2026 (CWVault/claude/Time-Band-Bench-03-Dec06/pbdb/)"
+        },
+        {
+         "id": "domeheads",
+         "label": "Domeheads",
+         "_dates": "The database's Pachycephalosauria: begins at 110.03 Ma, the middle of the oldest record's layer (Aptian to Albian, 119.57 to 100.5 Ma); the youngest record's layer (Maastrichtian, 72.2 to 66 Ma) reaches 66 Ma, so it ends at the store's asteroid, 66.04. Before: 85 to 66.04 Ma (the sketch's).",
+         "ribbons": [
+          {
+           "place": "land",
+           "from": 110.03,
+           "to": 66.04
+          }
+         ],
+         "events": [
+          "the-asteroid"
+         ],
+         "checked": true,
+         "source": "the Paleobiology Database (paleobiodb.org, data service 1.2, CC BY 4.0), first and last appearances fetched 6 Dec 2026 (CWVault/claude/Time-Band-Bench-03-Dec06/pbdb/)"
+        },
+        {
+         "id": "birds",
+         "label": "Birds",
+         "ribbons": [
+          {
+           "place": "air",
+           "from": 150,
+           "to": 0,
+           "goesOn": true
+          }
+         ],
+         "events": [
+          "archaeopteryx"
+         ],
+         "checked": false
+        }
+       ]
+      }
+     ]
+    }
+   ]
+  }
+ ]
+}
