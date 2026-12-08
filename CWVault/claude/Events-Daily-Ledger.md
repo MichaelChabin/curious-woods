@@ -23,7 +23,7 @@ Note, 17 Nov 2026: Events-Daily-2026-11-16-03.md replaces Events-Daily-2026-11-1
 2026-11-19 · Mpemba's ice cream · 1963 · recent · not · dropped 12
 2026-11-19 · Deep-sea vents · 1977 · recent · not (a find from the sea floor) · dropped 12
 2026-11-19 · Merian in Suriname · 1699 · printing · not · dropped 14
-2026-11-19 · Skuldelev ships · about 1070 · iron · shipwreck · checked
+2026-11-19 · Skuldelev ships · about 1070 · iron · shipwreck · dropped 15
 2026-11-19 · Kuk Swamp · about 5000 BCE · deep · not · dropped 14
 
 Note, 19 Nov 2026: the task fired twice that night. The five lines above are the first run's; its file, Events-Daily-2026-11-19.md, was written over by the second run in error and is missing until restored from that run's chat or a backup. The five lines below are the second run's, in Events-Daily-2026-11-19-02.md. Mpemba's question is the same event as Mpemba's ice cream, and Deep-sea springs the same as Deep-sea vents: keep one of each pair.
@@ -94,12 +94,28 @@ Note, 2026-12-02: Events-Daily-2026-12-01-02.md replaces Events-Daily-2026-12-01
 
 Note, 2026-12-03: Events-Daily-2026-12-02-02.md replaces Events-Daily-2026-12-02.md (the same five events, rechecked by the early-morning retry). Read the new file and leave the old one unread.
 
-2026-12-03 · Gombe chimpanzees · 1960 · recent · not · checked
-2026-12-03 · Wollemi pine · 1994 · recent · not · checked
-2026-12-03 · Orphan tsunami · 1700 · printing · not · checked
-2026-12-03 · Skuldelev ships · about 1070 · iron · shipwreck · checked
-2026-12-03 · Burnt City eye · about 2850 BCE · deep · not · checked
+2026-12-03 · Gombe chimpanzees · 1960 · recent · not · read 15
+2026-12-03 · Wollemi pine · 1994 · recent · not · read 15
+2026-12-03 · Orphan tsunami · 1700 · printing · not · read 15
+2026-12-03 · Skuldelev ships · about 1070 · iron · shipwreck · read 15
+2026-12-03 · Burnt City eye · about 2850 BCE · deep · not · read 15
 
 Note, 2026-12-03: Skuldelev ships is the third of the events lost on 19 Nov, written again from fresh research under its old label; the line of 19 Nov for it points at a file that no longer exists.
 
 Note, 2026-12-04: Events-Daily-2026-12-03-02.md replaces Events-Daily-2026-12-03.md (the same five events, rechecked by the early-morning retry). Read the new file and leave the old one unread.
+
+2026-12-06 · Hachikō · 1934 · recent · not · read 15
+2026-12-06 · Titanoboa · 2009 · recent · not · read 15
+2026-12-06 · Rosetta Stone · 1799 · printing · not · read 15
+2026-12-06 · Nanhai One · about 1183 · iron · shipwreck · read 15
+2026-12-06 · Poverty Point · about 1300 BCE · deep · not · read 15
+
+Note, 2026-12-07: Events-Daily-2026-12-06-02.md replaces Events-Daily-2026-12-06.md (the same five events, rechecked by the early-morning retry). Read the new file and leave the old one unread.
+
+2026-12-07 · Sultana's Dream · 1905 · recent · not · checked
+2026-12-07 · Smong · 2004 · recent · not · checked
+2026-12-07 · Cù Lao Chàm wreck · about 1480 · printing · shipwreck · checked
+2026-12-07 · Silver tree · 1254 · iron · not · checked
+2026-12-07 · Bangudae whales · about 5000 BCE · deep · not · checked
+
+Note, 2026-12-08: Events-Daily-2026-12-07-02.md replaces Events-Daily-2026-12-07.md (the same five events, rechecked by the early-morning retry). Read the new file and leave the old one unread.
