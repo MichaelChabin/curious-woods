@@ -205,32 +205,21 @@
     </div>
 
     <div class="item">
+      <a class="title" href="glass-module-bench.html">Glass, as a module</a>
+      <div class="desc">Stained Glass twice on one page, in two boxes of ordinary size. The left box is the lab at level <i>circles</i>: a tap on a location does nothing, and nothing says so. The right box is the lab as it hangs in the gallery. Draw in one, undo in the other, open the picker in either; play the rose into the left one.</div>
+      <div class="note">Bench, not a lab. The proof for the extraction of Glass Geometry into <code>js/glass.js</code> (1 Oct 2026): one lab served to stories as a shelf module, the way the map and the sampler are, so that six geometry stories do not end up with six slightly different tables. Two instances must not interfere; what this page shows is that they do not.</div>
+      <div class="meta">added 2026-10-01</div>
+    </div>
+
+    <div class="item">
       <a class="title" href="same-glass-bench.html">Same Glass</a>
       <div class="desc">Make a number as a rectangle from the 1, tap <i>Fix</i> to hold its area, and drag right to make it wider, up to make it taller: the corner can stop only where the area is exactly that number at the resolution on the dial, and every stop it passes stays, labelled with its width and height. The window that results is every exact way to make the number. Between 1&nbsp;m and 9&nbsp;m wide, 9 has 3 exact stops in metres, 13 in tenths, 21 in hundredths, 29 in thousandths. The curve never fills in.</div>
       <div class="note">Bench, not a lab. Exact fractions throughout; outlines only for now. Carries the resolution dial as its own module, to become a general tool for every plane and grid. Not on <code>plane.js</code>: its zoom clamp spans 200 and this bench needs about ten million.</div>
       <div class="meta">added 2026-10-15</div>
     </div>
 
-    <div class="item">
-      <a class="title" href="../active/deep-time.html">Deep Time (the join)</a>
-      <div class="desc">The nested bar driving the Time Machine&rsquo;s map. This side of the ice ages the map is the ground, today&rsquo;s land with the sea lower where it was lower; past them it is the earth from space, the continents where they were. The change is the globe pulling away from the ground, or coming down to it.</div>
-      <div class="note">Bench for <code>CWVault/claude/Plan-Deep-Time.md</code>, Stage 4: the one engine change the thread needs, a second base in <code>../js/map.js</code> &mdash; past a seam (2.6 million years) <code>map.setTime</code> shows <code>../js/globe.js</code> in the map&rsquo;s box instead of the pyramid. The seam is where today&rsquo;s ground stops being honest.</div>
-      <div class="meta">added 2026-10-06 &middot; hung on the home page 2026-10-07 as <b>Deep Time</b>, beside the Time Machine; the old address redirects</div>
-    </div>
 
-    <div class="item">
-      <a class="title" href="globe-bench.html">The earth from space</a>
-      <div class="desc">The nested bar of deep time over a globe. Drag the copper marker and the continents move to where they were in that year, turned by their plates; drag the globe to turn it. The globe says how sure it is: crisp to 200 million years, smeared east and west to 540, a ghost before that, and no map at all before the oceans.</div>
-      <div class="note">Bench for <code>CWVault/claude/Plan-Deep-Time.md</code>, Stage 3: <code>../js/globe.js</code> drawing <code>../stories/plates/continents.json</code> (EarthByte&rsquo;s Merdith et al. 2021 model, CC BY 4.0), driven by <code>../js/deep-time.js</code>. A piece of continent is a block of crust, not a shoreline; the sea&rsquo;s edge in a given year is a later layer.</div>
-      <div class="meta">added 2026-10-06</div>
-    </div>
 
-    <div class="item">
-      <a class="title" href="deep-time-bench.html">Deep time, in sections</a>
-      <div class="desc">Earth&rsquo;s 4.6 billion years as one bar, cut into sections where the evidence changes kind. Tap a section and it comes down as a bar of its own; a bar with nothing underneath only twitches. Every bar says what it is known from. A dot is the oldest evidence of a thing; its faint tail is where it probably began.</div>
-      <div class="note">Bench for <code>CWVault/claude/Plan-Deep-Time.md</code>, Stage 2: <code>../js/deep-time.js</code>, a shelf module reading <code>../stories/deep-time.json</code>. The rulings of 6 Oct 2026 (six chunks, deep lines count &ldquo;ago&rdquo; only) are in <code>Rulings-Sept-2026.md</code>. The marks are sketches from the notes of 5 October; the store will hold them.</div>
-      <div class="meta">added 2026-10-06</div>
-    </div>
 
     <div class="item">
       <a class="title" href="time-passing-bench.html">Time-passing</a>
@@ -239,26 +228,8 @@
       <div class="meta">added 2026-09-30</div>
     </div>
 
-    <div class="item">
-      <a class="title" href="../active/time-machine.html">Time Machine</a>
-      <div class="desc">Twelve thousand years on one line, and a window on it. Drag the window and the line below spreads out the years inside it; drag the copper handle and the map shows the world in that year, the sea lower where it was lower. Tap a mark for what happened, and <i>More</i> for the story. <i>People</i> and <i>Sea level</i> draw a curve over the years; one question replays itself.</div>
-      <div class="note">Bench for the Time Machine design of 30 September (the mockup in the vault). Twenty-two new events written to <code>Timeline-Stories.md</code>, generated into <code>../stories/timeline-events.json</code>, beside the September events; where both tell the same thing, the new one stands. The map&rsquo;s past layers so far: the sea. No ice yet.</div>
-      <div class="meta">added 2026-09-30 &middot; hung on the home page 2026-09-30, beside After the Ice</div>
-    </div>
 
-    <div class="item">
-      <a class="title" href="../active/vermeer-girl-with-a-pearl-earring.html">Vermeer: Girl with a Pearl Earring</a>
-      <div class="desc">The second painting story. The pearl has no hook; the girl was nobody; the blue was a stone from Afghanistan that cost more than gold. Tap the painting for a magnifier, and later for what each colour is made of &mdash; including the dark behind her, which was once a green curtain.</div>
-      <div class="note">First story built to Spec-Timeline-and-Map (a date line at the head; <i>Vermeer&rsquo;s World</i> waits for the timeline component). First page to use <code>js/sampler.js</code>. Not yet read on an iPad.</div>
-      <div class="meta">added 2026-09-21 &middot; hung on the home page 2026-09-22</div>
-    </div>
 
-    <div class="item">
-      <a class="title" href="index-old.html">The Old Home Page</a>
-      <div class="desc">The home page as it was from 13 to 20 September: two labs as words, three works as round icons, Experiments as a line below. Replaced by the gallery.</div>
-      <div class="note">Kept as the record, with its links rebased. The gallery&rsquo;s three mocks sit beside it in <code>gallery/</code>: <a href="gallery/home-mock-salon.html">the salon hang</a> the gallery was built from, and the <a href="gallery/home-mock-gallery.html">gallery</a> and <a href="gallery/home-mock-scatter.html">scatter</a> hangs it was chosen over.</div>
-      <div class="meta">retired 2026-09-20</div>
-    </div>
 
     <div class="item">
       <a class="title" href="bead-string.html">Pull a Bead</a>
@@ -274,26 +245,8 @@
       <div class="meta">added 2026-09-29</div>
     </div>
 
-    <div class="item">
-      <a class="title" href="maps/moving-bench.html">The world that moves</a>
-      <div class="desc">Six of Hokusai&rsquo;s events on a timeline over a world you can move: drag it, pinch or scroll to zoom, pull the strip under it to make it taller, and the word at the strip&rsquo;s right puts it back. A tap on the line slides the map to the place; the road to Kyoto fits itself. The whole earth is one picture at six scales, down to about a kilometre a pixel.</div>
-      <div class="note">Bench for <code>CWVault/claude/Spec-Maps.md</code>, <em>The world that moves</em>. No story uses it yet; every story map is still a picture until one is told otherwise.</div>
-      <div class="meta">added 2026-09-27</div>
-    </div>
 
-    <div class="item">
-      <a class="title" href="../active/after-the-ice.html">After the Ice</a>
-      <div class="desc">Twelve thousand years and the whole earth on one page, with nothing to read. The copper dot runs up the years first; then a pale band appears over the whole line, and that band is the zoom: drag it, or drag either end, and the road and the line underneath redraw to what it covers, and the map under them shows where those things happened. The odometer reads the band&rsquo;s left edge. Tap a date or a place. <b>What I&rsquo;ve seen</b> shows only the things you have tapped here or been shown on the old road.</div>
-      <div class="note">A bench for Spec-Maps, <i>After the Ice, on the moving world</i>. The line and the map are the same code as every story&rsquo;s world section; the events are the September bench&rsquo;s, in their own file (<code>../stories/after-the-ice-events.json</code>), merged at load with the shared list, which it never writes. No ice-age layer yet: the map shows today&rsquo;s ground at every year.</div>
-      <div class="meta">added 2026-09-27 &middot; hung on the home page 2026-09-28</div>
-    </div>
 
-    <div class="item">
-      <a class="title" href="maps/map-bench.html">Maps</a>
-      <div class="desc">A still picture of the ground with a story&rsquo;s own marks on it, and nothing else: no borders, no names but the ones the story gave, no green. Colour is height and nothing but height, so the shelf round Britain shows on its own. Three cases on one page &mdash; the whole earth with Tambora on it, western Europe with the road from London to Lake Geneva, and a name in a sentence that opens the same map in a window.</div>
-      <div class="note">Bench for <code>CWVault/claude/Spec-Maps.md</code>. The pictures are rendered once from ETOPO 2022 by <code>maps/render.py</code> and live in <code>art/maps/</code>; the overlay is <code>maps/map.js</code>. Lakes are land here (the grid carries their surface height), so Lake Geneva is a dot, not water.</div>
-      <div class="meta">added 2026-09-18</div>
-    </div>
 
     <div class="item">
       <a class="title" href="trace.html">Trace</a>
@@ -302,19 +255,7 @@
       <div class="meta">added 2026-09-11</div>
     </div>
 
-    <div class="item">
-      <a class="title" href="story-learned-without-knowing.html">The Man Who Learned Without Knowing</a>
-      <div class="desc">A story with the star beside it: trace the road ten times, seeing only a mirror of your hand, and then look at what the screen counted while you were feeling clumsy. Henry Molaison, Brenda Milner, and the two kinds of remembering.</div>
-      <div class="note">The first story to call Trace through its story door. The Brain word is a placeholder drawing until the Brain bench exists. Since 14 September the story ships on the home page as its own page, <a href="../active/the-man-who-learned-without-knowing.html">The Man Who Learned Without Knowing</a>, with its own star and its own brain; this version stays here as the record of the story-door route.</div>
-      <div class="meta">added 2026-09-11</div>
-    </div>
 
-    <div class="item">
-      <a class="title" href="timeline-bench.html">Timeline Intro</a>
-      <div class="desc">Every dated story&rsquo;s title card. A copper dot leaves year 0 &mdash; when the ice let go, about twelve thousand years ago &mdash; and rolls up to the story&rsquo;s year in ten seconds, leaving events behind it: figs planted on purpose, a tower at Jericho, the first alphabet, a new star seen by day. A line at the top never changes scale, so four-fifths of it stays nearly empty; a road below it winds toward you in perspective, with room to read; and when the dot lands, the story&rsquo;s own neighbourhood draws itself underneath. Tap the road to stop. Tap anything to read. Run it again and it draws a different set. <b>Your line so far</b> keeps everything it has ever shown you.</div>
-      <div class="note">Bench, not a lab, and not the Timeline Graph &mdash; this is the Graph&rsquo;s front door. The events live in <code>../stories/after-the-ice-events.json</code> (since 27 September; it was <code>events.json</code>), not in the page; the pool and the story graph are to be one database. Sixty-five events and five lead-ups, all unsourced first drafts. Nine open questions in the spec, the first of them whether labels should thin to icons after the landing.</div>
-      <div class="meta">added 2026-09-08</div>
-    </div>
 
     <div class="item">
       <a class="title" href="sound-benches/index.html">Sound Benches</a>
@@ -323,40 +264,10 @@
       <div class="meta">added 2026-08-31</div>
     </div>
 
-    <div class="item">
-      <a class="title" href="../active/geo-1-glass-circles.html">Stained Glass Circles</a>
-      <div class="desc">A story about making windows, and a board for making them: a man who drew every window full size on a whitewashed board, seven colours of glass, strips of lead called came, and circles alone. The board is Glass Geometry's window profile; the Rose is under Demo.</div>
-      <div class="note">Stage 2 of Publishing-a-Story: built, at its own address, hung nowhere until Michael has read it. Geo-1-Glass-Circles, the first of the geometry series; the gallery name is Stained Glass Circles. Was the-glass-rose.html until 8 Oct 2026; the old address redirects.</div>
-      <div class="meta">added 2026-10-02 &middot; renamed 2026-10-08 &middot; hung on the home page 2026-10-10 as <b>Stained Glass Circles</b>; the old addresses redirect</div>
-    </div>
 
-    <div class="item">
-      <a class="title" href="glass-circles.html">Glass 1: Circles</a>
-      <div class="desc">The geometry lab with circles alone, and two things simpler than the full lab: a shape takes colour by a tap inside it, with a colour chosen, and a circle tells you its radius and its area while you draw it. The first circle reads radius: 1 and area &asymp; 3.14.</div>
-      <div class="note">An experiment, not a lab: the one <code>js/glass.js</code>, mounted with two powers no level owns yet (<code>fill: 'tap'</code>, <code>measure: true</code>), so the lab, the bench and The Glass Rose are unchanged. The shape under a tap is found by walking the arrangement of arcs round the tap, a thing the lab did not know how to do before 2 Oct 2026.</div>
-      <div class="meta">added 2026-10-02</div>
-    </div>
 
-    <div class="item">
-      <a class="title" href="glass-module-bench.html">Glass, as a module</a>
-      <div class="desc">Stained Glass twice on one page, in two boxes of ordinary size. The left box is the lab at level <i>circles</i>: a tap on a location does nothing, and nothing says so. The right box is the lab as it hangs in the gallery. Draw in one, undo in the other, open the picker in either; play the rose into the left one.</div>
-      <div class="note">Bench, not a lab. The proof for the extraction of Glass Geometry into <code>js/glass.js</code> (1 Oct 2026): one lab served to stories as a shelf module, the way the map and the sampler are, so that six geometry stories do not end up with six slightly different tables. Two instances must not interfere; what this page shows is that they do not.</div>
-      <div class="meta">added 2026-10-01</div>
-    </div>
 
-    <div class="item">
-      <a class="title" href="ruling-bench.html">Ruling</a>
-      <div class="desc">A rectangle, and a ruling you step underneath it — Units, Halves, Thirds, Fourths, and on past Tenths without ever arriving anywhere special. The rectangle never moves; only the came does. Where the ruling doesn&rsquo;t measure a side, the last piece is simply <b>cut short</b> &mdash; real glass, cut at the edge &mdash; and the count doesn&rsquo;t come out whole. Nothing is greyed out and nothing is announced; the fit is something you see. Then <b>Stack &uarr;</b> or <b>Stack &rarr;</b>. The whole squares already standing inside the rectangle outline themselves where they are &mdash; nothing moves &mdash; and only the leftover strips and the corner travel, gathering into more whole squares along one edge, with whatever remains sitting inside its own seam, its missing pieces plainly absent. Ten thirds by six fourths: three wholes found, two more assembled, and the answer is five.</div>
-      <div class="note">Bench, not a lab. The companion to Multiply, and the answer to what that one found: there, grain is tied to zoom, so tenths need ~400px per unit and 6.3 is off every screen. Here ruling is an act. The restack is division arriving as regrouping rather than as an operation &mdash; no line of the readout does arithmetic on numerals; the second line only names what the glass has finished counting. Six questions in the source, and three readings the prompt left to the build.</div>
-      <div class="meta">added 2026-09-01</div>
-    </div>
 
-    <div class="item">
-      <a class="title" href="multiply-bench.html">Multiply</a>
-      <div class="desc">A plane, and one white tile at the origin: the 1. Touch it and drag &mdash; right for width, up for height &mdash; and the 1 stretches into a rectangle, with its twin following across the diagonal a little fainter, showing the same two numbers exchanged. Lift your finger and the rectangle goes; what stays is one tile at its far corner with the product written on it. Build a few and the map draws itself: the squares run white up the crease, everything else grey to one side or the other. Hide the duplicates and only the lower half remains. Tap any tile to see the rectangle it was made from.</div>
-      <div class="note">Bench, not a lab. Step 3 of Review-Glass-Aug26: one tool, standing on <code>plane.js</code> alone, with no table code &mdash; so the grammar can be looked at before anything is built on it. Four questions it exists to answer are in the source, at the top. A fifth turned up on the first drive and was left standing rather than patched: tenths only exist above ~400px per unit, so at the zoom that mints a decimal the stroke reaches about x&nbsp;=&nbsp;2 &mdash; the walk&rsquo;s own example, 6.3&nbsp;&times;&nbsp;2, needs 2&thinsp;500px of run and cannot be drawn on an iPad. 1.3&nbsp;&times;&nbsp;2 reads 2.6, exactly.</div>
-      <div class="meta">added 2026-09-01</div>
-    </div>
 
 
 
@@ -374,35 +285,10 @@
       <div class="note">A magnitude viewing rather than a factor-reading one. It asks how big, not which — and the stripes running the full width are the prime gaps.</div>
     </div>
 
-    <div class="item">
-      <a class="title" href="canvas-panes.html">Canvas Panes</a>
-      <div class="desc">A load test: how much of a frame does it cost to draw a table of leaded panes while panning and zooming? Reports draw time against the 16.7ms budget, because frame rate alone reads 60fps until things are already bad.</div>
-      <div class="note">Bench for the plane extraction — the one that could have blocked moving Glass Multiplication to canvas. It didn't.</div>
-    </div>
 
-    <div class="item">
-      <a class="title" href="fills-and-light.html">Fills and Light</a>
-      <div class="desc">Two declared palettes, a resting one and a lit one, both derived from the workshop's own colour so hue never moves. Showing a set — or selecting a pane — lights its members. Nothing is dimmed to make anything else stand out.</div>
-      <div class="note">Bench for the plane extraction. Dimming was tried and abandoned: every procedural route to a quiet colour computes one nobody chose.</div>
-    </div>
 
-    <div class="item">
-      <a class="title" href="prime-glass.html">Prime Glass</a>
-      <div class="desc">Prime colours across four workshops, stripes ordered smallest prime to largest, with a monochrome toggle. Asks whether arrangement alone can tell 6, 10 and 14 apart when colour is switched off.</div>
-      <div class="note">Bench for the plane extraction — if colour turns out to carry delight rather than information, that is a much stronger position than a special palette.</div>
-    </div>
 
-    <div class="item">
-      <a class="title" href="prime-tones.html">Prime Tones — 11 and 13</a>
-      <div class="desc">A listening bench for the primes Glass Multiplication does not yet have: four candidate ways to sound 11 and 13, heard against the four that exist.</div>
-      <div class="note">Settled here by listening: the octave works, a child can tell C from C′. Timbre stayed unspent as a result, and is still reserved.</div>
-    </div>
 
-    <div class="item">
-      <a class="title" href="number-theory-v1.html">Number Theory Lab</a>
-      <div class="desc">Multiplication and division as rectangles, on a number plane you can pan across.</div>
-      <div class="note">Its grid and axis rendering was the behavioural reference for the shared plane — the adaptive step driving labels and gridlines from one function.</div>
-    </div>
 
     <div class="item">
       <a class="title" href="pi-beads.html">Beads Around a Circle</a>
@@ -414,22 +300,9 @@
       <div class="desc">Someone arrives, someone leaves, and everyone clinks glasses: the triangular numbers, counted out.</div>
     </div>
 
-    <div class="item">
-      <a class="title" href="necker-brain-map.html">Necker Cube Brain Path</a>
-      <div class="desc">The route a Necker cube flip takes through the brain, drawn as a station map.</div>
-    </div>
 
-    <div class="item">
-      <a class="title" href="cursor-modes.html">Cursor Modes</a>
-      <div class="desc">What the pointer becomes for each gesture: arrow to crosshair, magnifier, precision magnifier, double-click and hold.</div>
-    </div>
 
-    <div class="item">
-      <a class="title" href="../stories/necker-cube/index.html">The Necker Cube</a>
-      <div class="desc">The first story, from April: a cube that flips as you look at it, and what the brain is doing while it flips.</div>
-      <div class="note">Public since April but linked from nowhere until September; listed here as the record of where the stories began, not as the current story layout.</div>
-      <div class="meta">added 2026-04-28 &middot; listed 2026-09-15</div>
-    </div>
+
 
     <a class="back" href="../index.html">← curious woods</a>
 

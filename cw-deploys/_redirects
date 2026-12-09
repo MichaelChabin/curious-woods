@@ -48,10 +48,11 @@
 /experiments/time-machine        /active/time-machine.html   301
 
 # Deep time: a short address for the globe bench while Michael tests it on the iPad, 6 Oct 2026.
-# Not a move: the bench stays at experiments/globe-bench.html, and the bar alone at deep-time-bench.html.
-/experiments/deep-time       /experiments/globe-bench.html   302
-/experiments/deepTime        /experiments/globe-bench.html   302
-/experiments/deep-time-bar   /experiments/deep-time-bench.html   302
+# Not a move: the bench stayed at experiments/globe-bench.html, and the bar alone at deep-time-bench.html.
+# Both benches retired in the clear-out of 16 Oct (committed 9 Dec 2026): the short addresses go to the Time Machine.
+/experiments/deep-time       /active/time-machine.html   301
+/experiments/deepTime        /active/time-machine.html   301
+/experiments/deep-time-bar   /active/time-machine.html   301
 
 # Deep Time was built at its experiments address as the join, hung on 7 Oct 2026, and on 9 Oct
 # folded into the Time Machine (the one timeline, lane C): every old address lands there.

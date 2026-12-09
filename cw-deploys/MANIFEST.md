@@ -1639,6 +1639,25 @@ backstop for the Claude Code session that lands the file.
   as four sheets and Glass only. All of it the level's (`js/glass.js`, the 18 Oct entry). Checked in the
   pane at 1280 × 900 and at tablet width; full screen not seen working in the pane. `CW_VERSION 2026-10-18`.
 
+- **Clear-out, 16 Oct 2026 (Michael's list).** Kept: Same Glass, Pull a Bead, Time-passing, The sea
+  lower (`maps/sea-level-bench.html`, for a story where she lowers the sea by any amount), Trace (the
+  practice module for The Man Who Learned Without Knowing), Construct Coordinates (was
+  `map-reveal.html`, renamed), The Fog Map, Beads Around a Circle (`pi-beads.html`), Clinks, the Sound
+  Benches (Sound Workbench moved into `sound-benches/`), and `maps/render.py`. Moved, not deleted,
+  to `_CW/outdated-files/experiments-retired-2026-10-16/` (same folder layout): index-old, the three
+  `gallery/` home mocks, `maps/` map-bench, moving-bench and prototype-frankenstein, timeline-bench,
+  deep-time-bench, globe-bench, glass-circles, story-learned-without-knowing,
+  number-theory-v1, prime-glass, prime-tones, necker-brain-map, cursor-modes, canvas-panes,
+  fills-and-light, ruling-bench, multiply-bench. The index no longer lists pages already hung on
+  the home page. No redirects added for the removed files. Entries below that describe them are
+  history. **Committed 9 Dec 2026** on Michael's word ("Yes, with fixes"; `CWVault/claude/Report-Clear-The-Checkout-01.md`),
+  with two fixes. `glass-module-bench` is struck from the list above: it was never moved, the index keeps it,
+  and it has been the *Glass 900 years ago* bench since 30 Oct (its 16 Oct copy in `outdated-files/` is not
+  committed). The three short addresses of 6 Oct that pointed at the retired benches
+  (`/experiments/deep-time`, `/experiments/deepTime`, `/experiments/deep-time-bar`) now go to the Time
+  Machine in `_redirects`, as the other old deep-time addresses do. *The Necker Cube* (`stories/necker-cube/`)
+  leaves the index and stays at its address, linked from nowhere.
+
 - **`same-glass-bench.html` (15 Oct 2026; revised the same day on Michael's first impressions)** —
   *Same Glass*: a bench. Five literal instructions head the column. She makes a number as a
   rectangle from the 1 at the current resolution, taps *Fix* beside the readout to hold its area
@@ -2246,19 +2265,6 @@ backstop for the Claude Code session that lands the file.
   stripes two-tone; the probe's zoom one level closer (a box 11° wide). Checked at 1024 × 768 and
   768 × 1024: the band's labels legible over sea, land and drained floor because the band carries the
   contrast; the Earth line's last label runs a few pixels past the band's right edge in portrait.
-- **`maps/sea-level-bench.html`** — bench: **The sea, lower** (29 Sep 2026; Spec-Maps *Time on
-  the map*, the first bench of it). The moving map on the North Sea and a slider from 20,000
-  years ago to today; one line says how far down the sea was, from `stories/sea-level.json`.
-  At 12,000 years ago Doggerland joins Britain to the continent; at 20,000 the North Sea is
-  dry but for the Norwegian Trench. The ice is not on it yet, so ground that lay under the
-  ice sheets at the low shows as bare land. Tested on the Mac and in the iPad simulator's
-  Safari. Since Michael saw no map the same day: the map draws as soon as the world has
-  loaded and the curve wakes the slider after, and a failure of either says so in words
-  instead of leaving an empty space.
-- **`maps/moving-bench.html`** — bench: **The world that moves** (27 Sep 2026; Spec-Maps
-  *The world that moves*, the bench its prompt asked for). Six of Hokusai's events, hand-
-  written with places and weights, on a `timeline.js` timeline over the world pyramid,
-  opening on the corners of `japan-and-china`; a tap on the line slides the map to the
   **18 Oct 2026 — on the Time Machine's model, under five rulings of that day (Michael's prompt; `CW_VERSION
   2026-10-18`; `plane.js`, `map.js`, `deep-time.js`, `probe.js` at `?v=2026-10-18`):** two pages — the words ending
   in a bold *Next*, then the working parts with Glass Geometry's column (Timeline and Map panels, *Age*, *Stripes*,
@@ -2276,6 +2282,19 @@ backstop for the Claude Code session that lands the file.
   zoom gain's two sliders, bench-only, set `CW.ZOOM_GAIN` live. Checked on the Mac at 1024 × 768 and 768 × 1024:
   no errors; in portrait the gauge's labels cover a quarter of the narrow map. **Needs Michael's finger:** the gauge
   and the bars by touch, the probe's one- and two-finger gestures, the zoom gain by pinch.
+- **`maps/sea-level-bench.html`** — bench: **The sea, lower** (29 Sep 2026; Spec-Maps *Time on
+  the map*, the first bench of it). The moving map on the North Sea and a slider from 20,000
+  years ago to today; one line says how far down the sea was, from `stories/sea-level.json`.
+  At 12,000 years ago Doggerland joins Britain to the continent; at 20,000 the North Sea is
+  dry but for the Norwegian Trench. The ice is not on it yet, so ground that lay under the
+  ice sheets at the low shows as bare land. Tested on the Mac and in the iPad simulator's
+  Safari. Since Michael saw no map the same day: the map draws as soon as the world has
+  loaded and the curve wakes the slider after, and a failure of either says so in words
+  instead of leaving an empty space.
+- **`maps/moving-bench.html`** — bench: **The world that moves** (27 Sep 2026; Spec-Maps
+  *The world that moves*, the bench its prompt asked for). Six of Hokusai's events, hand-
+  written with places and weights, on a `timeline.js` timeline over the world pyramid,
+  opening on the corners of `japan-and-china`; a tap on the line slides the map to the
   place, the road to Kyoto fits itself, the strip resizes, the word resets. Nothing else on
   the page. Tested on the Mac in the built-in browser: pan, wheel zoom, resize, reset, the
   slide and the fit, tiles arriving without a blank, labels holding still during a pan,
