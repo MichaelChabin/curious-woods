@@ -1,5 +1,5 @@
 ---
-status: Report, 9 Dec 2026, by a Claude Code session, on Michael's prompt `Prompt-Clear-The-Checkout-01.md` (from the third "time band" chat, on his word "Please do"). Part 1: looked, sorted, reported, changing nothing. Part 2 on Michael's word "Yes, with fixes", 9 Dec: the clear-out committed by itself, with the two fixes. Not pushed.
+status: Report, 9 Dec 2026, by a Claude Code session, on Michael's prompt `Prompt-Clear-The-Checkout-01.md` (from the third "time band" chat, on his word "Please do"). Part 1: looked, sorted, reported, changing nothing. Part 2 on Michael's word "Yes, with fixes", 9 Dec: the clear-out committed by itself (`f2ec8b3c`), with the two fixes; pushed on his word "Yes, push", the same day, and checked on curiouswoods.org.
 role: Everything uncommitted in `_CW` on 9 Dec, sorted into four heaps, and whether the 16 October clear-out can be committed by itself.
 related: Prompt-Clear-The-Checkout-01.md, Report-Time-Band-Bench-06.md, Report-Loose-Ends-01.md, ../../cw-deploys/MANIFEST.md
 updated: 2026-12-09
@@ -197,7 +197,7 @@ The MANIFEST note now says the clear-out was committed on 9 Dec, with these two 
 
 **Not touched:** heaps B, C and D. Of the decisions above, I took your go-ahead on item 1 as "retire all 21", and items 2 and 3 are the two fixes. Items 4 to 8 are still open; on item 4, the Necker Cube is left as the clear-out had it.
 
-**The commit: `f2ec8b3c`**, on `main`. Not pushed: the 21 pages are still on curiouswoods.org until you say push.
+**The commit: `f2ec8b3c`**, on `main`. Pushed on your word, "Yes, push", 9 Dec.
 
 **What `git status` shows now:**
 - **Nothing left of the clear-out.**
@@ -209,3 +209,11 @@ The MANIFEST note now says the clear-out was committed on 9 Dec, with these two 
 
 **Can the next step stage `MANIFEST.md` whole? Yes.** It has no uncommitted lines now. So the next session can add its own lines and stage the file as it stands, with nothing to step around. The same holds for `experiments/index.html`.
 
+
+
+**Checked on curiouswoods.org after the push:**
+- Netlify deployed within about 20 seconds.
+- The retired pages now answer "not found". I tried `globe-bench.html` and `timeline-bench.html`.
+- The Experiments page no longer names any of them.
+- `/experiments/deep-time`, `/deepTime` and `/deep-time-bar` land on the Time Machine.
+- *Glass, as a module*, the Time Machine and the first Necker Cube story all still open.
