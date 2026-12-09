@@ -1,0 +1,6 @@
+{
+"elapsed_time":0.003,
+"records": [
+{"orig_no":"54557","taxon_no":"54557","record_type":"txn","taxon_rank":"genus","taxon_name":"Utahraptor","taxon_attr":"Kirkland et al. 1993","accepted_no":"54557","accepted_rank":"genus","accepted_name":"Utahraptor","parent_no":"143994","reference_no":"7471","is_extant":"extinct","n_occs":4,"firstapp_max_ma":137.05,"firstapp_min_ma":132.6,"lastapp_max_ma":137.05,"lastapp_min_ma":132.6,"early_interval":"Valanginian"}
+]
+}

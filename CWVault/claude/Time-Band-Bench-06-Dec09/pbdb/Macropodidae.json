@@ -1,0 +1,6 @@
+{
+"elapsed_time":0.00197,
+"records": [
+{"orig_no":"40140","taxon_no":"40140","record_type":"txn","taxon_rank":"family","taxon_name":"Macropodidae","taxon_attr":"Gray 1821","accepted_no":"40140","accepted_rank":"family","accepted_name":"Macropodidae","parent_no":"66275","reference_no":"23420","is_extant":"extant","n_occs":407,"firstapp_max_ma":27.3,"firstapp_min_ma":23.04,"lastapp_max_ma":0.0117,"lastapp_min_ma":0,"early_interval":"Chattian","late_interval":"Holocene"}
+]
+}

@@ -1,0 +1,6 @@
+{
+"elapsed_time":0.00581,
+"records": [
+{"orig_no":"39959","taxon_no":"39959","record_type":"txn","taxon_rank":"genus","taxon_name":"Didelphis","taxon_attr":"Linnaeus 1758","accepted_no":"39959","accepted_rank":"genus","accepted_name":"Didelphis","parent_no":"57522","reference_no":"12782","is_extant":"extant","n_occs":68,"firstapp_max_ma":11.63,"firstapp_min_ma":7.246,"lastapp_max_ma":0.0117,"lastapp_min_ma":0,"early_interval":"Tortonian","late_interval":"Holocene"}
+]
+}

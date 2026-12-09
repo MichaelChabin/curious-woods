@@ -1,0 +1,6 @@
+{
+"elapsed_time":0.00218,
+"records": [
+{"orig_no":"40173","taxon_no":"40173","record_type":"txn","taxon_rank":"family","taxon_name":"Phascolarctidae","taxon_attr":"Owen 1839","accepted_no":"40173","accepted_rank":"family","accepted_name":"Phascolarctidae","parent_no":"99551","reference_no":"7584","is_extant":"extant","n_occs":49,"firstapp_max_ma":33.9,"firstapp_min_ma":23.04,"lastapp_max_ma":0.0117,"lastapp_min_ma":0,"early_interval":"Rupelian","late_interval":"Holocene"}
+]
+}

@@ -1,0 +1,6 @@
+{
+"elapsed_time":0.00225,
+"records": [
+{"orig_no":"39937","taxon_no":"309399","record_type":"txn","taxon_rank":"unranked clade","taxon_name":"Marsupialia","taxon_attr":"(Illiger 1811)","accepted_no":"39937","accepted_rank":"unranked clade","accepted_name":"Marsupialia","parent_no":"177399","reference_no":"18770","is_extant":"extant","n_occs":3529,"firstapp_max_ma":119.57,"firstapp_min_ma":110.1,"lastapp_max_ma":0.0117,"lastapp_min_ma":0,"early_interval":"Aptian","late_interval":"Holocene"}
+]
+}

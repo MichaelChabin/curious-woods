@@ -1,0 +1,6 @@
+{
+"elapsed_time":0.00548,
+"records": [
+{"orig_no":"41301","taxon_no":"41301","record_type":"txn","taxon_rank":"family","taxon_name":"Ursidae","taxon_attr":"Gray 1825","accepted_no":"41301","accepted_rank":"family","accepted_name":"Ursidae","parent_no":"67875","reference_no":"4783","is_extant":"extant","n_occs":1020,"firstapp_max_ma":33.9,"firstapp_min_ma":31.8,"lastapp_max_ma":0.0117,"lastapp_min_ma":0,"early_interval":"Rupelian","late_interval":"Holocene"}
+]
+}

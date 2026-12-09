@@ -1,6 +1,6 @@
 {
- "_about": "The Fossil Record band of the time band bench (experiments/time-band.html), step 4, 8 Dec 2026. Michael's prompt CWVault/claude/Prompt-Build-Time-Band-Bench-04.md. Step 3's Evidence of life, renamed (Michael, 8 Dec: \"this part of the app should be called 'The Fossil Record' because that is actually the story we are telling\"). A RIBBON RUNS FROM THE OLDEST FOSSIL FOUND TO THE YOUNGEST, in that place; no fossil, no ribbon, so nothing is faint any more. The tree and the dates are the chat's sketch CWVault/claude/Sketches-2026-12-08/focus-and-roll-10.html (its TREE), except: the fourteen kinds marked checked: true take their dates from the Paleobiology Database (each says how, in _dates: a beginning is the middle of the oldest record's layer; an end is the middle of the youngest record's layer, or the store's asteroid, 66.04, where that layer reaches 66 Ma, or the store's 251.9 where it reaches the Great Dying); and every class then spans its children, place by place (a class's ribbon runs at least from its earliest child to its latest). Every other record is from memory and unchecked (checked: false). THE SHAPE is step 3's (a flat list is a tree whose kinds have no kinds): band is the header (name, root: the first word of the line of words above a focused band, from and to: the opening span, oldest: the oldest year this band may show (720: older life will be a tool of its own), colours, opening: the kinds open on arrival and the event the handle stands on). kinds is a list; a kind has id (unique in the file), label, ribbons, events, checked, source (where checked), kinds (its children), if any, and text (step 5: one short paragraph for its panel, Michael's to write; none yet). A ribbon is one stretch of one colour: place (the key into colours), from and to in the band's unit (older first; to 0 with goesOn true for a ribbon still going now). events names the store's events (stories/deep-time-events.json) for the kind's beginning, its crossings and its end; they show in copper on the line when the kind is tapped or focused, and do not set its dates. STEP 5 (8 Dec 2026, CWVault/claude/Prompt-Revise-Time-Band-Bench-05-01.md): the page keeps a class's dates. In each place, a class's ribbon runs at least from its earliest child to its latest, at every depth; dates a class carries here are widened by its children, never narrowed; a class may carry no ribbons at all and take its children's. A class goes on in a place if it says so or any child does. The page checks this file as it loads (every id once; every kind with a ribbon or kinds inside it that have one; every ribbon's from older than its to, in a place the band knows; every event named in the store; no class left empty), leaves a kind at fault out, and says so in copper under the band; tools/check-deploys.sh runs the same rules.",
- "version": "2026-12-08, step 5",
+ "_about": "The Fossil Record band of the time band bench (experiments/time-band.html), step 4, 8 Dec 2026. Michael's prompt CWVault/claude/Prompt-Build-Time-Band-Bench-04.md. Step 3's Evidence of life, renamed (Michael, 8 Dec: \"this part of the app should be called 'The Fossil Record' because that is actually the story we are telling\"). A RIBBON RUNS FROM THE OLDEST FOSSIL FOUND TO THE YOUNGEST, in that place; no fossil, no ribbon, so nothing is faint any more. The tree and the dates are the chat's sketch CWVault/claude/Sketches-2026-12-08/focus-and-roll-10.html (its TREE), except: the fourteen kinds marked checked: true take their dates from the Paleobiology Database (each says how, in _dates: a beginning is the middle of the oldest record's layer; an end is the middle of the youngest record's layer, or the store's asteroid, 66.04, where that layer reaches 66 Ma, or the store's 251.9 where it reaches the Great Dying); and every class then spans its children, place by place (a class's ribbon runs at least from its earliest child to its latest). Every other record is from memory and unchecked (checked: false). THE SHAPE is step 3's (a flat list is a tree whose kinds have no kinds): band is the header (name, root: the first word of the line of words above a focused band, from and to: the opening span, oldest: the oldest year this band may show (720: older life will be a tool of its own), colours, opening: the kinds open on arrival and the event the handle stands on). kinds is a list; a kind has id (unique in the file), label, ribbons, events, checked, source (where checked), kinds (its children), if any, and text (step 5: one short paragraph for its panel, Michael's to write; none yet). A ribbon is one stretch of one colour: place (the key into colours), from and to in the band's unit (older first; to 0 with goesOn true for a ribbon still going now). events names the store's events (stories/deep-time-events.json) for the kind's beginning, its crossings and its end; they show in copper on the line when the kind is tapped or focused, and do not set its dates. STEP 5 (8 Dec 2026, CWVault/claude/Prompt-Revise-Time-Band-Bench-05-01.md): the page keeps a class's dates. In each place, a class's ribbon runs at least from its earliest child to its latest, at every depth; dates a class carries here are widened by its children, never narrowed; a class may carry no ribbons at all and take its children's. A class goes on in a place if it says so or any child does. The page checks this file as it loads (every id once; every kind with a ribbon or kinds inside it that have one; every ribbon's from older than its to, in a place the band knows; every event named in the store; no class left empty), leaves a kind at fault out, and says so in copper under the band; tools/check-deploys.sh runs the same rules. STEP 6 (9 Dec 2026, CWVault/claude/Prompt-Build-Time-Band-Bench-06.md, from CWVault/claude/Draft-Fossil-Record-Kinds-04.md): the first branch. Mammals holds eleven groups, most of them classes (Whales inside Hoofed, Apes inside Primates, Humans inside Apes), and each of the ten dinosaur families holds its creatures. Their dates are the Paleobiology Database's, fetched 9 Dec 2026 (CWVault/claude/Time-Band-Bench-06-Dec09/pbdb/), by the same rule: a beginning is the middle of the oldest record's layer, an end the middle of the youngest record's layer (66.04 where that layer reaches 66 Ma; now for a kind still living). A record marked ?, cf. or aff., one whose layer is wider than 15 million years, and one judged misfiled is set aside; each kind's _dates says which. Five ends close to now (mastodons, mammoths, sabre-tooths, giant ground sloths, glyptodonts) and the Tasmanian tigers' 1936 are the list's dates, since the database's youngest layer, the Holocene, is 11,700 years wide. A creature known from one layer has from equal to to: a ribbon of a single moment, which the page draws 3 px wide. No kind added here has a text yet; Michael will write them.",
+ "version": "2026-12-09, step 6",
  "band": {
   "name": "The Fossil Record",
   "root": "All",
@@ -609,7 +609,809 @@
          "events": [
           "pakicetus"
          ],
-         "checked": false
+         "checked": false,
+         "kinds": [
+          {
+           "id": "egg-layers",
+           "label": "Egg-layers",
+           "_dates": "The database's Monotremata: begins at 123.585 Ma, the middle of the oldest record's layer (Late Barremian, 125.77 to 121.4 Ma (Teinolophos trusleri, occurrence 653582, Wonthaggi Formation, Australia)); still living, so it runs to now. The list gave no date for the group.",
+           "ribbons": [
+            {
+             "place": "land",
+             "from": 123.585,
+             "to": 0,
+             "goesOn": true
+            }
+           ],
+           "events": [],
+           "checked": true,
+           "source": "the Paleobiology Database (paleobiodb.org, data service 1.2, CC BY 4.0), fetched 9 Dec 2026 (CWVault/claude/Time-Band-Bench-06-Dec09/pbdb/)",
+           "kinds": [
+            {
+             "id": "platypuses",
+             "label": "Platypuses",
+             "_dates": "The database's Ornithorhynchidae: begins at 97.2 Ma, the middle of the oldest record's layer (Early to Middle Cenomanian, 100.5 to 93.9 Ma (Steropodon galmani, occurrence 1656070, Griman Creek Formation, Australia, which the database places among the platypuses)); still living, so it runs to now. The next is Monotrematum, Danian, 63.83 Ma; the first Obdurodon is Oligocene. Before: 25 Ma (the list's).",
+             "ribbons": [
+              {
+               "place": "land",
+               "from": 97.2,
+               "to": 0,
+               "goesOn": true
+              }
+             ],
+             "events": [],
+             "checked": true,
+             "source": "the Paleobiology Database (paleobiodb.org, data service 1.2, CC BY 4.0), fetched 9 Dec 2026 (CWVault/claude/Time-Band-Bench-06-Dec09/pbdb/)"
+            },
+            {
+             "id": "echidnas",
+             "label": "Echidnas",
+             "_dates": "The database's Tachyglossidae: begins at 3.9565 Ma, the middle of the oldest record's layer (Pliocene, 5.333 to 2.58 Ma (Echidna (Proechidna) robusta, occurrence 864368, Australia)); still living, so it runs to now. Before: 15 Ma (the list's).",
+             "ribbons": [
+              {
+               "place": "land",
+               "from": 3.9565,
+               "to": 0,
+               "goesOn": true
+              }
+             ],
+             "events": [],
+             "checked": true,
+             "source": "the Paleobiology Database (paleobiodb.org, data service 1.2, CC BY 4.0), fetched 9 Dec 2026 (CWVault/claude/Time-Band-Bench-06-Dec09/pbdb/)"
+            }
+           ]
+          },
+          {
+           "id": "pouched",
+           "label": "Pouched",
+           "_dates": "The database's Marsupialia: begins at 114.835 Ma, the middle of the oldest record's layer (Late Aptian to Early Albian, 119.57 to 110.1 Ma (Adinodon pattersoni, occurrence 162464, Antlers Formation, USA, an early pouched mammal the database files under Marsupialia)); still living, so it runs to now. The list gave no date for the group.",
+           "ribbons": [
+            {
+             "place": "land",
+             "from": 114.835,
+             "to": 0,
+             "goesOn": true
+            }
+           ],
+           "events": [],
+           "checked": true,
+           "source": "the Paleobiology Database (paleobiodb.org, data service 1.2, CC BY 4.0), fetched 9 Dec 2026 (CWVault/claude/Time-Band-Bench-06-Dec09/pbdb/)",
+           "kinds": [
+            {
+             "id": "opossums",
+             "label": "Opossums",
+             "_dates": "The database's Didelphidae: begins at 64.7 Ma, the middle of the oldest record's layer (Puercan, 66 to 63.4 Ma (Didelphidae indet., occurrence 164067, Frenchman Formation, Canada)), after setting aside the Campanian Didelphidae indet. (occurrence 483683, Judith River Formation, 83.6 to 72.2 Ma), filed under the family's old, wide meaning, when any small Cretaceous pouched mammal was called a didelphid, and ? Thlaeodon, marked doubtful; still living, so it runs to now. The oldest record of an opossum of a living kind is Marmosa laventica, Laventan, 13.8 to 11 Ma (12.4). Before: 30 Ma (the list's).",
+             "ribbons": [
+              {
+               "place": "land",
+               "from": 64.7,
+               "to": 0,
+               "goesOn": true
+              }
+             ],
+             "events": [],
+             "checked": true,
+             "source": "the Paleobiology Database (paleobiodb.org, data service 1.2, CC BY 4.0), fetched 9 Dec 2026 (CWVault/claude/Time-Band-Bench-06-Dec09/pbdb/)"
+            },
+            {
+             "id": "kangaroos",
+             "label": "Kangaroos",
+             "_dates": "The database's Macropodidae: begins at 25.17 Ma, the middle of the oldest record's layer (Chattian, 27.3 to 23.04 Ma (Cookeroo bulwidarri, occurrence 1327354, Carl Creek Limestone, Australia)); still living, so it runs to now. Before: 25 Ma (the list's).",
+             "ribbons": [
+              {
+               "place": "land",
+               "from": 25.17,
+               "to": 0,
+               "goesOn": true
+              }
+             ],
+             "events": [],
+             "checked": true,
+             "source": "the Paleobiology Database (paleobiodb.org, data service 1.2, CC BY 4.0), fetched 9 Dec 2026 (CWVault/claude/Time-Band-Bench-06-Dec09/pbdb/)"
+            },
+            {
+             "id": "wombats",
+             "label": "Wombats",
+             "_dates": "The database's Vombatidae (with the giant wombats; Diprotodon is a cousin, not a wombat, and is not counted): begins at 21.64 Ma, the middle of the oldest record's layer (Late Oligocene to Early Miocene, 27.3 to 15.98 Ma (Rhizophascolonus crowcrofti, occurrence 1093134, Wipajiri Formation, Australia)); still living, so it runs to now. Before: 25 Ma (the list's).",
+             "ribbons": [
+              {
+               "place": "land",
+               "from": 21.64,
+               "to": 0,
+               "goesOn": true
+              }
+             ],
+             "events": [],
+             "checked": true,
+             "source": "the Paleobiology Database (paleobiodb.org, data service 1.2, CC BY 4.0), fetched 9 Dec 2026 (CWVault/claude/Time-Band-Bench-06-Dec09/pbdb/)"
+            },
+            {
+             "id": "koalas",
+             "label": "Koalas",
+             "_dates": "The database's Phascolarctidae: begins at 28.47 Ma, the middle of the oldest record's layer (Oligocene, 33.9 to 23.04 Ma (Perikoala robusta, occurrence 1344927, Etadunna Formation, Australia)); still living, so it runs to now. Before: 25 Ma (the list's).",
+             "ribbons": [
+              {
+               "place": "land",
+               "from": 28.47,
+               "to": 0,
+               "goesOn": true
+              }
+             ],
+             "events": [],
+             "checked": true,
+             "source": "the Paleobiology Database (paleobiodb.org, data service 1.2, CC BY 4.0), fetched 9 Dec 2026 (CWVault/claude/Time-Band-Bench-06-Dec09/pbdb/)"
+            },
+            {
+             "id": "tasmanian-tigers",
+             "label": "Tasmanian tigers",
+             "_dates": "The database's Thylacinidae: begins at 25.17 Ma, the middle of the oldest record's layer (Chattian, 27.3 to 23.04 Ma (Badjcinus turnbulli, occurrence 1081139, Carl Creek Limestone, Australia)); ends in 1936, when the last known Tasmanian tiger died (the list's date; held as 0.00009 Ma, 90 years before 2026, so the page will read 1937 in 2027). Before: 25 Ma to 1936 (the list's).",
+             "ribbons": [
+              {
+               "place": "land",
+               "from": 25.17,
+               "to": 9e-05
+              }
+             ],
+             "events": [],
+             "checked": true,
+             "source": "the Paleobiology Database (paleobiodb.org, data service 1.2, CC BY 4.0), fetched 9 Dec 2026 (CWVault/claude/Time-Band-Bench-06-Dec09/pbdb/)"
+            }
+           ]
+          },
+          {
+           "id": "gnawers",
+           "label": "Gnawers",
+           "_dates": "The database's Rodentia: begins at 57.62 Ma, the middle of the oldest record's layer (Late Paleocene, 59.24 to 56 Ma (Tribosphenomys secundus, occurrence 632630, Naran Bulak, Mongolia)), after setting aside four records whose layer is the whole Cenozoic, 66 to 0 Ma; still living, so it runs to now. The list gave no date for the group.",
+           "ribbons": [
+            {
+             "place": "land",
+             "from": 57.62,
+             "to": 0,
+             "goesOn": true
+            }
+           ],
+           "events": [],
+           "checked": true,
+           "source": "the Paleobiology Database (paleobiodb.org, data service 1.2, CC BY 4.0), fetched 9 Dec 2026 (CWVault/claude/Time-Band-Bench-06-Dec09/pbdb/)",
+           "kinds": [
+            {
+             "id": "beavers",
+             "label": "Beavers",
+             "_dates": "The database's Castoridae (with the giant beavers): begins at 35.805 Ma, the middle of the oldest record's layer (Late Eocene, 37.71 to 33.9 Ma (Steneofiber sp., occurrence 408268, Lower Hamstead Beds, England)), after setting aside a Castor fiber (occurrence 2038921, Spain) whose layer is the whole Cenozoic, 66 to 0 Ma; still living, so it runs to now. Before: 37 Ma (the list's).",
+             "ribbons": [
+              {
+               "place": "land",
+               "from": 35.805,
+               "to": 0,
+               "goesOn": true
+              }
+             ],
+             "events": [],
+             "checked": true,
+             "source": "the Paleobiology Database (paleobiodb.org, data service 1.2, CC BY 4.0), fetched 9 Dec 2026 (CWVault/claude/Time-Band-Bench-06-Dec09/pbdb/)"
+            },
+            {
+             "id": "squirrels",
+             "label": "Squirrels",
+             "_dates": "The database's Sciuridae: begins at 48.5 Ma, the middle of the oldest record's layer (Bridgerian, 51.1 to 45.9 Ma (Perasciuravus mcintoshi, occurrence 2064020, Washakie Formation, USA)); still living, so it runs to now. The next are Bartonian (Plesiarctomys, Douglassciurus oaxacaensis); Douglassciurus jeffersoni, long the oldest squirrel, is Chadronian, 37 to 33.9 Ma. Before: 36 Ma (the list's).",
+             "ribbons": [
+              {
+               "place": "land",
+               "from": 48.5,
+               "to": 0,
+               "goesOn": true
+              }
+             ],
+             "events": [],
+             "checked": true,
+             "source": "the Paleobiology Database (paleobiodb.org, data service 1.2, CC BY 4.0), fetched 9 Dec 2026 (CWVault/claude/Time-Band-Bench-06-Dec09/pbdb/)"
+            },
+            {
+             "id": "porcupines",
+             "label": "Porcupines",
+             "_dates": "The database's Erethizontidae (the porcupines of the Americas) and Hystricidae (of Africa and Asia); the older: begins at 30.6 Ma, the middle of the oldest record's layer (Rupelian, 33.9 to 27.3 Ma (Eopululo wigmorei, occurrence 1163474, Yahuarango Formation, Peru)); still living, so it runs to now. The oldest Hystricidae is Middle Miocene, 13.8. Before: 30 Ma (the list's).",
+             "ribbons": [
+              {
+               "place": "land",
+               "from": 30.6,
+               "to": 0,
+               "goesOn": true
+              }
+             ],
+             "events": [],
+             "checked": true,
+             "source": "the Paleobiology Database (paleobiodb.org, data service 1.2, CC BY 4.0), fetched 9 Dec 2026 (CWVault/claude/Time-Band-Bench-06-Dec09/pbdb/)"
+            },
+            {
+             "id": "mice-and-rats",
+             "label": "Mice and rats",
+             "_dates": "The database's Murinae, the mice and rats proper (the database's Muridae begins with Mysops, an Eocene rodent of 51 Ma filed under the family's old, wide meaning): begins at 18.215 Ma, the middle of the oldest record's layer (Burdigalian, 20.45 to 15.98 Ma (Potwarmus sp., occurrence 717432, Maradah Formation, Libya)), after setting aside the Lower Manchar records of Antemus and Potwarmus, whose layer is the whole Miocene, 23.04 to 5.333 Ma; still living, so it runs to now. Before: 16 Ma (the list's).",
+             "ribbons": [
+              {
+               "place": "land",
+               "from": 18.215,
+               "to": 0,
+               "goesOn": true
+              }
+             ],
+             "events": [],
+             "checked": true,
+             "source": "the Paleobiology Database (paleobiodb.org, data service 1.2, CC BY 4.0), fetched 9 Dec 2026 (CWVault/claude/Time-Band-Bench-06-Dec09/pbdb/)"
+            }
+           ]
+          },
+          {
+           "id": "rabbits",
+           "label": "Rabbits",
+           "_dates": "The database's Leporidae, the rabbits and hares (Lagomorpha, which adds the pikas, begins with a Lagomorpha indet. of the Late Paleocene, 57.62): begins at 52.035 Ma, the middle of the oldest record's layer (Ypresian, 56 to 48.07 Ma (Romanolagus hekkeri, occurrence 1305468, Alai Beds, Kyrgyzstan)); still living, so it runs to now. Before: 53 Ma (the list's).",
+           "ribbons": [
+            {
+             "place": "land",
+             "from": 52.035,
+             "to": 0,
+             "goesOn": true
+            }
+           ],
+           "events": [],
+           "checked": true,
+           "source": "the Paleobiology Database (paleobiodb.org, data service 1.2, CC BY 4.0), fetched 9 Dec 2026 (CWVault/claude/Time-Band-Bench-06-Dec09/pbdb/)"
+          },
+          {
+           "id": "thunder-beasts",
+           "label": "Thunder beasts",
+           "_dates": "The database's Brontotheriidae: begins at 53.55 Ma, the middle of the oldest record's layer (Wasatchian, 56 to 51.1 Ma (Lambdotherium popoagicum, occurrence 168124, DeBeque Formation, USA)); ends at 30.6 Ma, the middle of the youngest record's layer (Early Oligocene, 33.9 to 27.3 Ma: Embolotherium grangeri, occurrence 1314481, China), after setting aside a single Brontotheriidae indet. of the Late Oligocene (occurrence 1348627, Georgia, 27.3 to 23.04 Ma), six million years younger than any thunder beast with a name. Before: 56 to 34 Ma (the list's).",
+           "ribbons": [
+            {
+             "place": "land",
+             "from": 53.55,
+             "to": 30.6
+            }
+           ],
+           "events": [],
+           "checked": true,
+           "source": "the Paleobiology Database (paleobiodb.org, data service 1.2, CC BY 4.0), fetched 9 Dec 2026 (CWVault/claude/Time-Band-Bench-06-Dec09/pbdb/)"
+          },
+          {
+           "id": "trunks",
+           "label": "Trunks",
+           "_dates": "The database's Proboscidea (the mammals' order; the name also belongs to an old synonym of Hemiptera, the true bugs, which the database finds first): begins at 57.62 Ma, the middle of the oldest record's layer (Thanetian, 59.24 to 56 Ma (Eritherium azzouzorum, occurrence 833270, Couche II, Ouled Abdoun Basin, Morocco)); still living, so it runs to now. The list gave no date for the group.",
+           "ribbons": [
+            {
+             "place": "land",
+             "from": 57.62,
+             "to": 0,
+             "goesOn": true
+            }
+           ],
+           "events": [],
+           "checked": true,
+           "source": "the Paleobiology Database (paleobiodb.org, data service 1.2, CC BY 4.0), fetched 9 Dec 2026 (CWVault/claude/Time-Band-Bench-06-Dec09/pbdb/)",
+           "kinds": [
+            {
+             "id": "mastodons",
+             "label": "Mastodons",
+             "_dates": "The database's Mammutidae: begins at 28.47 Ma, the middle of the oldest record's layer (Oligocene, 33.9 to 23.04 Ma (Mammutidae indet., occurrence 876611, Shumaysi Formation, Saudi Arabia)); ends about 11,000 years ago, the list's date (the last American mastodons): the database's youngest records are in the Holocene, 0.0117 to 0 Ma, whose middle (5,850 years ago) would say less than the list knows. The database's genus Mammut holds old catch-all records (Mastodon sp., Gomphotherium) and was not used. Before: 27 Ma to 11,000 years ago (the list's).",
+             "ribbons": [
+              {
+               "place": "land",
+               "from": 28.47,
+               "to": 0.011
+              }
+             ],
+             "events": [],
+             "checked": true,
+             "source": "the Paleobiology Database (paleobiodb.org, data service 1.2, CC BY 4.0), fetched 9 Dec 2026 (CWVault/claude/Time-Band-Bench-06-Dec09/pbdb/)"
+            },
+            {
+             "id": "elephants",
+             "label": "Elephants",
+             "_dates": "The database's Elephantidae: begins at 12.725 Ma, the middle of the oldest record's layer (Serravallian, 13.82 to 11.63 Ma (Stegotetrabelodon syrticus, occurrence 1533637, Pietra Leccese, Italy)), after setting aside the South African and Ethiopian records whose layer runs from the Miocene into the Pliocene or Pleistocene, 23.04 to 2.58 Ma or wider, and the cf. records; still living, so it runs to now. Before: 7 Ma (the list's).",
+             "ribbons": [
+              {
+               "place": "land",
+               "from": 12.725,
+               "to": 0,
+               "goesOn": true
+              }
+             ],
+             "events": [],
+             "checked": true,
+             "source": "the Paleobiology Database (paleobiodb.org, data service 1.2, CC BY 4.0), fetched 9 Dec 2026 (CWVault/claude/Time-Band-Bench-06-Dec09/pbdb/)"
+            },
+            {
+             "id": "mammoths",
+             "label": "Mammoths",
+             "_dates": "The database's Mammuthus: begins at 7.615 Ma, the middle of the oldest record's layer (Tortonian to Zanclean, 11.63 to 3.6 Ma (Mammuthus subplanifrons, occurrence 227485, Adu-Asa Formation, Ethiopia)), after setting aside Mammuthus lamarmorae (occurrence 837684, Sardinia, 11.63 to 5.09 Ma), the dwarf mammoth of Sardinia, which lived in the Late Pleistocene and is misfiled; the records whose layer is the Miocene into the Pliocene, 23.04 to 2.58 Ma; and the cf. records; ends about 4,000 years ago, the list's date (the last mammoths, on Wrangel Island): the database's youngest records are in the Holocene, 0.0117 to 0 Ma, whose middle (5,850 years ago) would say less than the list knows. Before: 5 Ma to 4,000 years ago (the list's).",
+             "ribbons": [
+              {
+               "place": "land",
+               "from": 7.615,
+               "to": 0.004
+              }
+             ],
+             "events": [],
+             "checked": true,
+             "source": "the Paleobiology Database (paleobiodb.org, data service 1.2, CC BY 4.0), fetched 9 Dec 2026 (CWVault/claude/Time-Band-Bench-06-Dec09/pbdb/)"
+            }
+           ]
+          },
+          {
+           "id": "primates",
+           "label": "Primates",
+           "_dates": "The database's Primates: begins at 64.7 Ma, the middle of the oldest record's layer (Puercan, 66 to 63.4 Ma (Purgatorius janisae, occurrence 164076, Fort Union Formation, USA)); still living, so it runs to now. The list gave no date for the group.",
+           "ribbons": [
+            {
+             "place": "land",
+             "from": 64.7,
+             "to": 0,
+             "goesOn": true
+            }
+           ],
+           "events": [],
+           "checked": true,
+           "source": "the Paleobiology Database (paleobiodb.org, data service 1.2, CC BY 4.0), fetched 9 Dec 2026 (CWVault/claude/Time-Band-Bench-06-Dec09/pbdb/)",
+           "kinds": [
+            {
+             "id": "monkeys",
+             "label": "Monkeys",
+             "_dates": "The database's Cercopithecoidea (the monkeys of Africa and Asia) and Platyrrhini (of the Americas); the older: begins at 25.17 Ma, the middle of the oldest record's layer (Late Oligocene, 27.3 to 23.04 Ma (Nsungwepithecus gunnelli, occurrence 1333436, Nsungwe Formation, Tanzania)); still living, so it runs to now. The oldest Platyrrhini after two Rupelian records marked doubtful is Panamacebus, 29.5 to 18.5 Ma (24.0). Before: 35 Ma (the list's).",
+             "ribbons": [
+              {
+               "place": "land",
+               "from": 25.17,
+               "to": 0,
+               "goesOn": true
+              }
+             ],
+             "events": [],
+             "checked": true,
+             "source": "the Paleobiology Database (paleobiodb.org, data service 1.2, CC BY 4.0), fetched 9 Dec 2026 (CWVault/claude/Time-Band-Bench-06-Dec09/pbdb/)"
+            },
+            {
+             "id": "apes",
+             "label": "Apes",
+             "_dates": "The database's Hominoidea: begins at 25.17 Ma, the middle of the oldest record's layer (Chattian, 27.3 to 23.04 Ma (Proconsul meswae, occurrence 292565, Muhroni Agglomerates, Kenya)); still living, so it runs to now. Before: 25 Ma (the list's). Lemurs, Gibbons, Gorillas and Chimpanzees are left out for want of fossils (Report-Time-Band-Bench-06).",
+             "ribbons": [
+              {
+               "place": "land",
+               "from": 25.17,
+               "to": 0,
+               "goesOn": true
+              }
+             ],
+             "events": [],
+             "checked": true,
+             "source": "the Paleobiology Database (paleobiodb.org, data service 1.2, CC BY 4.0), fetched 9 Dec 2026 (CWVault/claude/Time-Band-Bench-06-Dec09/pbdb/)",
+             "kinds": [
+              {
+               "id": "orangutans",
+               "label": "Orangutans",
+               "_dates": "The database's Pongo: begins at 1.677 Ma, the middle of the oldest record's layer (Early Pleistocene, 2.58 to 0.774 Ma (Pongo sp., occurrence 1660719, China)); 24 records, all teeth and jaws from China, Vietnam and Southeast Asia; the youngest are Late Pleistocene, but orangutans are living, so it runs to now. Before: 2 Ma (the list's).",
+               "ribbons": [
+                {
+                 "place": "land",
+                 "from": 1.677,
+                 "to": 0,
+                 "goesOn": true
+                }
+               ],
+               "events": [],
+               "checked": true,
+               "source": "the Paleobiology Database (paleobiodb.org, data service 1.2, CC BY 4.0), fetched 9 Dec 2026 (CWVault/claude/Time-Band-Bench-06-Dec09/pbdb/)"
+              },
+              {
+               "id": "humans",
+               "label": "Humans",
+               "_dates": "The database's Homo: begins at 3.9565 Ma, the middle of the oldest record's layer (Zanclean to Piacenzian, the whole Pliocene, 5.333 to 2.58 Ma (Homo sp., occurrence 227856, Chemeron Formation, Kenya)), after setting aside records whose layer runs from the Pliocene into the Pleistocene or Holocene, and a Homo sapiens filed 5.333 to 0 Ma; still living, so it runs to now. The fossil itself is about 2.4 million years old; the rule takes the middle of its layer. Before: 2.8 Ma (the list's).",
+               "ribbons": [
+                {
+                 "place": "land",
+                 "from": 3.9565,
+                 "to": 0,
+                 "goesOn": true
+                }
+               ],
+               "events": [
+                "homo-sapiens"
+               ],
+               "checked": true,
+               "source": "the Paleobiology Database (paleobiodb.org, data service 1.2, CC BY 4.0), fetched 9 Dec 2026 (CWVault/claude/Time-Band-Bench-06-Dec09/pbdb/)"
+              }
+             ]
+            }
+           ]
+          },
+          {
+           "id": "hoofed",
+           "label": "Hoofed",
+           "_dates": "The database's Perissodactyla (horses and rhinos) and Artiodactyla (the rest, whales among them); the older: begins at 57.62 Ma, the middle of the oldest record's layer (Thanetian, 59.24 to 56 Ma (Paschatherium sp., occurrence 737687, Spain, which the database places among the Perissodactyla)); still living, so it runs to now. The oldest Artiodactyla is a Dichobunidae indet., Wasatchian, 53.55. The list gave no date for the group.",
+           "ribbons": [
+            {
+             "place": "land",
+             "from": 57.62,
+             "to": 0,
+             "goesOn": true
+            }
+           ],
+           "events": [],
+           "checked": true,
+           "source": "the Paleobiology Database (paleobiodb.org, data service 1.2, CC BY 4.0), fetched 9 Dec 2026 (CWVault/claude/Time-Band-Bench-06-Dec09/pbdb/)",
+           "kinds": [
+            {
+             "id": "horses",
+             "label": "Horses",
+             "_dates": "The database's Equidae: begins at 53.55 Ma, the middle of the oldest record's layer (Wasatchian, 56 to 51.1 Ma (Xenicohippus grangeri, occurrence 167811, DeBeque Formation, USA)); still living, so it runs to now. Before: 56 Ma (the list's).",
+             "ribbons": [
+              {
+               "place": "land",
+               "from": 53.55,
+               "to": 0,
+               "goesOn": true
+              }
+             ],
+             "events": [],
+             "checked": true,
+             "source": "the Paleobiology Database (paleobiodb.org, data service 1.2, CC BY 4.0), fetched 9 Dec 2026 (CWVault/claude/Time-Band-Bench-06-Dec09/pbdb/)"
+            },
+            {
+             "id": "rhinos",
+             "label": "Rhinos",
+             "_dates": "The database's Rhinocerotidae: begins at 42.89 Ma, the middle of the oldest record's layer (Middle Eocene, 48.07 to 37.71 Ma (Teletaceras radinskyi, occurrence 177566, Clarno Formation, USA)), after setting aside Eotrigonias borissiaki (occurrence 1394553, Russia), whose layer runs 56 to 37.71 Ma; still living, so it runs to now. Before: 50 Ma (the list's).",
+             "ribbons": [
+              {
+               "place": "land",
+               "from": 42.89,
+               "to": 0,
+               "goesOn": true
+              }
+             ],
+             "events": [],
+             "checked": true,
+             "source": "the Paleobiology Database (paleobiodb.org, data service 1.2, CC BY 4.0), fetched 9 Dec 2026 (CWVault/claude/Time-Band-Bench-06-Dec09/pbdb/)"
+            },
+            {
+             "id": "camels",
+             "label": "Camels",
+             "_dates": "The database's Camelidae: begins at 42.8 Ma, the middle of the oldest record's layer (Uintan, 45.9 to 39.7 Ma (Poebrodon californicus, occurrence 175963, Santiago Formation, USA)); still living, so it runs to now. Before: 45 Ma (the list's).",
+             "ribbons": [
+              {
+               "place": "land",
+               "from": 42.8,
+               "to": 0,
+               "goesOn": true
+              }
+             ],
+             "events": [],
+             "checked": true,
+             "source": "the Paleobiology Database (paleobiodb.org, data service 1.2, CC BY 4.0), fetched 9 Dec 2026 (CWVault/claude/Time-Band-Bench-06-Dec09/pbdb/)"
+            },
+            {
+             "id": "deer",
+             "label": "Deer",
+             "_dates": "The database's Cervidae: begins at 35.805 Ma, the middle of the oldest record's layer (Late Eocene, 37.71 to 33.9 Ma (Eumeryx sp., occurrence 684782, Ergilin Dzo, Mongolia, a small hornless cousin of the deer the database places in the family)); still living, so it runs to now. Before: 25 Ma (the list's).",
+             "ribbons": [
+              {
+               "place": "land",
+               "from": 35.805,
+               "to": 0,
+               "goesOn": true
+              }
+             ],
+             "events": [],
+             "checked": true,
+             "source": "the Paleobiology Database (paleobiodb.org, data service 1.2, CC BY 4.0), fetched 9 Dec 2026 (CWVault/claude/Time-Band-Bench-06-Dec09/pbdb/)"
+            },
+            {
+             "id": "cattle-and-antelopes",
+             "label": "Cattle and antelopes",
+             "_dates": "The database's Bovidae: begins at 30.6 Ma, the middle of the oldest record's layer (Early Oligocene, 33.9 to 27.3 Ma (Hanhaicerus qii, occurrence 1310153, Ulantatal, China)), after setting aside a Bovidae indet. (occurrence 1093951, Mongolia) whose layer is the whole Cenozoic; still living, so it runs to now. Before: 20 Ma (the list's).",
+             "ribbons": [
+              {
+               "place": "land",
+               "from": 30.6,
+               "to": 0,
+               "goesOn": true
+              }
+             ],
+             "events": [],
+             "checked": true,
+             "source": "the Paleobiology Database (paleobiodb.org, data service 1.2, CC BY 4.0), fetched 9 Dec 2026 (CWVault/claude/Time-Band-Bench-06-Dec09/pbdb/)"
+            },
+            {
+             "id": "giraffes",
+             "label": "Giraffes",
+             "_dates": "The database's Giraffidae: begins at 18.215 Ma, the middle of the oldest record's layer (Burdigalian, 20.45 to 15.98 Ma (Canthumeryx sirtensis, occurrence 400250, Lothidok, Kenya)), after setting aside records whose layer is the whole Miocene or wider, and the cf. records; still living, so it runs to now. Before: 20 Ma (the list's).",
+             "ribbons": [
+              {
+               "place": "land",
+               "from": 18.215,
+               "to": 0,
+               "goesOn": true
+              }
+             ],
+             "events": [],
+             "checked": true,
+             "source": "the Paleobiology Database (paleobiodb.org, data service 1.2, CC BY 4.0), fetched 9 Dec 2026 (CWVault/claude/Time-Band-Bench-06-Dec09/pbdb/)"
+            },
+            {
+             "id": "hippos",
+             "label": "Hippos",
+             "_dates": "The database's Hippopotamidae: begins at 19.51 Ma, the middle of the oldest record's layer (Early Miocene, 23.04 to 15.98 Ma (Kulutherium kenyensis, occurrence 717428, Chamtwara, Kenya)), after setting aside the records whose layer runs from the Miocene into the Pliocene or Pleistocene; still living, so it runs to now. Before: 16 Ma (the list's).",
+             "ribbons": [
+              {
+               "place": "land",
+               "from": 19.51,
+               "to": 0,
+               "goesOn": true
+              }
+             ],
+             "events": [],
+             "checked": true,
+             "source": "the Paleobiology Database (paleobiodb.org, data service 1.2, CC BY 4.0), fetched 9 Dec 2026 (CWVault/claude/Time-Band-Bench-06-Dec09/pbdb/)"
+            },
+            {
+             "id": "whales",
+             "label": "Whales",
+             "_dates": "The database's Cetacea: begins at 52.035 Ma, the middle of the oldest record's layer (Ypresian, 56 to 48.07 Ma (Himalayacetus subathuensis, occurrence 462021, Subathu Formation, India, found in sea-laid rock)), after setting aside two Zeuglodon records whose layers are the whole Tertiary or Paleogene; still living, so it runs to now. Before: 50 Ma (the list's, ocean). Walking whales give the class its land ribbon.",
+             "ribbons": [
+              {
+               "place": "sea",
+               "from": 52.035,
+               "to": 0,
+               "goesOn": true
+              }
+             ],
+             "events": [],
+             "checked": true,
+             "source": "the Paleobiology Database (paleobiodb.org, data service 1.2, CC BY 4.0), fetched 9 Dec 2026 (CWVault/claude/Time-Band-Bench-06-Dec09/pbdb/)",
+             "kinds": [
+              {
+               "id": "walking-whales",
+               "label": "Walking whales",
+               "_dates": "The database's Pakicetidae and Ambulocetidae, the whales that walked (its Archaeoceti is a small, mixed list and was not used): begins at 52.035 Ma, the middle of the oldest record's layer (Ypresian, 56 to 48.07 Ma: Pakicetus attocki, occurrence 462621, and Himalayacetus subathuensis, occurrence 462021, both Subathu Formation, India); ends at 44.55 Ma, the middle of the youngest record's layer (Lutetian, 48.07 to 41.03 Ma: Pakicetus inachus, occurrence 300810, and Ambulocetus natans, occurrence 461438, Kuldana Formation, Pakistan). Before: 50 to 45 Ma (the list's).",
+               "ribbons": [
+                {
+                 "place": "land",
+                 "from": 52.035,
+                 "to": 44.55
+                }
+               ],
+               "events": [
+                "pakicetus"
+               ],
+               "checked": true,
+               "source": "the Paleobiology Database (paleobiodb.org, data service 1.2, CC BY 4.0), fetched 9 Dec 2026 (CWVault/claude/Time-Band-Bench-06-Dec09/pbdb/)"
+              },
+              {
+               "id": "great-whales",
+               "label": "Great whales",
+               "_dates": "The database's Mysticeti, the baleen whales: begins at 37.9 Ma, the middle of the oldest record's layer (Kaiatan, 39.1 to 36.7 Ma (Llanocetus sp., occurrence 2043513, Red Bluff Tuff, New Zealand)); still living, so it runs to now. Before: 34 Ma (the list's).",
+               "ribbons": [
+                {
+                 "place": "sea",
+                 "from": 37.9,
+                 "to": 0,
+                 "goesOn": true
+                }
+               ],
+               "events": [],
+               "checked": true,
+               "source": "the Paleobiology Database (paleobiodb.org, data service 1.2, CC BY 4.0), fetched 9 Dec 2026 (CWVault/claude/Time-Band-Bench-06-Dec09/pbdb/)"
+              },
+              {
+               "id": "dolphins",
+               "label": "Dolphins",
+               "_dates": "The database's Delphinidae: begins at 19.51 Ma, the middle of the oldest record's layer (Early Miocene, 23.04 to 15.98 Ma (Delphinidae indet., occurrence 650873, Germany)), after setting aside an Early Miocene record marked doubtful and records whose layer is the whole Miocene or wider; still living, so it runs to now. Before: 11 Ma (the list's).",
+               "ribbons": [
+                {
+                 "place": "sea",
+                 "from": 19.51,
+                 "to": 0,
+                 "goesOn": true
+                }
+               ],
+               "events": [],
+               "checked": true,
+               "source": "the Paleobiology Database (paleobiodb.org, data service 1.2, CC BY 4.0), fetched 9 Dec 2026 (CWVault/claude/Time-Band-Bench-06-Dec09/pbdb/)"
+              }
+             ]
+            }
+           ]
+          },
+          {
+           "id": "bats",
+           "label": "Bats",
+           "_dates": "The database's Chiroptera: begins at 53.55 Ma, the middle of the oldest record's layer (Lostcabinian, 56 to 51.1 Ma (Honrovits tsuwape, occurrence 172621, Wind River Formation, USA)), after setting aside cf. Icaronycteris and ? Adapisorex; still living, so it runs to now. Before: 52 Ma (the list's, air).",
+           "ribbons": [
+            {
+             "place": "air",
+             "from": 53.55,
+             "to": 0,
+             "goesOn": true
+            }
+           ],
+           "events": [],
+           "checked": true,
+           "source": "the Paleobiology Database (paleobiodb.org, data service 1.2, CC BY 4.0), fetched 9 Dec 2026 (CWVault/claude/Time-Band-Bench-06-Dec09/pbdb/)"
+          },
+          {
+           "id": "hunters",
+           "label": "Hunters",
+           "_dates": "The database's Carnivora: begins at 64.7 Ma, the middle of the oldest record's layer (Puercan, 66 to 63.4 Ma (Ravenictis krausei, occurrence 164284, Ravenscrag Formation, Canada)), after setting aside a Carnivora indet. whose layer is the whole Cenozoic; still living, so it runs to now. The list gave no date for the group. Seals give the class its ocean ribbon.",
+           "ribbons": [
+            {
+             "place": "land",
+             "from": 64.7,
+             "to": 0,
+             "goesOn": true
+            }
+           ],
+           "events": [],
+           "checked": true,
+           "source": "the Paleobiology Database (paleobiodb.org, data service 1.2, CC BY 4.0), fetched 9 Dec 2026 (CWVault/claude/Time-Band-Bench-06-Dec09/pbdb/)",
+           "kinds": [
+            {
+             "id": "dogs",
+             "label": "Dogs",
+             "_dates": "The database's Canidae: begins at 42.8 Ma, the middle of the oldest record's layer (Late Uintan, 45.9 to 39.7 Ma (Hesperocyon sp., occurrence 176227, Cypress Hills Formation, Canada)), after setting aside Chailicyon crassidens (occurrence 1347640, China), whose layer runs 56 to 37.71 Ma; still living, so it runs to now. Before: 40 Ma (the list's).",
+             "ribbons": [
+              {
+               "place": "land",
+               "from": 42.8,
+               "to": 0,
+               "goesOn": true
+              }
+             ],
+             "events": [],
+             "checked": true,
+             "source": "the Paleobiology Database (paleobiodb.org, data service 1.2, CC BY 4.0), fetched 9 Dec 2026 (CWVault/claude/Time-Band-Bench-06-Dec09/pbdb/)"
+            },
+            {
+             "id": "cats",
+             "label": "Cats",
+             "_dates": "The database's Felidae: begins at 30.6 Ma, the middle of the oldest record's layer (Early Oligocene, 33.9 to 27.3 Ma (Proailurus sp., occurrence 787554, Hsanda Gol, Mongolia)); still living, so it runs to now. Before: 30 Ma (the list's).",
+             "ribbons": [
+              {
+               "place": "land",
+               "from": 30.6,
+               "to": 0,
+               "goesOn": true
+              }
+             ],
+             "events": [],
+             "checked": true,
+             "source": "the Paleobiology Database (paleobiodb.org, data service 1.2, CC BY 4.0), fetched 9 Dec 2026 (CWVault/claude/Time-Band-Bench-06-Dec09/pbdb/)"
+            },
+            {
+             "id": "bears",
+             "label": "Bears",
+             "_dates": "The database's Ursidae: begins at 32.85 Ma, the middle of the oldest record's layer (Orellan, 33.9 to 31.8 Ma (Drassonax harpagops, occurrence 179507, Brule Formation, USA)); still living, so it runs to now. The database's Ursidae holds the early bear-dogs' cousins (Amphicynodon, Cynodictis) of the same age. Before: 20 Ma (the list's).",
+             "ribbons": [
+              {
+               "place": "land",
+               "from": 32.85,
+               "to": 0,
+               "goesOn": true
+              }
+             ],
+             "events": [],
+             "checked": true,
+             "source": "the Paleobiology Database (paleobiodb.org, data service 1.2, CC BY 4.0), fetched 9 Dec 2026 (CWVault/claude/Time-Band-Bench-06-Dec09/pbdb/)"
+            },
+            {
+             "id": "hyenas",
+             "label": "Hyenas",
+             "_dates": "The database's Hyaenidae: begins at 18.215 Ma, the middle of the oldest record's layer (Burdigalian, 20.45 to 15.98 Ma (Protictitherium gaillardi, occurrence 640832, Brackwater Molasse, Germany)), after setting aside the records whose layer runs from the Miocene into the Pliocene or Pleistocene, and the cf. records; still living, so it runs to now. Before: 20 Ma (the list's).",
+             "ribbons": [
+              {
+               "place": "land",
+               "from": 18.215,
+               "to": 0,
+               "goesOn": true
+              }
+             ],
+             "events": [],
+             "checked": true,
+             "source": "the Paleobiology Database (paleobiodb.org, data service 1.2, CC BY 4.0), fetched 9 Dec 2026 (CWVault/claude/Time-Band-Bench-06-Dec09/pbdb/)"
+            },
+            {
+             "id": "seals",
+             "label": "Seals",
+             "_dates": "The database's Pinnipedia: begins at 30.6 Ma, the middle of the oldest record's layer (Rupelian, 33.9 to 27.3 Ma (Phocidae indet., occurrence 564757, Ashley Formation, USA)), after setting aside a Phocidae indet. of the Bartonian (occurrence 1701588, Kazakhstan, 41.03 to 37.71 Ma), ten million years older than any other seal; still living, so it runs to now. Before: 25 Ma (the list's, ocean).",
+             "ribbons": [
+              {
+               "place": "sea",
+               "from": 30.6,
+               "to": 0,
+               "goesOn": true
+              }
+             ],
+             "events": [],
+             "checked": true,
+             "source": "the Paleobiology Database (paleobiodb.org, data service 1.2, CC BY 4.0), fetched 9 Dec 2026 (CWVault/claude/Time-Band-Bench-06-Dec09/pbdb/)"
+            },
+            {
+             "id": "sabre-tooths",
+             "label": "Sabre-tooths",
+             "_dates": "The database's Machairodontinae: begins at 14.4 Ma, the middle of the oldest record's layer (Barstovian, 16.3 to 12.5 Ma (Machairodontinae indet., occurrence 191496, Barstow Formation, USA, with Nimravides of the same layer)), after setting aside a Machairodontinae indet. of the Late Oligocene to Early Miocene (occurrence 695869, Kazakhstan, 27.3 to 15.98 Ma), an unnamed find older than any sabre-tooth with a name; ends about 10,000 years ago, the list's date (the last Smilodon and Homotherium): the database's youngest records are in the Holocene, 0.0117 to 0 Ma, whose middle (5,850 years ago) would say less than the list knows. (The name Smilodon, looked up alone, also finds a Triassic reptile once given it.) Before: 16 Ma to 10,000 years ago (the list's).",
+             "ribbons": [
+              {
+               "place": "land",
+               "from": 14.4,
+               "to": 0.01
+              }
+             ],
+             "events": [],
+             "checked": true,
+             "source": "the Paleobiology Database (paleobiodb.org, data service 1.2, CC BY 4.0), fetched 9 Dec 2026 (CWVault/claude/Time-Band-Bench-06-Dec09/pbdb/)"
+            }
+           ]
+          },
+          {
+           "id": "sloths",
+           "label": "Sloths",
+           "_dates": "The database's Xenarthra (sloths, armadillos and anteaters): begins at 56.5 Ma, the middle of the oldest record's layer (Riochican, 57 to 56 Ma (Dasypodidae indet., occurrence 1309619, Koluel Kaike Formation, Argentina)), after setting aside Asiabradypus incompositus (occurrence 1349024, Kazakhstan, Late Paleocene), an Asian find few accept as a sloth, and two Xenarthra indet. whose layer is the whole Cenozoic; still living, so it runs to now. The list gave no date for the group.",
+           "ribbons": [
+            {
+             "place": "land",
+             "from": 56.5,
+             "to": 0,
+             "goesOn": true
+            }
+           ],
+           "events": [],
+           "checked": true,
+           "source": "the Paleobiology Database (paleobiodb.org, data service 1.2, CC BY 4.0), fetched 9 Dec 2026 (CWVault/claude/Time-Band-Bench-06-Dec09/pbdb/)",
+           "kinds": [
+            {
+             "id": "armadillos",
+             "label": "Armadillos",
+             "_dates": "The database's Dasypodidae: begins at 56.5 Ma, the middle of the oldest record's layer (Riochican, 57 to 56 Ma (Dasypodidae indet., occurrence 1309619, Koluel Kaike Formation, Argentina)); still living, so it runs to now. Before: 55 Ma (the list's).",
+             "ribbons": [
+              {
+               "place": "land",
+               "from": 56.5,
+               "to": 0,
+               "goesOn": true
+              }
+             ],
+             "events": [],
+             "checked": true,
+             "source": "the Paleobiology Database (paleobiodb.org, data service 1.2, CC BY 4.0), fetched 9 Dec 2026 (CWVault/claude/Time-Band-Bench-06-Dec09/pbdb/)"
+            },
+            {
+             "id": "giant-ground-sloths",
+             "label": "Giant ground sloths",
+             "_dates": "The database's Mylodontidae and Megatheriidae; the older: begins at 30.6 Ma, the middle of the oldest record's layer (Early Oligocene, 33.9 to 27.3 Ma (Mylodontidae indet., occurrence 1595391, Pozo Formation, Peru)), after setting aside two Megatherium of the Late Oligocene (occurrences 1515954 and 1516745, San Julián, Argentina): Megatherium lived in the Pleistocene, and the collection is misdated; ends about 10,000 years ago, the list's date (the last ground sloths of the mainland): the database's youngest records are in the Holocene, 0.0117 to 0 Ma, whose middle (5,850 years ago) would say less than the list knows. Before: 35 Ma to 10,000 years ago (the list's).",
+             "ribbons": [
+              {
+               "place": "land",
+               "from": 30.6,
+               "to": 0.01
+              }
+             ],
+             "events": [],
+             "checked": true,
+             "source": "the Paleobiology Database (paleobiodb.org, data service 1.2, CC BY 4.0), fetched 9 Dec 2026 (CWVault/claude/Time-Band-Bench-06-Dec09/pbdb/)"
+            },
+            {
+             "id": "glyptodonts",
+             "label": "Glyptodonts",
+             "_dates": "The database's Glyptodontidae: begins at 32.5 Ma, the middle of the oldest record's layer (Tinguirirican, 36 to 29 Ma (Glyptatelinae indet., occurrence 1515080, Sarmiento Formation, Argentina)); the database's Glyptodontinae begins with a Glyptodon clavipes of the Late Oligocene from the same misdated San Julián collection, and was not used; ends about 10,000 years ago, the list's date (the last glyptodonts): the database's youngest records are in the Holocene, 0.0117 to 0 Ma, whose middle (5,850 years ago) would say less than the list knows. Before: 20 Ma to 10,000 years ago (the list's).",
+             "ribbons": [
+              {
+               "place": "land",
+               "from": 32.5,
+               "to": 0.01
+              }
+             ],
+             "events": [],
+             "checked": true,
+             "source": "the Paleobiology Database (paleobiodb.org, data service 1.2, CC BY 4.0), fetched 9 Dec 2026 (CWVault/claude/Time-Band-Bench-06-Dec09/pbdb/)"
+            }
+           ]
+          }
+         ]
         }
        ]
       },
@@ -678,7 +1480,69 @@
           "the-asteroid"
          ],
          "checked": true,
-         "source": "the Paleobiology Database (paleobiodb.org, data service 1.2, CC BY 4.0), first and last appearances fetched 6 Dec 2026 (CWVault/claude/Time-Band-Bench-03-Dec06/pbdb/)"
+         "source": "the Paleobiology Database (paleobiodb.org, data service 1.2, CC BY 4.0), first and last appearances fetched 6 Dec 2026 (CWVault/claude/Time-Band-Bench-03-Dec06/pbdb/)",
+         "kinds": [
+          {
+           "id": "brachiosaurus",
+           "label": "Brachiosaurus",
+           "_dates": "The database's Brachiosaurus: begins at 155.055 Ma, the middle of the oldest record's layer (Late Oxfordian to Early Kimmeridgian, 157.9 to 152.21 Ma: Brachiosaurus sp., occurrence 1033192, Morrison Formation, USA); ends at 146.15 Ma, the middle of the youngest record's layer (Tithonian, 149.2 to 143.1 Ma: Brachiosaurus sp., occurrence 488678, Kadzi Formation, Zimbabwe). Before: 154 to 150 Ma (the list's).",
+           "ribbons": [
+            {
+             "place": "land",
+             "from": 155.055,
+             "to": 146.15
+            }
+           ],
+           "events": [],
+           "checked": true,
+           "source": "the Paleobiology Database (paleobiodb.org, data service 1.2, CC BY 4.0), fetched 9 Dec 2026 (CWVault/claude/Time-Band-Bench-06-Dec09/pbdb/)"
+          },
+          {
+           "id": "diplodocus",
+           "label": "Diplodocus",
+           "_dates": "The database's Diplodocus: begins at 152.0 Ma, the middle of the oldest record's layer (Kimmeridgian, 154.8 to 149.2 Ma: Diplodocus sp., occurrence 467541, Morrison Formation, USA; an older ? Diplodocus sp. is marked doubtful); ends at 146.15 Ma, the middle of the youngest record's layer (Tithonian, 149.2 to 143.1 Ma: Diplodocus sp., occurrence 220163, Morrison Formation, USA). Before: 154 to 152 Ma (the list's).",
+           "ribbons": [
+            {
+             "place": "land",
+             "from": 152.0,
+             "to": 146.15
+            }
+           ],
+           "events": [],
+           "checked": true,
+           "source": "the Paleobiology Database (paleobiodb.org, data service 1.2, CC BY 4.0), fetched 9 Dec 2026 (CWVault/claude/Time-Band-Bench-06-Dec09/pbdb/)"
+          },
+          {
+           "id": "brontosaurus",
+           "label": "Brontosaurus",
+           "_dates": "The database's Brontosaurus: begins at 148.95 Ma, the middle of the oldest record's layer (Kimmeridgian to Tithonian, 154.8 to 143.1 Ma: Apatosaurus excelsus, occurrence 219974, which the database now calls Brontosaurus excelsus; Brontosaurus is a valid genus there, with 23 records); ends at 146.15 Ma, the middle of the youngest record's layer (Tithonian, 149.2 to 143.1 Ma: Apatosaurus excelsus, occurrence 481979, Morrison Formation, USA). Before: 152 to 151 Ma (the list's).",
+           "ribbons": [
+            {
+             "place": "land",
+             "from": 148.95,
+             "to": 146.15
+            }
+           ],
+           "events": [],
+           "checked": true,
+           "source": "the Paleobiology Database (paleobiodb.org, data service 1.2, CC BY 4.0), fetched 9 Dec 2026 (CWVault/claude/Time-Band-Bench-06-Dec09/pbdb/)"
+          },
+          {
+           "id": "argentinosaurus",
+           "label": "Argentinosaurus",
+           "_dates": "The database's Argentinosaurus: begins at 108.2 Ma, the middle of the oldest record's layer (Middle Albian, 110.1 to 106.3 Ma: Argentinosaurus huinculensis, occurrence 513500, Huincul Formation, Argentina, its only record); the same record is the youngest, so the ribbon is a single moment; the database dates the Huincul Formation to the Middle Albian; most now place it in the Cenomanian, near 95 Ma. Before: 96 to 92 Ma (the list's).",
+           "ribbons": [
+            {
+             "place": "land",
+             "from": 108.2,
+             "to": 108.2
+            }
+           ],
+           "events": [],
+           "checked": true,
+           "source": "the Paleobiology Database (paleobiodb.org, data service 1.2, CC BY 4.0), fetched 9 Dec 2026 (CWVault/claude/Time-Band-Bench-06-Dec09/pbdb/)"
+          }
+         ]
         },
         {
          "id": "plated",
@@ -695,7 +1559,24 @@
           "the-asteroid"
          ],
          "checked": true,
-         "source": "the Paleobiology Database (paleobiodb.org, data service 1.2, CC BY 4.0), first and last appearances fetched 6 Dec 2026 (CWVault/claude/Time-Band-Bench-03-Dec06/pbdb/)"
+         "source": "the Paleobiology Database (paleobiodb.org, data service 1.2, CC BY 4.0), first and last appearances fetched 6 Dec 2026 (CWVault/claude/Time-Band-Bench-03-Dec06/pbdb/)",
+         "kinds": [
+          {
+           "id": "stegosaurus",
+           "label": "Stegosaurus",
+           "_dates": "The database's Stegosaurus: begins at 152.0 Ma, the middle of the oldest record's layer (Kimmeridgian, 154.8 to 149.2 Ma: Stegosaurus sp., occurrence 541898, Morrison Formation, USA); ends at 146.15 Ma, the middle of the youngest record's layer (Tithonian, 149.2 to 143.1 Ma: Stegosaurus sp., occurrence 220164, Morrison Formation, USA, after setting aside a Stegosaurus sp. of the Early Cenomanian (occurrence 708202, Cedar Mountain Formation, USA) and one of the Barremian to Aptian (occurrence 2063721, China), both misfiled: Stegosaurus is known only from the Late Jurassic). Before: 155 to 150 Ma (the list's).",
+           "ribbons": [
+            {
+             "place": "land",
+             "from": 152.0,
+             "to": 146.15
+            }
+           ],
+           "events": [],
+           "checked": true,
+           "source": "the Paleobiology Database (paleobiodb.org, data service 1.2, CC BY 4.0), fetched 9 Dec 2026 (CWVault/claude/Time-Band-Bench-06-Dec09/pbdb/)"
+          }
+         ]
         },
         {
          "id": "armoured",
@@ -712,7 +1593,26 @@
           "the-asteroid"
          ],
          "checked": true,
-         "source": "the Paleobiology Database (paleobiodb.org, data service 1.2, CC BY 4.0), first and last appearances fetched 6 Dec 2026 (CWVault/claude/Time-Band-Bench-03-Dec06/pbdb/)"
+         "source": "the Paleobiology Database (paleobiodb.org, data service 1.2, CC BY 4.0), first and last appearances fetched 6 Dec 2026 (CWVault/claude/Time-Band-Bench-03-Dec06/pbdb/)",
+         "kinds": [
+          {
+           "id": "ankylosaurus",
+           "label": "Ankylosaurus",
+           "_dates": "The database's Ankylosaurus: begins at 69.1 Ma, the middle of the oldest record's layer (Late Maastrichtian, 72.2 to 66 Ma: Ankylosaurus magniventris, occurrence 139340, Hell Creek Formation, USA, after setting aside a ? Ankylosaurus of the Kirtland Formation); the youngest record's layer (Maastrichtian, 72.2 to 66 Ma) reaches 66 Ma, so it ends at the store's asteroid, 66.04. Before: 68 to 66 Ma (the list's).",
+           "ribbons": [
+            {
+             "place": "land",
+             "from": 69.1,
+             "to": 66.04
+            }
+           ],
+           "events": [
+            "the-asteroid"
+           ],
+           "checked": true,
+           "source": "the Paleobiology Database (paleobiodb.org, data service 1.2, CC BY 4.0), fetched 9 Dec 2026 (CWVault/claude/Time-Band-Bench-06-Dec09/pbdb/)"
+          }
+         ]
         },
         {
          "id": "tyrants",
@@ -729,7 +1629,43 @@
           "the-asteroid"
          ],
          "checked": true,
-         "source": "the Paleobiology Database (paleobiodb.org, data service 1.2, CC BY 4.0), first and last appearances fetched 6 Dec 2026 (CWVault/claude/Time-Band-Bench-03-Dec06/pbdb/)"
+         "source": "the Paleobiology Database (paleobiodb.org, data service 1.2, CC BY 4.0), first and last appearances fetched 6 Dec 2026 (CWVault/claude/Time-Band-Bench-03-Dec06/pbdb/)",
+         "kinds": [
+          {
+           "id": "albertosaurus",
+           "label": "Albertosaurus",
+           "_dates": "The database's Albertosaurus: begins at 69.1 Ma, the middle of the oldest record's layer (Early Maastrichtian, 72.2 to 66 Ma: Albertosaurus sarcophagus, occurrence 139258, Horseshoe Canyon Formation, Canada, its first record, after setting aside the Campanian records of Albertosaurus sp. and one A. sarcophagus of the Oldman Formation: the name once covered Gorgosaurus, and these are that older, wider use; and the ?, aff. and cf. records); the youngest record's layer (Maastrichtian, 72.2 to 66 Ma) reaches 66 Ma, so it ends at the store's asteroid, 66.04 (the database gives the Early Maastrichtian the whole Maastrichtian's span). Before: 71 to 68 Ma (the list's).",
+           "ribbons": [
+            {
+             "place": "land",
+             "from": 69.1,
+             "to": 66.04
+            }
+           ],
+           "events": [
+            "the-asteroid"
+           ],
+           "checked": true,
+           "source": "the Paleobiology Database (paleobiodb.org, data service 1.2, CC BY 4.0), fetched 9 Dec 2026 (CWVault/claude/Time-Band-Bench-06-Dec09/pbdb/)"
+          },
+          {
+           "id": "tyrannosaurus",
+           "label": "Tyrannosaurus",
+           "_dates": "The database's Tyrannosaurus: begins at 69.1 Ma, the middle of the oldest record's layer (Late Maastrichtian, 72.2 to 66 Ma: Tyrannosaurus rex, occurrence 139292, Scollard Formation, Canada, after setting aside three T. rex or Tyrannosaurus sp. of the Late Campanian (Dinosaur Park, Kirtland, Fruitland), misfiled: T. rex is known only from the last few million years before the asteroid; a ? Tyrannosaurus; and Tyrannosaurus mcraeensis, whose layer runs 83.6 to 66 Ma); the youngest record's layer (Maastrichtian, 72.2 to 66 Ma) reaches 66 Ma, so it ends at the store's asteroid, 66.04. Before: 68 to 66 Ma (the list's).",
+           "ribbons": [
+            {
+             "place": "land",
+             "from": 69.1,
+             "to": 66.04
+            }
+           ],
+           "events": [
+            "the-asteroid"
+           ],
+           "checked": true,
+           "source": "the Paleobiology Database (paleobiodb.org, data service 1.2, CC BY 4.0), fetched 9 Dec 2026 (CWVault/claude/Time-Band-Bench-06-Dec09/pbdb/)"
+          }
+         ]
         },
         {
          "id": "allosaurs",
@@ -746,7 +1682,39 @@
           "the-asteroid"
          ],
          "checked": true,
-         "source": "the Paleobiology Database (paleobiodb.org, data service 1.2, CC BY 4.0), first and last appearances fetched 6 Dec 2026 (CWVault/claude/Time-Band-Bench-03-Dec06/pbdb/)"
+         "source": "the Paleobiology Database (paleobiodb.org, data service 1.2, CC BY 4.0), first and last appearances fetched 6 Dec 2026 (CWVault/claude/Time-Band-Bench-03-Dec06/pbdb/)",
+         "kinds": [
+          {
+           "id": "allosaurus",
+           "label": "Allosaurus",
+           "_dates": "The database's Allosaurus: begins at 155.055 Ma, the middle of the oldest record's layer (Late Oxfordian to Early Kimmeridgian, 157.9 to 152.21 Ma: Allosaurus jimmadsoni, occurrence 1033189, Morrison Formation, USA); ends at 146.15 Ma, the middle of the youngest record's layer (Tithonian, 149.2 to 143.1 Ma: Allosaurus sp., occurrence 220162, Morrison Formation, USA, after setting aside a cf. Allosaurus of the Berriasian, France). Before: 155 to 150 Ma (the list's).",
+           "ribbons": [
+            {
+             "place": "land",
+             "from": 155.055,
+             "to": 146.15
+            }
+           ],
+           "events": [],
+           "checked": true,
+           "source": "the Paleobiology Database (paleobiodb.org, data service 1.2, CC BY 4.0), fetched 9 Dec 2026 (CWVault/claude/Time-Band-Bench-06-Dec09/pbdb/)"
+          },
+          {
+           "id": "giganotosaurus",
+           "label": "Giganotosaurus",
+           "_dates": "The database's Giganotosaurus: begins at 111.65 Ma, the middle of the oldest record's layer (Early Albian, 113.2 to 110.1 Ma: Giganotosaurus carolinii, occurrence 297301, Candeleros Formation, Argentina); ends at 108.2 Ma, the middle of the youngest record's layer (Middle Albian, 110.1 to 106.3 Ma: Giganotosaurus carolinii, occurrence 1555680, Huincul Formation, Argentina; most now place both formations in the Cenomanian). Before: 99 to 97 Ma (the list's).",
+           "ribbons": [
+            {
+             "place": "land",
+             "from": 111.65,
+             "to": 108.2
+            }
+           ],
+           "events": [],
+           "checked": true,
+           "source": "the Paleobiology Database (paleobiodb.org, data service 1.2, CC BY 4.0), fetched 9 Dec 2026 (CWVault/claude/Time-Band-Bench-06-Dec09/pbdb/)"
+          }
+         ]
         },
         {
          "id": "horned",
@@ -763,7 +1731,56 @@
           "the-asteroid"
          ],
          "checked": true,
-         "source": "the Paleobiology Database (paleobiodb.org, data service 1.2, CC BY 4.0), first and last appearances fetched 6 Dec 2026 (CWVault/claude/Time-Band-Bench-03-Dec06/pbdb/)"
+         "source": "the Paleobiology Database (paleobiodb.org, data service 1.2, CC BY 4.0), first and last appearances fetched 6 Dec 2026 (CWVault/claude/Time-Band-Bench-03-Dec06/pbdb/)",
+         "kinds": [
+          {
+           "id": "protoceratops",
+           "label": "Protoceratops",
+           "_dates": "The database's Protoceratops: begins at 77.9 Ma, the middle of the oldest record's layer (Late Campanian, 83.6 to 72.2 Ma: Protoceratops andrewsi, occurrence 220091, Djadokhta Formation, Mongolia, after setting aside a Protoceratops sp. of the Aptian to Albian, China, and one of the whole Late Cretaceous); the same record is the youngest, so the ribbon is a single moment; every sound record is Late Campanian. Before: 75 to 71 Ma (the list's).",
+           "ribbons": [
+            {
+             "place": "land",
+             "from": 77.9,
+             "to": 77.9
+            }
+           ],
+           "events": [],
+           "checked": true,
+           "source": "the Paleobiology Database (paleobiodb.org, data service 1.2, CC BY 4.0), fetched 9 Dec 2026 (CWVault/claude/Time-Band-Bench-06-Dec09/pbdb/)"
+          },
+          {
+           "id": "styracosaurus",
+           "label": "Styracosaurus",
+           "_dates": "The database's Styracosaurus: begins at 77.9 Ma, the middle of the oldest record's layer (Late Campanian, 83.6 to 72.2 Ma: Monoclonius nasicornus, occurrence 150309, Dinosaur Park Formation, Canada, an old name for Styracosaurus); the same record is the youngest, so the ribbon is a single moment; every record is Late Campanian. Before: about 75 Ma (the list's).",
+           "ribbons": [
+            {
+             "place": "land",
+             "from": 77.9,
+             "to": 77.9
+            }
+           ],
+           "events": [],
+           "checked": true,
+           "source": "the Paleobiology Database (paleobiodb.org, data service 1.2, CC BY 4.0), fetched 9 Dec 2026 (CWVault/claude/Time-Band-Bench-06-Dec09/pbdb/)"
+          },
+          {
+           "id": "triceratops",
+           "label": "Triceratops",
+           "_dates": "The database's Triceratops: begins at 69.1 Ma, the middle of the oldest record's layer (Late Maastrichtian, 72.2 to 66 Ma: Triceratops prorsus, occurrence 256118, Hell Creek Formation, USA, after setting aside a Triceratops horridus of the Dinosaur Park Formation, Canada (occurrence 1237867), misfiled: Triceratops is known only from the last few million years before the asteroid; and one whose layer runs 83.6 to 66 Ma); the youngest record's layer (Maastrichtian, 72.2 to 66 Ma) reaches 66 Ma, so it ends at the store's asteroid, 66.04. Before: 68 to 66 Ma (the list's).",
+           "ribbons": [
+            {
+             "place": "land",
+             "from": 69.1,
+             "to": 66.04
+            }
+           ],
+           "events": [
+            "the-asteroid"
+           ],
+           "checked": true,
+           "source": "the Paleobiology Database (paleobiodb.org, data service 1.2, CC BY 4.0), fetched 9 Dec 2026 (CWVault/claude/Time-Band-Bench-06-Dec09/pbdb/)"
+          }
+         ]
         },
         {
          "id": "sickle",
@@ -780,7 +1797,54 @@
           "the-asteroid"
          ],
          "checked": true,
-         "source": "the Paleobiology Database (paleobiodb.org, data service 1.2, CC BY 4.0), first and last appearances fetched 6 Dec 2026 (CWVault/claude/Time-Band-Bench-03-Dec06/pbdb/)"
+         "source": "the Paleobiology Database (paleobiodb.org, data service 1.2, CC BY 4.0), first and last appearances fetched 6 Dec 2026 (CWVault/claude/Time-Band-Bench-03-Dec06/pbdb/)",
+         "kinds": [
+          {
+           "id": "utahraptor",
+           "label": "Utahraptor",
+           "_dates": "The database's Utahraptor: begins at 134.825 Ma, the middle of the oldest record's layer (Valanginian, 137.05 to 132.6 Ma: Utahraptor ostrommaysi, occurrence 284147, Cedar Mountain Formation, USA); the same record is the youngest, so the ribbon is a single moment; four records, all from one layer. Before: about 125 Ma (the list's).",
+           "ribbons": [
+            {
+             "place": "land",
+             "from": 134.825,
+             "to": 134.825
+            }
+           ],
+           "events": [],
+           "checked": true,
+           "source": "the Paleobiology Database (paleobiodb.org, data service 1.2, CC BY 4.0), fetched 9 Dec 2026 (CWVault/claude/Time-Band-Bench-06-Dec09/pbdb/)"
+          },
+          {
+           "id": "deinonychus",
+           "label": "Deinonychus",
+           "_dates": "The database's Deinonychus: begins at 117.3 Ma, the middle of the oldest record's layer (Aptian, 121.4 to 113.2 Ma: Deinonychus antirrhopus, occurrence 1093086, Cloverly Formation, USA, after setting aside an aff. Deinonychus from Brazil and Cloverly records whose layer runs 121.4 to 100.5 Ma); ends at 106.85 Ma, the middle of the youngest record's layer (Albian, 113.2 to 100.5 Ma: Deinonychus antirrhopus, occurrence 498887, Cloverly Formation, USA). Before: 115 to 108 Ma (the list's).",
+           "ribbons": [
+            {
+             "place": "land",
+             "from": 117.3,
+             "to": 106.85
+            }
+           ],
+           "events": [],
+           "checked": true,
+           "source": "the Paleobiology Database (paleobiodb.org, data service 1.2, CC BY 4.0), fetched 9 Dec 2026 (CWVault/claude/Time-Band-Bench-06-Dec09/pbdb/)"
+          },
+          {
+           "id": "velociraptor",
+           "label": "Velociraptor",
+           "_dates": "The database's Velociraptor: begins at 77.9 Ma, the middle of the oldest record's layer (Late Campanian, 83.6 to 72.2 Ma: Velociraptor mongoliensis, occurrence 220090, Djadokhta Formation, Mongolia, after setting aside a Velociraptor sp. of the Dinosaur Park Formation, Canada (occurrence 220011): teeth once called Velociraptor, now known to be another raptor's; and the cf. records); the same record is the youngest, so the ribbon is a single moment; every sound record is from the Djadokhta and Bayan Mandahu, one layer. Before: 75 to 71 Ma (the list's).",
+           "ribbons": [
+            {
+             "place": "land",
+             "from": 77.9,
+             "to": 77.9
+            }
+           ],
+           "events": [],
+           "checked": true,
+           "source": "the Paleobiology Database (paleobiodb.org, data service 1.2, CC BY 4.0), fetched 9 Dec 2026 (CWVault/claude/Time-Band-Bench-06-Dec09/pbdb/)"
+          }
+         ]
         },
         {
          "id": "spinosaurs",
@@ -797,7 +1861,24 @@
           "the-asteroid"
          ],
          "checked": true,
-         "source": "the Paleobiology Database (paleobiodb.org, data service 1.2, CC BY 4.0), first and last appearances fetched 6 Dec 2026 (CWVault/claude/Time-Band-Bench-03-Dec06/pbdb/)"
+         "source": "the Paleobiology Database (paleobiodb.org, data service 1.2, CC BY 4.0), first and last appearances fetched 6 Dec 2026 (CWVault/claude/Time-Band-Bench-03-Dec06/pbdb/)",
+         "kinds": [
+          {
+           "id": "spinosaurus",
+           "label": "Spinosaurus",
+           "_dates": "The database's Spinosaurus: begins at 114.835 Ma, the middle of the oldest record's layer (Late Aptian to Early Albian, 119.57 to 110.1 Ma: Spinosaurus sp., occurrence 624187, Aïn el Guettar Formation, Tunisia, after setting aside cf. records and one whose layer runs 125.77 to 100.5 Ma); ends at 97.2 Ma, the middle of the youngest record's layer (Early Cenomanian, 100.5 to 93.9 Ma: Spinosaurus aegyptiacus, occurrence 259976, Bahariya Formation, Egypt, after setting aside two Spinosaurus sp. of the Middle Campanian (occurrences 884859 and 884863, Quseir Formation, Egypt), loose teeth twenty million years younger than any other). Before: 99 to 94 Ma (the list's).",
+           "ribbons": [
+            {
+             "place": "land",
+             "from": 114.835,
+             "to": 97.2
+            }
+           ],
+           "events": [],
+           "checked": true,
+           "source": "the Paleobiology Database (paleobiodb.org, data service 1.2, CC BY 4.0), fetched 9 Dec 2026 (CWVault/claude/Time-Band-Bench-06-Dec09/pbdb/)"
+          }
+         ]
         },
         {
          "id": "duckbills",
@@ -814,7 +1895,41 @@
           "the-asteroid"
          ],
          "checked": true,
-         "source": "the Paleobiology Database (paleobiodb.org, data service 1.2, CC BY 4.0), first and last appearances fetched 6 Dec 2026 (CWVault/claude/Time-Band-Bench-03-Dec06/pbdb/)"
+         "source": "the Paleobiology Database (paleobiodb.org, data service 1.2, CC BY 4.0), first and last appearances fetched 6 Dec 2026 (CWVault/claude/Time-Band-Bench-03-Dec06/pbdb/)",
+         "kinds": [
+          {
+           "id": "parasaurolophus",
+           "label": "Parasaurolophus",
+           "_dates": "The database's Parasaurolophus: begins at 77.9 Ma, the middle of the oldest record's layer (Late Campanian, 83.6 to 72.2 Ma: Parasaurolophus walkeri, occurrence 467016, Dinosaur Park Formation, Canada); the same record is the youngest, so the ribbon is a single moment; every record is Late Campanian. Before: 76 to 73 Ma (the list's).",
+           "ribbons": [
+            {
+             "place": "land",
+             "from": 77.9,
+             "to": 77.9
+            }
+           ],
+           "events": [],
+           "checked": true,
+           "source": "the Paleobiology Database (paleobiodb.org, data service 1.2, CC BY 4.0), fetched 9 Dec 2026 (CWVault/claude/Time-Band-Bench-06-Dec09/pbdb/)"
+          },
+          {
+           "id": "edmontosaurus",
+           "label": "Edmontosaurus",
+           "_dates": "The database's Edmontosaurus: begins at 77.9 Ma, the middle of the oldest record's layer (Campanian, 83.6 to 72.2 Ma: Anatosaurus edmontoni, occurrence 466863, Canada, an old name for Edmontosaurus, after setting aside a record whose layer runs 89.8 to 66 Ma); the youngest record's layer (Maastrichtian, 72.2 to 66 Ma) reaches 66 Ma, so it ends at the store's asteroid, 66.04. Before: 73 to 66 Ma (the list's).",
+           "ribbons": [
+            {
+             "place": "land",
+             "from": 77.9,
+             "to": 66.04
+            }
+           ],
+           "events": [
+            "the-asteroid"
+           ],
+           "checked": true,
+           "source": "the Paleobiology Database (paleobiodb.org, data service 1.2, CC BY 4.0), fetched 9 Dec 2026 (CWVault/claude/Time-Band-Bench-06-Dec09/pbdb/)"
+          }
+         ]
         },
         {
          "id": "domeheads",
@@ -831,7 +1946,26 @@
           "the-asteroid"
          ],
          "checked": true,
-         "source": "the Paleobiology Database (paleobiodb.org, data service 1.2, CC BY 4.0), first and last appearances fetched 6 Dec 2026 (CWVault/claude/Time-Band-Bench-03-Dec06/pbdb/)"
+         "source": "the Paleobiology Database (paleobiodb.org, data service 1.2, CC BY 4.0), first and last appearances fetched 6 Dec 2026 (CWVault/claude/Time-Band-Bench-03-Dec06/pbdb/)",
+         "kinds": [
+          {
+           "id": "pachycephalosaurus",
+           "label": "Pachycephalosaurus",
+           "_dates": "The database's Pachycephalosaurus: begins at 69.1 Ma, the middle of the oldest record's layer (Maastrichtian, 72.2 to 66 Ma: Stenotholus kohleri, occurrence 147092, Hell Creek Formation, USA, now counted as Pachycephalosaurus, after setting aside a Pachycephalosaurus wyomingensis of the Dinosaur Park Formation, Canada (occurrence 565875), misfiled: it is known only from the latest Cretaceous); the youngest record's layer (Maastrichtian, 72.2 to 66 Ma) reaches 66 Ma, so it ends at the store's asteroid, 66.04. Before: 70 to 66 Ma (the list's).",
+           "ribbons": [
+            {
+             "place": "land",
+             "from": 69.1,
+             "to": 66.04
+            }
+           ],
+           "events": [
+            "the-asteroid"
+           ],
+           "checked": true,
+           "source": "the Paleobiology Database (paleobiodb.org, data service 1.2, CC BY 4.0), fetched 9 Dec 2026 (CWVault/claude/Time-Band-Bench-06-Dec09/pbdb/)"
+          }
+         ]
         },
         {
          "id": "birds",

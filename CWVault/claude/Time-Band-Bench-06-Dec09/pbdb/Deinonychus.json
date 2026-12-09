@@ -1,0 +1,6 @@
+{
+"elapsed_time":0.0108,
+"records": [
+{"orig_no":"38562","taxon_no":"38562","record_type":"txn","taxon_rank":"genus","taxon_name":"Deinonychus","taxon_attr":"Ostrom 1969","accepted_no":"38562","accepted_rank":"genus","accepted_name":"Deinonychus","parent_no":"143994","reference_no":"13935","is_extant":"extinct","n_occs":47,"firstapp_max_ma":143.1,"firstapp_min_ma":125.77,"lastapp_max_ma":100.5,"lastapp_min_ma":93.9,"early_interval":"Berriasian","late_interval":"Cenomanian"}
+]
+}

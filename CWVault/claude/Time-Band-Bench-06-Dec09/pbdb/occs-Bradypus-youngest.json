@@ -1,0 +1,8 @@
+{
+"elapsed_time":0.00726,
+"records": [
+{"occurrence_no":"212963","record_type":"occ","collection_no":"21687","identified_name":"Bradypus tridactylus","identified_rank":"species","accepted_name":"Bradypus tridactylus","accepted_rank":"species","accepted_no":"104148","early_interval":"Holocene","max_ma":0.0117,"min_ma":0,"reference_no":"4787","cc":"BR","state":"Districto Agropecura","county":"Amazonas","latlng_precision":"4","geogcomments":"149500,000 ha of relatively undisturbed upland Amazonian rainforest. Located on Amazon's meander plain, although there is no major river in study area."},
+{"occurrence_no":"213093","record_type":"occ","collection_no":"21689","identified_name":"Bradypus variegatus","identified_rank":"species","accepted_name":"Bradypus variegatus","accepted_rank":"species","accepted_no":"426010","early_interval":"Holocene","max_ma":0.0117,"min_ma":0,"reference_no":"4790","cc":"PE","county":"Cuzco","latlng_precision":"4","geogcomments":"Site is in lowland sector of Manu Nat. Park,SE Peru. Cocha Cashu Biol. Sta. is 10 sq. km. w/in the 1,532,000 ha Manu Park. Park's bound. runs along the crest of the E Andes thru alpine grasslands. To N, mts. fall away to jagged foothills & deep gorges."},
+{"occurrence_no":"213191","record_type":"occ","collection_no":"21691","identified_name":"Bradypus variegatus","identified_rank":"species","accepted_name":"Bradypus variegatus","accepted_rank":"species","accepted_no":"426010","early_interval":"Holocene","max_ma":0.0117,"min_ma":0,"reference_no":"4796","cc":"PA","latlng_precision":"4","geogcomments":"1841,500 ha area formed in 1910 after the Chagnes River was dammed to create Gatun Lake and complete the Panama Canal. Managed by STRI since 1977, near Panama's Parque Nacional Soberania."}
+]
+}

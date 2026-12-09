@@ -1,0 +1,6 @@
+{
+"elapsed_time":0.0131,
+"records": [
+{"orig_no":"38860","taxon_no":"38860","record_type":"txn","taxon_rank":"genus","taxon_name":"Styracosaurus","taxon_attr":"Lambe 1913","accepted_no":"38860","accepted_rank":"genus","accepted_name":"Styracosaurus","parent_no":"398131","reference_no":"17544","is_extant":"extinct","n_occs":10,"firstapp_max_ma":83.6,"firstapp_min_ma":72.2,"lastapp_max_ma":83.6,"lastapp_min_ma":72.2,"early_interval":"Campanian"}
+]
+}

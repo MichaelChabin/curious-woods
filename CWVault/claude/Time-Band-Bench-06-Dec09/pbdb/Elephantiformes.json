@@ -1,0 +1,6 @@
+{
+"elapsed_time":0.00225,
+"records": [
+{"orig_no":"67858","taxon_no":"67858","record_type":"txn","taxon_rank":"suborder","taxon_name":"Elephantiformes","taxon_attr":"(Tassy 1988)","accepted_no":"67858","accepted_rank":"suborder","accepted_name":"Elephantiformes","parent_no":"43230","reference_no":"14562","is_extant":"extant","n_occs":2395,"firstapp_max_ma":48.07,"firstapp_min_ma":41.03,"lastapp_max_ma":0.0117,"lastapp_min_ma":0,"early_interval":"Lutetian","late_interval":"Holocene"}
+]
+}

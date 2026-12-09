@@ -1,0 +1,6 @@
+{
+"elapsed_time":0.00211,
+"records": [
+{"orig_no":"41486","taxon_no":"41486","record_type":"txn","taxon_rank":"family","taxon_name":"Sciuridae","taxon_attr":"Gray 1821","accepted_no":"41486","accepted_rank":"family","accepted_name":"Sciuridae","parent_no":"41481","reference_no":"23420","is_extant":"extant","n_occs":2080,"firstapp_max_ma":51.1,"firstapp_min_ma":45.9,"lastapp_max_ma":0.0117,"lastapp_min_ma":0,"early_interval":"Ypresian","late_interval":"Holocene"}
+]
+}

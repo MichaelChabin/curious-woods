@@ -1,0 +1,6 @@
+{
+"elapsed_time":0.00324,
+"records": [
+{"orig_no":"41045","taxon_no":"41045","record_type":"txn","taxon_rank":"family","taxon_name":"Felidae","taxon_attr":"Gray 1821","accepted_no":"41045","accepted_rank":"family","accepted_name":"Felidae","parent_no":"97810","reference_no":"23420","is_extant":"extant","n_occs":2059,"firstapp_max_ma":33.9,"firstapp_min_ma":29.5,"lastapp_max_ma":0.0117,"lastapp_min_ma":0,"early_interval":"Rupelian","late_interval":"Holocene"}
+]
+}

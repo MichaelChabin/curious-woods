@@ -1,0 +1,6 @@
+{
+"elapsed_time":0.0223,
+"records": [
+{"occurrence_no":"513500","record_type":"occ","collection_no":"51981","identified_name":"Argentinosaurus huinculensis n. gen. n. sp.","identified_rank":"species","accepted_name":"Argentinosaurus huinculensis","accepted_rank":"species","accepted_no":"66646","early_interval":"Middle Albian","max_ma":110.1,"min_ma":106.3,"reference_no":"13901","formation":"Huincul","geological_group":"Neuquén","cc":"AR","state":"Neuquén","latlng_basis":"based on nearby landmark","latlng_precision":"5","geogscale":"small collection","geogcomments":"Estancia \"Las Overas\", about 8 km E of Plaza Huincul"}
+]
+}

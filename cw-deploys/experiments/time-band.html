@@ -36,7 +36,7 @@
   // cwCheckBand(data, storeIds) takes a band's file as parsed and the ids of the store's events, and returns
   // { faults: [plain sentences], data: a copy with every kind at fault left out }. A fault never stops the page.
   // The Fossil Record's shape: every id once; every kind with a ribbon, or kinds inside it that have one; every ribbon's
-  // from older than its to (to may be left out where goesOn), in a place the band's colours name; every event a kind
+  // from no younger than its to (to may be left out where goesOn), in a place the band's colours name; every event a kind
   // names in the store; no class left with nothing inside it and no ribbon. The composers' shape: every id once; every
   // life born before it died, in a place the band knows; every thing that lasted begun before it ended; every event
   // belonging to a life in the file.
@@ -62,7 +62,8 @@
         if (!num(r.from)) return named(k) + ': ' + its + ' has no from.';
         if (!r.goesOn && !num(r.to)) return named(k) + ': ' + its + ' has no to, and does not go on.';
         var to = r.goesOn ? 0 : r.to;
-        if (!(r.from > to)) return named(k) + ': ' + its + ' runs from ' + r.from + ' Ma to ' + to + ' Ma, the wrong way round.';
+        // step 6: from may equal to: a creature known from one layer has a ribbon of a single moment (the page draws it 3 px wide)
+        if (!(r.from >= to) || (r.goesOn && !(r.from > 0))) return named(k) + ': ' + its + ' runs from ' + r.from + ' Ma to ' + to + ' Ma, the wrong way round.';
         return null;
       };
       var clean = function (list) {
@@ -302,7 +303,7 @@
 <p id="fail"></p>
 
 <script>
-  const CW_VERSION = '2026-12-08 2d1d5a0 · time-band step 5';   // date + short commit hash; bump in the same commit as any change
+  const CW_VERSION = '2026-12-09 8cf8855 · time-band step 6';   // date + short commit hash; bump in the same commit as any change
   console.log('time-band', CW_VERSION);
   const $ = id => document.getElementById(id);
   const S = window.CW && window.CW.STYLE;
@@ -315,7 +316,8 @@
 
   // ======== THE TABLE: sizes, colours and words. A change is one line. ========
   const LOOK = {
-    ribbon: { single: 6, stripe: 5, gapPad: 3, stub: 3 },   // step 4, the sketch's (Michael, 7 Dec): a single kind's ribbon is 6 px; a class's stripes 5 px; gapPad and stub: the room a composers' war needs on the band (step 1's rule)
+    ribbon: { single: 6, stripe: 5, gapPad: 3, stub: 3, least: 3 },   // step 4, the sketch's (Michael, 7 Dec): a single kind's ribbon is 6 px; a class's stripes 5 px; gapPad and stub: the room a composers' war needs on the band (step 1's rule); step 6: no ribbon is drawn narrower than least px, widened about the middle of its true span (the chat's 3)
+    openDepth: 2,             // step 6 (Michael, 8 Dec): a class on the first or second level (counted from the top: Plants, Quilted, Animals, Fungi are the first) opens in place on a tap; a deeper one focuses
     row: { lane: 15, pitch: 9, stripePitch: 6.5 },   // the sketch's: a row is one line of type (15 px) for one ribbon; a single kind 6 + 9 px a ribbon; a class 7 + 6.5 px a stripe (5 px and a 1.5 px hairline, so the middle colour shows)
     nameFont: 12,
     margin: { wide: 124, narrow: 88, at: 700 },   // step 4, the sketch's: px down the band's left side for the names of kinds that begin at or before the left edge (124 at 700 px wide or more, 88 below); the line's left end moves in with it
@@ -346,12 +348,14 @@
     bornIn: 'born in', music: 'a first performance', world: 'the wider world',
     // the key's words are the sketch's (Michael, 5 Dec); step 4: hard to date leaves the key, and one line under it says what a ribbon is (Michael, 8 Dec; his to revise)
     lived: 'lived', homes: { sea: 'in the ocean', land: 'on land', air: 'in the air' },
-    keyNote: { life: 'A ribbon runs from the oldest fossil found to the youngest. Older ones may yet turn up.' },
+    keyNote: { life: 'A ribbon runs from the oldest fossil found to the youngest. Older ones may yet turn up. The kinds shown are a few of many.' },   // step 6: the last sentence is the chat's; Michael's to revise
     // the year beside the Earth (step 3: no count, Michael 3 Dec); step 4: "and where it came from" goes (Michael, 8 Dec)
     yearOnLine: 'The year on the line is ',
     showingOnly: name => 'Showing only ' + name + '.',
     // a kind's panel: its path, a line for each ribbon, focus and pin (step 4: the chat's draft, Michael's to revise)
     fossils: 'Fossils ', stillHere: 'Still here.', pin: 'pin', unpin: 'unpin', focus: 'focus',
+    // step 6: an end close to now (the chat's default: "to about 4,000 years ago", not "to 0.004 Ma"); within the last thousand years, the calendar year (Tasmanian tigers: 1936); a ribbon of a single moment
+    nearNow: years => 'about ' + years.toLocaleString('en') + ' years ago', oneLayer: when => 'from one layer, about ' + when,
     checkedFrom: 'Dates: the Paleobiology Database.',
     // step 5: the line under the band when the bands' data has faults, and its panel (the chat's draft)
     faultsLine: n => 'The data has ' + n + (n === 1 ? ' fault' : ' faults'),
@@ -361,12 +365,12 @@
     // Step 4: the gestures are the sketch's table, The gestures (its first row says the panel where the sketch says
     // above, since focus and pin are in the panel here), and the bench's own row for the arrows
     htw: [
-      'The band shows things that lasted. On *The Fossil Record* each kind of living thing is named once, with a ribbon for each place it lived. Blue is the ocean, green is land and ochre is the air. A ribbon runs from the oldest fossil found to the youngest. A name in small capitals is a class: tap it and it opens into the kinds inside it. On *Composers* each ribbon is a life. A ribbon that reaches *now* is still here.',
+      'The band shows things that lasted. On *The Fossil Record* each kind of living thing is named once, with a ribbon for each place it lived. Blue is the ocean, green is land and ochre is the air. A ribbon runs from the oldest fossil found to the youngest. A short ribbon means few fossils have been found, not that the creature lived briefly. A name in small capitals is a class: tap it and it opens into the kinds inside it. On *Composers* each ribbon is a life. A ribbon that reaches *now* is still here.',   // step 6: "A short ribbon …" is the chat's; Michael's to revise
       'The line under the band shows things that happened. The two always cover the same years, so whatever is on the band above a mark on the line was there when it happened.'
     ],
     gesturesTitle: 'The gestures',
     gestures: [
-      ['Tap a row', 'Reads it: its panel opens, with *focus* and *pin*. A class, its name in small capitals, also opens: its bar gives way to the kinds inside it, with its name beside them. Tap the name to fold it.'],
+      ['Tap a row', 'Reads it: its panel opens, with *focus* and *pin*. A class, its name in small capitals, also opens: its bar gives way to the kinds inside it, with its name beside them. Tap the name to fold it. A class further in is focused instead.'],   // step 6: the last sentence, so the table says what a tap does past the second level
       ['*focus*', 'The band widens to that class and hides the rest. The line of words above then says where you are; tap a word to step out to it.'],
       ['*pin*', 'Keeps a row at the top, beside whatever you look at next.'],
       ['Drag up or down on the band', 'Rolls it.'],
@@ -516,6 +520,10 @@
   const VIEW = { open: new Set(), focus: null, scroll: 0, scrollAfter: null, place: null, pins: {}, hop: false };   // open: the classes opened; focus: the focused id; scroll: px the rows are rolled; place: a place picked out in the key; pins: each band's pinned ids, in the order pinned; hop: the small roll owed on entering a focus
   const ROWS = { P: [], R: [], GR: [], yTop: [], contentH: 0, pinsH: 0, crumbH: 0, BH: 0, rollTop: 0, path: [], inside: [] };
   let HITS = [];   // what a tap may land on, as drawn: { act: row | crumb | pinfocus, n, x0, x1, y0, y1, pri }
+  // step 6: a class's level, counted from the top (the band's roots are the first); a class past LOOK.openDepth never
+  // opens in place: a tap focuses it, and an id of such a class left in VIEW.open (a focus steps out past it) is ignored
+  const levelOf = n => { let d = 1; for (let p = n.parent; p; p = p.parent) d++; return d; };
+  const opensInPlace = n => levelOf(n) <= LOOK.openDepth;
   const pinsOf = () => (VIEW.pins[band.id] = VIEW.pins[band.id] || []);
   const isPinned = n => pinsOf().includes(n.id);
   const nodeInView = n => n.f > STR.a + 1e-12 && n.t < STR.b - 1e-12;
@@ -555,7 +563,7 @@
         if (path.length && pd === path.length - 1 && n.children) { build(n.children, pd + 1, null); continue; }   // the focused class: not a group; its children stand flat, with the whole margin for their names
         if (pins.includes(n.id) && n.id !== VIEW.focus) continue;   // pinned: drawn at the top instead
         const inView = nodeInView(n);
-        if (n.children && VIEW.open.has(n.id)) {
+        if (n.children && VIEW.open.has(n.id) && opensInPlace(n)) {
           const g = { n, from: R.length, kids: [], reach: Infinity };
           build(n.children, pd + 1, g); g.to = R.length;
           if (g.to === g.from) { if (inView) place(n, grp); continue; }   // nothing inside it in these years: it stays a bar
@@ -636,6 +644,22 @@
     }
   }
   function line(c, xa, ya, xb, yb) { c.beginPath(); c.moveTo(xa, ya); c.lineTo(xb, yb); c.stroke(); }
+  // Step 6: a ribbon's ends on the band, in px. No ribbon is drawn narrower than LOOK.ribbon.least: a shorter one (a
+  // creature known from one find, or a million years on the whole band) is widened about the middle of its true span,
+  // and then kept within the years on view. Only the drawing widens: the hairline, the panel's dates and the tap use the
+  // true dates. thin is true when the ribbon was widened.
+  function ribbonX(rb) {
+    const ox = GL(), x1 = ox + lineW(), least = LOOK.ribbon.least;
+    let a = ox + xOf(rb.from), b = ox + xOf(rb.to);
+    const thin = b - a < least;
+    if (thin) { const m = (a + b) / 2; a = m - least / 2; b = m + least / 2; if (a < ox) { b += ox - a; a = ox; } if (b > x1) { a -= b - x1; b = x1; } }
+    return [clamp(a, ox, x1), clamp(b, ox, x1), thin];
+  }
+  function thinRibbons() {   // for the checks: how many ribbons of the rows on the band (pinned and rolling, in view or rolled out of it) are drawn widened
+    let k = 0;
+    ROWS.P.concat(ROWS.R).forEach(r => r.n.ribbons.forEach(rb => { if (rb.from > STR.a && rb.to < STR.b && ribbonX(rb)[2]) k++; }));
+    return k;
+  }
   function drawRow(c, r, y, hy0, hy1) {   // the sketch's drawRow: one row at y (its middle); hy0 and hy1 the part of it she can see and tap
     const n = r.n, k = n.ribbons.length, W = colW(), ox = GL(), x1 = ox + lineW(), RB = LOOK.ribbon, cls = !!n.children;
     const X = ma => ox + xOf(ma), cl = x => clamp(x, ox, x1);
@@ -655,7 +679,7 @@
     const step = cls ? LOOK.row.stripePitch : LOOK.row.pitch, sw = cls ? RB.stripe : RB.single;   // a class: stripes close together, read as one bar
     n.ribbons.forEach((rb, j) => {
       if (!(rb.from > STR.a && rb.to < STR.b)) return;
-      const a = cl(X(rb.from)), b = Math.max(cl(X(rb.to)), a + 2), yy = y + (j - (k - 1) / 2) * step, col = colOf(rb.key), op = dim(rb.key);
+      const [a, b] = ribbonX(rb), yy = y + (j - (k - 1) / 2) * step, col = colOf(rb.key), op = dim(rb.key);
       if (rb.from > STR.b + 1e-9) {   // it began before the years on view: it fades in at the left
         const gr = c.createLinearGradient(ox, 0, ox + LOOK.fadeIn.w, 0); gr.addColorStop(0, rgbStr(col, LOOK.fadeIn.from * op)); gr.addColorStop(1, rgbStr(col, op)); c.fillStyle = gr;
       } else c.fillStyle = rgbStr(col, op);
@@ -881,6 +905,7 @@
     readRow(h.n);
   }
   function readRow(n) {   // a tap on a row: read it (the name turns bold copper, its panel opens); a class also opens, or folds when open
+    if (n.children && !opensInPlace(n) && VIEW.focus !== n.id) { focusOn(n); return; }   // step 6 (Michael, 8 Dec): past the second level a tap reads the class and focuses it, pinned or not
     UI.sel = n; LINE_CACHE.key = ''; showPanel({ kind: 'node', n });
     if (n.children && !isPinned(n) && VIEW.focus !== n.id) {
       if (VIEW.open.has(n.id)) { VIEW.open.delete(n.id); renderAll(); } else { VIEW.open.add(n.id); rollToOpened(n.id); }
@@ -890,7 +915,7 @@
   // ---------- focus, the line of words, pin, close all, the opening view ----------
   function pushHist() { const [a, b] = STR.anim && STR.target ? STR.target : [STR.a, STR.b]; UI.hist.push({ a, b, focus: VIEW.focus, open: [...VIEW.open], scroll: VIEW.scroll, sel: UI.sel, ma: lab.ma, rough: lab.rough, ofEvent: lab.ofEvent, ev: know.event }); }
   function spanOf(n) { return [Math.max(n.t, 0), Math.min(n.f, oldest())]; }
-  const canFocus = n => VIEW.focus !== n.id && (!!n.children || band.people);   // focus shows for a class; on a flat band (the composers) for any row
+  const canFocus = n => VIEW.focus !== n.id && ((!!n.children && opensInPlace(n)) || band.people);   // focus shows for a class on the first or second level (step 6: a deeper one is focused by its tap); on a flat band (the composers) for any row
   function focusOn(n) {   // focus: the band widens to the class, opens it, and hides the rest; then one small roll down and back
     pushHist();
     VIEW.focus = n.id; if (n.children) VIEW.open.add(n.id); VIEW.scroll = 0; UI.sel = n; LINE_CACHE.key = ''; VIEW.hop = true;
@@ -1206,13 +1231,23 @@
     const anc = []; for (let p = n.parent; p; p = p.parent) anc.unshift(p.label);
     const path = '<p class="path">' + anc.map(a => esc(a) + ' › ').join('') + '<b>' + esc(n.label) + '</b></p>';
     const lines = n.ribbons.map((rb, j) => {
-      let t = (j ? '' : WORDS.fossils) + (WORDS.homes[rb.key] || rb.key) + ' from ' + agoWord(rb.from) + (rb.goesOn ? '' : ' to ' + agoWord(rb.to));
+      let t = (j ? '' : WORDS.fossils) + (WORDS.homes[rb.key] || rb.key);
+      if (!rb.goesOn && Math.abs(rb.from - rb.to) < 1e-9) t += ' ' + WORDS.oneLayer(agoWord(rb.from));   // step 6: a creature known from one layer
+      else t += ' from ' + agoWord(rb.from) + (rb.goesOn ? '' : ' to ' + endAgo(rb.to));
       t += j < n.ribbons.length - 1 ? ';' : '.';
       return '<p class="rib">' + esc(t) + '</p>';
     }).join('');
     const whence = n.rec && n.rec.checked ? '<p class="unchecked">' + esc(WORDS.checkedFrom) + '</p>' : uncheckedLine;
     const text = n.rec && typeof n.rec.text === 'string' && n.rec.text.trim() ? '<p class="body ktext">' + cwDeepTime.prose(n.rec.text.trim()) + '</p>' : '';   // step 5: a kind's own short text, Michael's to write; none yet
     return path + text + lines + (n.t <= 0 ? '<p class="rib still">' + esc(WORDS.stillHere) + '</p>' : '') + whence + pinLine(n);
+  }
+  // step 6: the end of a kind that died out close to now: within the last thousand years its calendar year (to 1936);
+  // within the last 12,000, so many thousand years ago (to about 4,000 years ago); older, as every other date
+  function endAgo(ma) {
+    const y = ma * 1e6;
+    if (y >= 0.5 && y < 1000) return String(yearOf(ma));
+    if (y >= 1000 && y < CAL_YEARS) return WORDS.nearNow(Math.round(y / 1000) * 1000);
+    return agoWord(ma);
   }
   const pinLine = n => '<p class="pinline">' + (canFocus(n) ? '<span class="focus-word" role="button" tabindex="0">' + WORDS.focus + '</span>' : '') + '<span class="pin-word" role="button" tabindex="0">' + (isPinned(n) ? WORDS.unpin : WORDS.pin) + '</span></p>';
   const info = CW.createInfoPanel({ width: LOOK.panelW, onClose: () => { PANEL.show = null; PANEL.up = false; } });
@@ -1484,6 +1519,7 @@
     renderAll, readout, lineEvents,
     widened: () => WIDENED.map(w => w.label + ' ' + w.place + ': ' + (w.was ? w.was.join('–') : 'none') + ' → ' + w.now.join('–')), faults: () => FAULTS.map(f => f.file + ': ' + f.faults.join(' | ')),   // step 5
     tapNothing: () => { const r = bandCv.getBoundingClientRect(); tapBand(r.width / 2, GEO.top + GEO.bandH - 2, false); },   // step 5: a tap below the rows
+    thin: thinRibbons, level: label => { const n = Object.values(band.all).find(q => q.label === label); return n ? levelOf(n) : null; },   // step 6: ribbons drawn widened to 3 px; a kind's level
     attachEarth: api => { lab.earth = api; setYear(lab.ma, lab.rough, lab.ofEvent); renderPanel(); revealEarth(); },
     noEarth: () => { EARTHWAIT.none = true; revealEarth(); }
   };

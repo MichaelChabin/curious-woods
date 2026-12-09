@@ -1,0 +1,6 @@
+{
+"elapsed_time":0.00223,
+"records": [
+{"orig_no":"43187","taxon_no":"43187","record_type":"txn","taxon_rank":"family","taxon_name":"Rhinocerotidae","taxon_attr":"Gray 1821","accepted_no":"43187","accepted_rank":"family","accepted_name":"Rhinocerotidae","parent_no":"43140","reference_no":"23420","is_extant":"extant","n_occs":2641,"firstapp_max_ma":56,"firstapp_min_ma":39.7,"lastapp_max_ma":0.0117,"lastapp_min_ma":0,"early_interval":"Ypresian","late_interval":"Holocene"}
+]
+}

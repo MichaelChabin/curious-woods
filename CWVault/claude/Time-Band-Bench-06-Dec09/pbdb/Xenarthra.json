@@ -1,0 +1,6 @@
+{
+"elapsed_time":0.0056,
+"records": [
+{"orig_no":"97907","taxon_no":"105151","record_type":"txn","taxon_rank":"unranked clade","taxon_name":"Xenarthra","taxon_attr":"(Cope 1889)","accepted_no":"97907","accepted_rank":"unranked clade","accepted_name":"Xenarthra","parent_no":"362451","reference_no":"36460","is_extant":"extant","n_occs":3945,"firstapp_max_ma":59.24,"firstapp_min_ma":56,"lastapp_max_ma":0.0117,"lastapp_min_ma":0,"early_interval":"Thanetian","late_interval":"Holocene"}
+]
+}

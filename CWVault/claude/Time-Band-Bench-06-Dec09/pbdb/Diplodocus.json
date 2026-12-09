@@ -1,0 +1,6 @@
+{
+"elapsed_time":0.00598,
+"records": [
+{"orig_no":"38669","taxon_no":"38669","record_type":"txn","taxon_rank":"genus","taxon_name":"Diplodocus","taxon_attr":"Marsh 1878","accepted_no":"38669","accepted_rank":"genus","accepted_name":"Diplodocus","parent_no":"65916","reference_no":"7803","is_extant":"extinct","n_occs":66,"firstapp_max_ma":157.9,"firstapp_min_ma":152.21,"lastapp_max_ma":149.2,"lastapp_min_ma":143.1,"early_interval":"Oxfordian","late_interval":"Tithonian"}
+]
+}
