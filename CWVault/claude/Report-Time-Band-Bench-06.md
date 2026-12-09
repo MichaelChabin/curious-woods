@@ -1,5 +1,5 @@
 ---
-status: Report, 9 Dec 2026. Step 6 of the time band bench, built on `8cf88550` (step 5, committed and pushed). Checked in the pane at 1,024 × 768, 768 × 1,024, 1,180 × 820 and 820 × 1,180 with a mouse, and with real taps on the iPad Air simulator. Reported first, as the prompt asks. Not committed; that waits for Michael's word.
+status: Report, 9 Dec 2026. Step 6 of the time band bench, built on `8cf88550` (step 5, committed and pushed). Checked in the pane at 1,024 × 768, 768 × 1,024, 1,180 × 820 and 820 × 1,180 with a mouse, and with real taps on the iPad Air simulator. Reported first, as the prompt asks; committed (`a2d4df93`) and pushed on Michael's word "Yes please commit and push step 6", 9 Dec.
 role: What step 6 did to the bench. Mammals now opens into eleven groups and the dinosaur families into single creatures, all dated from the Paleobiology Database. A tap past the second level focuses. A short ribbon is never drawn narrower than 3 px. Two new sentences. The report covers the date table, what was set aside, what was left out, and what needs Michael's eye.
 related: Prompt-Build-Time-Band-Bench-06.md (Michael's prompt, as it arrived), Prompt-Revise-Time-Band-Bench-06-01.md (the chat's copy; the same words), Draft-Fossil-Record-Kinds-04.md (the list), Report-Time-Band-Bench-05.md (step 5)
 updated: 2026-12-09
@@ -370,9 +370,9 @@ It also reports two errors, *no-stamp*, on `experiments/simple_rules/dragon-dots
 14. **Names inside ribbons:** only *Seaweeds*, as at step 5.
 15. **The choices above.**
 
-## Not committed
+## Committed
 
-Nothing is committed. When Michael says so, commit by path:
+Committed (`a2d4df93`) and pushed on Michael's word "Yes please commit and push step 6", 9 Dec, by path, these only:
 
 - `cw-deploys/experiments/time-band.html`
 - `cw-deploys/stories/band-life.json`
