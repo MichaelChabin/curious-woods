@@ -197,3 +197,15 @@ The MANIFEST note now says the clear-out was committed on 9 Dec, with these two 
 
 **Not touched:** heaps B, C and D. Of the decisions above, I took your go-ahead on item 1 as "retire all 21", and items 2 and 3 are the two fixes. Items 4 to 8 are still open; on item 4, the Necker Cube is left as the clear-out had it.
 
+**The commit: `f2ec8b3c`**, on `main`. Not pushed: the 21 pages are still on curiouswoods.org until you say push.
+
+**What `git status` shows now:**
+- **Nothing left of the clear-out.**
+- **6 changes, all other sessions':**
+  - the time band chat's two prompts moved into `Archive/` (B);
+  - `Events-Daily-Ledger.md` (B);
+  - `Ideas-Ledger.md`, `Prompt-Pool.md` and `Report-3D-Shelf-Oct26.md` (C).
+- **185 untracked entries** (whole folders count as one): heaps B, C and D, and the stale `glass-module-bench.html` copy in `outdated-files/experiments-retired-2026-10-16/`.
+
+**Can the next step stage `MANIFEST.md` whole? Yes.** It has no uncommitted lines now. So the next session can add its own lines and stage the file as it stands, with nothing to step around. The same holds for `experiments/index.html`.
+
