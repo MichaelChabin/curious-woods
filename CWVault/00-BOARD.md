@@ -1,7 +1,7 @@
 ---
 status: Live — the single place threads are parked
 role: The board. One entry per thread, a few lines each. Read first, written last.
-updated: 2026-12-10 (the Geometry front page rebuilt, thread 6; the vault sorted into Stories, Labs, Foundations, Ideas, claude and Archive; the board cut from 2,900 lines to this page. Everything it said before 10 Dec is in `Archive/Board-History-to-2026-12-10.md`, word for word.)
+updated: 2026-12-10 (the experiments page: the Anomalocaris in, seven experiments retired to `outdated-files/experiments-retired-2026-12-10/`, the trilobite not found; the Geometry front page rebuilt, thread 6; the vault sorted into Stories, Labs, Foundations, Ideas, claude and Archive; the board cut from 2,900 lines to this page. Everything it said before 10 Dec is in `Archive/Board-History-to-2026-12-10.md`, word for word.)
 ---
 
 # The Board
@@ -68,6 +68,7 @@ Holder: Claude chats, then Michael.
 
 **4. The Brain lab and the neurons** (Labs/Brain). Four views ruled 13 Nov; the brain
 bench and the two neuron benches (`two-eyes`, `pond`) are under Experiments.
+The Anomalocaris model is under Experiments since 10 Dec (`experiments/anomalocaris.html`); a trilobite model was asked for but none exists on disk.
 **Next:** the neuron series, starting with how Anomalocaris's eyes might have worked.
 Holder: Claude chat, then Michael.
 
@@ -80,7 +81,7 @@ from Michael's talk that day: stories lead, she may wander anywhere and always g
 one plane, numbers as areas, functions as the trail of a question, negatives a later step
 prepared by stories. Claude's proposals (negatives as direction, stretch-and-turn, *i* as
 a quarter turn, Mandelbrot) are marked as proposals. **Next:** Michael tears the page up;
-then Same Glass onto the shared plane. Holder: Michael. *This is a sixth Moving thread
+then Same Glass onto the shared plane (its bench left the experiments page 10 Dec; the file is in `outdated-files/experiments-retired-2026-12-10/`). Holder: Michael. *This is a sixth Moving thread
 against the rule of three; one should drop to Parked on his word.*
 
 ## Parked — warm
@@ -90,7 +91,7 @@ by name.
 
 - *Glass 900 years ago* — hung; Michael's own words on the page since 4 Nov; his read on the iPad is next.
 - The Time lab bench (`experiments/time-lab.html`) — step 13, Places, pushed 25 Nov.
-- The Earth bench and the 3D shelf — step 7 written (`claude/Archive/Prompt-Build-Earth-Bench-07.md`).
+- The Earth bench and the 3D shelf — off the experiments page 10 Dec, files in `outdated-files/experiments-retired-2026-12-10/`; the Time lab carries their Earth and mosaic. So do Trace, Time-passing and The sea, lower.
 - Drain the Sea — an instrument of the Time lab now, not a page; `Labs/Time/Notes-Drain-the-Sea-Held.md`.
 - The Elements lab — batch 01 and the told-aloud voice; `Labs/Elements/`.
 - Perception and S3, the reading store — now the *You* view of the Brain lab.

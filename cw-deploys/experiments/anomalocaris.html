@@ -1,0 +1,363 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Anomalocaris, a model to swim around</title>
+<link rel="icon" type="image/png" href="../art/icons/time-machine-icon-256.png">
+<meta name="claude:search" content="A plain three-dimensional model of Anomalocaris canadensis, a Cambrian sea animal, swimming over a muddy sea floor. Touch the floor and it swims there; turn it to see it from above, from the side, or from underneath to find its mouth. A 30-centimetre ruler can be set beside it for scale. A carved-model look, like a museum maquette.">
+<style>
+:root{
+  --ink:#1f2a29; --dim:rgba(31,42,41,.85);
+  --glass:rgba(240,248,244,.6); --edge:rgba(30,60,56,.32);
+  color-scheme:light; box-sizing:border-box;
+  padding-top:env(safe-area-inset-top,0px); padding-bottom:env(safe-area-inset-bottom,0px);
+}
+html,body{height:100%;margin:0}
+body{background:#a4bcb6;color:var(--ink);overflow:hidden;font-family:Georgia,"Times New Roman",serif}
+canvas{position:fixed;inset:0;width:100%;height:100%;touch-action:none;display:block}
+.hint{position:fixed;left:0;right:0;top:calc(env(safe-area-inset-top,0px) + 18px);
+  text-align:center;color:var(--dim);font-size:17px;pointer-events:none;transition:opacity 1.2s;
+  text-shadow:0 1px 6px rgba(235,248,244,.8);padding:0 16px}
+.note{position:fixed;left:50%;transform:translateX(-50%);bottom:calc(env(safe-area-inset-bottom,0px) + 84px);
+  max-width:min(540px,calc(100% - 32px));box-sizing:border-box;background:var(--glass);border:1px solid var(--edge);border-radius:14px;
+  padding:12px 16px;font-size:16px;line-height:1.45;-webkit-backdrop-filter:blur(8px);backdrop-filter:blur(8px);
+  max-height:calc(100% - 200px);overflow:auto}
+.note p{margin:0 0 .6em}.note p:last-child{margin:0}
+.bar{position:fixed;left:0;right:0;bottom:calc(env(safe-area-inset-bottom,0px) + 18px);
+  display:flex;justify-content:center;gap:8px;flex-wrap:wrap;padding:0 12px}
+button{font:inherit;font-size:16px;font-weight:500;color:var(--ink);background:var(--glass);
+  border:1px solid var(--edge);border-radius:999px;padding:11px 16px;min-height:44px;
+  -webkit-backdrop-filter:blur(8px);backdrop-filter:blur(8px);cursor:pointer}
+button:active{transform:scale(.97)}
+button[aria-pressed=true]{background:rgba(250,255,252,.92)}
+button:focus-visible{outline:2px solid #1d5a52;outline-offset:3px}
+@media(max-width:600px){.note{bottom:calc(env(safe-area-inset-bottom,0px) + 130px)}button{padding:10px 13px;font-size:15px}}
+</style>
+</head>
+<body>
+<canvas id="c" aria-label="A plain three-dimensional model of Anomalocaris swimming over a muddy sea floor. Touch the floor and it swims there. Drag to look at it from another side."></canvas>
+<div class="hint" id="hint">Touch the sea floor and it will swim there. Drag to look from another side. Pinch for more room.</div>
+<div class="note" id="nBig" hidden>
+<p>The ruler is 30 centimetres long. This animal is about 37 centimetres from the front of its head to its tail fan, not counting the arms.</p>
+<p>That is close to the biggest they got. The biggest whole one found in the rock is only about half this size. We know some grew larger because of a single arm, found on its own, 18 centimetres long. It was far too big for the small bodies.</p>
+</div>
+<div class="note" id="nUnder" hidden>
+<p>The mouth is underneath, behind the arms. It is a ring of hard plates around a small opening: three big plates, with smaller ones between them.</p>
+</div>
+<div class="note" id="nKnow" hidden>
+<p>Everything here comes from fossils in the Burgess Shale, a layer of rock high in the mountains of British Columbia, in Canada. The rock is about 508 million years old.</p>
+<p>The fossils are flat, but there are many of them, lying every which way, so the shape can be worked out: the head plates, the eyes on stalks, the spiny arms, the mouth, the flaps, the rows of thin blades on its back, and the tail fan.</p>
+<p>Nobody knows its colour. The waving flaps are a guess, but a model built that way swims well.</p>
+<p>The arms were found first, on their own, and were taken for part of a shrimp. That is where the name comes from. Anomalocaris means “odd shrimp.”</p>
+</div>
+<div class="bar">
+  <button id="above">From above</button>
+  <button id="side">From the side</button>
+  <button id="under" aria-pressed="false">Underneath</button>
+  <button id="big" aria-pressed="false">How big?</button>
+  <button id="know" aria-pressed="false">How do we know?</button>
+  <button id="slow" aria-pressed="false">Slow down</button>
+</div>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+<script>
+const CW_VERSION = '2026-12-09 · anomalocaris-02';
+try { console.log('Curious Woods · ' + document.title + ' · ' + CW_VERSION); } catch (e) {}
+(function(){
+// Units are centimetres. x forward, y up, z to the animal's right.
+const cv=document.getElementById('c');
+const R3=new THREE.WebGLRenderer({canvas:cv,antialias:true});
+R3.setPixelRatio(Math.min(2,window.devicePixelRatio||1));
+R3.shadowMap.enabled=true;R3.shadowMap.type=THREE.PCFSoftShadowMap;
+const scene=new THREE.Scene();
+const SEA=0xa4bcb6;scene.background=new THREE.Color(SEA);scene.fog=new THREE.Fog(SEA,140,1100);
+const cam=new THREE.PerspectiveCamera(36,1,1,3000);
+scene.add(new THREE.HemisphereLight(0xeef6f0,0x6f6a52,.78));
+const sun=new THREE.DirectionalLight(0xfffbea,.6);sun.castShadow=true;sun.shadow.mapSize.set(2048,2048);
+const sc=sun.shadow.camera;sc.left=-60;sc.right=60;sc.top=60;sc.bottom=-60;sc.near=10;sc.far=400;sun.shadow.bias=-.0008;
+scene.add(sun);scene.add(sun.target);
+
+const rnd=Math.random,clamp=(v,a,b)=>Math.max(a,Math.min(b,v)),wrap=a=>Math.atan2(Math.sin(a),Math.cos(a));
+const mat=(c,o)=>new THREE.MeshStandardMaterial(Object.assign({color:c,roughness:.9,metalness:0},o||{}));
+const SKIN=mat(0x9b8166,{side:THREE.DoubleSide}),PLATE=mat(0xb39878,{side:THREE.DoubleSide}),RIM=mat(0x8a7058),
+  FLAP=mat(0xb59d7e,{side:THREE.DoubleSide}),BLADE=mat(0xd6c7a8,{side:THREE.DoubleSide,transparent:true,opacity:.9}),
+  ARM=mat(0x8c6c50),SPINE=mat(0xe2d6bc,{roughness:.7}),EYE=mat(0x1c1712,{roughness:.35,flatShading:true}),
+  MOUTH=mat(0xc9b28c,{roughness:.8}),HOLE=mat(0x2a1f16);
+
+// ---- the sea floor ----
+const ground=new THREE.Mesh(new THREE.CircleGeometry(2600,64),mat(0x8e8b74));
+ground.rotation.x=-Math.PI/2;ground.receiveShadow=true;scene.add(ground);
+(function(){
+  const o=new THREE.Object3D();
+  const n=700,m=new THREE.InstancedMesh(new THREE.SphereGeometry(1,7,5),mat(0x878270),n);
+  for(let i=0;i<n;i++){const r=20+Math.sqrt(rnd())*700,a=rnd()*7,s=.4+rnd()*1.6;
+    o.position.set(Math.cos(a)*r,s*.15,Math.sin(a)*r);o.scale.set(s,s*.4,s*(.6+rnd()*.5));o.rotation.y=rnd()*7;o.updateMatrix();m.setMatrixAt(i,o.matrix);}
+  m.receiveShadow=true;scene.add(m);
+  // sponges: open tubes standing on the mud, in small clumps
+  const prof=[];for(let k=0;k<=8;k++){const t=k/8;prof.push(new THREE.Vector2(1.6+1.3*t-0.5*t*t,t*14));}
+  const sg=new THREE.LatheGeometry(prof,14),N=34*4,sm=new THREE.InstancedMesh(sg,mat(0xffffff,{side:THREE.DoubleSide}),N),col=new THREE.Color();
+  let q=0;for(let i=0;i<34;i++){const r=90+Math.sqrt(rnd())*650,a=rnd()*7,cx=Math.cos(a)*r,cz=Math.sin(a)*r,tone=rnd();
+    for(let j=0;j<4;j++){const s=.6+rnd()*.9;o.position.set(cx+(rnd()-.5)*12,0,cz+(rnd()-.5)*12);
+      o.rotation.set((rnd()-.5)*.35,rnd()*7,(rnd()-.5)*.35);o.scale.set(s,s*(.7+rnd()*.8),s);o.updateMatrix();sm.setMatrixAt(q,o.matrix);
+      col.setHSL(.1+tone*.05,.32,.62+rnd()*.08);sm.setColorAt(q,col);q++;}}
+  sm.castShadow=true;sm.receiveShadow=true;scene.add(sm);
+})();
+// specks drifting in the water, so you can feel the water
+const snowN=500,snowP=new Float32Array(snowN*3);
+for(let i=0;i<snowN;i++){snowP[i*3]=(rnd()-.5)*800;snowP[i*3+1]=rnd()*160;snowP[i*3+2]=(rnd()-.5)*800;}
+const snowG=new THREE.BufferGeometry();snowG.setAttribute('position',new THREE.BufferAttribute(snowP,3));
+const snow=new THREE.Points(snowG,new THREE.PointsMaterial({color:0xf2f6ee,size:.7,transparent:true,opacity:.55,depthWrite:false}));scene.add(snow);
+
+// ---- a body made by stretching a skin over a row of ovals: [x, y, half-height, half-width] ----
+function cr(a,b,c,d,t){return .5*((2*b)+(-a+c)*t+(2*a-5*b+4*c-d)*t*t+(-a+3*b-3*c+d)*t*t*t);}
+function loft(secs,material,seg){
+  seg=seg||28;const rings=[],n=secs.length,sub=5;
+  for(let i=0;i<n-1;i++)for(let s=0;s<sub;s++){const t=s/sub,a=secs[Math.max(0,i-1)],b=secs[i],c=secs[i+1],d=secs[Math.min(n-1,i+2)];
+    rings.push([0,1,2,3].map(k=>cr(a[k],b[k],c[k],d[k],t)));}
+  rings.push(secs[n-1].slice());
+  const pos=new Float32Array((rings.length*seg+2)*3),idx=[];
+  for(let i=0;i<rings.length-1;i++)for(let j=0;j<seg;j++){const a=i*seg+j,b=i*seg+(j+1)%seg,c=a+seg,d=b+seg;idx.push(a,c,b,b,c,d);}
+  const c0=rings.length*seg,c1=c0+1;
+  for(let j=0;j<seg;j++){idx.push(c0,j,(j+1)%seg);const e=(rings.length-1)*seg;idx.push(c1,e+(j+1)%seg,e+j);}
+  for(let i=0;i<rings.length;i++){const r=rings[i];for(let j=0;j<seg;j++){const a=j/seg*6.2832,k=(i*seg+j)*3;
+    pos[k]=r[0];pos[k+1]=r[1]+r[2]*Math.cos(a);pos[k+2]=r[3]*Math.sin(a);}}
+  const f=rings[0],l=rings[rings.length-1];pos.set([f[0],f[1],0],c0*3);pos.set([l[0],l[1],0],c1*3);
+  const g=new THREE.BufferGeometry();g.setAttribute('position',new THREE.BufferAttribute(pos,3));g.setIndex(idx);g.computeVertexNormals();
+  const m=new THREE.Mesh(g,material);m.castShadow=true;m.receiveShadow=true;return m;
+}
+const UNIT_CONE=new THREE.ConeGeometry(1,1,7);UNIT_CONE.translate(0,.5,0);
+const Y=new THREE.Vector3(0,1,0);
+function spike(parent,base,dir,len,r,material){
+  const m=new THREE.Mesh(UNIT_CONE,material||SPINE),d=new THREE.Vector3(dir[0],dir[1],dir[2]).normalize();
+  m.quaternion.setFromUnitVectors(Y,d);m.position.set(base[0],base[1],base[2]);m.scale.set(r,len,r);m.castShadow=true;parent.add(m);return m;
+}
+function ellipsoid(parent,material,x,y,z,sx,sy,sz){const m=new THREE.Mesh(new THREE.SphereGeometry(1,24,14),material);
+  m.position.set(x,y,z);m.scale.set(sx,sy,sz);m.castShadow=true;m.receiveShadow=true;parent.add(m);return m;}
+
+// ---- the animal ----
+const animal=new THREE.Group();scene.add(animal);
+// head (x 16 to 9), a narrow neck (about x 8), then the trunk back to x -20.5, where the tail fan starts
+const S=[[16,-.2,1.3,2.0],[14.2,0,2.1,3.5],[12,0,2.3,3.9],[10,.1,2.0,3.4],[8.4,.1,1.55,2.4],[7,.1,1.7,2.7],
+  [3,.1,2.0,3.4],[-2,.1,2.0,3.4],[-8,.1,1.75,2.9],[-14,.1,1.3,2.1],[-18.5,.1,.9,1.3],[-20.6,.1,.6,.8]];
+animal.add(loft(S,SKIN));
+function prof(x){ // half-height and half-width of the body at x
+  for(let i=0;i<S.length-1;i++){const a=S[i],b=S[i+1];if(x<=a[0]&&x>=b[0]){const t=(a[0]-x)/(a[0]-b[0]);return [a[2]+(b[2]-a[2])*t,a[3]+(b[3]-a[3])*t];}}
+  return [.6,.8];}
+
+// the head plates: one oval plate on top, two on the sides joined at the front
+ellipsoid(animal,PLATE,12.6,2.15,0,2.7,.38,3.4).rotation.z=-.08;
+(function(){const t=new THREE.Mesh(new THREE.TorusGeometry(1,.07,8,40),RIM);t.rotation.x=Math.PI/2;
+  t.position.set(12.6,2.3,0);t.scale.set(2.7,3.4,1.6);t.castShadow=true;animal.add(t);})();
+[1,-1].forEach(s=>{const p=ellipsoid(animal,PLATE,14,-.5,s*3.35,2.5,1.6,.32);p.rotation.y=-s*.38;});
+(function(){const b=new THREE.Mesh(new THREE.CylinderGeometry(.35,.35,5.2,10),PLATE);b.rotation.x=Math.PI/2;b.position.set(15.9,-1.1,0);b.castShadow=true;animal.add(b);})();
+// eyes on stalks, at the back corners of the head
+[1,-1].forEach(s=>{
+  const base=new THREE.Vector3(10.4,1.4,s*2.7),d=new THREE.Vector3(-.25,.55,s*1).normalize(),L=2.6;
+  const st=new THREE.Mesh(new THREE.CylinderGeometry(.42,.55,L,10),SKIN);st.quaternion.setFromUnitVectors(Y,d);
+  st.position.copy(base).addScaledVector(d,L/2);st.castShadow=true;animal.add(st);
+  const e=new THREE.Mesh(new THREE.IcosahedronGeometry(1.3,2),EYE);e.position.copy(base).addScaledVector(d,L+.9);e.castShadow=true;animal.add(e);
+});
+// the mouth, underneath: three big plates, and between each pair three middling and four small ones
+(function(){
+  const g=new THREE.Group();g.position.set(11.8,-2.42,0);animal.add(g);
+  const kinds=[];for(let k=0;k<3;k++)kinds.push('L','s','m','s','m','s','m','s');
+  const w={L:3,m:2,s:1},tot=kinds.reduce((a,k)=>a+w[k],0),R=2.3,len={L:1.9,m:1.45,s:1.05};
+  let a0=0;kinds.forEach(k=>{
+    const da=w[k]/tot*6.2832,a=a0+da/2;a0+=da;const L=len[k],rm=R-L/2,ww=2*R*Math.sin(da/2)*.86;
+    const p=new THREE.Mesh(new THREE.BoxGeometry(L,.32,ww*(rm/R)+.1),MOUTH);
+    p.position.set(Math.cos(a)*rm,-.06*(k==='L'?2:1),Math.sin(a)*rm);p.rotation.y=-a;p.rotation.z=0;p.castShadow=true;g.add(p);});
+  const h=new THREE.Mesh(new THREE.CircleGeometry(.62,20),HOLE);h.rotation.x=Math.PI/2;h.position.y=-.2;g.add(h);
+})();
+
+// ---- the two arms: a shaft and 13 more segments, each with a pair of spines underneath ----
+function makeArm(side){
+  const root=new THREE.Group();root.position.set(15.6,-1.2,side*1.4);root.rotation.set(0,-side*.16,-.25,'YXZ');animal.add(root);
+  const joints=[];let parent=root;
+  for(let j=0;j<14;j++){
+    const t=Math.max(0,(j-1)/12),L=j?1.38-.62*t:2.2,h=j?2.0-1.42*t:2.5,w=h*.62;
+    const J=new THREE.Group();parent.add(J);joints.push(J);
+    const g=new THREE.CylinderGeometry(.86,1,1,12);g.rotateZ(-Math.PI/2);g.translate(.5,0,0);
+    const m=new THREE.Mesh(g,ARM);m.scale.set(L*1.04,h/2,w/2);m.castShadow=true;J.add(m);
+    if(j>=1){
+      const long=(j%2===1)&&j<=11,el=j>=12?.45:(long?.95*h+.7:.5*h);
+      [1,-1].forEach(s=>{
+        const base=[L*.5,-h*.42,s*w*.3],dir=[.28,-1,s*.22],dv=new THREE.Vector3(...dir).normalize();
+        spike(J,base,dir,el,el*.11+.05);
+        const na=long?3:(el>.6?1:0);
+        for(let k=1;k<=na;k++){const f=k/(na+1)*.85,p=[base[0]+dv.x*el*f,base[1]+dv.y*el*f,base[2]+dv.z*el*f],al=el*.2*(1-f*.5);
+          spike(J,p,[1,-.35,0],al,.045);spike(J,p,[-1,-.35,0],al,.045);}
+      });
+      if(j>=9)spike(J,[L*.6,h*.4,0],[.5,1,0],.35,.08);
+    }
+    if(j===13)spike(J,[L,0,0],[1,-.25,0],.6,.12);
+    const next=new THREE.Group();next.position.x=L;J.add(next);parent=next;
+  }
+  return joints;
+}
+const arms=[makeArm(1),makeArm(-1)];
+
+// ---- flaps: three small pairs on the neck, thirteen along the body ----
+function flapGeom(c,s){const sh=new THREE.Shape();sh.moveTo(.5*c,0);sh.quadraticCurveTo(.48*c,.8*s,-.12*c,s);
+  sh.quadraticCurveTo(-.58*c,.8*s,-.5*c,0);sh.lineTo(.5*c,0);const g=new THREE.ShapeGeometry(sh,10);g.rotateX(Math.PI/2);return g;}
+const flaps=[];
+function addFlap(x,c,s,k,neck){
+  const [hh,hw]=prof(x),geom=flapGeom(c,s);
+  [1,-1].forEach(side=>{const f=new THREE.Group();f.position.set(x,-hh*.45+k*.02,side*hw*.86);animal.add(f);
+    const m=new THREE.Mesh(geom,FLAP);m.scale.z=side;m.castShadow=true;m.receiveShadow=true;f.add(m);
+    flaps.push({g:f,side,k,neck});});
+}
+[[9.6,1.2],[8.8,1.6],[8.0,2.0]].forEach((p,i)=>addFlap(p[0],1.25,p[1],i,true));
+const SEGX=[];
+for(let i=0;i<13;i++){const x=6.4-i*2.08;SEGX.push(x);
+  const s=i<4?4.6+i*.45:6.0-(i-3)*.42,c=1.1+s*.42;addFlap(x,c,s,i+3,false);}
+
+// ---- rows of thin blades on the back, two rows to each body segment ----
+(function(){
+  const sh=new THREE.Shape(),Lb=2.7,wb=.26;sh.moveTo(0,0);sh.quadraticCurveTo(-Lb*.45,wb,-Lb,0);sh.quadraticCurveTo(-Lb*.45,-wb,0,0);
+  const g=new THREE.ShapeGeometry(sh,6);g.rotateX(Math.PI/2);
+  const per=9,im=new THREE.InstancedMesh(g,BLADE,13*2*per),o=new THREE.Object3D();let q=0;
+  SEGX.forEach((x,i)=>{const [hh,hw]=prof(x),sc=i>9?.8:1;
+    [1,-1].forEach(side=>{for(let b=0;b<per;b++){
+      const u=(b+.6)/(per+.2),z=side*u*hw*.92,yy=.1+hh*Math.sqrt(Math.max(0,1-(z/hw)**2))+.04;
+      o.position.set(x+.5,yy,z);o.rotation.set(side*u*1.05,side*u*.35,-.04,'YXZ');o.scale.setScalar(sc);o.updateMatrix();im.setMatrixAt(q++,o.matrix);}});});
+  im.castShadow=true;animal.add(im);
+})();
+
+// ---- the tail fan: three pairs of blades and a small piece in the middle ----
+const tail=new THREE.Group();tail.position.set(-20.4,.2,0);animal.add(tail);
+(function(){
+  const blade=(L,w)=>{const sh=new THREE.Shape();sh.moveTo(0,0);sh.quadraticCurveTo(-L*.35,w,-L,0);sh.quadraticCurveTo(-L*.35,-w*.75,0,0);
+    const g=new THREE.ShapeGeometry(sh,10);g.rotateX(Math.PI/2);return g;};
+  [[.32,6.8,1.25,.06],[.72,7.2,1.3,.14],[1.12,6.4,1.15,.24]].forEach(p=>{[1,-1].forEach(s=>{
+    const m=new THREE.Mesh(blade(p[1],p[2]),FLAP);m.rotation.set(0,-s*p[0],-p[3],'YXZ');
+    m.castShadow=true;m.receiveShadow=true;tail.add(m);});});
+  const t=new THREE.Mesh(blade(2.4,.6),FLAP);t.castShadow=true;tail.add(t);
+})();
+
+// ---- the ruler ----
+const ruler=new THREE.Group();
+(function(){
+  const cvs=document.createElement('canvas');cvs.width=2048;cvs.height=200;const x=cvs.getContext('2d');
+  x.fillStyle='#f4efe0';x.fillRect(0,0,2048,200);x.fillStyle='#2a2418';x.textAlign='center';x.font='bold 46px Georgia,serif';
+  const pad=24,u=(2048-2*pad)/30;
+  for(let i=0;i<=300;i++){const X=pad+i*u/10,big=i%10===0,mid=i%5===0;x.fillRect(X-1.5,0,3,big?78:mid?52:32);
+    if(big)x.fillText(String(i/10),X,140);}
+  x.font='30px Georgia,serif';x.textAlign='left';x.fillText('cm',2048-pad-58,186);
+  const tex=new THREE.CanvasTexture(cvs);tex.anisotropy=8;
+  const face=new THREE.Mesh(new THREE.PlaneGeometry(30+48/u,3.2),new THREE.MeshStandardMaterial({map:tex,roughness:.8,side:THREE.DoubleSide}));
+  face.castShadow=true;ruler.add(face);
+  ruler.position.set(16-15,-7.5,-12.5);ruler.rotation.set(-Math.PI/4,0,0);ruler.visible=false;animal.add(ruler);
+})();
+// where you touched
+const ring=new THREE.Mesh(new THREE.RingGeometry(5,6.2,40),new THREE.MeshBasicMaterial({color:0x1d3532,transparent:true,opacity:0,depthWrite:false}));
+ring.rotation.x=-Math.PI/2;ring.position.y=.3;scene.add(ring);
+
+// ---- moving ----
+const H=30,pos=new THREE.Vector3(-130,H,50),target=new THREE.Vector3(0,0,0);
+let th=-.4,speed=0,time=0,phase=0,turn=0,idle=0,live=0,hold=false,holdUntil=-1,grabFrom=-9,curl=.1,bank=0,nose=0;
+let slow=matchMedia('(prefers-reduced-motion: reduce)').matches;
+const F=new THREE.Vector3(),Lt=new THREE.Vector3();
+function frameVecs(){F.set(Math.cos(th),0,Math.sin(th));Lt.set(-Math.sin(th),0,Math.cos(th));}
+frameVecs();
+function step(dt){
+  time+=dt;
+  const still=hold||time<holdUntil;
+  const dx=target.x-(pos.x+F.x*10),dz=target.z-(pos.z+F.z*10),dist=Math.hypot(dx,dz);
+  let want=0,oldTh=th;
+  if(!still&&dist>4){
+    const diff=wrap(Math.atan2(dz,dx)-th);th+=clamp(diff,-.9*dt,.9*dt);
+    want=24*Math.min(1,dist/40)*Math.max(.3,Math.cos(diff));idle=0;
+  }else{live=Math.max(0,live-dt*1.5);if(!still){idle+=dt;
+    if(idle>10){const a=rnd()*7,r=40+rnd()*160;target.set(Math.cos(a)*r,0,Math.sin(a)*r);idle=0;}}}
+  speed+=(want-speed)*Math.min(1,dt/.8);
+  turn+=((th-oldTh)/Math.max(dt,1e-4)-turn)*Math.min(1,dt/.4);
+  frameVecs();pos.addScaledVector(F,speed*dt);
+  const sf=speed/24;phase+=dt*(2.6+6*sf);
+  // arms: held out ahead when it swims fast, loosely curled when it hovers; touched, they curl in and open again
+  const g=time-grabFrom;let want_c=.05+.07*(1-sf)+.012*Math.sin(time*.9);
+  if(g<2.2)want_c+=.17*Math.sin(Math.PI*clamp(g/2.2,0,1));
+  curl+=(want_c-curl)*Math.min(1,dt/.2);
+  bank+=(clamp(turn,-.9,.9)*.35-bank)*Math.min(1,dt/.5);
+  // drifting specks
+  for(let i=0;i<snowN;i++){let y=snowP[i*3+1]-dt*1.2;if(y<0)y+=160;snowP[i*3+1]=y;
+    const ddx=snowP[i*3]-pos.x,ddz=snowP[i*3+2]-pos.z;if(ddx>400)snowP[i*3]-=800;if(ddx<-400)snowP[i*3]+=800;if(ddz>400)snowP[i*3+2]-=800;if(ddz<-400)snowP[i*3+2]+=800;}
+  snowG.attributes.position.needsUpdate=true;
+}
+function pose(){
+  const sf=speed/24,bob=.5*Math.sin(phase*.5);
+  animal.position.set(pos.x,H+bob,pos.z);animal.rotation.set(bank,-th,.02*Math.sin(phase*.5),'YXZ');
+  // a wave runs down the flaps from front to back; on a turn, the outside flaps beat harder
+  const amp=.16+.3*sf;
+  flaps.forEach(f=>{const a=(f.neck?.5:1)*amp*(1+f.side*clamp(turn,-1,1)*.5)*Math.sin(phase-f.k*.62)-.06;f.g.rotation.x=-f.side*a;});
+  arms.forEach(J=>J.forEach((j,i)=>{if(i)j.rotation.z=-curl*(1+.15*Math.sin(i*.7));}));
+  tail.rotation.set(0,clamp(turn,-1,1)*.45,.08*Math.sin(phase*.5-1.5),'YXZ');
+  ring.position.x=target.x;ring.position.z=target.z;ring.material.opacity=.5*live;ring.scale.setScalar(1+.08*Math.sin(time*4));
+  sun.position.set(pos.x+40,220,pos.z+30);sun.target.position.set(pos.x,0,pos.z);
+}
+
+// ---- looking ----
+const view={az:-2.3,el:.42,dist:120},goal={az:-2.3,el:.42,dist:120},look=new THREE.Vector3(-130,H,50);let focus=0,focusGoal=0;
+function place(dt){
+  const k=Math.min(1,dt*4);view.az+=wrap(goal.az-view.az)*k;view.el+=(goal.el-view.el)*k;view.dist+=(goal.dist-view.dist)*k;
+  focus+=(focusGoal-focus)*Math.min(1,dt*3);
+  const lx=pos.x+F.x*focus,lz=pos.z+F.z*focus;
+  look.x+=(lx-look.x)*Math.min(1,dt*2.5);look.z+=(lz-look.z)*Math.min(1,dt*2.5);look.y=H;
+  const c=Math.cos(view.el),s=Math.sin(view.el);let d=view.dist;
+  if(H+s*d<3)d=(H-3)/-s;   // never go under the mud
+  cam.position.set(look.x+Math.cos(view.az)*c*d,H+s*d,look.z+Math.sin(view.az)*c*d);
+  cam.up.set(0,1,0);cam.lookAt(look);
+}
+function size(){const w=innerWidth,h=innerHeight;R3.setSize(w,h,false);cam.aspect=w/h;cam.fov=w<h?50:36;cam.updateProjectionMatrix();}
+size();addEventListener('resize',size);
+
+function hideHint(){document.getElementById('hint').style.opacity=0;}
+const notes={big:document.getElementById('nBig'),under:document.getElementById('nUnder'),know:document.getElementById('nKnow')};
+const btn={big:document.getElementById('big'),under:document.getElementById('under'),know:document.getElementById('know')};
+let open=null;
+function show(name){open=name;for(const k in notes){const on=k===name;notes[k].hidden=!on;btn[k].setAttribute('aria-pressed',on);}
+  ruler.visible=open==='big';hold=open==='big'||open==='under';focusGoal=open==='under'?11:0;}
+const ray=new THREE.Raycaster(),ndc=new THREE.Vector2(),hit=new THREE.Vector3(),plane=new THREE.Plane(new THREE.Vector3(0,1,0),0);
+function tap(e){
+  ndc.set(e.clientX/innerWidth*2-1,-(e.clientY/innerHeight)*2+1);ray.setFromCamera(ndc,cam);
+  if(ray.intersectObjects([animal],true).length){grabFrom=time;holdUntil=time+2.4;return;}
+  if(!ray.ray.intersectPlane(plane,hit))return;
+  const r=Math.hypot(hit.x,hit.z);if(r>600)hit.multiplyScalar(600/r);
+  target.copy(hit);live=1;idle=0;holdUntil=-1;if(open==='big'||open==='under')show(null);
+}
+const pts=new Map();let down=null,pinch=null;
+cv.addEventListener('pointerdown',e=>{try{cv.setPointerCapture(e.pointerId);}catch(_){}
+  pts.set(e.pointerId,{x:e.clientX,y:e.clientY});hideHint();
+  if(pts.size===1)down={x:e.clientX,y:e.clientY,t:performance.now(),moved:false};
+  if(pts.size===2){const a=[...pts.values()];pinch={d:Math.hypot(a[0].x-a[1].x,a[0].y-a[1].y)||1,dist:goal.dist};if(down)down.moved=true;}
+});
+cv.addEventListener('pointermove',e=>{
+  const p=pts.get(e.pointerId);if(!p)return;const mx=e.clientX-p.x,my=e.clientY-p.y;p.x=e.clientX;p.y=e.clientY;
+  if(pinch&&pts.size>=2){const a=[...pts.values()],d=Math.hypot(a[0].x-a[1].x,a[0].y-a[1].y)||1;
+    goal.dist=clamp(pinch.dist*pinch.d/d,30,320);view.dist=goal.dist;return;}
+  if(down&&Math.hypot(e.clientX-down.x,e.clientY-down.y)>8)down.moved=true;
+  if(down&&down.moved){goal.az+=mx*.007;goal.el=clamp(goal.el+my*.006,-1.35,1.5);view.az=goal.az;view.el=goal.el;}
+});
+function lift(e){pts.delete(e.pointerId);if(pts.size<2)pinch=null;
+  if(pts.size===0&&down){if(!down.moved&&performance.now()-down.t<500)tap(e);down=null;}}
+cv.addEventListener('pointerup',lift);cv.addEventListener('pointercancel',e=>{pts.delete(e.pointerId);down=null;pinch=null;});
+cv.addEventListener('wheel',e=>{e.preventDefault();hideHint();goal.dist=clamp(goal.dist*Math.exp(e.deltaY*(e.ctrlKey?.01:.0015)),30,320);},{passive:false});
+document.getElementById('above').onclick=()=>{goal.el=1.5;goal.az=th+Math.PI/2;goal.dist=Math.min(goal.dist,110);hideHint();};
+document.getElementById('side').onclick=()=>{goal.el=.03;goal.az=th+Math.PI/2;goal.dist=Math.min(goal.dist,100);hideHint();};
+btn.under.onclick=()=>{hideHint();if(open==='under'){show(null);return;}show('under');goal.el=-1.2;goal.az=th+Math.PI/2+.3;goal.dist=60;};
+btn.big.onclick=()=>{hideHint();if(open==='big'){show(null);return;}show('big');if(goal.el<.6)goal.el=.9;goal.az=th+Math.PI/2;goal.dist=Math.max(goal.dist,95);};
+btn.know.onclick=()=>{hideHint();show(open==='know'?null:'know');};
+const sb=document.getElementById('slow');
+function slowLabel(){sb.textContent=slow?'Speed up':'Slow down';sb.setAttribute('aria-pressed',slow);}
+sb.onclick=()=>{slow=!slow;slowLabel();};slowLabel();
+
+let last=performance.now();
+function frame(now){
+  const dt=Math.min(.05,(now-last)/1000);last=now;
+  step(slow?dt*.3:dt);pose();place(dt);R3.render(scene,cam);
+  requestAnimationFrame(frame);
+}
+requestAnimationFrame(frame);
+})();
+</script>
+</body>
+</html>
