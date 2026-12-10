@@ -71,7 +71,7 @@ bench and the two neuron benches (`two-eyes`, `pond`) are under Experiments.
 **Next:** the neuron series, starting with how Anomalocaris's eyes might have worked.
 Holder: Claude chat, then Michael.
 
-**5. The vault itself.** Sorted 10 Dec. **Next:** a fresh, smaller copy of the front
+**5. The vault itself.** Sorted 10 Dec (`a4c714bc`), pushed on Michael's word, "Push it". A 20-file copy of the front pages and living files went to the project's file folder the same day. **Next:** a fresh, smaller copy of the front
 pages and living files for the project's file folder; Michael replaces the old copy.
 Holder: Claude, then Michael.
 
