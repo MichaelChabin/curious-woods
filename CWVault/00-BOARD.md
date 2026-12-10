@@ -1,7 +1,7 @@
 ---
 status: Live — the single place threads are parked
 role: The board. One entry per thread, a few lines each. Read first, written last.
-updated: 2026-12-10 (the vault sorted into Stories, Labs, Foundations, Ideas, claude and Archive; the board cut from 2,900 lines to this page. Everything it said before 10 Dec is in `Archive/Board-History-to-2026-12-10.md`, word for word.)
+updated: 2026-12-10 (the Geometry front page rebuilt, thread 6; the vault sorted into Stories, Labs, Foundations, Ideas, claude and Archive; the board cut from 2,900 lines to this page. Everything it said before 10 Dec is in `Archive/Board-History-to-2026-12-10.md`, word for word.)
 ---
 
 # The Board
@@ -74,6 +74,14 @@ Holder: Claude chat, then Michael.
 **5. The vault itself.** Sorted 10 Dec (`a4c714bc`), pushed on Michael's word, "Push it". A 20-file copy of the front pages and living files went to the project's file folder the same day. **Next:** a fresh, smaller copy of the front
 pages and living files for the project's file folder; Michael replaces the old copy.
 Holder: Claude, then Michael.
+
+**6. Geometry: the plane** (`Labs/Geometry/00-Geometry.md`). The front page rebuilt 10 Dec
+from Michael's talk that day: stories lead, she may wander anywhere and always get back,
+one plane, numbers as areas, functions as the trail of a question, negatives a later step
+prepared by stories. Claude's proposals (negatives as direction, stretch-and-turn, *i* as
+a quarter turn, Mandelbrot) are marked as proposals. **Next:** Michael tears the page up;
+then Same Glass onto the shared plane. Holder: Michael. *This is a sixth Moving thread
+against the rule of three; one should drop to Parked on his word.*
 
 ## Parked — warm
 
