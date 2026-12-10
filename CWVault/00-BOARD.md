@@ -1,7 +1,7 @@
 ---
 status: Live — the single place threads are parked
 role: The board. One entry per thread, a few lines each. Read first, written last.
-updated: 2026-12-10 (the experiments page: the Anomalocaris in, seven experiments retired to `outdated-files/experiments-retired-2026-12-10/`, the trilobite not found; the Geometry front page rebuilt, thread 6; the vault sorted into Stories, Labs, Foundations, Ideas, claude and Archive; the board cut from 2,900 lines to this page. Everything it said before 10 Dec is in `Archive/Board-History-to-2026-12-10.md`, word for word.)
+updated: 2026-12-10 (the experiments page: the Anomalocaris in, seven experiments retired to `outdated-files/experiments-retired-2026-12-10/`, the trilobite added from Michael's artifact; the Geometry front page rebuilt, thread 6; the vault sorted into Stories, Labs, Foundations, Ideas, claude and Archive; the board cut from 2,900 lines to this page. Everything it said before 10 Dec is in `Archive/Board-History-to-2026-12-10.md`, word for word.)
 ---
 
 # The Board
@@ -68,7 +68,7 @@ Holder: Claude chats, then Michael.
 
 **4. The Brain lab and the neurons** (Labs/Brain). Four views ruled 13 Nov; the brain
 bench and the two neuron benches (`two-eyes`, `pond`) are under Experiments.
-The Anomalocaris model is under Experiments since 10 Dec (`experiments/anomalocaris.html`); a trilobite model was asked for but none exists on disk.
+The Anomalocaris and the trilobite are under Experiments since 10 Dec (`experiments/anomalocaris.html`, `experiments/trilobite.html`).
 **Next:** the neuron series, starting with how Anomalocaris's eyes might have worked.
 Holder: Claude chat, then Michael.
 
