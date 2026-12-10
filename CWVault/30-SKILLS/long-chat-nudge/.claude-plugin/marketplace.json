@@ -1,0 +1,5 @@
+{
+  "name": "michael-mods",
+  "owner": { "name": "Michael Chabin" },
+  "plugins": [{ "name": "long-chat-nudge", "source": "./" }]
+}

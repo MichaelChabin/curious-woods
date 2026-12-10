@@ -1,0 +1,243 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>A ribbon that opens: a sketch</title>
+<style>
+  /* A sketch for the time band, step 3. Parchment, ink and copper are the bench's own. */
+  :root { --parchment:#f4f1e8; --deep:#ebe6d6; --ink:#2a241c; --soft:#6b655a; --copper:#b5652b; --copper-deep:#8f4a1c;
+          --sea:#1a4a9a; --land:#1a6a2a; --air:#c8780a; }
+  html, body { margin:0; background:var(--parchment); color:var(--ink); font-family:Georgia, serif; font-size:16px; line-height:1.45; }
+  body { padding:10px 12px 28px; }
+  .word { font-style:italic; color:#4a5a8a; cursor:pointer; background:none; border:0; font:inherit; font-style:italic; padding:4px 2px; }
+  .soft { color:var(--soft); font-size:13px; }
+  @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+
+<style>
+  .top { display:flex; flex-wrap:wrap; align-items:baseline; gap:4px 22px; }
+  .top h1 { font-size:22px; font-weight:normal; margin:0; }
+  .how { margin:4px 0 0; max-width:60em; font-size:14px; color:var(--soft); }
+  .beside { min-height:44px; margin:10px 0 2px; }
+  .beside .name { font-size:18px; }
+  .beside .yr { color:var(--copper-deep); }
+</style>
+<div class="top">
+  <h1>A ribbon that opens</h1>
+  <button class="word" id="back" hidden>back</button>
+  <button class="word" id="closeAll" hidden>close all</button>
+</div>
+<p class="how">A sketch. Tap the small triangle at the left end of <b>Dinosaurs</b> to open it. Tap a name to read; tap the same name again to widen the band to that ribbon. Drag the dot on the line to move the year.</p>
+<div class="beside" id="beside"></div>
+
+<style>
+  svg#band { display:block; width:100%; touch-action:pan-y; user-select:none; -webkit-user-select:none; }
+  svg text { font-family:Georgia, serif; font-size:12px; fill:var(--ink); }
+  svg .nm { cursor:pointer; }
+  svg .nm.sel { fill:var(--copper-deep); font-weight:bold; }
+  svg .mark { fill:var(--copper); cursor:pointer; }
+  svg .hit { fill:transparent; cursor:pointer; }
+  svg .ev text { fill:var(--soft); font-size:11px; }
+  svg .ev line { stroke:var(--soft); stroke-width:1; }
+  svg .axis { stroke:var(--soft); stroke-width:1; }
+</style>
+<svg id="band" role="img" aria-label="The Life band, with ribbons that open"></svg>
+
+<style>
+  .key { margin:6px 0 0; text-align:center; font-size:12px; color:var(--soft); }
+  .key i { display:inline-block; width:18px; height:4px; vertical-align:middle; margin:0 5px 0 12px; }
+  .notes { margin:18px 0 0; max-width:62em; font-size:13px; color:var(--soft); }
+  .notes b { color:var(--ink); font-weight:normal; }
+</style>
+<p class="key">lived <i style="background:var(--sea)"></i>in the sea <i style="background:var(--land)"></i>on land <i style="background:var(--air)"></i>in the air</p>
+<p class="notes"><b>Sample data.</b> The 22 ribbons are the bench's own (band-life.json, 2 Dec). The dinosaur families, their kinds and every date under them are from memory and unchecked: the Paleobiology Database could not be reached from this chat. The events on the line are a handful copied loosely from the bench. Each ribbon has a lane of its own here, 22 in all, as Michael asked to see.</p>
+
+<script>
+const A = 66.04;   // the asteroid, the store's number
+const LIFE = [
+ ['fronds','Fronds on the sea floor',574,539,'sea'],
+ ['shells','Animals with shells',539,0,'sea'],
+ ['trilobites','Trilobites',521,251.9,'sea'],
+ ['plants','Plants on land',470,0,'land'],
+ ['scorpions','Sea scorpions',467,251.9,'sea'],
+ ['jaws','Fish with jaws',439,0,'sea'],
+ ['landanimals','Animals on land',428,0,'land'],
+ ['sharks','Sharks',420,0,'sea'],
+ ['ammonites','Ammonites',409,A,'sea'],
+ ['forests','Forests',390,0,'land'],
+ ['fourlegs','Four-legged animals',365,0,'land'],
+ ['coal','Coal forests',359,299,'land'],
+ ['insects','Flying insects',325,0,'air'],
+ ['eggs','Eggs laid on land',315,0,'land'],
+ ['seareptiles','Big sea reptiles',250,A,'sea'],
+ ['dinosaurs','Dinosaurs',233,A,'land'],
+ ['pterosaurs','Flying reptiles',228,A,'air'],
+ ['mammals','Mammals',205,0,'land'],
+ ['birds','Birds',149,0,'air'],
+ ['flowers','Flowers',125,0,'land'],
+ ['whales','Whales',49,0,'sea'],
+ ['grass','Grasslands',22,0,'land']
+];
+// From memory, unchecked. Families of dinosaurs, then a few kinds in each.
+const FAMILIES = [
+ ['early-hunters','Early hunters',231,190,'land',[['Herrerasaurus',231,229],['Coelophysis',221,196],['Dilophosaurus',193,190]]],
+ ['early-necks','Early long-necks',228,190,'land',[['Plateosaurus',214,204],['Massospondylus',200,190]]],
+ ['long-necks','Long-necks',210,A,'land',[['Shunosaurus',166,160],['Mamenchisaurus',160,145],['Camarasaurus',155,145],['Brachiosaurus',154,150],['Diplodocus',154,152],['Apatosaurus',152,151],['Argentinosaurus',97,93],['Saltasaurus',70,68],['Alamosaurus',70,A]]],
+ ['plated','Plated dinosaurs',169,113,'land',[['Huayangosaurus',165,163],['Tuojiangosaurus',160,157],['Stegosaurus',155,145],['Kentrosaurus',152,150],['Wuerhosaurus',125,113]]],
+ ['armoured','Armoured dinosaurs',167,A,'land',[['Gargoyleosaurus',154,150],['Polacanthus',130,125],['Borealopelta',112,110],['Edmontonia',76.5,69],['Euoplocephalus',76.4,75.6],['Ankylosaurus',68,A]]],
+ ['tyrants','Tyrant dinosaurs',167,A,'land',[['Proceratosaurus',167,165],['Guanlong',160,158],['Dilong',126,124],['Yutyrannus',125,123],['Daspletosaurus',78,74],['Gorgosaurus',77,75],['Tarbosaurus',72,68],['Albertosaurus',71,68],['Tyrannosaurus',68,A]]],
+ ['allosaurs','Allosaurs and their kin',165,93,'land',[['Allosaurus',155,145],['Acrocanthosaurus',116,110],['Giganotosaurus',99,95],['Carcharodontosaurus',99,94]]],
+ ['horned','Horned dinosaurs',161,A,'land',[['Yinlong',160,158],['Psittacosaurus',126,101],['Centrosaurus',77,75.5],['Chasmosaurus',77,75],['Pentaceratops',76,73],['Styracosaurus',75.5,74.5],['Protoceratops',75,71],['Pachyrhinosaurus',73.5,68.5],['Torosaurus',68,A],['Triceratops',68,A]]],
+ ['birds-in','Birds',149,0,'air',null],
+ ['spines','Sail-backed fish-eaters',130,94,'land',[['Baryonyx',130,125],['Suchomimus',125,112],['Spinosaurus',99,94]]],
+ ['sickle','Sickle-claws',135,A,'land',[['Utahraptor',135,130],['Deinonychus',115,108],['Velociraptor',75,71],['Dromaeosaurus',77,74]]],
+ ['duckbills','Duckbills',86,A,'land',[['Hadrosaurus',80,78],['Maiasaura',77,76],['Corythosaurus',77,75.7],['Parasaurolophus',76.5,73],['Lambeosaurus',76,75],['Edmontosaurus',73,A],['Saurolophus',70,68]]],
+ ['domes','Dome-heads',85,A,'land',[['Stegoceras',77.5,74],['Pachycephalosaurus',70,A]]]
+];
+const EVENTS = [[717,'Snowball one'],[635,'The thaw'],[580,'Gaskiers'],[539,'Animals, fossils'],[521,'First trilobites'],[470,'Plants ashore'],[428,'Animals ashore'],[365,'Acanthostega'],[251.9,'The Great Dying'],[233,'First dinosaurs'],[201,'A dying at 201'],[149,'Archaeopteryx'],[125,'Flowers'],[A,'The asteroid'],[34,'Antarctica freezes'],[0.3,'Homo sapiens']];
+
+function node(id,label,from,to,home,members){ return {id,label,from,to,home,members:members||null}; }
+const TREE = LIFE.map(t=>node(...t));
+TREE.find(t=>t.id==='dinosaurs').members = FAMILIES.map(f=>node(f[0],f[1],f[2],f[3],f[4],
+  f[5] ? f[5].map(k=>node(f[0]+'/'+k[0],k[0],k[1],k[2],'land')) : null));
+
+const FULL = {from:720,to:0};
+let span = {...FULL}, history = [], open = [], selected = null, handle = A;
+const svg = document.getElementById('band'), beside = document.getElementById('beside');
+const meas = document.createElement('canvas').getContext('2d');
+const LANE = 15, PADL = 34, PADR = 46;
+
+function byId(id, list=TREE, path=[]) {
+  for (const n of list) {
+    if (n.id===id) return {n, path};
+    if (n.members) { const r = byId(id, n.members, path.concat(n.id)); if (r) return r; }
+  }
+  return null;
+}
+function rows(list=TREE, depth=0, out=[]) {
+  const sorted = list.slice().sort((a,b)=>b.from-a.from);
+  for (const n of sorted) {
+    out.push({n, depth});
+    if (n.members && open.includes(n.id)) rows(n.members, depth+1, out);
+  }
+  return out;
+}
+function fmt(ma) {
+  if (ma<=0) return 'now';
+  const w = span.from-span.to;
+  const v = w<80 ? (Math.round(ma*10)/10) : Math.round(ma);
+  return v+' Ma';
+}
+function esc(s){ return s.replace(/&/g,'&amp;').replace(/</g,'&lt;'); }
+
+function render() {
+  const w = svg.clientWidth || 900, x0 = PADL, x1 = w-PADR;
+  const X = ma => x0 + (span.from-ma)/(span.from-span.to)*(x1-x0);
+  const R = rows(), top = 6, bandH = R.length*LANE;
+  const lineY = top+bandH+34, H = lineY+58;
+  let s = '';
+  // the tint behind an open ribbon's members
+  R.forEach((r,i)=>{
+    if (r.n.members && open.includes(r.n.id)) {
+      let j=i+1; while (j<R.length && R[j].depth>r.depth) j++;
+      s += `<rect x="0" y="${top+(i+1)*LANE}" width="${w}" height="${(j-i-1)*LANE}" fill="rgba(42,36,28,0.05)"/>`;
+    }
+  });
+  // the year's hairline
+  const hx = X(handle);
+  s += `<line x1="${hx}" y1="${top}" x2="${hx}" y2="${lineY}" stroke="${'#6b655a'}" stroke-width="0.6"/>`;
+  // ribbons
+  R.forEach((r,i)=>{
+    const n = r.n, y = top+i*LANE+LANE/2, col = `var(--${n.home})`;
+    if (n.from<=span.to || n.to>=span.from) return;                 // nothing of it in view
+    const xs = Math.max(X(n.from), x0), xe = Math.max(Math.min(X(n.to), x1), xs+2);
+    const thick = handle<=n.from && handle>=n.to, sw = thick?8:4;
+    const isSel = selected===n.id;
+    meas.font = (isSel?'bold ':'')+'12px Georgia';
+    const tw = meas.measureText(n.label).width+6;
+    const hasMark = !!n.members, isOpen = open.includes(n.id);
+    let tx, anchor;
+    if (xe-xs >= tw+6) {
+      const c = (xs+xe)/2; tx = c; anchor = 'middle';
+      s += `<line x1="${xs}" y1="${y}" x2="${c-tw/2}" y2="${y}" stroke="${col}" stroke-width="${sw}"/>`;
+      s += `<line x1="${c+tw/2}" y1="${y}" x2="${xe}" y2="${y}" stroke="${col}" stroke-width="${sw}"/>`;
+    } else {
+      s += `<line x1="${xs}" y1="${y}" x2="${xe}" y2="${y}" stroke="${col}" stroke-width="${sw}"/>`;
+      if (xe+4+tw < w-2) { tx = xe+5; anchor = 'start'; }
+      else { tx = xs-5-(hasMark?14:0); anchor = 'end'; }
+    }
+    s += `<text class="nm${isSel?' sel':''}" data-act="name" data-id="${n.id}" x="${tx}" y="${y+4}" text-anchor="${anchor}">${esc(n.label)}</text>`;
+    if (hasMark) {
+      const mx = xs-10;
+      const tri = isOpen ? `${mx-4.5},${y-3} ${mx+4.5},${y-3} ${mx},${y+4}` : `${mx-3},${y-4.5} ${mx+4},${y} ${mx-3},${y+4.5}`;
+      s += `<polygon class="mark" points="${tri}"/>`;
+      s += `<rect class="hit" data-act="open" data-id="${n.id}" x="${mx-13}" y="${y-LANE/2-3}" width="26" height="${LANE+6}"/>`;
+    }
+  });
+  // the line
+  s += `<line class="axis" x1="${x0}" y1="${lineY}" x2="${x1}" y2="${lineY}"/>`;
+  if (hx-x0 > 70) s += `<text x="${x0}" y="${lineY-8}" text-anchor="start" style="fill:var(--soft)">${fmt(span.from)}</text>`;
+  if (x1-hx > 70) s += `<text x="${x1}" y="${lineY-8}" text-anchor="end" style="fill:var(--soft)">${fmt(span.to)}</text>`;
+  const taken = [[],[],[]];
+  EVENTS.filter(e=>e[0]<=span.from && e[0]>=span.to).forEach(e=>{
+    const ex = X(e[0]); meas.font='11px Georgia'; const half = meas.measureText(e[1]).width/2+4;
+    let row = taken.findIndex(t=>t.every(([a,b])=>ex+half<a || ex-half>b)); if (row<0) return;
+    taken[row].push([ex-half,ex+half]);
+    s += `<g class="ev"><line x1="${ex}" y1="${lineY}" x2="${ex}" y2="${lineY+8+row*13}"/><text x="${ex}" y="${lineY+19+row*13}" text-anchor="middle">${esc(e[1])}</text></g>`;
+  });
+  s += `<text x="${hx}" y="${lineY-12}" text-anchor="middle" style="fill:var(--copper-deep)">${fmt(handle)}</text>`;
+  s += `<circle cx="${hx}" cy="${lineY}" r="6.5" fill="var(--copper)" stroke="var(--parchment)" stroke-width="2"/>`;
+  s += `<rect class="hit" data-act="line" x="0" y="${lineY-22}" width="${w}" height="44" style="cursor:grab"/>`;
+  svg.setAttribute('height', H); svg.setAttribute('viewBox', `0 0 ${w} ${H}`);
+  svg.innerHTML = s;
+  svg._X = {x0,x1};
+  tell();
+}
+function tell() {
+  document.getElementById('back').hidden = !history.length;
+  document.getElementById('closeAll').hidden = !open.length;
+  const hit = selected && byId(selected);
+  if (!hit) { beside.innerHTML = `<div class="name">Life</div><div class="soft">${fmt(span.from)} to ${fmt(span.to)} · the year on the line is <span class="yr">${fmt(handle)}</span></div>`; return; }
+  const n = hit.n, last = n.to<=0 ? 'Still here.' : `It lasted ${Math.round((n.from-n.to)*10)/10} million years.`;
+  const kids = n.members ? ` It opens into ${n.members.length}.` : '';
+  beside.innerHTML = `<div class="name">${esc(n.label)}</div><div class="soft">${Math.round(n.from*10)/10} Ma to ${n.to<=0?'now':Math.round(n.to*10)/10+' Ma'} · ${last}${kids} <span class="yr">From memory, not yet checked.</span></div>`;
+}
+function toggle(id) {
+  const {path} = byId(id);
+  open = open.includes(id) ? path : path.concat(id);      // one open path: siblings close
+  render();
+}
+function tapName(id) {
+  if (selected===id) {
+    const n = byId(id).n, to = Math.max(n.to,0);
+    if (n.from-to >= 1 && !(span.from===n.from && span.to===to)) { history.push({...span}); span = {from:n.from, to}; handle = Math.min(Math.max(handle,to),n.from); }
+  } else selected = id;
+  render();
+}
+svg.addEventListener('click', e=>{
+  const t = e.target.closest('[data-act]'); if (!t) { selected = null; render(); return; }
+  if (t.dataset.act==='open') toggle(t.dataset.id);
+  else if (t.dataset.act==='name') tapName(t.dataset.id);
+});
+let dragging = false;
+function setHandle(e) {
+  const b = svg.getBoundingClientRect(), {x0,x1} = svg._X;
+  const px = Math.min(Math.max(e.clientX-b.left, x0), x1);
+  handle = span.from-(px-x0)/(x1-x0)*(span.from-span.to);
+  for (const ev of EVENTS) if (Math.abs((ev[0]-handle)/(span.from-span.to)*(x1-x0))<4) handle = ev[0];   // settle on an event
+  render();
+}
+svg.addEventListener('pointerdown', e=>{ const t = e.target.closest('[data-act="line"]'); if (!t) return; dragging = true; svg.setPointerCapture(e.pointerId); setHandle(e); e.preventDefault(); });
+svg.addEventListener('pointermove', e=>{ if (dragging) setHandle(e); });
+svg.addEventListener('pointerup', ()=>{ dragging = false; });
+svg.addEventListener('pointercancel', ()=>{ dragging = false; });
+document.getElementById('back').addEventListener('click', ()=>{ span = history.pop() || {...FULL}; handle = Math.min(Math.max(handle,span.to),span.from); render(); });
+document.getElementById('closeAll').addEventListener('click', ()=>{ open = []; render(); });
+addEventListener('resize', render);
+render();
+</script>
+</body>
+</html>

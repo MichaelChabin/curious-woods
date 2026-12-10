@@ -119,3 +119,19 @@ Note, 2026-12-07: Events-Daily-2026-12-06-02.md replaces Events-Daily-2026-12-06
 2026-12-07 · Bangudae whales · about 5000 BCE · deep · not · checked
 
 Note, 2026-12-08: Events-Daily-2026-12-07-02.md replaces Events-Daily-2026-12-07.md (the same five events, rechecked by the early-morning retry). Read the new file and leave the old one unread.
+
+2026-12-08 · Radiocarbon dating · 1949 · recent · not · checked
+2026-12-08 · Thonis-Heracleion · 2000 · recent · not (a find from the sea floor) · checked
+2026-12-08 · Solar storm · 1859 · printing · not · checked
+2026-12-08 · Moai · about 1400 · iron · not · checked
+2026-12-08 · Horses · about 2200 BCE · deep · not · checked
+
+Note, 2026-12-09: Events-Daily-2026-12-08-02.md replaces Events-Daily-2026-12-08.md (the same five events, rechecked by the early-morning retry). Read the new file and leave the old one unread.
+
+2026-12-09 · Montagne Pelée · 1902 · recent · not · checked
+2026-12-09 · Space station · 2000 · recent · not · checked
+2026-12-09 · Sea Venture · 1609 · printing · shipwreck · checked
+2026-12-09 · Deer stones · about 1000 BCE · iron · not · checked
+2026-12-09 · Chinchorro mummies · about 5050 BCE · deep · not · checked
+
+Note, 2026-12-10: Events-Daily-2026-12-09-02.md replaces Events-Daily-2026-12-09.md (the same five events, rechecked by the early-morning retry). Read the new file and leave the old one unread.

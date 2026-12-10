@@ -1,0 +1,274 @@
+<title>Twelve Thousand Tiles</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=EB+Garamond:ital,wght@0,400;0,500;1,400&family=Source+Sans+3:ital,wght@0,400;0,600;1,400&display=swap">
+<style>
+  /* Layout: one column of story openings; each opening is a quiet strip of 1,203 lit tiles with the story's tile backlit, then the title. */
+  :root {
+    --bg: #f6f2ea;          /* parchment */
+    --fg: #2b2620;
+    --muted: #7a6f62;
+    --rule: #cfc5b6;
+    --came: #a9a39a;        /* silver came between blocks */
+    --hair: rgba(40,30,20,.55);
+    --dim: 0.42;            /* unlit glass */
+    --mark: #2b2620;
+    --font-display: "EB Garamond", Georgia, "Times New Roman", serif;
+    --font-ui: "Source Sans 3", "Helvetica Neue", Arial, sans-serif;
+  }
+  @media (prefers-color-scheme: dark) {
+    :root:not([data-theme="light"]) {
+      --bg: #1c1a17; --fg: #ebe4d8; --muted: #a79c8c; --rule: #3a352e; --came: #6f685e;
+      --hair: rgba(0,0,0,.6); --dim: 0.32; --mark: #ebe4d8; color-scheme: dark;
+    }
+  }
+  :root[data-theme="dark"] {
+    --bg: #1c1a17; --fg: #ebe4d8; --muted: #a79c8c; --rule: #3a352e; --came: #6f685e;
+    --hair: rgba(0,0,0,.6); --dim: 0.32; --mark: #ebe4d8; color-scheme: dark;
+  }
+  body { background: var(--bg); color: var(--fg); font-family: var(--font-display); font-size: 18px; line-height: 1.5;
+    padding-left: max(16px, env(safe-area-inset-left, 0px)); padding-right: max(16px, env(safe-area-inset-right, 0px)); padding-block: 28px 64px; }
+  main { max-width: 1040px; margin: 0 auto; display: flex; flex-direction: column; gap: 56px; }
+  header.note { font-family: var(--font-ui); font-size: 15px; color: var(--muted); max-width: 62ch; }
+  header.note p { margin: 0 0 .4em; }
+  section.opening { display: flex; flex-direction: column; gap: 10px; }
+  .strip { width: 100%; display: block; }
+  .controls { font-family: var(--font-ui); font-size: 14px; color: var(--muted); display: flex; gap: 18px; align-items: baseline; }
+  .controls i { cursor: pointer; color: var(--fg); }
+  .controls i:hover { text-decoration: underline; }
+  .controls i:focus-visible { outline: 2px solid var(--fg); outline-offset: 2px; }
+  .title { margin-top: 6px; }
+  .title h2 { font-weight: 500; font-size: 34px; line-height: 1.15; margin: 0; text-wrap: balance; }
+  .title p { margin: .2em 0 0; color: var(--muted); font-style: italic; font-size: 19px; }
+  .title p.lead { font-style: normal; color: var(--fg); margin-top: .8em; max-width: 62ch; }
+  hr { border: 0; border-top: 1px solid var(--rule); margin: 0; }
+  @media (max-width: 600px) { .title h2 { font-size: 26px; } body { font-size: 16px; } }
+</style>
+
+<main>
+  <header class="note">
+    <p>A sketch for the top of a story page: the last 12,000 years as 1,203 tiles, ten years each, in blocks of a thousand. The row stops at now, so the last block is unfinished. The story's tile is backlit; a tall mark gives the date. The period names are placeholders.</p>
+    <p>The first strip plays once when the page opens (tap it, or <i>still</i>, to skip). The others are shown at rest.</p>
+  </header>
+
+  <section class="opening" data-year="1665" data-name="Girl with a Pearl Earring" data-events='[["1609","Galileo’s telescope"],["1687","Newton’s Principia"]]' data-play="true">
+    <canvas class="strip" aria-label="The last 12,000 years as tiles; this story is at 1665"></canvas>
+    <div class="controls"><i tabindex="0" data-act="replay">replay</i><i tabindex="0" data-act="still">still</i></div>
+    <div class="title">
+      <h2>Girl with a Pearl Earring</h2>
+      <p>Johannes Vermeer, Delft, about 1665</p>
+      <p class="lead">The story opens here, on the painting. The strip above has said when, and how far back that is, without a number she has to work out.</p>
+    </div>
+  </section>
+
+  <hr>
+
+  <section class="opening" data-year="1888" data-name="The Starry Night" data-events='[["1839","Photography"],["1879","Electric light"]]'>
+    <canvas class="strip" aria-label="The last 12,000 years as tiles; this story is at 1888"></canvas>
+    <div class="controls"><i tabindex="0" data-act="replay">replay</i><i tabindex="0" data-act="still">still</i></div>
+    <div class="title">
+      <h2>The Starry Night</h2>
+      <p>Vincent van Gogh, Saint-Rémy, 1889</p>
+    </div>
+  </section>
+
+  <hr>
+
+  <section class="opening" data-year="-9500" data-name="Göbekli Tepe" data-events='[["-9000","First farms"],["-7000","Çatalhöyük"]]'>
+    <canvas class="strip" aria-label="The last 12,000 years as tiles; this story is at about 9500 BCE"></canvas>
+    <div class="controls"><i tabindex="0" data-act="replay">replay</i><i tabindex="0" data-act="still">still</i></div>
+    <div class="title">
+      <h2>Göbekli Tepe</h2>
+      <p>Southeastern Turkey, about 9500 BCE</p>
+    </div>
+  </section>
+</main>
+
+<script>
+(function () {
+  const NOW = 2026;
+  const START_AGO = 12026;            // the row begins when the ice melts, 12,026 years ago
+  const TILE_YEARS = 10;
+  const N_TILES = Math.ceil(START_AGO / TILE_YEARS);   // 1,203 lit tiles
+  const BLOCKS = 13;                   // 12 full blocks of 100 tiles, one unfinished
+  const CSS = () => getComputedStyle(document.documentElement);
+  const cssVar = (n) => CSS().getPropertyValue(n).trim();
+
+  // Periods, as tile indices from the row's start. Names are placeholders for Michael.
+  const yearToTile = (y) => (y - (NOW - START_AGO)) / TILE_YEARS;        // year (astronomers') -> tile
+  const P = [
+    { name: 'Farms',       from: -10000, color: '#b8923e' },
+    { name: 'Cities',      from: -4000,  color: '#a3472b' },
+    { name: 'Writing',     from: -3200,  color: '#1f6b73' },
+    { name: 'Iron',        from: -1200,  color: '#3b4f7a' },
+    { name: 'Paper',       from: 105,    color: '#9fb98a' },
+    { name: 'Printing',    from: 1450,   color: '#6b3a66' },
+    { name: 'Machines',    from: 1780,   color: '#4a5a66' },
+    { name: 'Electricity', from: 1880,   color: '#e2bd55' },
+  ];
+  const periodOf = (tile) => {
+    const y = (NOW - START_AGO) + tile * TILE_YEARS;
+    let p = P[0];
+    for (const q of P) if (y >= q.from) p = q;
+    return p;
+  };
+  // Handmade glass: a fixed jitter per tile.
+  const jitter = (i) => { const s = Math.sin(i * 12.9898) * 43758.5453; return (s - Math.floor(s)) - 0.5; };
+  const shade = (hex, dl) => {
+    const n = parseInt(hex.slice(1), 16); let r = n >> 16, g = (n >> 8) & 255, b = n & 255;
+    const k = 1 + dl; r = Math.max(0, Math.min(255, r * k)); g = Math.max(0, Math.min(255, g * k)); b = Math.max(0, Math.min(255, b * k));
+    return `rgb(${r | 0},${g | 0},${b | 0})`;
+  };
+  const fmtYear = (y) => (y < 0 ? `about ${-y} BCE` : String(y));
+
+  function setup(section) {
+    const canvas = section.querySelector('canvas');
+    const ctx = canvas.getContext('2d');
+    const storyYear = +section.dataset.year;
+    const storyTile = Math.min(N_TILES - 1, Math.floor(yearToTile(storyYear)));
+    const events = JSON.parse(section.dataset.events || '[]').map(([y, label]) => ({ tile: Math.floor(yearToTile(+y)), label, year: +y }));
+    const reduced = matchMedia('(prefers-reduced-motion: reduce)').matches;
+    let state = { lit: N_TILES, mark: 1, rest: 1 };   // at rest
+    let raf = 0;
+
+    function geometry() {
+      const W = canvas.clientWidth;
+      const g = Math.max(2, W / 400);                  // silver came between blocks
+      const p = (W - (BLOCKS - 1) * g) / (BLOCKS * 10); // tile pitch
+      return { W, g, p, top: 58, h: 10 * p, labelH: 34 };
+    }
+    function tileXY(i, G) {
+      const b = Math.floor(i / 100), j = i % 100, c = Math.floor(j / 10), r = j % 10;
+      return { x: b * (10 * G.p + G.g) + c * G.p, y: G.top + r * G.p };
+    }
+    function size() {
+      const G = geometry();
+      const dpr = Math.min(2, devicePixelRatio || 1);
+      canvas.height = Math.round((G.top + G.h + G.labelH) * dpr);
+      canvas.width = Math.round(G.W * dpr);
+      canvas.style.height = (G.top + G.h + G.labelH) + 'px';
+      ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+      draw();
+    }
+
+    function draw() {
+      const G = geometry();
+      const hair = cssVar('--hair'), came = cssVar('--came'), fg = cssVar('--fg'), muted = cssVar('--muted'), mark = cssVar('--mark');
+      const dim = parseFloat(cssVar('--dim'));
+      ctx.clearRect(0, 0, G.W, G.top + G.h + G.labelH);
+
+      // Came between blocks.
+      ctx.fillStyle = came;
+      for (let b = 1; b < BLOCKS; b++) {
+        const x = b * (10 * G.p + G.g) - G.g;
+        ctx.fillRect(x, G.top, G.g, G.h);
+      }
+      // Tiles.
+      for (let i = 0; i < BLOCKS * 100; i++) {
+        const { x, y } = tileXY(i, G);
+        if (i >= N_TILES) {               // the future: clear glass, hairline only
+          ctx.strokeStyle = hair; ctx.globalAlpha = 0.25; ctx.lineWidth = 0.5;
+          ctx.strokeRect(x + 0.5, y + 0.5, G.p - 1, G.p - 1); ctx.globalAlpha = 1;
+          continue;
+        }
+        const per = periodOf(i);
+        let col = shade(per.color, jitter(i) * 0.22);
+        const isLit = i < state.lit;
+        const afterStory = i > storyTile;
+        ctx.fillStyle = col;
+        ctx.globalAlpha = isLit ? (afterStory ? dim + (1 - dim) * state.rest : 1) : dim;
+        ctx.fillRect(x, y, G.p, G.p);
+        ctx.globalAlpha = 1;
+        ctx.strokeStyle = hair; ctx.lineWidth = 0.5;
+        ctx.strokeRect(x + 0.5, y + 0.5, G.p - 1, G.p - 1);
+      }
+      // Period names, under the strip, placed as their first tile lights.
+      ctx.font = `600 11px ${cssVar('--font-ui')}`;
+      ctx.fillStyle = muted; ctx.textBaseline = 'top';
+      let lastRight = [-1e9, -1e9];
+      for (let k = 0; k < P.length; k++) {
+        const t0 = Math.max(0, Math.floor(yearToTile(P[k].from)));
+        if (t0 >= state.lit) continue;
+        const t1 = k + 1 < P.length ? Math.floor(yearToTile(P[k + 1].from)) : N_TILES;
+        const x0 = tileXY(t0, G).x, x1 = tileXY(Math.min(t1, N_TILES) - 1, G).x + G.p;
+        const label = P[k].name.toUpperCase();
+        const w = ctx.measureText(label).width;
+        let cx = (x0 + x1) / 2, left = cx - w / 2;
+        if (left < 0) left = 0; if (left + w > G.W) left = G.W - w;
+        let row = 0; if (left < lastRight[0] + 10) row = 1; if (row === 1 && left < lastRight[1] + 10) row = 0, left = Math.max(left, lastRight[0] + 10);
+        if (left + w > G.W) continue;
+        lastRight[row] = left + w;
+        ctx.save(); ctx.letterSpacing = '1px'; ctx.fillText(label, left, G.top + G.h + 6 + row * 13); ctx.restore();
+      }
+      // Neighbour marks, short, above.
+      ctx.font = `italic 400 12px ${cssVar('--font-ui')}`;
+      ctx.fillStyle = muted; ctx.textBaseline = 'alphabetic';
+      events.forEach((e, k) => {
+        if (e.tile >= state.lit) return;
+        const { x } = tileXY(e.tile, G);
+        const cx = x + G.p / 2;
+        const hgt = k % 2 === 0 ? 14 : 28;              // alternate heights so near neighbours don't collide
+        ctx.fillStyle = mark; ctx.globalAlpha = 0.55; ctx.fillRect(cx - 0.5, G.top - hgt, 1, hgt); ctx.globalAlpha = 1;
+        ctx.fillStyle = muted;
+        const w = ctx.measureText(e.label).width;
+        let lx = cx - 4 - w; if (lx < 0) lx = cx + 4;    // neighbours sit to the left; the story's date goes right
+        ctx.fillText(e.label, lx, G.top - hgt - 3);
+      });
+      // The story: backlit tile and tall mark.
+      if (state.mark > 0) {
+        const { x, y } = tileXY(storyTile, G);
+        const cx = x + G.p / 2;
+        const per = periodOf(storyTile);
+        // glow
+        const grd = ctx.createRadialGradient(cx, y + G.p / 2, 0, cx, y + G.p / 2, G.p * 2.2);
+        grd.addColorStop(0, shade(per.color, 0.9)); grd.addColorStop(1, 'rgba(255,255,255,0)');
+        ctx.globalAlpha = 0.7 * state.mark; ctx.fillStyle = grd; ctx.fillRect(cx - G.p * 2.2, y + G.p / 2 - G.p * 2.2, G.p * 4.4, G.p * 4.4); ctx.globalAlpha = 1;
+        ctx.fillStyle = shade(per.color, 0.85); ctx.fillRect(x, y, G.p, G.p);
+        ctx.strokeStyle = fg; ctx.lineWidth = 1; ctx.strokeRect(x + 0.5, y + 0.5, G.p - 1, G.p - 1);
+        const hgt = 46 * state.mark;
+        ctx.fillStyle = mark; ctx.fillRect(cx - 0.75, G.top - hgt, 1.5, hgt + y - G.top);
+        if (state.mark > 0.6) {
+          ctx.globalAlpha = (state.mark - 0.6) / 0.4;
+          ctx.font = `500 20px ${cssVar('--font-display')}`; ctx.fillStyle = fg; ctx.textBaseline = 'alphabetic';
+          const text = fmtYear(storyYear); const w = ctx.measureText(text).width;
+          let lx = cx + 6; if (lx + w > G.W) lx = cx - 6 - w;
+          ctx.fillText(text, lx, G.top - 32);
+          ctx.globalAlpha = 1;
+        }
+      }
+    }
+
+    function play() {
+      cancelAnimationFrame(raf);
+      const T = 3200, TM = 600, TR = 500;
+      const t0 = performance.now();
+      const ease = (u) => 1 - Math.pow(1 - u, 3);   // slows as it nears the story
+      function frame(now) {
+        const t = now - t0;
+        if (t < T) { state = { lit: Math.floor(ease(t / T) * (storyTile + 1)), mark: 0, rest: 0 }; }
+        else if (t < T + TM) { state = { lit: storyTile + 1, mark: Math.min(1, (t - T) / TM), rest: 0 }; }
+        else if (t < T + TM + TR) { state = { lit: N_TILES, mark: 1, rest: (t - T - TM) / TR }; }
+        else { state = { lit: N_TILES, mark: 1, rest: 1 }; draw(); return; }
+        draw(); raf = requestAnimationFrame(frame);
+      }
+      raf = requestAnimationFrame(frame);
+    }
+    function still() { cancelAnimationFrame(raf); state = { lit: N_TILES, mark: 1, rest: 1 }; draw(); }
+
+    section.querySelectorAll('[data-act]').forEach((el) => {
+      const act = () => (el.dataset.act === 'replay' ? play() : still());
+      el.addEventListener('click', act);
+      el.addEventListener('keydown', (e) => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); act(); } });
+    });
+    canvas.addEventListener('click', still);
+
+    size();
+    new ResizeObserver(size).observe(canvas);
+    matchMedia('(prefers-color-scheme: dark)').addEventListener('change', draw);
+    new MutationObserver(draw).observe(document.documentElement, { attributes: true, attributeFilter: ['data-theme'] });
+    if (section.dataset.play === 'true' && !reduced) setTimeout(play, 500);
+  }
+
+  const start = () => document.querySelectorAll('section.opening').forEach(setup);
+  if (document.fonts && document.fonts.ready) document.fonts.ready.then(start); else start();
+})();
+</script>

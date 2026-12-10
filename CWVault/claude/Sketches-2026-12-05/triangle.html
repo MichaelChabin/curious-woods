@@ -1,0 +1,242 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>The triangle: a sketch</title>
+<style>
+  /* A sketch for the time band: a ribbon is replaced by its children, and any ribbon can be pinned. */
+  :root { --parchment:#f4f1e8; --ink:#2a241c; --soft:#6b655a; --copper:#b5652b; --copper-deep:#8f4a1c;
+          --sea:#1a4a9a; --land:#1a6a2a; --air:#c8780a; }
+  html, body { margin:0; background:var(--parchment); color:var(--ink); font-family:Georgia, serif; font-size:16px; line-height:1.45; }
+  body { padding:10px 12px 28px; }
+  .word { font:inherit; font-style:italic; color:#4a5a8a; cursor:pointer; background:none; border:0; padding:4px 2px; }
+  .soft { color:var(--soft); font-size:13px; }
+  @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+
+<style>
+  .top { display:flex; flex-wrap:wrap; align-items:baseline; gap:4px 20px; }
+  .top h1 { font-size:22px; font-weight:normal; margin:0; }
+  .how { margin:4px 0 0; max-width:64em; font-size:14px; color:var(--soft); }
+  .beside { min-height:46px; margin:10px 0 2px; }
+  .beside .name { font-size:18px; }
+  .beside .yr { color:var(--copper-deep); }
+</style>
+<div class="top">
+  <h1>The triangle</h1>
+  <button class="word" id="back" hidden>back</button>
+  <button class="word" id="earlier">earlier</button>
+  <button class="word" id="three">close all</button>
+  <button class="word" id="opening">the opening view</button>
+</div>
+<p class="how">A sketch. Each kind of life has one name, with a ribbon for each place it lives: blue from when it began in the ocean, green from when it came ashore, ochre from when it flew. A small triangle opens a kind: it thins to a hairline and becomes a heading for its children. Tap a name to read, and to <i>pin</i> it. Tap the same name twice to widen the band to it. Tap a place in the key to pick it out. Drag the dot on the line to move the year.</p>
+<div class="beside" id="beside"></div>
+
+<style>
+  svg#band { display:block; width:100%; touch-action:pan-y; user-select:none; -webkit-user-select:none; }
+  svg text { font-family:Georgia, serif; font-size:12px; fill:var(--ink); }
+  svg .nm { cursor:pointer; }
+  svg .nm.sel { fill:var(--copper-deep); font-weight:bold; }
+  svg .head { font-style:italic; fill:var(--soft); cursor:pointer; }
+  svg .mark { fill:var(--copper); }
+  svg .hit { fill:transparent; cursor:pointer; }
+  svg .ev text { fill:var(--soft); font-size:11px; }
+  svg .ev line, svg .axis { stroke:var(--soft); stroke-width:1; }
+</style>
+<svg id="band" role="img" aria-label="Life as ribbons in the ocean, on land and in the air"></svg>
+
+<style>
+  .key { margin:6px 0 0; text-align:center; font-size:12px; color:var(--soft); }
+  .key .pl { font-size:12px; font-style:normal; color:var(--soft); padding:6px 4px; } .key .pl.on { color:var(--ink); font-weight:bold; }
+  .key i { display:inline-block; width:18px; height:4px; vertical-align:middle; margin:0 5px 0 12px; }
+  .notes { margin:18px 0 0; max-width:64em; font-size:13px; color:var(--soft); }
+  .notes b { color:var(--ink); font-weight:normal; }
+</style>
+<p class="key">lived <button class="word pl" data-place="sea"><i style="background:var(--sea)"></i>in the ocean</button> <button class="word pl" data-place="land"><i style="background:var(--land)"></i>on land</button> <button class="word pl" data-place="air"><i style="background:var(--air)"></i>in the air</button> <i style="background:var(--soft);opacity:.35"></i>hard to date</p>
+<p class="notes"><b>Sample data.</b> Every ribbon, name and date here is from memory and unchecked. The list follows Michael's notes of 5 Dec: one line for single cells, Quilted for the first big life, Armour opening into Shells and Jointed legs, and each kind named once with a ribbon for each place.</p>
+
+<script>
+const A = 66.04, G = 251.9;
+// N(label, ribbons, children). A ribbon is [place, from Ma, to Ma (0 = still here), faint before this Ma (-1 = all faint)].
+const N = (l,s,c) => ({l, s, c:c||null});
+const sea=(f,t=0,u)=>['sea',f,t,u], land=(f,t=0,u)=>['land',f,t,u], air=(f,t=0,u)=>['air',f,t,u];
+const TREE = [
+ N('Single cells',[sea(3500)]),
+ N('Plants',[sea(1000),land(470)],[N('Seaweeds',[sea(1000)]),N('Mosses',[land(470)]),N('Ferns',[land(385)]),N('Conifers',[land(310)]),N('Flowers',[land(125)])]),
+ N('Fungi',[sea(1000,0,-1),land(460)]),
+ N('Animals',[sea(700,0,575),land(428),air(325)],[
+   N('Armour',[sea(540),land(428)],[
+     N('Shells',[sea(540),land(350)],[N('Clams',[sea(510)]),N('Snails',[sea(500),land(350)]),N('Ammonites',[sea(409,A)])]),
+     N('Jointed legs',[sea(521),land(428)],[N('Trilobites',[sea(521,G)]),N('Shrimps',[sea(511)]),N('Sea scorpions',[sea(467,G)]),N('Millipedes',[land(428)]),N('Spiders',[land(390)])])
+   ]),
+   N('Backbones',[sea(520),land(365),air(228)],[
+     N('Jawless',[sea(520)]),N('Armoured fish',[sea(439,359)]),N('Bony fish',[sea(425)]),N('Sharks',[sea(420)]),
+     N('Amphibians',[land(365)]),N('Synapsids',[land(312,120)]),
+     N('Reptiles',[land(312),sea(250,A),air(228,A)]),
+     N('Dinosaurs',[land(233,A),air(150)],[N('Long-necks',[land(228,A)]),N('Plated',[land(169,113)]),N('Armoured',[land(167,A)]),N('Tyrants',[land(167,A)]),N('Allosaurs',[land(165,93)]),
+        N('Horned',[land(161,A)]),N('Sickle',[land(135,A)]),N('Spinosaurs',[land(130,94)]),N('Duckbills',[land(86,A)]),N('Domeheads',[land(85,A)]),N('Birds',[air(150)])]),
+     N('Mammals',[land(205),air(52),sea(49)])
+   ])
+ ]),
+ N('Quilted',[sea(575,539)]),
+ N('Insects',[land(400),air(325)])
+];
+const EVENTS = [[2400,'Oxygen in the air'],[717,'Snowball one'],[635,'The thaw'],[521,'First trilobites'],[470,'Plants ashore'],[439,'Jaws'],[428,'Animals ashore'],[390,'Forests'],[375,'Fish walk ashore'],[315,'Eggs laid on land'],[G,'The Great Dying'],[233,'First dinosaurs'],[150,'Dinosaurs take to the air'],[125,'Flowers'],[A,'The asteroid'],[49,'Mammals return to the sea'],[0.3,'Homo sapiens']];
+const PLACE = {sea:'in the ocean', land:'on land', air:'in the air'};
+
+const ALL = {};
+(function walk(list, parent){ for (const n of list) { n.parent = parent; n.id = (parent?parent.id+'/':'')+n.l;
+  n.s.sort((a,b)=>b[1]-a[1]); n.f = Math.max(...n.s.map(r=>r[1])); n.t = Math.min(...n.s.map(r=>r[2])); ALL[n.id] = n; if (n.c) walk(n.c, n); } })(TREE, null);
+
+const OPENING = ['Animals'];
+const START = {from:720,to:0};
+let span = {...START}, history = [], open = new Set(OPENING), pinned = [], selected = null, handle = A, focus = null;
+const svg = document.getElementById('band'), beside = document.getElementById('beside');
+const meas = document.createElement('canvas').getContext('2d');
+const LANE = 15, PITCH = 9, PADL = 40, PADR = 46;
+const rowH = r => r.head ? LANE : Math.max(LANE, 6 + r.n.s.length*PITCH);
+
+function rows() {
+  const out = pinned.map(id=>({n:ALL[id], depth:0, pin:true}));
+  const nPinned = out.length;
+  (function build(list, depth){
+    for (const n of list.slice().sort((a,b)=>b.f-a.f)) {
+      if (pinned.includes(n.id)) continue;
+      if (n.c && open.has(n.id)) { const r = {n, depth, head:true}; out.push(r); build(n.c, depth+1); r.end = out.length; }
+      else out.push({n, depth});
+    }
+  })(TREE, 0);
+  return {R:out, nPinned};
+}
+function fmt(ma) {
+  if (ma<=0) return 'now';
+  if (ma>=1000) return (Math.round(ma/100)/10)+' Ga';
+  return ((span.from-span.to)<80 ? Math.round(ma*10)/10 : Math.round(ma))+' Ma';
+}
+const esc = s => s.replace(/&/g,'&amp;').replace(/</g,'&lt;');
+
+function render() {
+  const w = svg.clientWidth || 900, x0 = PADL, x1 = w-PADR;
+  const X = ma => x0 + (span.from-ma)/(span.from-span.to)*(x1-x0);
+  const cl = x => Math.min(Math.max(x, x0), x1);
+  const {R, nPinned} = rows(), top = 6, gap = nPinned ? 8 : 0;
+  const yTop = []; let acc = top; R.forEach((r,i)=>{ if (i===nPinned) acc += gap; yTop.push(acc); acc += rowH(r); });
+  const mid = i => yTop[i] + rowH(R[i])/2;
+  const lineY = acc+34, H = lineY+58, hx = X(handle);
+  const dim = p => (focus && focus!==p) ? 0.13 : 1;
+  let s = '';
+  if (nPinned) s += `<line x1="0" y1="${yTop[nPinned]-gap/2}" x2="${w}" y2="${yTop[nPinned]-gap/2}" stroke="#6b655a" stroke-width="0.5" stroke-dasharray="2 3"/>`;
+  s += `<line x1="${hx}" y1="${top}" x2="${hx}" y2="${lineY}" stroke="#6b655a" stroke-width="0.6"/>`;
+  R.forEach((r,i)=>{
+    const n = r.n, y = mid(i), k = n.s.length;
+    const inView = n.f>span.to && n.t<span.from;
+    const xs = cl(X(n.f)), xe = Math.max(cl(X(n.t)), xs+2);
+    if (r.head) {                        // an opened kind: its name and triangle at its own left end, hairlines, a line down its children
+      meas.font = 'italic 12px Georgia'; const tw = meas.measureText(n.l).width;
+      const roomLeft = X(n.f) - tw - 26 >= 0 && X(n.f) <= x1;
+      const bx = roomLeft ? X(n.f)-10 : 7 + r.depth*7;
+      const col0 = `var(--${n.s[0][0]})`;
+      s += `<line x1="${bx}" y1="${y+6}" x2="${bx}" y2="${yTop[r.end-1]+rowH(R[r.end-1])-2}" stroke="${col0}" stroke-width="1.5" opacity="0.55"/>`;
+      s += `<polygon class="mark" points="${bx-4.5},${y-3} ${bx+4.5},${y-3} ${bx},${y+4}"/>`;
+      let lineFrom, hitX, hitW;
+      if (roomLeft) { s += `<text class="head" x="${bx-8}" y="${y+4}" text-anchor="end">${esc(n.l)}</text>`; lineFrom = X(n.f); hitX = bx-tw-14; hitW = tw+28; }
+      else { s += `<text class="head" x="${bx+9}" y="${y+4}">${esc(n.l)}</text>`; lineFrom = bx+tw+16; hitX = 0; hitW = bx+tw+16; }
+      n.s.forEach((rb,j)=>{ const a = Math.max(cl(X(rb[1])), lineFrom), b = cl(X(rb[2])), yy = y + (j-(k-1)/2)*3;
+        if (b>a) s += `<line x1="${a}" y1="${yy}" x2="${b}" y2="${yy}" stroke="var(--${rb[0]})" stroke-width="1" opacity="${0.7*dim(rb[0])}"/>`; });
+      s += `<rect class="hit" data-act="open" data-id="${esc(n.id)}" x="${hitX}" y="${y-LANE/2}" width="${hitW}" height="${LANE}"/>`;
+      return;
+    }
+    if (!inView) return;
+    const isSel = selected===n.id, hasMark = !!n.c && !r.pin;
+    meas.font = (isSel?'bold ':'')+'12px Georgia';
+    const tw = meas.measureText(n.l).width+6;
+    let g0 = null, g1 = null, tx, anchor;                 // the name's gap, cut through every ribbon of the row
+    if (xe-xs >= tw+6) { const c = (xs+xe)/2; g0 = c-tw/2; g1 = c+tw/2; tx = c; anchor = 'middle'; }
+    else if (xe+4+tw < w-2) { tx = xe+5; anchor = 'start'; }
+    else { tx = xs-5-(hasMark||r.pin?14:0); anchor = 'end'; }
+    n.s.forEach((rb,j)=>{
+      const [place,f,t,faint] = rb; if (!(f>span.to && t<span.from)) return;
+      const a = cl(X(f)), b = Math.max(cl(X(t)), a+2), yy = y + (j-(k-1)/2)*PITCH;
+      const sw = (handle<=f && handle>=t) ? 7 : 4, col = `var(--${place})`, op = dim(place);
+      const xsure = faint===-1 ? b : (faint ? Math.min(Math.max(cl(X(faint)), a), b) : a);
+      const piece = (p,q) => { if (q-p<=0) return;
+        if (p<xsure) s += `<line x1="${p}" y1="${yy}" x2="${Math.min(q,xsure)}" y2="${yy}" stroke="${col}" stroke-width="${sw}" opacity="${0.32*op}"/>`;
+        if (q>xsure) s += `<line x1="${Math.max(p,xsure)}" y1="${yy}" x2="${q}" y2="${yy}" stroke="${col}" stroke-width="${sw}" opacity="${op}"/>`; };
+      if (g0===null || b<=g0 || a>=g1) piece(a,b); else { piece(a, Math.min(b,g0)); piece(Math.max(a,g1), b); }
+    });
+    let ty = y;                                           // the name sits level with the ribbons its gap cuts
+    if (g0!==null) { const ys = []; n.s.forEach((rb,j)=>{ const a = cl(X(rb[1])), b2 = cl(X(rb[2])); if (a<g1 && b2>g0) ys.push(y + (j-(k-1)/2)*PITCH); }); if (ys.length) ty = ys.reduce((p,q)=>p+q,0)/ys.length; }
+    s += `<text class="nm${isSel?' sel':''}" data-act="name" data-id="${esc(n.id)}" x="${tx}" y="${ty+4}" text-anchor="${anchor}">${esc(n.l)}</text>`;
+    const mx = xs-10;
+    if (r.pin) s += `<circle cx="${mx}" cy="${y}" r="3.2" fill="var(--copper)"/>`;
+    else if (hasMark) {
+      s += `<polygon class="mark" points="${mx-3},${y-4.5} ${mx+4},${y} ${mx-3},${y+4.5}"/>`;
+      s += `<rect class="hit" data-act="open" data-id="${esc(n.id)}" x="${mx-13}" y="${y-rowH(r)/2}" width="26" height="${rowH(r)}"/>`;
+    }
+  });
+  s += `<line class="axis" x1="${x0}" y1="${lineY}" x2="${x1}" y2="${lineY}"/>`;
+  if (hx-x0 > 70) s += `<text x="${x0}" y="${lineY-8}" style="fill:var(--soft)">${fmt(span.from)}</text>`;
+  if (x1-hx > 70) s += `<text x="${x1}" y="${lineY-8}" text-anchor="end" style="fill:var(--soft)">${fmt(span.to)}</text>`;
+  const taken = [[],[],[]];
+  EVENTS.filter(e=>e[0]<=span.from && e[0]>=span.to).forEach(e=>{
+    const ex = X(e[0]); meas.font='11px Georgia'; const half = meas.measureText(e[1]).width/2+4;
+    const row = taken.findIndex(t=>t.every(([a,b])=>ex+half<a || ex-half>b)); if (row<0) return;
+    taken[row].push([ex-half,ex+half]);
+    s += `<g class="ev"><line x1="${ex}" y1="${lineY}" x2="${ex}" y2="${lineY+8+row*13}"/><text x="${ex}" y="${lineY+19+row*13}" text-anchor="middle">${esc(e[1])}</text></g>`;
+  });
+  s += `<text x="${hx}" y="${lineY-12}" text-anchor="middle" style="fill:var(--copper-deep)">${fmt(handle)}</text>`;
+  s += `<circle cx="${hx}" cy="${lineY}" r="6.5" fill="var(--copper)" stroke="var(--parchment)" stroke-width="2"/>`;
+  s += `<rect class="hit" data-act="line" x="0" y="${lineY-22}" width="${w}" height="44" style="cursor:grab"/>`;
+  svg.setAttribute('height', H); svg.setAttribute('viewBox', `0 0 ${w} ${H}`);
+  svg.innerHTML = s; svg._X = {x0,x1};
+  tell(acc-top);
+}
+function tell(px) {
+  document.getElementById('back').hidden = !history.length;
+  document.getElementById('earlier').hidden = span.from>=3800;
+  document.querySelectorAll('.pl').forEach(b=>b.classList.toggle('on', focus===b.dataset.place));
+  const n = selected && ALL[selected];
+  if (!n) { beside.innerHTML = `<div class="name">Life</div><div class="soft">${fmt(span.from)} to ${fmt(span.to)} · the year on the line is <span class="yr">${fmt(handle)}</span> · the band is ${Math.round(px)} px tall</div>`; return; }
+  const path = []; for (let p=n; p; p=p.parent) path.unshift(p.l);
+  const parts = n.s.map(([p,f,t,faint])=>`${PLACE[p]} from ${fmt(f)}${t>0?' to '+fmt(t):''}${faint?' (hard to date)':''}`).join('; ');
+  const isPin = pinned.includes(n.id);
+  beside.innerHTML = `<div class="name">${esc(path.join(' › '))} <button class="word" id="pin">${isPin?'unpin':'pin'}</button></div><div class="soft">${parts[0].toUpperCase()+parts.slice(1)}. ${n.t<=0?'Still here.':''} <span class="yr">From memory, not yet checked.</span></div>`;
+  document.getElementById('pin').addEventListener('click', ()=>{ pinned = isPin ? pinned.filter(i=>i!==n.id) : pinned.concat(n.id); render(); });
+}
+function widen(to) { history.push({...span}); span = to; handle = Math.min(Math.max(handle,span.to),span.from); }
+function visible(id) { return rows().R.some(r=>r.n.id===id && !r.head); }
+svg.addEventListener('click', e=>{
+  const t = e.target.closest('[data-act]'); if (!t) { selected = null; render(); return; }
+  const id = t.dataset.id;
+  if (t.dataset.act==='open') { open.has(id) ? open.delete(id) : open.add(id); if (selected && !visible(selected)) selected = null; }
+  else if (t.dataset.act==='name') {
+    if (selected===id) { const n = ALL[id], to = Math.max(n.t,0); if (n.f-to>=1 && !(span.from===n.f && span.to===to)) widen({from:n.f,to}); }
+    else selected = id;
+  } else return;
+  render();
+});
+let dragging = false;
+function setHandle(e) {
+  const b = svg.getBoundingClientRect(), {x0,x1} = svg._X;
+  const px = Math.min(Math.max(e.clientX-b.left, x0), x1);
+  handle = span.from-(px-x0)/(x1-x0)*(span.from-span.to);
+  for (const ev of EVENTS) if (Math.abs((ev[0]-handle)/(span.from-span.to)*(x1-x0))<4) handle = ev[0];
+  render();
+}
+svg.addEventListener('pointerdown', e=>{ if (!e.target.closest('[data-act="line"]')) return; dragging = true; svg.setPointerCapture(e.pointerId); setHandle(e); e.preventDefault(); });
+svg.addEventListener('pointermove', e=>{ if (dragging) setHandle(e); });
+svg.addEventListener('pointerup', ()=>{ dragging = false; });
+svg.addEventListener('pointercancel', ()=>{ dragging = false; });
+document.getElementById('back').addEventListener('click', ()=>{ span = history.pop() || {...START}; handle = Math.min(Math.max(handle,span.to),span.from); render(); });
+document.getElementById('earlier').addEventListener('click', ()=>{ widen({from:3800,to:span.to}); render(); });
+document.getElementById('three').addEventListener('click', ()=>{ open = new Set(); selected = null; render(); });
+document.getElementById('opening').addEventListener('click', ()=>{ open = new Set(OPENING); span = {...START}; history = []; handle = A; selected = null; focus = null; render(); });
+document.querySelectorAll('.pl').forEach(b=>b.addEventListener('click', ()=>{ focus = focus===b.dataset.place ? null : b.dataset.place; render(); }));
+addEventListener('resize', render);
+render();
+</script>
+</body>
+</html>

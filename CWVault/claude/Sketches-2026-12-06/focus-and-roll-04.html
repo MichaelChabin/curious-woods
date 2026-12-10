@@ -1,0 +1,374 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Focus and roll: a sketch</title>
+<style>
+  /* A sketch for the time band: a ribbon is replaced by its children, and any ribbon can be pinned. */
+  :root { --parchment:#f4f1e8; --ink:#2a241c; --soft:#6b655a; --copper:#b5652b; --copper-deep:#8f4a1c;
+          --sea:#1a4a9a; --land:#1a6a2a; --air:#c8780a; }
+  html, body { margin:0; background:var(--parchment); color:var(--ink); font-family:Georgia, serif; font-size:16px; line-height:1.45; }
+  body { padding:10px 12px 28px; }
+  .word { font:inherit; font-style:italic; color:#4a5a8a; cursor:pointer; background:none; border:0; padding:4px 2px; }
+  .soft { color:var(--soft); font-size:13px; }
+  @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+
+<style>
+  .bench { margin:0 0 10px; padding:0 0 6px; border-bottom:1px dotted #b9b3a4; font-size:12px; color:var(--soft); }
+  .beside { min-height:46px; margin:0 0 2px; }
+  .beside .name { font-size:18px; }
+  .beside .yr { color:var(--copper-deep); }
+  .cmds { display:flex; flex-wrap:wrap; gap:0 18px; margin:0 0 2px; font-size:14px; }
+</style>
+<p class="bench">Sketch 5, &ldquo;Focus and roll&rdquo;, fourth pass, 6 Dec 2026. Sample data: every ribbon, name and date is from memory and unchecked. This line belongs to the sketch, not to the tool.</p>
+<div class="beside" id="beside"></div>
+<div class="cmds">
+  <button class="word" id="back" hidden>back</button>
+  <button class="word" id="earlier">earlier</button>
+  <button class="word" id="three">close all</button>
+  <button class="word" id="opening">the opening view</button>
+</div>
+
+<style>
+  svg#band { display:block; width:100%; touch-action:none; user-select:none; -webkit-user-select:none; }
+  svg text { font-family:Georgia, serif; font-size:12px; fill:var(--ink); }
+  svg .nm { cursor:pointer; }
+  svg .nm.sel { fill:var(--copper-deep); font-weight:bold; }
+  svg .head { fill:var(--ink); cursor:pointer; }
+  svg .head.sel { fill:var(--copper-deep); font-weight:bold; }
+  svg .crumb { font-style:italic; fill:#4a5a8a; cursor:pointer; }
+  svg .mark { fill:var(--copper); }
+  svg .hit { fill:transparent; cursor:pointer; }
+  svg .ev text { fill:var(--soft); font-size:11px; }
+  svg .ev line, svg .axis { stroke:var(--soft); stroke-width:1; }
+</style>
+<svg id="band" role="img" aria-label="Life as ribbons in the ocean, on land and in the air"></svg>
+
+<style>
+  .key { margin:6px 0 0; text-align:center; font-size:12px; color:var(--soft); }
+  .key .pl { font-size:12px; font-style:normal; color:var(--soft); padding:6px 4px; } .key .pl.on { color:var(--ink); font-weight:bold; }
+  .key i { display:inline-block; width:18px; height:4px; vertical-align:middle; margin:0 5px 0 12px; }
+  .notes { margin:22px 0 0; max-width:46em; font-size:13px; color:var(--soft); }
+  .notes h2 { font-size:14px; font-weight:normal; color:var(--ink); margin:0 0 4px; }
+  .notes table { border-collapse:collapse; width:100%; }
+  .notes td { padding:3px 14px 3px 0; vertical-align:top; border-top:1px dotted #b9b3a4; }
+  .notes td:first-child { color:var(--ink); white-space:nowrap; }
+  @media (max-width:520px){ .notes td:first-child { white-space:normal; } }
+</style>
+<p class="key">lived <button class="word pl" data-place="sea"><i style="background:var(--sea)"></i>in the ocean</button> <button class="word pl" data-place="land"><i style="background:var(--land)"></i>on land</button> <button class="word pl" data-place="air"><i style="background:var(--air)"></i>in the air</button> <i style="background:var(--soft);opacity:.35"></i>hard to date</p>
+<div class="notes">
+  <h2>The gestures, for ruling</h2>
+  <table>
+    <tr><td>Tap a name</td><td>Reads it, and offers <i>pin</i>.</td></tr>
+    <tr><td>Tap the same name again</td><td>Focuses: the band widens to that kind, opens it, and hides the rest.</td></tr>
+    <tr><td>Tap a triangle</td><td>Opens a kind in place, or folds it.</td></tr>
+    <tr><td>Drag sideways on the band</td><td>Selects a stretch of time.</td></tr>
+    <tr><td>Tap the selection</td><td>Widens the band to those years.</td></tr>
+    <tr><td>Drag up or down on the band</td><td>Rolls it.</td></tr>
+    <tr><td>Drag the dot on the line</td><td>Moves the year.</td></tr>
+    <tr><td>Tap a word in the line above</td><td>Steps the focus out to that kind.</td></tr>
+    <tr><td>Tap a place in the key</td><td>Picks that place out.</td></tr>
+    <tr><td><i>back</i></td><td>Undoes the last focus or widening.</td></tr>
+  </table>
+</div>
+
+<script>
+const A = 66.04, G = 251.9;
+// N(label, ribbons, children). A ribbon is [place, from Ma, to Ma (0 = still here), faint before this Ma (-1 = all faint)].
+const N = (l,s,c) => ({l, s, c:c||null});
+const sea=(f,t=0,u)=>['sea',f,t,u], land=(f,t=0,u)=>['land',f,t,u], air=(f,t=0,u)=>['air',f,t,u];
+const TREE = [
+ N('Cells',[sea(3500),land(2700,0,-1)],[N('Bacteria',[sea(3500),land(2700,0,-1)]),N('Light eaters',[sea(2700)]),N('Cells with a nucleus',[sea(1800,0,1600)]),N('Quilted',[sea(575,539)])]),
+ N('Plants',[sea(1000),land(470)],[N('Seaweeds',[sea(1000)]),N('Mosses',[land(470)]),N('Ferns',[land(385)]),N('Conifers',[land(310)]),N('Flowers',[land(125)])]),
+ N('Fungi',[sea(1000,0,-1),land(460)]),
+ N('Animals',[sea(700,0,575),land(428),air(325)],[
+   N('Shells',[sea(540),land(428),air(325)],[
+     N('Clams and snails',[sea(540),land(350)],[N('Clams',[sea(510)]),N('Snails',[sea(500),land(350)]),N('Ammonites',[sea(409,A)])]),
+     N('Joints',[sea(521),land(428),air(325)],[N('Trilobites',[sea(521,G)]),N('Shrimps',[sea(511)]),N('Sea scorpions',[sea(467,G)]),N('Millipedes',[land(428)]),N('Insects',[land(400),air(325)]),N('Spiders',[land(390)])])
+   ]),
+   N('Backbones',[sea(520),land(365),air(228)],[
+     N('Jawless',[sea(520)]),N('Plate-skins',[sea(439,359)]),N('Bony fish',[sea(425)]),N('Sharks',[sea(420)]),
+     N('Amphibians',[land(365)]),N('Synapsids',[land(312,120)]),
+     N('Reptiles',[land(312),sea(250,A),air(228,A)]),
+     N('Dinosaurs',[land(233,A),air(150)],[N('Long-necks',[land(228,A)]),N('Plated',[land(169,113)]),N('Armoured',[land(167,A)]),N('Tyrants',[land(167,A)]),N('Allosaurs',[land(165,93)]),
+        N('Horned',[land(161,A)]),N('Sickle',[land(135,A)]),N('Spinosaurs',[land(130,94)]),N('Duckbills',[land(86,A)]),N('Domeheads',[land(85,A)]),N('Birds',[air(150)])]),
+     N('Mammals',[land(205),air(52),sea(49)])
+   ])
+ ])
+];
+const EVENTS = [[2400,'Oxygen in the air'],[1800,'A nucleus'],[717,'Snowball one'],[635,'The thaw'],[521,'First trilobites'],[470,'Plants ashore'],[460,'Bone'],[439,'Jaws'],[428,'Animals ashore'],[390,'Forests'],[375,'Fish walk ashore'],[315,'Eggs laid on land'],[G,'The Great Dying'],[233,'First dinosaurs'],[150,'Dinosaurs take to the air'],[125,'Flowers'],[A,'The asteroid'],[49,'Mammals return to the sea'],[0.3,'Homo sapiens']];
+const PLACE = {sea:'in the ocean', land:'on land', air:'in the air'};
+const TITLE = 'Evidence of life';
+
+const ALL = {};
+(function walk(list, parent){ for (const n of list) { n.parent = parent; n.id = (parent?parent.id+'/':'')+n.l;
+  n.s.sort((a,b)=>b[1]-a[1]); n.f = Math.max(...n.s.map(r=>r[1])); n.t = Math.min(...n.s.map(r=>r[2])); ALL[n.id] = n; if (n.c) walk(n.c, n); } })(TREE, null);
+
+const OPENING = ['Animals'];
+const START = {from:600,to:0};                  // a trial, 6 Dec: 0.6 of the Earth's 4.6 billion years (was 720)
+let span = {...START}, history = [], open = new Set(OPENING), pinned = [], selected = null, handle = A, place = null, focus = null, scrollY = 0;
+let timeSel = null;                             // a stretch of time she has dragged out: {a, b} in Ma, a the earlier
+const svg = document.getElementById('band'), beside = document.getElementById('beside');
+const meas = document.createElement('canvas').getContext('2d');
+const LANE = 15, PITCH = 9, PADL = 40, PADR = 46, TOP = 6;
+const rowH = r => r.head ? LANE : Math.max(LANE, 6 + r.n.s.length*PITCH);
+let L = null;                                   // the last layout, for the pointer handlers
+
+function layout() {
+  const P = pinned.filter(id=>id!==focus).map(id=>({n:ALL[id], depth:0, pin:true}));
+  const R = [], path = []; if (focus) for (let p=ALL[focus]; p; p=p.parent) path.unshift(p);
+  (function build(list, pd, depth){                                  // pd counts steps down the tree; depth is what is drawn
+    for (const n of list.slice().sort((a,b)=>b.f-a.f)) {
+      if (pinned.includes(n.id) && n.id!==focus) continue;
+      if (focus && path[pd] && n!==path[pd]) continue;                // focused: only the way down to it
+      if (focus && pd < path.length-1) { build(n.c, pd+1, depth); continue; }   // an ancestor: named in the line of words, not drawn
+      if (n.c && open.has(n.id)) { const r = {n, depth, head:true}; R.push(r); build(n.c, pd+1, depth+1); r.end = R.length; }
+      else if (n.f>span.to && n.t<span.from) R.push({n, depth});      // a kind with nothing in these years takes no row
+    }
+  })(TREE, 0, 0);
+  const yTop = []; let acc = 0; R.forEach(r=>{ yTop.push(acc); acc += rowH(r); });
+  const pinsH = P.reduce((a,r)=>a+rowH(r),0) + (P.length?8:0);
+  const crumbH = focus ? LANE+5 : 0;
+  const maxH = Math.max(200, Math.min(400, innerHeight-380)) - pinsH - crumbH;
+  const BH = Math.min(Math.max(acc, LANE), Math.max(120, maxH));
+  return {P, R, yTop, contentH:acc, pinsH, crumbH, BH, path};
+}
+function fmt(ma) {
+  if (ma<=0) return 'now';
+  const wide = (span.from-span.to) > 1000;       // a trial: over a billion years in view, everything is in Ga
+  if (ma>=1000 || (wide && ma>=5)) return (Math.round(ma/10)/100)+' Ga';
+  return ((span.from-span.to)<80 ? Math.round(ma*10)/10 : Math.round(ma))+' Ma';
+}
+const esc = s => s.replace(/&/g,'&amp;').replace(/</g,'&lt;');
+
+function render() {
+  const w = svg.clientWidth || 900, x0 = PADL, x1 = w-PADR;
+  const X = ma => x0 + (span.from-ma)/(span.from-span.to)*(x1-x0);
+  const cl = x => Math.min(Math.max(x, x0), x1);
+  const lay = layout(), {P, R, yTop, contentH, pinsH, crumbH, BH, path} = lay;
+  scrollY = Math.min(Math.max(scrollY, 0), Math.max(contentH-BH, 0));
+  const bandTop = TOP + pinsH + crumbH, lineY = bandTop+BH+34, H = lineY+58, hx = X(handle);
+  const dim = p => (place && place!==p) ? 0.13 : 1;
+  const bottom = i => yTop[i] + rowH(R[i]);
+  // which opened headings stick at the top while their children are in view
+  const stuck = [];
+  R.forEach((r,j)=>{ if (!r.head || r.end<=j+1) return; const pos = stuck.length*LANE;
+    if (yTop[j]-scrollY < pos && bottom(r.end-1)-scrollY > pos+LANE) stuck.push(j); });
+  const stickyH = stuck.length*LANE;
+
+  function drawRow(r, y, lineTo) {
+    const n = r.n, k = n.s.length; let s = '';
+    const inView = n.f>span.to && n.t<span.from;
+    const xs = cl(X(n.f)), xe = Math.max(cl(X(n.t)), xs+2);
+    const isSel = selected===n.id;
+    if (r.head) {
+      // An opened kind: its name and triangle sit in the middle, above its children.
+      // A line down the left, where the kind began, says when the group started.
+      meas.font = (isSel?'bold ':'')+'12px Georgia'; const tw = meas.measureText(n.l).width;
+      const began = X(n.f);
+      const vx = (began-18 >= 4 && began <= x1) ? began-18 : 7 + r.depth*7;
+      const col0 = `var(--${n.s[0][0]})`;
+      if (lineTo > y+6) s += `<line x1="${vx}" y1="${y}" x2="${vx}" y2="${lineTo}" stroke="${col0}" stroke-width="1.5" opacity="0.55"/>`;
+      if (xs > vx) s += `<line x1="${vx}" y1="${y}" x2="${xs}" y2="${y}" stroke="${col0}" stroke-width="1.5" opacity="0.55"/>`;
+      let c = (xs+xe)/2 + 7;                                           // the middle of the name
+      c = Math.min(Math.max(c, vx + tw/2 + 28), w - tw/2 - 8);
+      const tx = c - tw/2 - 10, g0 = tx - 9, g1 = c + tw/2 + 6;        // the triangle, and the gap the hairlines leave for both
+      n.s.forEach((rb,j)=>{ const a = cl(X(rb[1])), b = cl(X(rb[2])), yy = y + (j-(k-1)/2)*3;
+        const piece = (p,q) => { if (q>p) s += `<line x1="${p}" y1="${yy}" x2="${q}" y2="${yy}" stroke="var(--${rb[0]})" stroke-width="1" opacity="${0.7*dim(rb[0])}"/>`; };
+        if (b<=g0 || a>=g1) piece(a,b); else { piece(a, Math.min(b,g0)); piece(Math.max(a,g1), b); } });
+      s += `<polygon class="mark" points="${tx-4.5},${y-3} ${tx+4.5},${y-3} ${tx},${y+4}"/>`;
+      s += `<text class="head${isSel?' sel':''}" data-act="name" data-id="${esc(n.id)}" x="${c}" y="${y+4}" text-anchor="middle">${esc(n.l)}</text>`;
+      s += `<rect class="hit" data-act="open" data-id="${esc(n.id)}" x="${tx-12}" y="${y-LANE/2}" width="22" height="${LANE}"/>`;
+      return s;
+    }
+    if (!inView) return s;
+    const hasMark = !!n.c && !r.pin;
+    meas.font = (isSel?'bold ':'')+'12px Georgia';
+    const nameW = meas.measureText(n.l).width, m = hasMark ? 13 : 0;      // the triangle stays beside the name, open or closed
+    const tw = nameW+6+m;
+    let g0 = null, g1 = null, tx; const anchor = 'start';
+    if (xe-xs >= tw+6) { const c = (xs+xe)/2; g0 = c-tw/2; g1 = c+tw/2; tx = g0+3+m; }
+    else if (xe+4+tw < w-2) { tx = xe+5+m; }
+    else { tx = xs-5-nameW-(r.pin?14:0); }
+    const ys = [];
+    n.s.forEach((rb,j)=>{
+      const [pl,f,t,faint] = rb; if (!(f>span.to && t<span.from)) return;
+      const a = cl(X(f)), b = Math.max(cl(X(t)), a+2), yy = y + (j-(k-1)/2)*PITCH;
+      const sw = (handle<=f && handle>=t) ? 7 : 4, col = `var(--${pl})`, op = dim(pl);
+      const xsure = faint===-1 ? b : (faint ? Math.min(Math.max(cl(X(faint)), a), b) : a);
+      const piece = (p,q) => { if (q-p<=0) return;
+        if (p<xsure) s += `<line x1="${p}" y1="${yy}" x2="${Math.min(q,xsure)}" y2="${yy}" stroke="${col}" stroke-width="${sw}" opacity="${0.32*op}"/>`;
+        if (q>xsure) s += `<line x1="${Math.max(p,xsure)}" y1="${yy}" x2="${q}" y2="${yy}" stroke="${col}" stroke-width="${sw}" opacity="${op}"/>`; };
+      if (g0===null || b<=g0 || a>=g1) piece(a,b); else { ys.push(yy); piece(a, Math.min(b,g0)); piece(Math.max(a,g1), b); }
+    });
+    const ty = ys.length ? ys.reduce((p,q)=>p+q,0)/ys.length : y;
+    s += `<text class="nm${isSel?' sel':''}" data-act="name" data-id="${esc(n.id)}" x="${tx}" y="${ty+4}" text-anchor="${anchor}">${esc(n.l)}</text>`;
+    const mx = xs-10;
+    if (r.pin) s += `<circle cx="${mx}" cy="${y}" r="3.2" fill="var(--copper)"/>`;
+    else if (hasMark) { const kx = tx-9;
+      s += `<polygon class="mark" points="${kx-3},${ty-4.5} ${kx+4},${ty} ${kx-3},${ty+4.5}"/>`;
+      s += `<rect class="hit" data-act="open" data-id="${esc(n.id)}" x="${kx-13}" y="${y-rowH(r)/2}" width="24" height="${rowH(r)}"/>`;
+    }
+    return s;
+  }
+
+  let s = `<defs><clipPath id="roll"><rect x="0" y="${bandTop+stickyH}" width="${w}" height="${BH-stickyH}"/></clipPath>
+    <linearGradient id="fd" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#f4f1e8"/><stop offset="1" stop-color="#f4f1e8" stop-opacity="0"/></linearGradient>
+    <linearGradient id="fu" x1="0" y1="1" x2="0" y2="0"><stop offset="0" stop-color="#f4f1e8"/><stop offset="1" stop-color="#f4f1e8" stop-opacity="0"/></linearGradient></defs>`;
+  s += `<rect class="hit" data-act="band" x="0" y="${bandTop}" width="${w}" height="${BH}" style="cursor:default"/>`;
+  let py = TOP; P.forEach(r=>{ s += drawRow(r, py+rowH(r)/2, 0); py += rowH(r); });
+  if (P.length) s += `<line x1="0" y1="${TOP+pinsH-4}" x2="${w}" y2="${TOP+pinsH-4}" stroke="#6b655a" stroke-width="0.5" stroke-dasharray="2 3"/>`;
+  if (focus) {                                  // where she is: a line of words; tap one to step out to it
+    let cx = x0 - 30; const cy = TOP + pinsH + LANE/2 + 4;
+    const word = (label, id, last) => { meas.font = (last?'bold ':'italic ')+'12px Georgia'; const tw = meas.measureText(label).width;
+      s += last ? `<text x="${cx}" y="${cy}" style="font-weight:bold;fill:var(--copper-deep)">${esc(label)}</text>`
+                : `<text class="crumb" data-act="crumb" data-id="${esc(id)}" x="${cx}" y="${cy}">${esc(label)}</text><rect class="hit" data-act="crumb" data-id="${esc(id)}" x="${cx-4}" y="${cy-13}" width="${tw+8}" height="20"/>`;
+      cx += tw; if (!last) { s += `<text x="${cx+5}" y="${cy}" style="fill:var(--soft)">›</text>`; cx += 16; } };
+    word('Life', '', false); path.slice(0,-1).forEach(p=>word(p.l, p.id, false));    // the focused kind itself is the heading just below
+  }
+  s += `<g clip-path="url(#roll)"><g transform="translate(0,${bandTop-scrollY})">`;
+  R.forEach((r,i)=>{ if (bottom(i)-scrollY < 0 || yTop[i]-scrollY > BH) return; s += drawRow(r, yTop[i]+rowH(r)/2, (r.head && r.end>i+1) ? bottom(r.end-1)-2 : 0); });
+  s += `</g></g>`;
+  stuck.forEach((j,i)=>{ const r = R[j], y = bandTop+i*LANE+LANE/2;
+    s += `<rect x="0" y="${bandTop+i*LANE}" width="${w}" height="${LANE}" fill="var(--parchment)" pointer-events="none"/>`;
+    s += drawRow(r, y, Math.min(bandTop+BH, bandTop-scrollY+bottom(r.end-1)-2)); });
+  if (scrollY>0.5) s += `<rect x="0" y="${bandTop+stickyH}" width="${w}" height="16" fill="url(#fd)" pointer-events="none"/><text x="${w-4}" y="${bandTop+stickyH+11}" text-anchor="end" style="fill:var(--soft);font-size:11px;font-style:italic" pointer-events="none">more above</text>`;
+  if (contentH-BH-scrollY>0.5) s += `<rect x="0" y="${bandTop+BH-16}" width="${w}" height="16" fill="url(#fu)" pointer-events="none"/><text x="${w-4}" y="${bandTop+BH-3}" text-anchor="end" style="fill:var(--soft);font-size:11px;font-style:italic" pointer-events="none">more below</text>`;
+  if (timeSel) {                                // the stretch of time she dragged out; a tap on it widens the band to it
+    const sa = cl(X(timeSel.a)), sb = cl(X(timeSel.b));
+    if (sb>sa) {
+      s += `<rect data-act="sel" x="${sa}" y="${bandTop}" width="${sb-sa}" height="${BH}" fill="var(--copper)" opacity="0.14" style="cursor:pointer"/>`;
+      s += `<line x1="${sa}" y1="${bandTop}" x2="${sa}" y2="${lineY}" stroke="var(--copper)" stroke-width="1" pointer-events="none"/><line x1="${sb}" y1="${bandTop}" x2="${sb}" y2="${lineY}" stroke="var(--copper)" stroke-width="1" pointer-events="none"/>`;
+    }
+  }
+  s += `<line x1="${hx}" y1="${TOP}" x2="${hx}" y2="${lineY}" stroke="#6b655a" stroke-width="0.6" pointer-events="none"/>`;
+  s += `<line class="axis" x1="${x0}" y1="${lineY}" x2="${x1}" y2="${lineY}"/>`;
+  if (hx-x0 > 70) s += `<text x="${x0}" y="${lineY-8}" style="fill:var(--soft)">${fmt(span.from)}</text>`;
+  if (x1-hx > 70) s += `<text x="${x1}" y="${lineY-8}" text-anchor="end" style="fill:var(--soft)">${fmt(span.to)}</text>`;
+  const taken = [[],[],[]];
+  EVENTS.filter(e=>e[0]<=span.from && e[0]>=span.to).forEach(e=>{
+    const ex = X(e[0]); meas.font='11px Georgia'; const half = meas.measureText(e[1]).width/2+4;
+    const row = taken.findIndex(t=>t.every(([a,b])=>ex+half<a || ex-half>b)); if (row<0) return;
+    taken[row].push([ex-half,ex+half]);
+    s += `<g class="ev"><line x1="${ex}" y1="${lineY}" x2="${ex}" y2="${lineY+8+row*13}"/><text x="${ex}" y="${lineY+19+row*13}" text-anchor="middle">${esc(e[1])}</text></g>`;
+  });
+  s += `<text x="${hx}" y="${lineY-12}" text-anchor="middle" style="fill:var(--copper-deep)">${fmt(handle)}</text>`;
+  s += `<circle cx="${hx}" cy="${lineY}" r="6.5" fill="var(--copper)" stroke="var(--parchment)" stroke-width="2"/>`;
+  s += `<rect class="hit" data-act="line" x="0" y="${lineY-22}" width="${w}" height="44" style="cursor:grab"/>`;
+  svg.setAttribute('height', H); svg.setAttribute('viewBox', `0 0 ${w} ${H}`);
+  svg.innerHTML = s; L = Object.assign(lay, {x0, x1, bandTop});
+  tell();
+}
+function tell() {
+  document.getElementById('back').hidden = !history.length;
+  document.getElementById('earlier').hidden = span.from>=3800;
+  document.querySelectorAll('.pl').forEach(b=>b.classList.toggle('on', place===b.dataset.place));
+  const n = selected && ALL[selected];
+  const foc = focus ? ` · showing only ${esc(ALL[focus].l)} and where it came from` : '';
+  const pick = timeSel ? `<div class="soft"><span class="yr">Selected: ${fmt(timeSel.a)} to ${fmt(timeSel.b)}.</span> Tap the selection to widen the band to it.</div>` : '';
+  if (!n) { beside.innerHTML = `<div class="name">${TITLE}</div><div class="soft">${fmt(span.from)} to ${fmt(span.to)} · the year on the line is <span class="yr">${fmt(handle)}</span>${foc}</div>${pick}`; return; }
+  const path = []; for (let p=n; p; p=p.parent) path.unshift(p.l);
+  const parts = n.s.map(([p,f,t,faint])=>`${PLACE[p]} from ${fmt(f)}${t>0?' to '+fmt(t):''}${faint?' (hard to date)':''}`).join('; ');
+  const isPin = pinned.includes(n.id);
+  beside.innerHTML = `<div class="name">${esc(path.join(' › '))} <button class="word" id="pin">${isPin?'unpin':'pin'}</button></div><div class="soft">${parts[0].toUpperCase()+parts.slice(1)}. ${n.t<=0?'Still here.':''} <span class="yr">From memory, not yet checked.</span>${foc}</div>${pick}`;
+  document.getElementById('pin').addEventListener('click', ()=>{ pinned = isPin ? pinned.filter(i=>i!==n.id) : pinned.concat(n.id); render(); });
+}
+const snap = () => ({span:{...span}, focus, open:[...open], scrollY});
+function restore(h) { span = h.span; focus = h.focus; open = new Set(h.open); scrollY = h.scrollY; timeSel = null; handle = Math.min(Math.max(handle,span.to),span.from); }
+let rollAnim = 0;
+function rollTo(target) {
+  cancelAnimationFrame(rollAnim);
+  if (matchMedia('(prefers-reduced-motion: reduce)').matches) { scrollY = target; render(); return; }
+  const from = scrollY, t0 = performance.now();
+  (function step(now){ const k = Math.min((now-t0)/260, 1), e = 1-Math.pow(1-k,3); scrollY = from+(target-from)*e; render(); if (k<1) rollAnim = requestAnimationFrame(step); })(t0);
+}
+function rollToOpened(id) {                    // keep a newly opened kind in view, near the middle if it fits
+  const {R, yTop, BH, contentH} = layout(), i = R.findIndex(r=>r.head && r.n.id===id); if (i<0) { render(); return; }
+  const r = R[i], last = Math.max(r.end-1, i), block = yTop[last]+rowH(R[last])-yTop[i], above = r.depth*LANE, avail = BH-above;
+  const target = block<=avail ? yTop[i]-above-(avail-block)/2 : yTop[i]-above;
+  rollTo(Math.min(Math.max(target,0), Math.max(contentH-BH,0)));
+}
+let suppressClick = false;
+svg.addEventListener('click', e=>{
+  if (suppressClick) { suppressClick = false; return; }
+  const t = e.target.closest('[data-act]'); const act = t && t.dataset.act;
+  if (act==='sel' && timeSel) {                            // a tap on the selection: widen the band to those years
+    if (timeSel.a-timeSel.b >= 0.5) { history.push(snap()); span = {from:timeSel.a, to:timeSel.b}; handle = Math.min(Math.max(handle,span.to),span.from); scrollY = 0; }
+    timeSel = null; render(); return;
+  }
+  timeSel = null;                                          // a tap anywhere else lets the selection go
+  if (!t || act==='band') { selected = null; render(); return; }
+  const id = t.dataset.id;
+  if (act==='crumb') {                                     // step the focus out to an ancestor, or to all of Life
+    history.push(snap());
+    if (!id) { focus = null; span = {...START}; selected = null; }
+    else { const n = ALL[id], to = Math.max(n.t,0); focus = id; open.add(id); span = {from:n.f, to}; selected = id; }
+    handle = Math.min(Math.max(handle,span.to),span.from); scrollY = 0; render(); return;
+  }
+  if (act==='open') { if (open.has(id)) { open.delete(id); render(); } else { open.add(id); rollToOpened(id); } }
+  else if (act==='name') {
+    if (selected===id && focus!==id) {                     // the second tap: focus
+      const n = ALL[id], to = Math.max(n.t,0); history.push(snap());
+      focus = id; if (n.c) open.add(id); if (n.f-to>=1) span = {from:n.f, to}; handle = Math.min(Math.max(handle,span.to),span.from); scrollY = 0;
+    } else selected = id;
+    render();
+  }
+  else render();
+});
+let drag = null;
+function maAt(clientX) {
+  const b = svg.getBoundingClientRect(), {x0,x1} = L;
+  const px = Math.min(Math.max(clientX-b.left, x0), x1);
+  return span.from-(px-x0)/(x1-x0)*(span.from-span.to);
+}
+function setHandle(e) {
+  const {x0,x1} = L;
+  handle = maAt(e.clientX);
+  for (const ev of EVENTS) if (Math.abs((ev[0]-handle)/(span.from-span.to)*(x1-x0))<4) handle = ev[0];
+  render();
+}
+svg.addEventListener('pointerdown', e=>{
+  if (e.target.closest('[data-act="line"]')) { drag = {kind:'line'}; svg.setPointerCapture(e.pointerId); setHandle(e); e.preventDefault(); return; }
+  const y = e.clientY - svg.getBoundingClientRect().top;
+  if (L && y>=L.bandTop && y<=L.bandTop+L.BH) { cancelAnimationFrame(rollAnim); drag = {kind:'wait', x0:e.clientX, y0:e.clientY, s0:scrollY, moved:false, id:e.pointerId}; }
+});
+svg.addEventListener('pointermove', e=>{
+  if (!drag) return;
+  if (drag.kind==='line') { setHandle(e); return; }
+  const dx = e.clientX-drag.x0, dy = e.clientY-drag.y0;
+  if (drag.kind==='wait' && Math.hypot(dx,dy)>5) {         // sideways selects a stretch of time; up or down rolls the band
+    drag.kind = Math.abs(dx)>Math.abs(dy) ? 'select' : (L.contentH>L.BH ? 'roll' : 'none');
+    drag.moved = drag.kind!=='none'; if (drag.moved) svg.setPointerCapture(drag.id);
+  }
+  if (drag.kind==='roll') { scrollY = drag.s0-dy; render(); }
+  else if (drag.kind==='select') { const m1 = maAt(drag.x0), m2 = maAt(e.clientX); timeSel = {a:Math.max(m1,m2), b:Math.min(m1,m2)}; render(); }
+});
+function endDrag(e) {
+  if (drag && drag.moved) {
+    suppressClick = true; setTimeout(()=>{ suppressClick = false; }, 80);
+    if (drag.kind==='select' && Math.abs(e.clientX-drag.x0) < 8) { timeSel = null; render(); }
+  }
+  drag = null;
+}
+svg.addEventListener('pointerup', endDrag);
+svg.addEventListener('pointercancel', ()=>{ drag = null; });
+svg.addEventListener('wheel', e=>{
+  if (!L || L.contentH<=L.BH) return; const y = e.clientY - svg.getBoundingClientRect().top;
+  if (y<L.bandTop || y>L.bandTop+L.BH) return;
+  const next = Math.min(Math.max(scrollY+e.deltaY,0), L.contentH-L.BH); if (next===scrollY) return;
+  e.preventDefault(); cancelAnimationFrame(rollAnim); scrollY = next; render();
+}, {passive:false});
+document.getElementById('back').addEventListener('click', ()=>{ const h = history.pop(); if (h) restore(h); render(); });
+document.getElementById('earlier').addEventListener('click', ()=>{ history.push(snap()); timeSel = null; span = {from:3800,to:span.to}; render(); });
+document.getElementById('three').addEventListener('click', ()=>{ open = new Set(); focus = null; selected = null; timeSel = null; scrollY = 0; render(); });
+document.getElementById('opening').addEventListener('click', ()=>{ open = new Set(OPENING); span = {...START}; history = []; handle = A; selected = null; place = null; focus = null; timeSel = null; scrollY = 0; render(); });
+document.querySelectorAll('.pl').forEach(b=>b.addEventListener('click', ()=>{ place = place===b.dataset.place ? null : b.dataset.place; render(); }));
+addEventListener('resize', render);
+render();
+</script>
+</body>
+</html>

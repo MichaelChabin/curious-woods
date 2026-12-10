@@ -1,0 +1,227 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Ocean, Land, Air: a sketch</title>
+<style>
+  /* A sketch for the time band: a ribbon is replaced by its children, and any ribbon can be pinned. */
+  :root { --parchment:#f4f1e8; --ink:#2a241c; --soft:#6b655a; --copper:#b5652b; --copper-deep:#8f4a1c;
+          --sea:#1a4a9a; --land:#1a6a2a; --air:#c8780a; }
+  html, body { margin:0; background:var(--parchment); color:var(--ink); font-family:Georgia, serif; font-size:16px; line-height:1.45; }
+  body { padding:10px 12px 28px; }
+  .word { font:inherit; font-style:italic; color:#4a5a8a; cursor:pointer; background:none; border:0; padding:4px 2px; }
+  .soft { color:var(--soft); font-size:13px; }
+  @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+
+<style>
+  .top { display:flex; flex-wrap:wrap; align-items:baseline; gap:4px 20px; }
+  .top h1 { font-size:22px; font-weight:normal; margin:0; }
+  .how { margin:4px 0 0; max-width:64em; font-size:14px; color:var(--soft); }
+  .beside { min-height:46px; margin:10px 0 2px; }
+  .beside .name { font-size:18px; }
+  .beside .yr { color:var(--copper-deep); }
+</style>
+<div class="top">
+  <h1>Ocean, Land, Air</h1>
+  <button class="word" id="back" hidden>back</button>
+  <button class="word" id="earlier">earlier</button>
+  <button class="word" id="three">three ribbons</button>
+  <button class="word" id="opening">the opening view</button>
+</div>
+<p class="how">A sketch. A small triangle at a ribbon's left end opens it: the ribbon steps aside and its children take its place. Tap the triangle again, or the parent's name, to fold them back. Tap a name to read, and to <i>pin</i> it; a pinned ribbon moves to the top and stays there whatever opens or closes. Tap the same name twice to widen the band to that ribbon. Drag the dot on the line to move the year.</p>
+<div class="beside" id="beside"></div>
+
+<style>
+  svg#band { display:block; width:100%; touch-action:pan-y; user-select:none; -webkit-user-select:none; }
+  svg text { font-family:Georgia, serif; font-size:12px; fill:var(--ink); }
+  svg .nm { cursor:pointer; }
+  svg .nm.sel { fill:var(--copper-deep); font-weight:bold; }
+  svg .head { font-style:italic; fill:var(--soft); cursor:pointer; }
+  svg .mark { fill:var(--copper); }
+  svg .hit { fill:transparent; cursor:pointer; }
+  svg .ev text { fill:var(--soft); font-size:11px; }
+  svg .ev line, svg .axis { stroke:var(--soft); stroke-width:1; }
+</style>
+<svg id="band" role="img" aria-label="Life as ribbons in the ocean, on land and in the air"></svg>
+
+<style>
+  .key { margin:6px 0 0; text-align:center; font-size:12px; color:var(--soft); }
+  .key i { display:inline-block; width:18px; height:4px; vertical-align:middle; margin:0 5px 0 12px; }
+  .notes { margin:18px 0 0; max-width:64em; font-size:13px; color:var(--soft); }
+  .notes b { color:var(--ink); font-weight:normal; }
+</style>
+<p class="key">lived <i style="background:var(--sea)"></i>in the ocean <i style="background:var(--land)"></i>on land <i style="background:var(--air)"></i>in the air <i style="background:var(--soft);opacity:.35"></i>hard to date</p>
+<p class="notes"><b>Sample data.</b> Every ribbon, name and date here is from memory and unchecked. The tree follows Michael's notes of 4 Dec: three places, the same four kinds in the ocean and on land, and dinosaurs stopping at their families. The events on the line are a handful of inventions and crossings, also from memory.</p>
+
+<script>
+const A = 66.04, G = 251.9;
+// label, from (Ma), to (Ma; 0 = still here), children, extra
+const N = (l,f,t,c,x) => Object.assign({l,f,t,c:c||null}, x||{});
+const TREE = [
+ N('Ocean',3500,0,[
+   N('Single cells',3500,0),
+   N('Light eaters',2700,0),
+   N('Fungi',1000,0,null,{shaky:1}),
+   N('Animals',575,0,[
+     N('Soft bodies',575,0),
+     N('Shells',540,0,[N('Clams',510,0),N('Snails',500,0),N('Ammonites',409,A)]),
+     N('Jointed legs',521,0,[N('Trilobites',521,G),N('Shrimps',511,0),N('Sea scorpions',467,G)]),
+     N('Backbones',520,0,[N('Jawless',520,0),N('Armoured',439,359),N('Bony fish',425,0),N('Sharks',420,0),N('Sea reptiles',250,A),N('Whales',49,0)])
+   ])
+ ],{place:'sea'}),
+ N('Land',2700,0,[
+   N('Single cells',2700,0,null,{shaky:1}),
+   N('Plants',470,0,[N('Mosses',470,0),N('Ferns',385,0),N('Conifers',310,0),N('Flowers',125,0)]),
+   N('Fungi',460,0),
+   N('Animals',428,0,[
+     N('Jointed legs',428,0,[N('Millipedes',428,0),N('Insects',400,0),N('Spiders',390,0)]),
+     N('Backbones',365,0,[
+       N('Amphibians',365,0),N('Synapsids',312,120),N('Reptiles',312,0),
+       N('Dinosaurs',233,A,[N('Long-necks',228,A),N('Plated',169,113),N('Armoured',167,A),N('Tyrants',167,A),N('Allosaurs',165,93),
+         N('Horned',161,A),N('Sickle',135,A),N('Spinosaurs',130,94),N('Duckbills',86,A),N('Domeheads',85,A)]),
+       N('Mammals',205,0)])
+   ])
+ ],{place:'land', sure:470}),
+ N('Air',325,0,[N('Insects',325,0),N('Pterosaurs',228,A),N('Birds',150,0),N('Bats',52,0)],{place:'air'})
+];
+const EVENTS = [[2400,'Oxygen in the air'],[717,'Snowball one'],[635,'The thaw'],[521,'First trilobites'],[470,'Plants ashore'],[439,'Jaws'],[428,'Animals ashore'],[390,'Forests'],[375,'Fish walk ashore'],[315,'Eggs laid on land'],[G,'The Great Dying'],[233,'First dinosaurs'],[150,'Dinosaurs take to the air'],[125,'Flowers'],[A,'The asteroid'],[49,'Mammals return to the sea'],[0.3,'Homo sapiens']];
+
+const ALL = {};
+(function walk(list, parent, place){ for (const n of list) { n.place = n.place || place; n.parent = parent; n.id = (parent?parent.id+'/':'')+n.l; ALL[n.id] = n; if (n.c) walk(n.c, n, n.place); } })(TREE, null, null);
+
+const OPENING = ['Ocean','Ocean/Animals','Land','Land/Animals'];
+const START = {from:720,to:0};
+let span = {...START}, history = [], open = new Set(OPENING), pinned = [], selected = null, handle = A;
+const svg = document.getElementById('band'), beside = document.getElementById('beside');
+const meas = document.createElement('canvas').getContext('2d');
+const LANE = 15, PADL = 40, PADR = 46;
+
+function rows() {
+  const out = pinned.map(id=>({n:ALL[id], depth:0, pin:true}));
+  const nPinned = out.length;
+  (function build(list, depth){
+    for (const n of list.slice().sort((a,b)=>b.f-a.f)) {
+      if (pinned.includes(n.id)) continue;
+      if (n.c && open.has(n.id)) { const r = {n, depth, head:true}; out.push(r); build(n.c, depth+1); r.end = out.length; }
+      else out.push({n, depth});
+    }
+  })(TREE, 0);
+  return {R:out, nPinned};
+}
+function fmt(ma) {
+  if (ma<=0) return 'now';
+  if (ma>=1000) return (Math.round(ma/100)/10)+' Ga';
+  return ((span.from-span.to)<80 ? Math.round(ma*10)/10 : Math.round(ma))+' Ma';
+}
+const esc = s => s.replace(/&/g,'&amp;').replace(/</g,'&lt;');
+
+function render() {
+  const w = svg.clientWidth || 900, x0 = PADL, x1 = w-PADR;
+  const X = ma => x0 + (span.from-ma)/(span.from-span.to)*(x1-x0);
+  const {R, nPinned} = rows(), top = 6, gap = nPinned ? 8 : 0;
+  const Y = i => top + i*LANE + (i>=nPinned ? gap : 0) + LANE/2;
+  const bandH = R.length*LANE + gap, lineY = top+bandH+34, H = lineY+58;
+  const hx = X(handle);
+  let s = '';
+  if (nPinned) s += `<line x1="0" y1="${top+nPinned*LANE+gap/2}" x2="${w}" y2="${top+nPinned*LANE+gap/2}" stroke="#6b655a" stroke-width="0.5" stroke-dasharray="2 3"/>`;
+  s += `<line x1="${hx}" y1="${top}" x2="${hx}" y2="${lineY}" stroke="#6b655a" stroke-width="0.6"/>`;
+  R.forEach((r,i)=>{
+    const n = r.n, y = Y(i), col = `var(--${n.place})`;
+    const inView = n.f>span.to && n.t<span.from;
+    const xs = Math.max(X(n.f), x0), xe = Math.max(Math.min(X(n.t), x1), xs+2);
+    if (r.head) {                                   // an opened parent: its name, a hairline, a bracket down its children
+      const bx = 9 + r.depth*7;
+      s += `<line x1="${bx}" y1="${y}" x2="${bx}" y2="${Y(r.end-1)+5}" stroke="${col}" stroke-width="1.5" opacity="0.55"/>`;
+      s += `<line x1="${bx}" y1="${y}" x2="${x0-17}" y2="${y}" stroke="${col}" stroke-width="1.5" opacity="0.55"/>`;
+      meas.font = 'italic 12px Georgia'; const tw = meas.measureText(n.l).width;
+      s += `<polygon class="mark" points="${x0-14.5},${y-3} ${x0-5.5},${y-3} ${x0-10},${y+4}"/>`;
+      s += `<text class="head" x="${x0+2}" y="${y+4}">${esc(n.l)}</text>`;
+      const gs = Math.max(xs, x0+tw+10); if (inView && xe>gs) s += `<line x1="${gs}" y1="${y}" x2="${xe}" y2="${y}" stroke="${col}" stroke-width="1" opacity="0.6"/>`;
+      s += `<rect class="hit" data-act="open" data-id="${esc(n.id)}" x="0" y="${y-LANE/2}" width="${x0+tw+10}" height="${LANE}"/>`;
+      return;
+    }
+    if (!inView) return;
+    const thick = handle<=n.f && handle>=n.t, sw = thick?8:4, isSel = selected===n.id;
+    meas.font = (isSel?'bold ':'')+'12px Georgia';
+    const tw = meas.measureText(n.l).width+6, hasMark = !!n.c && !r.pin;
+    const xsure = n.shaky ? xe : (n.sure ? Math.min(Math.max(X(n.sure), xs), xe) : xs);
+    const piece = (a,b) => { if (b-a<=0) return;
+      if (a<xsure) s += `<line x1="${a}" y1="${y}" x2="${Math.min(b,xsure)}" y2="${y}" stroke="${col}" stroke-width="${sw}" opacity="0.32"/>`;
+      if (b>xsure) s += `<line x1="${Math.max(a,xsure)}" y1="${y}" x2="${b}" y2="${y}" stroke="${col}" stroke-width="${sw}"/>`; };
+    let tx, anchor;
+    if (xe-xs >= tw+6) { const c = (xs+xe)/2; tx = c; anchor = 'middle'; piece(xs, c-tw/2); piece(c+tw/2, xe); }
+    else { piece(xs, xe); if (xe+4+tw < w-2) { tx = xe+5; anchor = 'start'; } else { tx = xs-5-(hasMark||r.pin?14:0); anchor = 'end'; } }
+    s += `<text class="nm${isSel?' sel':''}" data-act="name" data-id="${esc(n.id)}" x="${tx}" y="${y+4}" text-anchor="${anchor}">${esc(n.l)}</text>`;
+    const mx = xs-10;
+    if (r.pin) s += `<circle cx="${mx}" cy="${y}" r="3.2" fill="var(--copper)"/>`;
+    else if (hasMark) {
+      s += `<polygon class="mark" points="${mx-3},${y-4.5} ${mx+4},${y} ${mx-3},${y+4.5}"/>`;
+      s += `<rect class="hit" data-act="open" data-id="${esc(n.id)}" x="${mx-13}" y="${y-LANE/2-2}" width="26" height="${LANE+4}"/>`;
+    }
+  });
+  s += `<line class="axis" x1="${x0}" y1="${lineY}" x2="${x1}" y2="${lineY}"/>`;
+  if (hx-x0 > 70) s += `<text x="${x0}" y="${lineY-8}" style="fill:var(--soft)">${fmt(span.from)}</text>`;
+  if (x1-hx > 70) s += `<text x="${x1}" y="${lineY-8}" text-anchor="end" style="fill:var(--soft)">${fmt(span.to)}</text>`;
+  const taken = [[],[],[]];
+  EVENTS.filter(e=>e[0]<=span.from && e[0]>=span.to).forEach(e=>{
+    const ex = X(e[0]); meas.font='11px Georgia'; const half = meas.measureText(e[1]).width/2+4;
+    const row = taken.findIndex(t=>t.every(([a,b])=>ex+half<a || ex-half>b)); if (row<0) return;
+    taken[row].push([ex-half,ex+half]);
+    s += `<g class="ev"><line x1="${ex}" y1="${lineY}" x2="${ex}" y2="${lineY+8+row*13}"/><text x="${ex}" y="${lineY+19+row*13}" text-anchor="middle">${esc(e[1])}</text></g>`;
+  });
+  s += `<text x="${hx}" y="${lineY-12}" text-anchor="middle" style="fill:var(--copper-deep)">${fmt(handle)}</text>`;
+  s += `<circle cx="${hx}" cy="${lineY}" r="6.5" fill="var(--copper)" stroke="var(--parchment)" stroke-width="2"/>`;
+  s += `<rect class="hit" data-act="line" x="0" y="${lineY-22}" width="${w}" height="44" style="cursor:grab"/>`;
+  svg.setAttribute('height', H); svg.setAttribute('viewBox', `0 0 ${w} ${H}`);
+  svg.innerHTML = s; svg._X = {x0,x1};
+  tell(R.length);
+}
+function tell(lanes) {
+  document.getElementById('back').hidden = !history.length;
+  document.getElementById('earlier').hidden = span.from>=3800;
+  const n = selected && ALL[selected];
+  if (!n) { beside.innerHTML = `<div class="name">Life</div><div class="soft">${fmt(span.from)} to ${fmt(span.to)} · the year on the line is <span class="yr">${fmt(handle)}</span> · ${lanes} lanes</div>`; return; }
+  const path = []; for (let p=n; p; p=p.parent) path.unshift(p.l);
+  const last = n.t<=0 ? 'Still here.' : `It lasted ${Math.round((n.f-n.t)*10)/10} million years.`;
+  const hard = n.shaky ? ' Its beginning is hard to date.' : (n.sure ? ` Before ${fmt(n.sure)} it is hard to date.` : '');
+  const isPin = pinned.includes(n.id);
+  beside.innerHTML = `<div class="name">${esc(path.join(' › '))} <button class="word" id="pin">${isPin?'unpin':'pin'}</button></div><div class="soft">${fmt(n.f)} to ${fmt(n.t)} · ${last}${hard} <span class="yr">From memory, not yet checked.</span></div>`;
+  document.getElementById('pin').addEventListener('click', ()=>{ pinned = isPin ? pinned.filter(i=>i!==n.id) : pinned.concat(n.id); render(); });
+}
+function widen(to) { history.push({...span}); span = to; handle = Math.min(Math.max(handle,span.to),span.from); }
+svg.addEventListener('click', e=>{
+  const t = e.target.closest('[data-act]'); if (!t) { selected = null; render(); return; }
+  const id = t.dataset.id;
+  if (t.dataset.act==='open') { open.has(id) ? open.delete(id) : open.add(id); if (selected && !visible(selected)) selected = null; }
+  else if (t.dataset.act==='name') {
+    if (selected===id) { const n = ALL[id], to = Math.max(n.t,0); if (n.f-to>=1 && !(span.from===n.f && span.to===to)) widen({from:n.f,to}); }
+    else selected = id;
+  } else return;
+  render();
+});
+function visible(id) { return rows().R.some(r=>r.n.id===id && !r.head); }
+let dragging = false;
+function setHandle(e) {
+  const b = svg.getBoundingClientRect(), {x0,x1} = svg._X;
+  const px = Math.min(Math.max(e.clientX-b.left, x0), x1);
+  handle = span.from-(px-x0)/(x1-x0)*(span.from-span.to);
+  for (const ev of EVENTS) if (Math.abs((ev[0]-handle)/(span.from-span.to)*(x1-x0))<4) handle = ev[0];
+  render();
+}
+svg.addEventListener('pointerdown', e=>{ if (!e.target.closest('[data-act="line"]')) return; dragging = true; svg.setPointerCapture(e.pointerId); setHandle(e); e.preventDefault(); });
+svg.addEventListener('pointermove', e=>{ if (dragging) setHandle(e); });
+svg.addEventListener('pointerup', ()=>{ dragging = false; });
+svg.addEventListener('pointercancel', ()=>{ dragging = false; });
+document.getElementById('back').addEventListener('click', ()=>{ span = history.pop() || {...START}; handle = Math.min(Math.max(handle,span.to),span.from); render(); });
+document.getElementById('earlier').addEventListener('click', ()=>{ widen({from:3800,to:span.to}); render(); });
+document.getElementById('three').addEventListener('click', ()=>{ open = new Set(); selected = null; render(); });
+document.getElementById('opening').addEventListener('click', ()=>{ open = new Set(OPENING); span = {...START}; history = []; handle = A; selected = null; render(); });
+addEventListener('resize', render);
+render();
+</script>
+</body>
+</html>

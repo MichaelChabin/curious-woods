@@ -28,7 +28,7 @@ In Claude Code, in `_CW`, for pictures and for the store check:
 > **First, read these, in this order.**
 >
 > 1. `00-WHAT-CW-IS.md`, at the top of the vault.
-> 2. `claude/Story-Voice.md`, the voice. E. B. White. Read it twice.
+> 2. `claude/Prose-Standard.md`, and the models it lists, whole (added 25 Oct 2026). It governs how every word reads, and it ends with a fresh reader: an agent that did not write the batch answers its four questions for each piece before checking, and the batch file carries the answers. Then `claude/Story-Voice.md`, the voice. E. B. White. Read it twice.
 > 3. `claude/Rulings-Sept-2026.md`, its last three sections: deep lines count *ago* only; the one timeline; the period tree.
 > 4. The insert for your kind, at the end of this page, and the kind's own brief where the insert names one. The insert says which batch files you must agree with, and you read every one of them whole before you write. List, as you read, every entry that falls inside your batch's span; your words must agree with each.
 > 5. The kind's ledger, `claude/<Kind>-Ledger.md`, if it exists: what is wanted, what is done, what came back unconfirmed. Your batch starts where the ledger says the last one stopped.

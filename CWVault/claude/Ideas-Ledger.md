@@ -844,6 +844,14 @@ The entries below are from the chats of 3 to 6 Oct 2026 and are real. The 4 and 
 **Source.** Michael, 2 Nov, Cowork.
 *Merged 25 Nov 2026 from Ideas-Pending-2026-11-02.md.*
 
+### How long a change takes (working name)   · 28 Nov 2026 · candidate
+**Idea.** A small set of well-known transitions, each with how long it took (wolf to dog, ape to us, land mammal to whale, fish to four legs, small dinosaur to bird, dawn horse to horse), used the same way everywhere, so a child (and Michael) grows fluent in how long it takes to get from one kind of life to another. Michael's own summary: with the basic kit and 20 million years you can produce any animal you can name, probably in less. Two things go with it: the change waits for an opening (empty jobs, usually after a catastrophe), and life runs at two speeds, over three billion years building the kit and ten or twenty million spending it.
+**Where it sits.** Other labs: the Time lab, on the deep-time mosaics, where one tile is a million years and a whale is about ten tiles. Kin to the scale anchors of the 27 Nov chat (Units of time), and to *Chains, not crowds* under Stories, which gives the order where this gives the duration.
+**Opens.** A span on the line means something at a glance ("long enough for a whale"). The Measure tool gets a use a child would care about: pick two creatures and see the time between them. Pairs become possible, the same job filled twice from different animals (whale and ichthyosaur, bat and pterosaur). A next step Michael left open: listing the kit, and how long each piece took.
+**Costs.** Every duration was given from memory in chat and is unchecked; each needs a source before a child sees it, and the ranges are wide. Needs events or creature stops at both ends of each transition. Reads as a table of facts if it is listed and not met in stories.
+**Source.** Chat of 28 Nov 2026. Michael's wish to become fluent in the time change takes, and his summary; the list, the opening, the two speeds and the pairs were Claude's. Michael said it felt like useful information for anyone using the Time lab, and that pairing is useful.
+*Merged 28 Nov 2026 from the holding pen.*
+
 ## Stories
 
 ### The edge of knowing (working name)   · 5 Oct 2026 · candidate
@@ -979,6 +987,14 @@ The entries below are from the chats of 3 to 6 Oct 2026 and are real. The 4 and 
 **Costs.** The fibres don't split; about half cross. Split-brain material needs care.
 **Source.** Claude, 18 Nov, after Michael's surprise.
 *Merged 25 Nov 2026 from Ideas-Ledger-02.md.*
+
+### The ants that collect fossils (working name)   · 28 Nov 2026 · candidate
+**Idea.** An event for the pool. In the San Juan Basin of New Mexico, harvester ants carry tiny fossil teeth of early mammals into their hills, and in 2009 and 2010 Thomas Williamson's team (New Mexico Museum of Natural History and Science) collected about 100 kg of ant-hill sediment near Torreon Wash to sort for them. The teeth are from the early mammal record there, a few million years after the dinosaurs.
+**Where it sits.** Stories: the events pool, a recent event (2009 to 2010) that points back to a deep-time one. Kin to the "how we know" line Michael wants on fossil finds.
+**Opens.** A beat a ten-year-old would tell someone: ants doing the fossil hunting. A way into the San Juan Basin record, which carries on where the Colorado (Corral Bluffs) story stops, and so into *How long a change takes*.
+**Costs.** Only the meeting abstract has been read; the event needs the usual research and check (the ant species, what was found, whether a full paper followed). The places are Navajo ground and want the care the events brief asks for.
+**Source.** Chat of 28 Nov 2026; Michael said yes to noting it. Abstract: Williamson and Denetclaw, New Mexico Geological Society spring meeting 2011, https://nmgs.nmt.edu/meeting/abstracts/view.cfm?aid=599 . For a general reader: Williamson, "The Rise of Mammals in New Mexico", El Palacio, https://elpalacio.org/?p=4604 .
+*Merged 28 Nov 2026 from the holding pen.*
 
 ## Practice and Maya
 

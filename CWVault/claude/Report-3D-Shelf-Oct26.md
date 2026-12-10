@@ -143,3 +143,51 @@ ten minutes; a machine slower than the M1 Pro, so the tier drop has only ever be
 Michael opens `curiouswoods.org/experiments/sun-3d.html` — once committed and pushed; until then
 `localhost:8765/experiments/sun-3d.html` on the Mac — on the iPad and the Mac, runs the ten-minute heat check, and
 says commit or not. Then the Early Earth sketch moves onto the shelf.
+
+## Read against the standard, now on disk (26 Oct, late afternoon; read-only)
+
+`Standard-Interactives.md` and the worknote arrived with the Earth audit's commit. Where the shelf and the bench
+disagree with the standard as written, the standard wins; nothing is changed here, this is the list.
+
+**The shelf disagrees with the standard:**
+1. **§6, "Nothing spins on its own when the page opens."** `scene.js` turns the ball slowly until the first touch,
+   and the bench asks for it (`turn: 0.09`). The idle turn goes. (Report item 9: ruled by the standard.)
+2. **§5, the scale notes.** The standard puts each note *on the picture, in italic, beside the stretched thing*,
+   with *a thin bracket drawn* so the eye finds it; one to three notes; *anything to scale says nothing*. `honest.js`
+   is a block under the stage, five notes, text in square brackets, and three of the five are about things that are
+   to scale or true (the zones, the limb, time). It needs rebuilding as labels anchored to points of the picture, with
+   a drawn bracket, and the bench cut to the one or two stretched things: the granules (fifty times too big) and
+   perhaps the speed of time. (Report item 3: the reading was wrong.)
+3. **§4, `honest.js` also carries "the marks of knowing"** (measured, inferred, fitted, guessed, invented: solid or
+   painted by grade). Not built; the Sun shows nothing by grade. The Earth needs it first, but it is the shelf's.
+4. **§2, how a page picks its tier.** The standard: time the first two seconds, drop if the page *can't hold its frame
+   rate* (60 by §7), time again; and later, *if the frame rate sags for five seconds running, drop once more*.
+   `scene.js`: a second and a half to settle, two seconds timed, the threshold 48 a second, and no later sag check.
+   The threshold moves to 60 (with the display's refresh as the cap: a 60 Hz screen can never show more) and the
+   five-second sag check is added. (Report item 1.)
+5. **§6, the ground.** A scene in space sits on `black` in `cw-style.js` (`#0c0a08`). The bench's stage is its own
+   `#140f0b`. One number to change, and the page should read it from `CW.STYLE`.
+6. **§6, colours from `cw-style.js`; vermilion is the thing she tapped.** The tapped zone is marked in copper (the
+   legend's bar and the word in the sentence). Vermilion. And the Sun's own colours (the surface's three, the three
+   zones', the glow's) are literals in the bench, not in `cw-style.js`; the standard says all colours come from there.
+   Michael to say whether the Sun's palette enters the style file or a lab's own palette may stay in its page.
+7. **§7, "every new shelf piece also gets a bench that shows it alone."** Six pieces, one bench (the Sun, which shows
+   them together). Six small benches are owed, or a ruling that the Sun stands for them.
+8. **§8, the kept picture "carries its notes: the scale notes, the caption, and the small credit."** `still.js`
+   writes the notes and the credit under the picture, with the title in the caption's place; the standard's notes are
+   on the picture (item 2), and a caption is a sentence the bench does not yet have.
+
+**Where the standard is silent, and the report's items stay open:** timing frames cannot tell *60 with room to
+spare* from *60 barely* (item 2) — the standard's 60-fps threshold makes this sharper, since on a 60 Hz display the
+first drop can only come from a machine already failing §7; versioning module imports (item 5); the WebGL readback
+that waits on `requestAnimationFrame` (item 6); whether `sessionStorage` may remember the tier across reloads within a
+visit (the standard says *never climb back during a visit*, which a remembered drop honours, but a wrongly
+remembered one would hold for the whole session).
+
+**Where the shelf already agrees:** the machines and the phone rule (§1; one note: a phone still fetches the 3.7 MB
+of three.js to draw its one frame, where a saved still would cost nothing); sharpness by tier 2 / 1.5 / 1 (§2); r186
+pinned, WebGPU first with WebGL 2 behind, TSL throughout (§3); the five gestures (§4); reduced motion opening still
+with *Let it move* (§6); 60 at full on the Mac by GPU cost and in the simulator on WebGL 2 (§7); the still at full
+tier, 4,096 px on the long side (§8); the glow drawn first (the worknote's lesson). The tier table's octaves (6 / 4 /
+3) and particle counts do not apply to the Sun, whose shaders have no octaves; the bench's tiers drop the fine grain,
+the warp and the rising columns instead, and §2 allows that, since each page names what it turns down.

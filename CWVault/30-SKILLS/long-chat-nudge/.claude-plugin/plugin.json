@@ -1,0 +1,14 @@
+{
+  "name": "long-chat-nudge",
+  "version": "0.1.0",
+  "description": "After a set number of turns, a band above the prompt says the chat is long and a new one would be cheaper.",
+  "types": "./types/index.d.ts",
+  "userConfig": {
+    "turns": {
+      "type": "number",
+      "description": "Turns before the nudge appears",
+      "default": 20,
+      "title": "Turns before the nudge"
+    }
+  }
+}

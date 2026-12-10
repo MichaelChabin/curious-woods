@@ -1,0 +1,212 @@
+<title>Folding Time</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=EB+Garamond:ital,wght@0,400;0,500;1,400&family=Source+Sans+3:ital,wght@0,400;0,600;1,400&display=swap">
+<style>
+  /* Layout: a left column of rungs (italic words), a stage where one rung's mosaic is drawn and folds into the next. */
+  :root {
+    --bg: #f6f2ea; --fg: #2b2620; --muted: #7a6f62; --rule: #cfc5b6; --came: #a9a39a;
+    --hair: rgba(40,30,20,.5); --copper: #b5651d; --dim: 0.4;
+    --font-display: "EB Garamond", Georgia, serif; --font-ui: "Source Sans 3", "Helvetica Neue", Arial, sans-serif;
+  }
+  @media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) { --bg:#1c1a17; --fg:#ebe4d8; --muted:#a79c8c; --rule:#3a352e; --came:#6f685e; --hair:rgba(0,0,0,.6); --copper:#d98a3f; color-scheme: dark; } }
+  :root[data-theme="dark"] { --bg:#1c1a17; --fg:#ebe4d8; --muted:#a79c8c; --rule:#3a352e; --came:#6f685e; --hair:rgba(0,0,0,.6); --copper:#d98a3f; color-scheme: dark; }
+  body { background: var(--bg); color: var(--fg); font-family: var(--font-display); font-size: 18px; line-height: 1.45;
+    padding-left: max(16px, env(safe-area-inset-left, 0px)); padding-right: max(16px, env(safe-area-inset-right, 0px)); padding-block: 24px 48px; }
+  main { max-width: 1180px; margin: 0 auto; display: grid; grid-template-columns: 200px minmax(0, 1fr); gap: 28px; }
+  @media (max-width: 760px) { main { grid-template-columns: 1fr; } }
+  h1 { font-weight: 500; font-size: 30px; margin: 0 0 14px; }
+  .col p { margin: 0 0 10px; font-size: 15px; color: var(--muted); font-family: var(--font-ui); max-width: 40ch; }
+  .rungs { list-style: none; padding: 0; margin: 14px 0 0; }
+  .rungs li { font-style: italic; cursor: pointer; padding: 3px 0; color: var(--fg); }
+  .rungs li:hover { text-decoration: underline; }
+  .rungs li.on { color: var(--copper); }
+  .rungs li:focus-visible { outline: 2px solid var(--fg); outline-offset: 2px; }
+  .stage { min-width: 0; }
+  canvas { width: 100%; display: block; }
+  .caption { display: flex; justify-content: space-between; align-items: baseline; gap: 16px; flex-wrap: wrap; margin-top: 6px; }
+  .caption .name { font-size: 22px; }
+  .caption .name span { color: var(--muted); font-style: italic; margin-left: 10px; font-size: 18px; }
+  .words { font-family: var(--font-ui); font-size: 15px; color: var(--muted); }
+  .words i { color: var(--fg); cursor: pointer; margin-left: 18px; }
+  .words i:hover { text-decoration: underline; }
+  .words i[aria-disabled="true"] { opacity: .35; cursor: default; text-decoration: none; }
+  .note { font-family: var(--font-ui); font-size: 14px; color: var(--muted); margin-top: 18px; max-width: 70ch; }
+</style>
+
+<main>
+  <aside class="col">
+    <h1>Folding Time</h1>
+    <p>A sketch of entering deep time from the present. Each rung is a span that means something, ending at now. <i>before</i> folds the whole picture into its place in the next, larger one; <i>after</i> unfolds it again. Now is always the right edge.</p>
+    <ul class="rungs" id="rungs"></ul>
+    <p style="margin-top:14px">Period names and colours are placeholders. The universe (13.8 billion) is left off; it would be one more fold.</p>
+  </aside>
+  <section class="stage">
+    <canvas id="c" aria-label="A mosaic of time, folding from the last ten years to the Earth's 4.6 billion"></canvas>
+    <div class="caption">
+      <div class="name" id="name"></div>
+      <div class="words"><i id="after" tabindex="0">after</i><i id="before" tabindex="0">before</i></div>
+    </div>
+    <p class="note" id="note"></p>
+  </section>
+</main>
+
+<script>
+(function () {
+  const NOW = 2026;
+  const cssVar = (n) => getComputedStyle(document.documentElement).getPropertyValue(n).trim();
+  const jitter = (i) => { const s = Math.sin(i * 12.9898 + 7.7) * 43758.5453; return (s - Math.floor(s)) - 0.5; };
+  const shade = (hex, dl) => { const n = parseInt(hex.slice(1), 16); const k = 1 + dl;
+    const r = Math.min(255, (n >> 16) * k), g = Math.min(255, ((n >> 8) & 255) * k), b = Math.min(255, (n & 255) * k);
+    return `rgb(${r|0},${g|0},${b|0})`; };
+  const Y = (ago) => NOW - ago;
+
+  const P12 = [
+    { from: Y(12026), name: 'Farms', color: '#b8923e' }, { from: -4000, name: 'Cities', color: '#a3472b' },
+    { from: -3200, name: 'Writing', color: '#1f6b73' }, { from: -1200, name: 'Iron', color: '#3b4f7a' },
+    { from: 1, name: 'Paper', color: '#9fb98a' }, { from: 1450, name: 'Printing', color: '#6b3a66' },
+    { from: 1780, name: 'Machines', color: '#4a5a66' }, { from: 1880, name: 'Electricity', color: '#e2bd55' } ];
+  const PM = [
+    { from: Y(1000000), name: 'Hand axes', color: '#8a7f6a' }, { from: Y(600000), name: 'Fire', color: '#b0623a' },
+    { from: Y(300000), name: 'Neanderthals', color: '#6f7f8f' }, { from: Y(50000), name: 'Painted caves', color: '#9a6f8a' },
+    { from: Y(12026), name: 'Farms…', color: '#b8923e' } ];
+  const PE = [
+    { from: Y(4.6e9), name: 'Before the Sun', color: '#3b3a40' }, { from: Y(4.567e9), name: 'Formation', color: '#c7552a' },
+    { from: Y(4.4e9), name: 'First seas', color: '#1f3c48' }, { from: Y(3.9e9), name: 'Early life', color: '#c99a4a' },
+    { from: Y(2.45e9), name: 'Early oxygen', color: '#8fb1c4' }, { from: Y(2.2e9), name: 'Rust', color: '#8e3220' },
+    { from: Y(1.8e9), name: 'Two parents', color: '#2d5f8f' }, { from: Y(720e6), name: 'Ice to the equator', color: '#bcd4df' },
+    { from: Y(635e6), name: 'Visible life', color: '#1d8088' }, { from: Y(539e6), name: 'Eyes and shells', color: '#173f8a' },
+    { from: Y(470e6), name: 'Life on land', color: '#2f7a43' }, { from: Y(252e6), name: 'Dinosaurs', color: '#a9c44c' },
+    { from: Y(66e6), name: 'Mammals', color: '#c4761c' }, { from: Y(3e6), name: 'Ice ages', color: '#d9e3ea' } ];
+  const PC = [
+    { from: 1926, name: 'Radio', color: '#8a7f6a' }, { from: 1950, name: 'Television', color: '#6f7f8f' },
+    { from: 1980, name: 'Computers', color: '#4a5a66' }, { from: 2007, name: 'Phones', color: '#e2bd55' } ];
+  const PK = [
+    { from: 1026, name: 'Castles', color: '#7a5a3a' }, { from: 1450, name: 'Printing', color: '#6b3a66' },
+    { from: 1780, name: 'Machines', color: '#4a5a66' }, { from: 1880, name: 'Electricity', color: '#e2bd55' } ];
+  const P2K = [ { from: 26, name: 'Rome and Han', color: '#9fb98a' }, { from: 500, name: 'Castles', color: '#7a5a3a' } ].concat(PK.slice(1));
+
+  const RUNGS = [
+    { name: 'The last ten years', edge: 'since 2016', span: 10, tile: 1, cols: 10, strip: true, periods: null, unit: 'Each tile is a year.' },
+    { name: 'The last hundred years', edge: 'since 1926', span: 100, tile: 1, cols: 1, periods: PC, unit: 'Each tile is a year. The block is a century.' },
+    { name: 'The last thousand years', edge: 'since 1026', span: 1000, tile: 1, cols: 10, periods: PK, unit: 'Each tile is a year. Each block is a century.' },
+    { name: 'The last two thousand years', edge: 'since the year 26', span: 2000, tile: 1, cols: 10, periods: P2K, unit: 'Each tile is a year. Each block is a century.' },
+    { name: 'Since the ice', edge: '12,026 years ago', span: 12026, tile: 10, cols: 13, periods: P12, unit: 'Each tile is ten years. Each block is a thousand.' },
+    { name: 'The last million years', edge: '1,000,000 years ago', span: 1000000, tile: 1000, cols: 10, periods: PM, unit: 'Each tile is a thousand years. Each block is 100,000.' },
+    { name: 'The Earth', edge: '4,600 million years ago', span: 4.6e9, tile: 1e6, cols: 10, periods: PE, unit: 'Each tile is a million years. Each block is 100 million. Each row is a billion.' },
+  ];
+  RUNGS.forEach((r) => { r.N = Math.ceil(r.span / r.tile); r.blocks = Math.ceil(r.N / 100); r.rows = Math.ceil(r.blocks / r.cols); });
+
+  const canvas = document.getElementById('c'); const ctx = canvas.getContext('2d');
+  const H = 470; let W = 900, dpr = 1;
+  function size() { W = canvas.clientWidth; dpr = Math.min(2, devicePixelRatio || 1);
+    canvas.width = Math.round(W * dpr); canvas.height = Math.round(H * dpr); canvas.style.height = H + 'px'; ctx.setTransform(dpr, 0, 0, dpr, 0, 0); draw(); }
+
+  function geom(r) {
+    const g = 4; let p;
+    if (r.strip) { p = Math.min(56, (W - 9 * g) / 10); }
+    else { const pw = (W - (r.cols - 1) * g) / (r.cols * 10); const ph = (H - 70 - (r.rows - 1) * g) / (r.rows * 10); p = Math.min(pw, ph, 30); }
+    const bw = r.strip ? p : 10 * p; const nb = Math.min(r.blocks, r.cols);
+    const totalW = r.strip ? 10 * p + 9 * g : nb * bw + (nb - 1) * g;
+    const totalH = r.strip ? p : r.rows * 10 * p + (r.rows - 1) * g;
+    const x0 = (W - totalW) / 2, y0 = (H - 70 - totalH) / 2 + 10;
+    const xy = (i) => {
+      if (r.strip) return { x: x0 + i * (p + g), y: y0 };
+      const b = Math.floor(i / 100), j = i % 100, c = Math.floor(j / 10), rr = j % 10;
+      const bc = b % r.cols, br = Math.floor(b / r.cols);
+      return { x: x0 + bc * (bw + g) + c * p, y: y0 + br * (10 * p + g) + rr * p };
+    };
+    return { p, g, x0, y0, totalW, totalH, xy, bbox: { x: x0, y: y0, w: totalW, h: totalH } };
+  }
+  const tileYear = (r, i) => Y(r.span) + i * r.tile;
+  const periodOf = (r, i) => { if (!r.periods) return null; const y = tileYear(r, i); let q = null; for (const pp of r.periods) if (y >= pp.from) q = pp; return q || r.periods[0]; };
+
+  function drawRung(c, r, alpha) {
+    const G = geom(r); const hair = cssVar('--hair'), came = cssVar('--came'), muted = cssVar('--muted'), fg = cssVar('--fg');
+    c.save(); c.globalAlpha = alpha;
+    if (!r.strip) { c.fillStyle = came; const nb = Math.min(r.blocks, r.cols);
+      for (let b = 1; b < nb; b++) { c.fillRect(G.x0 + b * (10 * G.p + G.g) - G.g, G.y0, G.g, G.totalH); }
+      for (let rr = 1; rr < r.rows; rr++) { c.fillRect(G.x0, G.y0 + rr * (10 * G.p + G.g) - G.g, G.totalW, G.g); } }
+    const total = r.strip ? 10 : r.blocks * 100;
+    for (let i = 0; i < total; i++) {
+      const { x, y } = G.xy(i);
+      if (i >= r.N) { c.strokeStyle = hair; c.globalAlpha = alpha * 0.25; c.lineWidth = 0.5; c.strokeRect(x + .5, y + .5, G.p - 1, G.p - 1); c.globalAlpha = alpha; continue; }
+      const pp = periodOf(r, i); const base = pp ? pp.color : '#b8923e';
+      c.fillStyle = shade(base, jitter(i + r.N) * 0.22); c.fillRect(x, y, G.p, G.p);
+      c.strokeStyle = hair; c.lineWidth = 0.5; c.strokeRect(x + .5, y + .5, G.p - 1, G.p - 1);
+    }
+    const last = G.xy(r.N - 1); c.strokeStyle = fg; c.lineWidth = 1.2; c.strokeRect(last.x + .6, last.y + .6, G.p - 1.2, G.p - 1.2);
+    c.font = `600 11px ${cssVar('--font-ui')}`; c.fillStyle = muted; c.textBaseline = 'top';
+    if (r.strip) { c.textAlign = 'center'; for (let i = 0; i < 10; i++) { const { x } = G.xy(i); c.fillText(String(2017 + i), x + G.p / 2, G.y0 + G.p + 6); } }
+    else if (r.periods) {
+      const yLab = G.y0 + G.totalH + 7; const lastRight = [-1e9, -1e9]; c.textAlign = 'left';
+      for (let k = 0; k < r.periods.length; k++) {
+        const t0 = Math.max(0, Math.floor((r.periods[k].from - Y(r.span)) / r.tile));
+        const t1 = Math.min(r.N, k + 1 < r.periods.length ? Math.floor((r.periods[k + 1].from - Y(r.span)) / r.tile) : r.N);
+        if (t1 <= t0) continue;
+        const rowOf = (i) => Math.floor(Math.floor(i / 100) / r.cols);
+        if (rowOf(t0) !== r.rows - 1 && rowOf(t1 - 1) !== r.rows - 1) continue;   // only the last row of blocks gets names
+        const a = G.xy(Math.max(t0, rowOf(t0) === r.rows - 1 ? t0 : (r.rows - 1) * r.cols * 100)), b = G.xy(t1 - 1);
+        const label = r.periods[k].name.toUpperCase(); const w = c.measureText(label).width;
+        let left = (a.x + b.x + G.p) / 2 - w / 2; left = Math.max(G.x0, Math.min(left, G.x0 + G.totalW - w));
+        let row = 0; if (left < lastRight[0] + 10) { row = 1; if (left < lastRight[1] + 10) continue; }
+        lastRight[row] = left + w; c.save(); c.letterSpacing = '1px'; c.fillText(label, left, yLab + row * 13); c.restore();
+      }
+    }
+    c.restore(); return G;
+  }
+
+  function offscreen(r) { const off = document.createElement('canvas'); off.width = canvas.width; off.height = canvas.height;
+    const o = off.getContext('2d'); o.setTransform(dpr, 0, 0, dpr, 0, 0); drawRung(o, r, 1); return off; }
+  function footprint(from, to) {
+    const G = geom(to); const m = Math.max(1, Math.round(from.span / to.tile)); const i0 = Math.max(0, to.N - m);
+    let minx = 1e9, miny = 1e9, maxx = -1e9, maxy = -1e9;
+    for (let i = i0; i < to.N; i++) { const { x, y } = G.xy(i); minx = Math.min(minx, x); miny = Math.min(miny, y); maxx = Math.max(maxx, x + G.p); maxy = Math.max(maxy, y + G.p); }
+    return { x: minx, y: miny, w: maxx - minx, h: maxy - miny };
+  }
+  const ease = (u) => u < .5 ? 4 * u * u * u : 1 - Math.pow(-2 * u + 2, 3) / 2;
+  const lerpRect = (a, b, u) => ({ x: a.x + (b.x - a.x) * u, y: a.y + (b.y - a.y) * u, w: a.w + (b.w - a.w) * u, h: a.h + (b.h - a.h) * u });
+
+  let cur = 0, busy = false;
+  function draw() { ctx.clearRect(0, 0, W, H); drawRung(ctx, RUNGS[cur], 1); }
+
+  function go(next) {
+    if (busy || next < 0 || next >= RUNGS.length || next === cur) return;
+    const reduced = matchMedia('(prefers-reduced-motion: reduce)').matches;
+    if (reduced || Math.abs(next - cur) > 1) { cur = next; setCaption(); draw(); return; }
+    const from = RUNGS[cur], to = RUNGS[next], up = next > cur;
+    // the picture that moves is always the smaller rung's; it shrinks (fold) or grows (unfold)
+    const small = up ? from : to, big = up ? to : from;
+    const pic = offscreen(small); const whole = geom(small).bbox, foot = footprint(small, big);
+    const T = 1100, t0 = performance.now(); busy = true; setCaption(next);
+    function frame(now) {
+      const u = ease(Math.min(1, (now - t0) / T));
+      ctx.clearRect(0, 0, W, H);
+      drawRung(ctx, big, up ? Math.min(1, u * 1.3) : 1 - u);          // the big rung fades in (fold) or out (unfold)
+      const R = up ? lerpRect(whole, foot, u) : lerpRect(foot, whole, u);
+      ctx.save(); ctx.globalAlpha = up ? (u > .85 ? 1 - (u - .85) / .15 : 1) : 1;
+      ctx.drawImage(pic, whole.x * dpr, whole.y * dpr, whole.w * dpr, whole.h * dpr, R.x, R.y, R.w, R.h);
+      ctx.strokeStyle = cssVar('--copper'); ctx.lineWidth = 1.5; ctx.globalAlpha = up ? 1 - u : u; ctx.strokeRect(R.x, R.y, R.w, R.h);
+      ctx.restore();
+      if (u < 1) requestAnimationFrame(frame); else { busy = false; cur = next; setCaption(); draw(); }
+    }
+    requestAnimationFrame(frame);
+  }
+
+  function setCaption(idx) { const k = idx == null ? cur : idx; const r = RUNGS[k];
+    document.getElementById('name').innerHTML = `${r.name}<span>${r.edge}</span>`;
+    document.getElementById('note').textContent = r.unit;
+    document.getElementById('before').setAttribute('aria-disabled', String(k === RUNGS.length - 1));
+    document.getElementById('after').setAttribute('aria-disabled', String(k === 0));
+    document.querySelectorAll('#rungs li').forEach((li, j) => li.classList.toggle('on', j === k)); }
+
+  const ul = document.getElementById('rungs');
+  RUNGS.forEach((r, k) => { const li = document.createElement('li'); li.textContent = r.name.charAt(0).toLowerCase() + r.name.slice(1); li.tabIndex = 0;
+    const act = () => go(k); li.addEventListener('click', act); li.addEventListener('keydown', (e) => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); act(); } }); ul.appendChild(li); });
+  document.getElementById('before').addEventListener('click', () => go(cur + 1));
+  document.getElementById('after').addEventListener('click', () => go(cur - 1));
+  document.addEventListener('keydown', (e) => { if (e.key === 'ArrowLeft') go(cur + 1); if (e.key === 'ArrowRight') go(cur - 1); });
+
+  const start = () => { setCaption(); size(); new ResizeObserver(size).observe(canvas); matchMedia('(prefers-color-scheme: dark)').addEventListener('change', draw); };
+  if (document.fonts && document.fonts.ready) document.fonts.ready.then(start); else start();
+})();
+</script>

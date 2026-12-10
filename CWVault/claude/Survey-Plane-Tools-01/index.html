@@ -1,0 +1,471 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Every tool on the plane</title>
+<style>
+  :root { --paper:#f4f1e8; --ink:#2a241c; --payne:#546A80; --rule:#c8b89a; --quiet:#8d8879; --copper:#9a5a2a; }
+  * { box-sizing: border-box; }
+  body { margin:0; background:var(--paper); color:var(--ink); font-family:Georgia, 'Times New Roman', serif; line-height:1.45; }
+  main { max-width:1500px; margin:0 auto; padding:28px 20px 60px; }
+  h1 { font-weight:normal; font-size:28px; margin:0 0 6px; }
+  .lede { max-width:820px; color:#4a4540; margin:0 0 8px; }
+  .lede.small { font-size:14px; color:var(--quiet); }
+  nav { margin:18px 0 8px; font-size:15px; }
+  nav a { color:var(--payne); text-decoration:none; margin-right:14px; white-space:nowrap; }
+  h2 { font-weight:normal; font-size:22px; margin:38px 0 4px; padding-top:10px; border-top:1px solid var(--rule); }
+  .also { font-size:14px; color:var(--quiet); margin:0 0 14px; font-style:italic; }
+  .grid { display:grid; grid-template-columns:repeat(auto-fill, minmax(620px, 1fr)); gap:22px; }
+  .card { background:#f8f6ef; border:1px solid #e2dccb; border-radius:4px; padding:12px; }
+  .pics { display:grid; grid-template-columns:1fr 1fr; gap:8px; }
+  .pics a { display:block; }
+  .pic { width:100%; aspect-ratio:4/3; object-fit:cover; object-position:top left; display:block; border:1px solid #e2dccb; background:#fff; }
+  .cap { font-size:12px; color:var(--quiet); margin-top:3px; }
+  .empty { aspect-ratio:4/3; border:1px dashed #d8d0bc; display:flex; align-items:center; justify-content:center; color:var(--quiet); font-size:13px; font-style:italic; text-align:center; padding:12px; }
+  .name { font-size:18px; margin:10px 0 2px; }
+  .meta { font-size:13px; color:#5d574d; margin:0; }
+  .meta code { font-family:Menlo, Consolas, monospace; font-size:12px; color:#4a4540; }
+  .state { display:inline-block; font-size:12px; color:var(--copper); font-style:italic; }
+  .what { margin:6px 0 0; font-size:15px; }
+  .go { font-size:14px; margin:6px 0 0; }
+  .go a { color:var(--payne); }
+  @media (max-width:700px) { .grid { grid-template-columns:1fr; } main { padding:20px 16px 40px; } }
+</style>
+</head>
+<body>
+<main>
+<h1>Every tool on the plane</h1>
+<p class="lede">Each page or sketch that puts down 0 and 1 and measures from them: live, bench, sketch, retired, and older work outside the site. Two pictures each, taken at 1,024 × 768 (shown here at 800 × 600): as it opens, and in use. A retired tool has one. Click a picture to see it whole.</p>
+<p class="lede small">Grouped by the ten panels of the harvest. A tool that serves several panels sits under its main one and is named under the others. The facts behind each card are in Report-Survey-Plane-Tools-01.md, beside this folder. Survey of 9 November 2026.</p>
+<nav>
+  <a href="#glass">Glass</a><a href="#frame">Frame</a><a href="#rectangle">Rectangle</a><a href="#square">Square</a><a href="#finer">Finer</a><a href="#ray">Ray</a><a href="#lightup">Light up</a><a href="#powers">Powers</a><a href="#measure">Measure</a><a href="#walk">Walk</a>
+</nav>
+
+<!-- ============ GLASS ============ -->
+<h2 id="glass">Glass</h2>
+<p class="also">Also on this panel: Construct Coordinates, second bench (under Ray as well).</p>
+<div class="grid">
+
+<div class="card">
+  <div class="pics">
+    <a href="pictures/glass-900-years-ago-opens.jpg"><img class="pic" src="pictures/glass-900-years-ago-opens.jpg" alt="Glass 900 years ago: the board as she reaches it"></a>
+    <a href="pictures/glass-900-years-ago-in-use.jpg"><img class="pic" src="pictures/glass-900-years-ago-in-use.jpg" alt="Glass 900 years ago: a demo window, coloured"></a>
+  </div>
+  <div class="cap">The board as she scrolls to it, the Color box open; the Gothic window demo, its axis written −2, −3/2, −1, 0, 1/2 … 7/2, 4 (<a href="pictures/glass-900-years-ago-axis-detail.png">the axis, close</a>).</div>
+  <p class="name">Glass 900 years ago (the theophilus board)</p>
+  <p class="meta"><code>cw-deploys/active/geo-1-glass-circles.html</code> · <span class="state">live, a story page</span> · glass.js on plane.js</p>
+  <p class="what">She draws circles and lines from 0 and 1, the crossings become points, and a tap colours a piece; ½ sits at the centre.</p>
+  <p class="go"><a href="https://curiouswoods.org/active/geo-1-glass-circles.html">Open at curiouswoods.org</a></p>
+</div>
+
+<div class="card">
+  <div class="pics">
+    <a href="pictures/glass-geometry-opens.jpg"><img class="pic" src="pictures/glass-geometry-opens.jpg" alt="Glass Geometry as it opens"></a>
+    <a href="pictures/glass-geometry-in-use.jpg"><img class="pic" src="pictures/glass-geometry-in-use.jpg" alt="Glass Geometry in use"></a>
+  </div>
+  <div class="cap">The first-visit tip over the given grid, numbered 1, 0, 1, 2 with no signs; Pythagoras opened from Open, the lines showing through the column.</div>
+  <p class="name">Glass Geometry (the euclid board)</p>
+  <p class="meta"><code>cw-deploys/active/glass-geometry.html</code> · <span class="state">live</span> · glass.js on plane.js</p>
+  <p class="what">The standalone lab: compass and straightedge from two copper seeds on a given grid; she lays lead on edges and a closed shape turns to glass.</p>
+  <p class="go"><a href="https://curiouswoods.org/active/glass-geometry.html">Open at curiouswoods.org</a></p>
+</div>
+
+<div class="card">
+  <div class="pics">
+    <a href="pictures/glass-module-bench-opens.jpg"><img class="pic" src="pictures/glass-module-bench-opens.jpg" alt="Glass module bench as it opens"></a>
+    <a href="pictures/glass-module-bench-in-use.jpg"><img class="pic" src="pictures/glass-module-bench-in-use.jpg" alt="Glass module bench with the rose drawn"></a>
+  </div>
+  <div class="cap">Two boards in two boxes; the rose replayed in the first.</div>
+  <p class="name">Glass, as a module</p>
+  <p class="meta"><code>cw-deploys/experiments/glass-module-bench.html</code> · <span class="state">bench</span> · glass.js on plane.js</p>
+  <p class="what">The same engine mounted twice on one page, the circles board and the euclid board, to prove one never touches the other.</p>
+  <p class="go"><a href="https://curiouswoods.org/experiments/glass-module-bench.html">Open at curiouswoods.org</a></p>
+</div>
+
+<div class="card">
+  <div class="pics">
+    <a href="pictures/construct-coordinates-opens.jpg"><img class="pic" src="pictures/construct-coordinates-opens.jpg" alt="Construct Coordinates as it opens"></a>
+    <a href="pictures/construct-coordinates-in-use.jpg"><img class="pic" src="pictures/construct-coordinates-in-use.jpg" alt="Construct Coordinates finished"></a>
+  </div>
+  <div class="cap">The two seeds and the line through them; the grid finished (one tap skips ahead).</div>
+  <p class="name">Construct Coordinates</p>
+  <p class="meta"><code>cw-deploys/experiments/construct-coordinates.html</code> · <span class="state">bench</span> · its own code</p>
+  <p class="what">She watches the grid built by circles from 0 and 1, fast after the first six steps; the numbers, −1 and all, arrive last.</p>
+  <p class="go"><a href="https://curiouswoods.org/experiments/construct-coordinates.html">Open at curiouswoods.org</a></p>
+</div>
+
+<div class="card">
+  <div class="pics">
+    <a href="pictures/construct-coordinates-v2-opens.jpg"><img class="pic" src="pictures/construct-coordinates-v2-opens.jpg" alt="Construct Coordinates, second bench, as it opens"></a>
+    <a href="pictures/construct-coordinates-v2-in-use.jpg"><img class="pic" src="pictures/construct-coordinates-v2-in-use.jpg" alt="Construct Coordinates, second bench, a fraction from (−2, 1)"></a>
+  </div>
+  <div class="cap">The first numbers arriving with their points; a tap on (−2, 1) builds its fraction, written ½.</div>
+  <p class="name">Construct Coordinates, second bench</p>
+  <p class="meta"><code>cw-deploys/experiments/construct-coordinates-v2.html</code> · <span class="state">bench</span> · its own code, cw-number for fractions</p>
+  <p class="what">The grid built in front of her with a pause at √3; then a tap on any crossing builds its fraction on the line through 0.</p>
+  <p class="go"><a href="https://curiouswoods.org/experiments/construct-coordinates-v2.html">Open at curiouswoods.org</a></p>
+</div>
+
+<div class="card">
+  <div class="pics">
+    <a href="pictures/glass-circles-retired.jpg"><img class="pic" src="pictures/glass-circles-retired.jpg" alt="Glass 1: Circles, retired"></a>
+    <div class="empty">Retired: one picture.</div>
+  </div>
+  <div class="cap">As it opens: the circles board alone, the column of its day.</div>
+  <p class="name">Glass 1: Circles</p>
+  <p class="meta"><code>outdated-files/experiments-retired-2026-10-16/glass-circles.html</code> · <span class="state">retired 16 Oct (still served; the clear-out is not committed)</span> · glass.js on plane.js</p>
+  <p class="what">The circles board on its own page, before it moved into the story.</p>
+  <p class="go"><a href="https://curiouswoods.org/experiments/glass-circles.html">Open at curiouswoods.org</a></p>
+</div>
+
+<div class="card">
+  <div class="pics">
+    <a href="pictures/geometry-v1-retired.jpg"><img class="pic" src="pictures/geometry-v1-retired.jpg" alt="Geometry Workspace, March"></a>
+    <div class="empty">Retired: one picture.</div>
+  </div>
+  <div class="cap">As it opens: 0 and 1, the tip window, Remember.</div>
+  <p class="name">Geometry Workspace (geometry-v1)</p>
+  <p class="meta"><code>outdated-files/geometry-v1-20260325.html</code> · <span class="state">retired</span> · its own code</p>
+  <p class="what">The March workspace that became Glass Geometry: lines, circles, loops that fill, and integers only where she builds a point on an axis.</p>
+</div>
+
+</div>
+
+<!-- ============ FRAME ============ -->
+<h2 id="frame">Frame</h2>
+<p class="also">Also on this panel: Powers in Glass (its window is a frame of powers).</p>
+<div class="grid">
+
+<div class="card">
+  <div class="pics">
+    <a href="pictures/wright-window-opens.jpg"><img class="pic" src="pictures/wright-window-opens.jpg" alt="Wright Window as it opens"></a>
+    <a href="pictures/wright-window-in-use.jpg"><img class="pic" src="pictures/wright-window-in-use.jpg" alt="Wright Window, the demo window"></a>
+  </div>
+  <div class="cap">The 10 × 10 frame with its handles, numbers counting out in four directions; the Wright demo, glass only.</div>
+  <p class="name">Wright Window</p>
+  <p class="meta"><code>cw-deploys/experiments/geo-2-glass-wright-window.html</code> · <span class="state">bench</span> · glass.js + boards/wright.js on plane.js</p>
+  <p class="what">A frame divided by lines dragged parallel off any edge; panes coloured, totals by area under the board.</p>
+  <p class="go"><a href="https://curiouswoods.org/experiments/geo-2-glass-wright-window.html">Open at curiouswoods.org</a></p>
+</div>
+
+<div class="card">
+  <div class="pics">
+    <a href="pictures/glass-lines-retired.jpg"><img class="pic" src="pictures/glass-lines-retired.jpg" alt="Stained Glass Lines, the Halves demo"></a>
+    <div class="empty">Retired: one picture.</div>
+  </div>
+  <div class="cap">The Halves demo: the window's middle found by lines, four sheets.</div>
+  <p class="name">Stained Glass Lines (the straightedge board)</p>
+  <p class="meta"><code>outdated-files/glass-lines-retired-2026-10-24/experiments/geo-2-glass-lines.html</code> · <span class="state">retired 24 Oct (its address now goes to Wright)</span> · glass.js of 23 Oct</p>
+  <p class="what">Lines only, dot to dot across a frame; the board Wright's replaced.</p>
+</div>
+
+</div>
+
+<!-- ============ RECTANGLE ============ -->
+<h2 id="rectangle">Rectangle</h2>
+<p class="also">Also on this panel: Same Glass (rectangles of one area), Ruling (rectangles at any ruling), Continued fraction coordinates.</p>
+<div class="grid">
+
+<div class="card">
+  <div class="pics">
+    <a href="pictures/glass-multiplication-opens.jpg"><img class="pic" src="pictures/glass-multiplication-opens.jpg" alt="Glass Multiplication as it opens"></a>
+    <a href="pictures/glass-multiplication-in-use.jpg"><img class="pic" src="pictures/glass-multiplication-in-use.jpg" alt="Glass Multiplication filled"></a>
+  </div>
+  <div class="cap">Only the unity pane at 0; Fill: every pane cut into its prime colours.</div>
+  <p class="name">Glass Multiplication</p>
+  <p class="meta"><code>cw-deploys/active/glass-multiplication.html</code> · <span class="state">live, archived 22 Oct</span> · plane.js, cw-panel, own pane drawing</p>
+  <p class="what">Tap a number along the bottom and one up the side: the pane between them lights in its primes and sounds them.</p>
+  <p class="go"><a href="https://curiouswoods.org/active/glass-multiplication.html">Open at curiouswoods.org</a></p>
+</div>
+
+<div class="card">
+  <div class="pics">
+    <a href="pictures/panel-build-aug24-opens.jpg"><img class="pic" src="pictures/panel-build-aug24-opens.jpg" alt="Panel build of 24 August as it opens"></a>
+    <a href="pictures/panel-build-aug24-in-use.jpg"><img class="pic" src="pictures/panel-build-aug24-in-use.jpg" alt="Panel build, Make a square on 18"></a>
+  </div>
+  <div class="cap">As it opens; Make a square on 18: rings of 1, 3, 5, 7, two left over, Leave it or Decimals.</div>
+  <p class="name">Glass Multiplication, panel build of 24 August</p>
+  <p class="meta"><code>prototypes/glass-panel-build-aug24.html</code> · <span class="state">prototype, not served</span> · plane.js of 23 Aug, cw-panel, own drawing</p>
+  <p class="what">Multiply by one stroke from the edge, Divide by restacking, Make a square, each with its story in a window.</p>
+</div>
+
+<div class="card">
+  <div class="pics">
+    <a href="pictures/multiply-bench-retired.jpg"><img class="pic" src="pictures/multiply-bench-retired.jpg" alt="Multiply bench, tiles and a live drag"></a>
+    <div class="empty">Retired: one picture.</div>
+  </div>
+  <div class="cap">Tiles built from the 1, a 7 by 5 being dragged over them, its twin faint behind.</div>
+  <p class="name">Multiply, a bench</p>
+  <p class="meta"><code>outdated-files/experiments-retired-2026-10-16/multiply-bench.html</code> · <span class="state">retired 16 Oct (still served)</span> · plane.js, own tiles</p>
+  <p class="what">Touch the 1 and drag: on release only the far-corner tile stays, with its product; zoom sets how fine a corner can land.</p>
+  <p class="go"><a href="https://curiouswoods.org/experiments/multiply-bench.html">Open at curiouswoods.org</a></p>
+</div>
+
+<div class="card">
+  <div class="pics">
+    <a href="pictures/glass-multiplication-july-retired.jpg"><img class="pic" src="pictures/glass-multiplication-july-retired.jpg" alt="Glass Multiplication of July, filled"></a>
+    <div class="empty">Retired: one picture.</div>
+  </div>
+  <div class="cap">Fill the Map: a 10 × 10 table of prime glass, mirrored across the diagonal.</div>
+  <p class="name">Glass Multiplication, July</p>
+  <p class="meta"><code>outdated-files/glass-multiplication.html</code> · <span class="state">retired</span> · its own code (a DOM grid)</p>
+  <p class="what">The first Glass Multiplication: a bounded 10 × 10 table built from unity, with 5 green and 7 red.</p>
+</div>
+
+<div class="card">
+  <div class="pics">
+    <a href="pictures/keypad-opens.jpg"><img class="pic" src="pictures/keypad-opens.jpg" alt="Keypad multiplication as it opens"></a>
+    <a href="pictures/keypad-in-use.jpg"><img class="pic" src="pictures/keypad-in-use.jpg" alt="Keypad multiplication with squares, pronics and triangular numbers lit"></a>
+  </div>
+  <div class="cap">The keypad over the plane; squares, pronics and triangular numbers filled, 36 open.</div>
+  <p class="name">Coordinate Multiplication with Keypad</p>
+  <p class="meta"><code>_msc/_mscVault/z_archive/keypad_multiplication_4.html</code> · <span class="state">outside the repo, January</span> · its own code</p>
+  <p class="what">Pick two numbers: every factor pair's tile appears with the product; properties colour the table.</p>
+</div>
+
+<div class="card">
+  <div class="pics">
+    <a href="pictures/multiplication-division-prototype-opens.jpg"><img class="pic" src="pictures/multiplication-division-prototype-opens.jpg" alt="Multiplication and division prototype as it opens"></a>
+    <a href="pictures/multiplication-division-prototype-in-use.jpg"><img class="pic" src="pictures/multiplication-division-prototype-in-use.jpg" alt="60 divided by 7, the leftover as a fraction"></a>
+  </div>
+  <div class="cap">6 × 2 = 12 as it opens; 60 ÷ 7, the leftover squares cut into sevenths.</div>
+  <p class="name">Horizontal Fraction Stacks</p>
+  <p class="meta"><code>Documents/Codex/2026-07-19/im/outputs/multiplication-division-prototype.html</code> · <span class="state">outside the repo, July</span> · its own code (SVG)</p>
+  <p class="what">Drag a corner to make a rectangle, then divide it by a number on the x axis: remainder, fraction or decimal.</p>
+</div>
+
+<div class="card">
+  <div class="pics">
+    <a href="pictures/number-theory-v1-retired.jpg"><img class="pic" src="pictures/number-theory-v1-retired.jpg" alt="Number Theory Lab as it opens"></a>
+    <div class="empty">Retired: one picture.</div>
+  </div>
+  <div class="cap">As it opens: 0 at the centre, the axes numbered outward without signs, a pile of 17 tiles.</div>
+  <p class="name">Number Theory Lab (v1, May)</p>
+  <p class="meta"><code>outdated-files/experiments-retired-2026-10-16/number-theory-v1.html</code> · <span class="state">retired 16 Oct (still served)</span> · its own code</p>
+  <p class="what">Rectangles from 0 in any quarter, and division by restacking a pile into columns, then slicing the leftovers into tenths.</p>
+  <p class="go"><a href="https://curiouswoods.org/experiments/number-theory-v1.html">Open at curiouswoods.org</a></p>
+</div>
+
+<div class="card">
+  <div class="pics">
+    <a href="pictures/clinks-opens.jpg"><img class="pic" src="pictures/clinks-opens.jpg" alt="Clinks with two people"></a>
+    <a href="pictures/clinks-in-use.jpg"><img class="pic" src="pictures/clinks-in-use.jpg" alt="Clinks with five people"></a>
+  </div>
+  <div class="cap">Two people, one clink; five people, ten clinks, the staircase of tiles.</div>
+  <p class="name">Clinks</p>
+  <p class="meta"><code>cw-deploys/experiments/clinks-triangular.html</code> · <span class="state">bench</span> · its own code (SVG) · not on the plane</p>
+  <p class="what">People arrive and clink glasses; the clinks stack into a triangular staircase whose top tile is the total.</p>
+  <p class="go"><a href="https://curiouswoods.org/experiments/clinks-triangular.html">Open at curiouswoods.org</a></p>
+</div>
+
+</div>
+
+<!-- ============ SQUARE ============ -->
+<h2 id="square">Square</h2>
+<p class="also">Also on this panel: the panel build of 24 August (Make a square), Same Glass (the square uses least lead), Keypad (squares lit).</p>
+<div class="grid">
+
+<div class="card">
+  <div class="pics">
+    <a href="pictures/cf-rectangle-in-use.jpg"><img class="pic" src="pictures/cf-rectangle-in-use.jpg" alt="Rectangle subdivision, 13 by 5 peeled"></a>
+    <div class="empty">One picture: it opens as a plain 8 × 5 rectangle.</div>
+  </div>
+  <div class="cap">13 × 5 peeled to the end: two 5s, a 3, a 2, two 1s, and [2; 1; 1; 2].</div>
+  <p class="name">Rectangle Subdivision &amp; Continued Fractions</p>
+  <p class="meta"><code>_CW/artifacts/continued-fraction-rectangle.tsx</code> · <span class="state">outside the site (a React artifact)</span> · its own code</p>
+  <p class="what">Peel the largest squares off a rectangle step by step; the steps are the continued fraction.</p>
+</div>
+
+<div class="card">
+  <div class="pics">
+    <a href="pictures/cf-coordinates-opens.jpg"><img class="pic" src="pictures/cf-coordinates-opens.jpg" alt="Continued fraction coordinates as it opens"></a>
+    <a href="pictures/cf-coordinates-in-use.jpg"><img class="pic" src="pictures/cf-coordinates-in-use.jpg" alt="Continued fraction coordinates, convergents on the diagonal"></a>
+  </div>
+  <div class="cap">The 8 × 5 target from 0; squares peeled, convergents 1/1, 2/1, 3/2 landing on the diagonal.</div>
+  <p class="name">Continued fraction coordinates</p>
+  <p class="meta"><code>_CW/artifacts/continued-fraction-coordinates.tsx</code> · <span class="state">outside the site (a React artifact)</span> · its own code</p>
+  <p class="what">Click a point to make a rectangle from 0; Next squares it off, and each convergent lands as a lattice point near the line.</p>
+</div>
+
+</div>
+
+<!-- ============ FINER ============ -->
+<h2 id="finer">Finer</h2>
+<p class="also">Also on this panel: Multiply bench (zoom is resolution), Number Theory Lab (slicing into tenths), panel build (Decimals), Horizontal Fraction Stacks.</p>
+<div class="grid">
+
+<div class="card">
+  <div class="pics">
+    <a href="pictures/same-glass-opens.jpg"><img class="pic" src="pictures/same-glass-opens.jpg" alt="Same Glass as it opens"></a>
+    <a href="pictures/same-glass-in-use.jpg"><img class="pic" src="pictures/same-glass-in-use.jpg" alt="Same Glass, every way to make 9 down to tenths"></a>
+  </div>
+  <div class="cap">2 = 2 × 1, fixed; 9 swept from wholes to tenths, 27 ways at tenths, the corners lining up on the curve.</div>
+  <p class="name">Same Glass (how many ways to make 9)</p>
+  <p class="meta"><code>cw-deploys/experiments/same-glass-bench.html</code> · <span class="state">bench</span> · its own code, cw-number</p>
+  <p class="what">Fix an area and turn the dial finer: every rectangle of that area at each cut is laid down, see-through, outlines optional.</p>
+  <p class="go"><a href="https://curiouswoods.org/experiments/same-glass-bench.html">Open at curiouswoods.org</a></p>
+</div>
+
+<div class="card">
+  <div class="pics">
+    <a href="pictures/ruling-bench-retired.jpg"><img class="pic" src="pictures/ruling-bench-retired.jpg" alt="Ruling bench, 10/3 by 6/4 restacked into 5"></a>
+    <div class="empty">Retired: one picture.</div>
+  </div>
+  <div class="cap">Thirds across, fourths up: 10/3 × 6/4 = 60/12, stacked into 5.</div>
+  <p class="name">Ruling, a bench</p>
+  <p class="meta"><code>outdated-files/experiments-retired-2026-10-16/ruling-bench.html</code> · <span class="state">retired 16 Oct (still served)</span> · plane.js, own pieces</p>
+  <p class="what">Rule each axis in halves, thirds, … and drag from the 1; Stack restacks the pieces into whole squares.</p>
+  <p class="go"><a href="https://curiouswoods.org/experiments/ruling-bench.html">Open at curiouswoods.org</a></p>
+</div>
+
+<div class="card">
+  <div class="pics">
+    <a href="pictures/control-panel-opens.jpg"><img class="pic" src="pictures/control-panel-opens.jpg" alt="Coordinate plane control panel as it opens"></a>
+    <a href="pictures/control-panel-in-use.jpg"><img class="pic" src="pictures/control-panel-in-use.jpg" alt="Control panel at 200 px a unit, snapped to tenths"></a>
+  </div>
+  <div class="cap">0 at the centre, −10 to 10; zoomed to 200 px a unit, a click snapped to (−1.3, 0.6).</div>
+  <p class="name">Coordinate Plane, Control Panel</p>
+  <p class="meta"><code>_msc/_mscVault/z_archive/coordinate-plane-control-panel_4.html</code> · <span class="state">outside the repo, January</span> · its own code (DOM)</p>
+  <p class="what">The first plane: origin anywhere, scale by slider, and snap buttons (Integers, Halves, Tenths, Hundredths), the start of resolution.</p>
+</div>
+
+</div>
+
+<!-- ============ RAY ============ -->
+<h2 id="ray">Ray</h2>
+<p class="also">No tool has this panel as its main one. Rays from 0 are drawn in three: Construct Coordinates, second bench (a tap on a crossing draws the line through 0 and builds its fraction at x = 1), Continued fraction coordinates (convergents beside the diagonal), and Powers in Glass (Lines from 0 through the corners).</p>
+
+<!-- ============ LIGHT UP ============ -->
+<h2 id="lightup">Light up</h2>
+<p class="also">Also on this panel: Glass Multiplication (prime colour, Properties), Keypad (properties colour the tiles), Powers in Glass (Paint by power, Paint by overlap).</p>
+<div class="grid">
+
+<div class="card">
+  <div class="pics">
+    <a href="pictures/fog-map-opens.jpg"><img class="pic" src="pictures/fog-map-opens.jpg" alt="The fog map as it opens"></a>
+    <a href="pictures/fog-map-in-use.jpg"><img class="pic" src="pictures/fog-map-in-use.jpg" alt="The fog map zoomed out to about a thousand"></a>
+  </div>
+  <div class="cap">The first panes, almost white; zoomed out past 1,000, the plaid of large primes.</div>
+  <p class="name">The fog map</p>
+  <p class="meta"><code>cw-deploys/experiments/fog-map.html</code> · <span class="state">bench</span> · its own code</p>
+  <p class="what">Every pane grey by its largest prime, white for 2, darker for bigger; drag and scroll to see the plaid.</p>
+  <p class="go"><a href="https://curiouswoods.org/experiments/fog-map.html">Open at curiouswoods.org</a></p>
+</div>
+
+<div class="card">
+  <div class="pics">
+    <a href="pictures/prime-glass-retired.jpg"><img class="pic" src="pictures/prime-glass-retired.jpg" alt="Prime Glass in monochrome with divisions"></a>
+    <div class="empty">Retired: one picture.</div>
+  </div>
+  <div class="cap">Colour off, each piece cut into as many parts as its prime.</div>
+  <p class="name">Prime Glass</p>
+  <p class="meta"><code>outdated-files/experiments-retired-2026-10-16/prime-glass.html</code> · <span class="state">retired 16 Oct (still served)</span> · its own code</p>
+  <p class="what">Is the 12 × 12 table readable without colour? Four workshops, monochrome, and a second channel.</p>
+  <p class="go"><a href="https://curiouswoods.org/experiments/prime-glass.html">Open at curiouswoods.org</a></p>
+</div>
+
+<div class="card">
+  <div class="pics">
+    <a href="pictures/fills-and-light-retired.jpg"><img class="pic" src="pictures/fills-and-light-retired.jpg" alt="Fills and Light with the squares lit"></a>
+    <div class="empty">Retired: one picture.</div>
+  </div>
+  <div class="cap">Squares lit, the rest of the window unlit.</div>
+  <p class="name">Fills and Light</p>
+  <p class="meta"><code>outdated-files/experiments-retired-2026-10-16/fills-and-light.html</code> · <span class="state">retired 16 Oct (still served)</span> · its own code</p>
+  <p class="what">Two declared palettes, resting and lit: choose a set and its panes go to the lit one.</p>
+  <p class="go"><a href="https://curiouswoods.org/experiments/fills-and-light.html">Open at curiouswoods.org</a></p>
+</div>
+
+<div class="card">
+  <div class="pics">
+    <a href="pictures/canvas-panes-retired.jpg"><img class="pic" src="pictures/canvas-panes-retired.jpg" alt="Canvas Panes at 24 by 24"></a>
+    <div class="empty">Retired: one picture.</div>
+  </div>
+  <div class="cap">24 × 24 panes of prime glass; primes above 13 left as unity.</div>
+  <p class="name">Canvas Panes, a load test</p>
+  <p class="meta"><code>outdated-files/experiments-retired-2026-10-16/canvas-panes.html</code> · <span class="state">retired 16 Oct (still served)</span> · its own code</p>
+  <p class="what">Can canvas carry leaded panes of layered glass at 60 frames a second while panning and zooming?</p>
+  <p class="go"><a href="https://curiouswoods.org/experiments/canvas-panes.html">Open at curiouswoods.org</a></p>
+</div>
+
+</div>
+
+<!-- ============ POWERS ============ -->
+<h2 id="powers">Powers</h2>
+<div class="grid">
+
+<div class="card">
+  <div class="pics">
+    <a href="pictures/powers-in-glass-opens.jpg"><img class="pic" src="pictures/powers-in-glass-opens.jpg" alt="Powers in Glass as it opens"></a>
+    <a href="pictures/powers-in-glass-in-use.jpg"><img class="pic" src="pictures/powers-in-glass-in-use.jpg" alt="Powers in Glass, one quarter, rays through the corners"></a>
+  </div>
+  <div class="cap">2⁻⁶ to 2⁶ in four quarters, painted by power; one quarter, the lines from 0 through the corners.</div>
+  <p class="name">Powers in Glass (sketch 06)</p>
+  <p class="meta"><code>CWVault/claude/Sketch-Powers-in-Glass-06.html</code> · <span class="state">sketch, not served</span> · its own code</p>
+  <p class="what">Every power of a number as a rectangle from the corner at 0, any base, lying down or standing up, painted by power or by overlap.</p>
+</div>
+
+<div class="card">
+  <div class="pics">
+    <a href="pictures/planetary-scale-opens.jpg"><img class="pic" src="pictures/planetary-scale-opens.jpg" alt="Planetary Scale Explorer as it opens"></a>
+    <a href="pictures/planetary-scale-in-use.jpg"><img class="pic" src="pictures/planetary-scale-in-use.jpg" alt="Planetary Scale Explorer, the planets nested"></a>
+  </div>
+  <div class="cap">The Earth, radius 1; the planets nested round it at true size.</div>
+  <p class="name">Planetary Scale Explorer</p>
+  <p class="meta"><code>_CW/artifacts/planetary-scale-fixed-overlap.html</code> · <span class="state">outside the site</span> · its own code (CSS discs)</p>
+  <p class="what">0 at the Earth's centre, 1 at its surface, said in words; each planet appears as a disc to that scale.</p>
+</div>
+
+</div>
+
+<!-- ============ MEASURE ============ -->
+<h2 id="measure">Measure</h2>
+<div class="grid">
+
+<div class="card">
+  <div class="pics">
+    <a href="pictures/pi-beads-opens.jpg"><img class="pic" src="pictures/pi-beads-opens.jpg" alt="Beads Around a Circle as it opens"></a>
+    <a href="pictures/pi-beads-in-use.jpg"><img class="pic" src="pictures/pi-beads-in-use.jpg" alt="Beads Around a Circle, 314 round 101"></a>
+  </div>
+  <div class="cap">101 beads across; counted round: 314.</div>
+  <p class="name">Beads Around a Circle</p>
+  <p class="meta"><code>cw-deploys/experiments/pi-beads.html</code> · <span class="state">bench</span> · its own code · the same page is in Downloads as bead-counter.html (May)</p>
+  <p class="what">Lay beads across a circle, then count how many fit around it.</p>
+  <p class="go"><a href="https://curiouswoods.org/experiments/pi-beads.html">Open at curiouswoods.org</a></p>
+</div>
+
+<div class="card">
+  <div class="pics">
+    <a href="pictures/bead-string-opens.jpg"><img class="pic" src="pictures/bead-string-opens.jpg" alt="Pull a bead as it opens"></a>
+    <a href="pictures/bead-string-in-use.jpg"><img class="pic" src="pictures/bead-string-in-use.jpg" alt="Pull a bead moving, its trace"></a>
+  </div>
+  <div class="cap">Plucked as it opens; moving, the copper trace of one bead.</div>
+  <p class="name">Pull a bead</p>
+  <p class="meta"><code>cw-deploys/experiments/bead-string.html</code> · <span class="state">bench</span> · its own code · not on the plane</p>
+  <p class="what">A string of beads on springs: drag one, let go, watch and hear it move.</p>
+  <p class="go"><a href="https://curiouswoods.org/experiments/bead-string.html">Open at curiouswoods.org</a></p>
+</div>
+
+</div>
+
+<!-- ============ WALK ============ -->
+<h2 id="walk">Walk</h2>
+<div class="grid">
+
+<div class="card">
+  <div class="pics">
+    <a href="pictures/random-walk-opens.jpg"><img class="pic" src="pictures/random-walk-opens.jpg" alt="Random walk as it opens"></a>
+    <a href="pictures/random-walk-in-use.jpg"><img class="pic" src="pictures/random-walk-in-use.jpg" alt="Random walk, 200 coins after 60 steps"></a>
+  </div>
+  <div class="cap">One coin at 0 on a line from −15 to 15; 200 coins after 60 steps.</div>
+  <p class="name">Random Walk to Bell Curve</p>
+  <p class="meta"><code>_CW/artifacts/random-walk-final.html</code> (and two earlier versions) · <span class="state">outside the site</span> · its own code</p>
+  <p class="what">Coins step left or right at random from 0; many coins pile into a bell, and some reach the edges.</p>
+</div>
+
+</div>
+
+</main>
+</body>
+</html>
