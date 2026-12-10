@@ -1,5 +1,5 @@
 ---
-status: Ready for Michael's read, 26 Oct 2026. Step 1 of the 3D Earth chat (Prompt-Chat-3D-Earth.md). Read-only. Ran 26 Oct, afternoon (Claude Code); the report is `claude/Audit-Earth-3D.md`.
+status: Ready for Michael's read, 26 Oct 2026. Step 1 of the 3D Earth chat (Prompt-Chat-3D-Earth.md). Read-only. Ran 26 Oct, afternoon (Claude Code); the report is `Archive/Reports/Audit-Earth-3D.md`.
 role: Paste into Claude Code. Finds out what a true 3D Earth would have to carry before anyone designs it.
 related: Worknote-3D-Session-25Oct.md, Standard-Interactives.md, Spec-Maps.md, Spec-Drain-the-Sea.md, Notes-Drain-the-Sea-Held.md, Audit-Drain-the-Sea-vs-Time-Machine-Oct24.md
 ---
@@ -12,9 +12,9 @@ related: Worknote-3D-Session-25Oct.md, Standard-Interactives.md, Spec-Maps.md, S
 
 *Note: the held Drain the Sea audit has already run (24 Oct, `Audit-Drain-the-Sea-vs-Time-Machine-Oct24.md`), though the worknote of 25 Oct says it hasn't. So this prompt doesn't repeat it. It reads that report and asks only what is new: what Drain the Sea needs from a globe that is round.*
 
-> **This pass is read-only. Do not change any code.** Write one report, in plain language for a designer, to `CWVault/claude/Audit-Earth-3D.md`, and change nothing else.
+> **This pass is read-only. Do not change any code.** Write one report, in plain language for a designer, to `CWVault/Archive/Reports/Audit-Earth-3D.md`, and change nothing else.
 >
-> **Read first.** `CWVault/claude/Worknote-3D-Session-25Oct.md`, `CWVault/claude/Standard-Interactives.md` (canonical; the 3D Earth builds to it), `CWVault/claude/Spec-Maps.md` (*The world that moves*, *The ground has layers*), `CWVault/claude/Spec-Drain-the-Sea.md`, `CWVault/claude/Notes-Drain-the-Sea-Held.md`, `CWVault/claude/Audit-Drain-the-Sea-vs-Time-Machine-Oct24.md`, `CWVault/claude/Prompt-Timeline-Graphics-Go-Ahead.md` and `CWVault/claude/Audit-Timeline-Graphics-Oct19.md`. Then `cw-deploys/js/globe.js` in full, starting with its header comment, which explains the five words of knowing, the skin, the molten sequence and the motion model. Read it; don't infer it. Then `prototypes/3d-sketches/early-earth.html` (the Cut Open sketch).
+> **Read first.** `CWVault/Archive/Reports/Worknote-3D-Session-25Oct.md`, `CWVault/Foundations/Standard-Interactives.md` (canonical; the 3D Earth builds to it), `CWVault/Labs/Time/Spec-Maps.md` (*The world that moves*, *The ground has layers*), `CWVault/Labs/Time/Spec-Drain-the-Sea.md`, `CWVault/Labs/Time/Notes-Drain-the-Sea-Held.md`, `CWVault/Archive/Reports/Audit-Drain-the-Sea-vs-Time-Machine-Oct24.md`, `CWVault/claude/Archive/Prompt-Timeline-Graphics-Go-Ahead.md` and `CWVault/Archive/Reports/Audit-Timeline-Graphics-Oct19.md`. Then `cw-deploys/js/globe.js` in full, starting with its header comment, which explains the five words of knowing, the skin, the molten sequence and the motion model. Read it; don't infer it. Then `prototypes/3d-sketches/early-earth.html` (the Cut Open sketch).
 >
 > **The idea being tested.** Today the globe works out each pixel in JavaScript: which plate is here at this age, turn it back to today, read today's picture. The plan is to do the same on the graphics card, as a shader written in TSL on three.js's WebGPU renderer (per the standard): today's picture, a "which plate" picture, and a small table of each plate's turns by age. That would make the globe fast and truly round, so it can be lit, tilted, cut open, zoomed until it flattens into the map, and turned to follow a voyage. The aim is **one Earth object** for the deep-time globe, the story maps' globe, Drain the Sea and the cut-away. Tell me where this plan is wrong before telling me how to do it.
 >

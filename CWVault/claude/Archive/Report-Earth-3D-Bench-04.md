@@ -224,6 +224,6 @@ All on Blue Marble; the home view (lon 20, lat 15) unless said; the 3D left, `gl
   picture's size and time in its caption (bench only), the stamp `2026-10-28 139ec6c`; `earth.js` at `?v=2026-10-28h`,
   `honest.js` and `still.js` at `?v=2026-10-28a` on this bench (the Sun bench keeps its `?v`; the files are compatible).
 - `cw-deploys/MANIFEST.md`, `cw-deploys/experiments/index.html`, `CWVault/00-BOARD.md` — the entries;
-  `CWVault/claude/Earth-3D-Ground-Oct28/` — the pictures; `Prompt-Build-Earth-Bench-04.md` — a status line.
+  `CWVault/Archive/Reports/Earth-3D-Ground-Oct28/` — the pictures; `Prompt-Build-Earth-Bench-04.md` — a status line.
 - Not changed: `globe.js`, `map.js`, `cw-style.js`, `scene.js`, `prototypes/globe-250.html`, the still for a device
   without 3D, every story.

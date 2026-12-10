@@ -97,6 +97,6 @@ On the Mac at 1,024 × 768 and at iPad size (768 × 1,024), by pointer and by fi
 - *Pick a time*, an event's panel, cities and markers, still working;
 - reduced motion.
 
-Pictures in `CWVault/claude/Time-Lab-Bench-11-Nov21/`; the report in `CWVault/claude/Report-Time-Lab-Bench-11.md`, with what needs Michael's eye.
+Pictures in `CWVault/Archive/Reports/Time-Lab-Bench-11-Nov21/`; the report in `CWVault/Archive/Reports/Report-Time-Lab-Bench-11.md`, with what needs Michael's eye.
 
 Stop and report. Don't commit.

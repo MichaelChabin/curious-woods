@@ -1,11 +1,11 @@
 ---
 status: 26 Sept 2026, amended 27 Sept for Draft 2.1 (Michael's opening before the page). The stage-2 prompt for Have You Thought of a Story?, per Publishing-a-Story.md. Paste the block below into one Claude Code session at the root of `_CW`, after Prompt-Reorganise-Art.md has run (or before it; the prompt says how to tell).
-role: Build prompt. The story is CWVault/claude/Story-Have-You-Thought-of-a-Story.md (Draft 2, Michael's yes on the words and on the three open choices, 26 Sept). The six pictures are already fetched; nothing new is fetched here.
+role: Build prompt. The story is CWVault/Stories/Drafts/Story-Have-You-Thought-of-a-Story.md (Draft 2, Michael's yes on the words and on the three open choices, 26 Sept). The six pictures are already fetched; nothing new is fetched here.
 ---
 
 # Build prompt: Have You Thought of a Story?
 
-> Read `CWVault/claude/What-CW-Is.md`, then `cw-deploys/MANIFEST.md` (Page standard), then `CWVault/claude/Rulings-Sept-2026.md`, `CWVault/claude/Story-Voice.md` and `CWVault/claude/Story-Pattern.md`. Then read the story, all of it, frontmatter, body, More, Mary's World, References and the notes: `CWVault/claude/Story-Have-You-Thought-of-a-Story.md`. Then open `cw-deploys/active/vermeer-girl-with-a-pearl-earring.html`: it is the model, and this page is built the same way with no new machinery.
+> Read `CWVault/claude/What-CW-Is.md`, then `cw-deploys/MANIFEST.md` (Page standard), then `CWVault/Foundations/Rulings-Sept-2026.md`, `CWVault/Stories/Story-Voice.md` and `CWVault/Stories/Story-Pattern.md`. Then read the story, all of it, frontmatter, body, More, Mary's World, References and the notes: `CWVault/Stories/Drafts/Story-Have-You-Thought-of-a-Story.md`. Then open `cw-deploys/active/vermeer-girl-with-a-pearl-earring.html`: it is the model, and this page is built the same way with no new machinery.
 >
 > **1. Assets.** Nothing to fetch. Six pictures are already made (26 Sept; sources and licences in `art-originals/frankenstein/SOURCES.md`): `frankenstein-draft-21r.jpg` (1400 × 1944, the object), `frankenstein-draft-21r-gallery.jpg` (600 × 833), `frankenstein-1818-title-page.jpg`, `aldini-1804-plate.jpg`, `galvani-1791-frogs.jpg`, `villa-diodati-finden.jpg`. If `art/stories/frankenstein/` exists, the reorganisation has run and they are there; if not, they are in `art/` and the paths in the story's frontmatter are right. Use whichever is true and say which in the report.
 >
@@ -37,7 +37,7 @@ role: Build prompt. The story is CWVault/claude/Story-Have-You-Thought-of-a-Stor
 
 Per Publishing-a-Story.md, anything wrong at stage 4 goes back to stage 2 as a fix, not a redesign. Paste this block into one Claude Code session at the root of `_CW`.
 
-> Read `CWVault/claude/What-CW-Is.md`, then `cw-deploys/MANIFEST.md` (Page standard), then the frontmatter and the *Instructions (revised 27 Sept)* note in `CWVault/claude/Story-Have-You-Thought-of-a-Story.md`. Then open `cw-deploys/active/have-you-thought-of-a-story.html`. Three changes to the opening picture, five to More, and one to the World; nothing else on the page; the same page, the same address.
+> Read `CWVault/claude/What-CW-Is.md`, then `cw-deploys/MANIFEST.md` (Page standard), then the frontmatter and the *Instructions (revised 27 Sept)* note in `CWVault/Stories/Drafts/Story-Have-You-Thought-of-a-Story.md`. Then open `cw-deploys/active/have-you-thought-of-a-story.html`. Three changes to the opening picture, five to More, and one to the World; nothing else on the page; the same page, the same address.
 >
 > **1. The left-column block moves to the middle of the picture's height.** On this page the picture is tall, and its caption sits under the bottom edge, far from the reader's eye. Put the caption in the left column, inside the figure, and centre the whole left-column block on the picture's height rather than aligning it with the picture's foot. Keep the zoom note above the caption if it fits without pushing the block off centre; if it doesn't, drop the note, since the word below the caption now says what to do. On a phone, where the column folds into the text, the block sits under the picture as the shared stylesheet already does. Do this with a rule that a page can opt into (a class on the figure, e.g. `figure.tall`, in `css/story.css`), not with page-only CSS: the page still sets only `--aspect`.
 >

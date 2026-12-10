@@ -14,7 +14,7 @@ updated: 2026-12-08
 Read these first:
 
 - `CWVault/00-BOARD.md`
-- `CWVault/claude/Report-Time-Band-Bench-04.md`, the page as it stands
+- `CWVault/Archive/Reports/Report-Time-Band-Bench-04.md`, the page as it stands
 
 Report 04 said step 4 was built and not yet committed. Audit the page as it stands in the checkout either way, and say in the report's first line whether step 4 is committed and at which commit.
 
@@ -88,6 +88,6 @@ If the honest answer is that the code is in good shape and needs little, say tha
 
 ## The report
 
-Write it to `CWVault/claude/Report-Audit-Time-Band-Bench-01.md`. Begin with five lines at most that answer Michael's three questions directly. Then the sections above, in order. End with **Needs Michael's eye**: anything you found that is a design question and not a code question.
+Write it to `CWVault/Archive/Reports/Report-Audit-Time-Band-Bench-01.md`. Begin with five lines at most that answer Michael's three questions directly. Then the sections above, in order. End with **Needs Michael's eye**: anything you found that is a design question and not a code question.
 
 Then stop.

@@ -1,69 +1,27 @@
 ---
-status: Orientation — April 2026
-role: One-page entry point to the vault
+role: The one page that says what is in this vault and where.
+updated: 2026-12-10 (the vault sorted; the April page is in git history)
 ---
 
-# Start Here
+# Start here
 
-This is the Curious Woods design vault. For current implementation state, read `../CLAUDE.md` at the repo root.
+Curious Woods is a set of stories for curious children of ten and up, and the labs the stories open onto. **The stories come first; the labs serve them.** Each story ends in its person's world, on the timeline and the map, where the child can go on exploring as she likes.
 
-## The Spine
+## Where things are
 
-Three documents define the platform. Everything else is instrumental to these.
+- **`00-BOARD.md`** — what is moving now, and the next step for each thread. One page.
+- **`Stories/`** — the stories ledger and the wanted list on its front page, then the drafts, the voice, the constellations.
+- **`Labs/`** — one folder per lab, each with a front page (`00-…`) saying what is settled, what is open and what comes next. `Labs/00-Labs.md` lists every lab and what it stands on.
+  - `Time/` — the timeline, the map, the Earth, deep time and the events.
+  - `Geometry/` — the plane, the glass, and the numbers on the plane.
+  - `Brain/` — how she learns: the cell, the brain, you, practice.
+  - `Elements/` — what the world is made of.
+  - `Sound-and-Physics/` — sound, motion, and what they share.
+- **`Foundations/`** — what Curious Woods is, and everything already settled.
+- **`Ideas/`** — the seeds, with a pointer to the one list of ideas.
+- **`claude/`** — Claude's desk. The daily events, the editor passes, the ideas ledger and the event files the timeline is built from. Scheduled tasks and scripts find these files by name, so they stay where they are. `claude/Archive/` holds the prompts once they have been used.
+- **`Archive/`** — everything superseded: reports and their pictures, the August ledgers, older versions, and the board's history to 10 December 2026. Nothing has been deleted.
 
-1. **[The Intuitions](00-FOUNDATION/The-Intuitions.md)** — the intuitions and cultural fluencies a child needs to thrive in college (MIT OCW as the destination). Small, finite, evidence-grounded. Currently seventeen.
+## How the vault is kept
 
-2. **[Maya's Map](00-FOUNDATION/Mayas-Map.md)** — Maya's operating model. Child at center, competence outline, intuition nodes beyond. How Maya navigates.
-
-3. **[Design Principles](00-FOUNDATION/Design-Principles.md)** — the authoring rules: process over conquerors, preserve wonder, few flexible interactives, lead always on, and the rest.
-
-Read those three first. The rest of the vault makes sense once you have them.
-
-## Supporting Foundation
-
-- `00-FOUNDATION/CW-System-Foundation.md` — the five cognitive modes
-- `00-FOUNDATION/Interface-Foundation.md` — interface principles
-- `00-FOUNDATION/UI-Language.md` — naming and interaction vocabulary
-- `00-FOUNDATION/Story-Template.md` — story authoring structure
-
-## Current Work
-
-- **`00-BOARD.md` — read this first.** Every thread, its status, its next action. Replaces
-  `Current-Status.md` and `Next-3.md`, both archived 2026-08-05 as five months stale.
-- `01-ACTIVE/Decisions-*.md` — session ledgers. The most recent is current truth.
-- `01-ACTIVE/Handoff-*.md` — session handoffs (most recent wins; additive when marked)
-
-## Ideas
-
-- `03-SEEDS/` — one idea per file, carrying closed facets so connections are queried
-  rather than authored. Start at `03-SEEDS/README.md`.
-- `00-FOUNDATION/Facet-Vocabulary.md` — the closed value lists and how to amend them.
-- `99-IDEAS/` — closed to new writing; legacy lists awaiting opportunistic migration.
-
-## Design Explorations
-
-- `10-PROJECTS/` — design work in progress. Most active: Glass (geometry) and Stories. See folders for status.
-
-## Specs
-
-- `20-SPECS/` — implementation specs. `Layer 1 — Consolidated Specification.md` is the authoritative spec for the geometry engine.
-
-## What's Archived
-
-- `99-ARCHIVE/` — superseded specs and abandoned directions. Preserved for historical reference; not current truth.
-
-## How the Vault Is Organized
-
-The vault is **intuition-organized**, not feature-organized. Interactives and stories are instrumental — they exist to serve specific intuitions from the spine. Any new spec or story should name which intuitions it serves.
-
-## If You Are Claude Code (the Keeper)
-
-You maintain this vault. Specifically:
-- Keep structure consistent; flag drift when you see it.
-- Write new files when ideas firm up; update existing ones when things change.
-- Keep cross-references clean.
-- Flag stale content; propose archiving rather than silent deletion.
-- Preserve the spine — the three canonical documents are load-bearing.
-- Use git history for memory; don't duplicate what git tracks.
-
-When in doubt about adding a file, prefer not to. Lean is better than thorough.
+One living file per subject, edited in place; git is the backup. When a file is superseded it moves to `Archive/`. A new idea goes to the ideas ledger the day it comes up.

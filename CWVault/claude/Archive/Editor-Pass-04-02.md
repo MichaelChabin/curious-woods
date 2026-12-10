@@ -67,7 +67,7 @@ This is its own step, not part of the word changes, because other pages may link
 
 And separately, when Michael asks for it:
 
-> Michael has ruled that the After the Ice page can go (Editor-Pass-04-02.md, *A ruling to carry out*). Do not remove anything yet. Report every page, script, gallery entry and document in `cw-deploys/` and the vault's live pages that links to or loads `active/after-the-ice.html` or `stories/after-the-ice-events.json`, and whether `00-WHAT-CW-IS.md` and the Rulings still describe After the Ice as hanging in the gallery. Propose the removal (the page and its store to `outdated-files/` with dated names, links repointed to the Time Machine, MANIFEST and the board updated) and wait for Michael's word.
+> Michael has ruled that the After the Ice page can go (Editor-Pass-04-02.md, *A ruling to carry out*). Do not remove anything yet. Report every page, script, gallery entry and document in `cw-deploys/` and the vault's live pages that links to or loads `active/after-the-ice.html` or `stories/after-the-ice-events.json`, and whether `Foundations/What-CW-Is.md` and the Rulings still describe After the Ice as hanging in the gallery. Propose the removal (the page and its store to `outdated-files/` with dated names, links repointed to the Time Machine, MANIFEST and the board updated) and wait for Michael's word.
 
 ## How this was done
 

@@ -7,7 +7,7 @@ updated: 2026-11-15
 
 # Build: the brain bench
 
-Read `claude/Report-Survey-Brain-Atlas-01.md` first, whole. It is your own survey; this step builds on what it found. Michael has seen the pictures and called them wonderful, so **the glass stays as the survey drew it**. Don't restyle it.
+Read `Archive/Reports/Report-Survey-Brain-Atlas-01.md` first, whole. It is your own survey; this step builds on what it found. Michael has seen the pictures and called them wonderful, so **the glass stays as the survey drew it**. Don't restyle it.
 
 ## What Michael has ruled
 
@@ -70,9 +70,9 @@ At the foot of the page, small: the credit lines your report gives for HuBMAP's 
 
 ## Check, then stop
 
-- Run the bench on the Mac. Take pictures at 1,024 × 768 and at an iPad's upright size: as it opens; the basal ganglia lit; the switchboard lit; the signal at the eye, at the chiasm as it divides, at the handoff, and at the back of the head. Put them in `CWVault/claude/Build-Brain-Bench-01/pictures/` with a plain `index.html` that opens by double-click.
+- Run the bench on the Mac. Take pictures at 1,024 × 768 and at an iPad's upright size: as it opens; the basal ganglia lit; the switchboard lit; the signal at the eye, at the chiasm as it divides, at the handoff, and at the back of the head. Put them in `CWVault/Archive/Reports/Build-Brain-Bench-01/pictures/` with a plain `index.html` that opens by double-click.
 - Report the frame rate on the Mac while turning, and the time from opening the page to first seeing the brain.
 - Update `MANIFEST.md` and `00-BOARD.md` as the house rules ask.
-- Write `CWVault/claude/Report-Build-Brain-Bench-01.md` for Michael, in plain words: what was built, where each file is, the choices you made, what still looks wrong, and anything in this prompt you could not do. Checksums at the foot, as before.
+- Write `CWVault/Archive/Reports/Report-Build-Brain-Bench-01.md` for Michael, in plain words: what was built, where each file is, the choices you made, what still looks wrong, and anything in this prompt you could not do. Checksums at the foot, as before.
 
 **Stop and report before any commit.** The bench has not been tried on an iPad and Michael will want to. When he says go, commit and push so that he can open it at curiouswoods.org; say then what address to open.

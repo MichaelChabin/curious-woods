@@ -9,7 +9,7 @@ updated: 2026-11-02
 
 Before the Earth bench opens, a page of its own that introduces a way of picking a time or a range: a stained-glass window where each square is a stretch of time, over the bench's own timeline. We perfect it here before it joins the globe. Nothing on `experiments/earth-3d.html` changes in this step except that it is reached through the new page.
 
-Read first: CLAUDE.md's four and the board, then `CWVault/claude/Worknote-Deep-Time-Window-03.md`, with revisions 1 and 2 beside it for detail. Where they disagree, revision 3 wins; say so in the report if you find a clash. The sketch `CWVault/claude/Sketch-Earth-in-Squares-01.html` is a working prototype of the first window and of dragging a span, and `CWVault/claude/Window-Mockups-Nov01/mock-window-dark-03.png` shows the look. Neither is code to copy as is.
+Read first: CLAUDE.md's four and the board, then `CWVault/Archive/Reports/Worknote-Deep-Time-Window-03.md`, with revisions 1 and 2 beside it for detail. Where they disagree, revision 3 wins; say so in the report if you find a clash. The sketch `CWVault/Labs/Time/Sketch-Earth-in-Squares-01.html` is a working prototype of the first window and of dragging a span, and `CWVault/Archive/Reports/Window-Mockups-Nov01/mock-window-dark-03.png` shows the look. Neither is code to copy as is.
 
 Michael expects to try arrangements and change them. Keep the window's sizes, colours, lines and words in one small table at the top of the script, so a change is one line.
 
@@ -78,6 +78,6 @@ The globe above it all, cities, carrying her span into the globe, stories painti
 
 ## Check, then stop
 
-Check on the Mac in the pane and at iPad size: each window, its explanation, its labels on the right, the thirteenth block on the 12,000 window, *Periods* on and off with the box staying inside the window, A and B, a drag on each window, the flags' years at the ends of the line, stretch, shrink (with the wall at now and the step up a scale), back, the lit squares following the flags. Small pictures beside the report, in `CWVault/claude/Earth-3D-Bench-07-Nov02/`; the report in `CWVault/claude/Report-Earth-3D-Bench-07.md`. Note anything a finger can't do on the iPad.
+Check on the Mac in the pane and at iPad size: each window, its explanation, its labels on the right, the thirteenth block on the 12,000 window, *Periods* on and off with the box staying inside the window, A and B, a drag on each window, the flags' years at the ends of the line, stretch, shrink (with the wall at now and the step up a scale), back, the lit squares following the flags. Small pictures beside the report, in `CWVault/Archive/Reports/Earth-3D-Bench-07-Nov02/`; the report in `CWVault/Archive/Reports/Report-Earth-3D-Bench-07.md`. Note anything a finger can't do on the iPad.
 
 Stop and report. Don't commit.

@@ -10,9 +10,9 @@ updated: 2026-12-06
 `cw-deploys/experiments/time-band.html`. Read these first:
 
 - `CWVault/00-BOARD.md`
-- `CWVault/claude/Report-Time-Band-Bench-02.md`, the page as it stands
-- `CWVault/claude/Worknote-Time-Band-03.md`, what Michael ruled and why
-- `CWVault/claude/Sketches-2026-12-06/focus-and-roll-05.html`, the sketch. Open it in a browser and use it before you read its source.
+- `CWVault/Archive/Reports/Report-Time-Band-Bench-02.md`, the page as it stands
+- `CWVault/Archive/Reports/Worknote-Time-Band-03.md`, what Michael ruled and why
+- `CWVault/Archive/Reports/Sketches-2026-12-06/focus-and-roll-05.html`, the sketch. Open it in a browser and use it before you read its source.
 
 Step 2 must be committed before you start; if it is not, stop and say so. If anything below disagrees with what Report 02 says was built, stop and say so before changing anything.
 
@@ -175,6 +175,6 @@ On the simulator, try in particular whether a finger can hit a triangle without 
 
 Under *Needs Michael's eye*: the names not yet ruled; every sketch event the store lacks; the band's height at each size; whether the triangle and the name can be told apart under a finger; the words you drafted; and every place you chose where this prompt left a choice.
 
-Write `CWVault/claude/Report-Time-Band-Bench-03.md`, with pictures in `CWVault/claude/Time-Band-Bench-03-Dec06/` (or the day you run it). Save this prompt as it arrived. Bump the `CW_VERSION` stamp and run `tools/check-deploys.sh`. Update `cw-deploys/MANIFEST.md` and the board in the same commit.
+Write `CWVault/Archive/Reports/Report-Time-Band-Bench-03.md`, with pictures in `CWVault/Archive/Reports/Time-Band-Bench-03-Dec06/` (or the day you run it). Save this prompt as it arrived. Bump the `CW_VERSION` stamp and run `tools/check-deploys.sh`. Update `cw-deploys/MANIFEST.md` and the board in the same commit.
 
 **Before committing, run `git status` and make sure the index holds only this step's files.** Commit by naming your paths. Report first; commit and push only on Michael's word.

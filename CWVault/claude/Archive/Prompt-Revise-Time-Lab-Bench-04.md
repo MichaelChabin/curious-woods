@@ -44,6 +44,6 @@ The mosaic's closing and *mosaic* (step 5); the shimmer and *Sound OK?* (Ruling-
 
 On the Mac at 1,024 × 768 and at iPad size (768 × 1,024), by pointer and by finger: the page at rest with the whole line, its flags and the handle at today, and no *focus*; each scale word resetting the line; no plaque anywhere on pointing or tapping, the lift still there; the handle's label following a drag, with its word, and its collisions with the flags; line one for a period, an event, and at rest, on each mosaic; the two columns filled, one filled, both empty, and stacked at iPad width; the last million without numbers. Nothing in a layout may change place through any of it.
 
-Pictures in `CWVault/claude/Time-Lab-Bench-04-Nov06/`; the report in `CWVault/claude/Report-Time-Lab-Bench-04.md`, with what needs Michael's eye.
+Pictures in `CWVault/Archive/Reports/Time-Lab-Bench-04-Nov06/`; the report in `CWVault/Archive/Reports/Report-Time-Lab-Bench-04.md`, with what needs Michael's eye.
 
 Stop and report. Don't commit.

@@ -87,8 +87,8 @@ On the Mac at 1,024 × 768 and at iPad size, and once in Safari on the iPad simu
 moment with *Seas on the plates* on and off, far and close in over North America; the T. rex
 finds shown; the journey; the console clean; `tools/check-deploys.sh`.
 
-Pictures in `CWVault/claude/Ancient-Seas-Nov20/`. The report in
-`CWVault/claude/Report-Survey-Ancient-Seas-02.md`: what was built, the numbers above, the
+Pictures in `CWVault/Archive/Reports/Ancient-Seas-Nov20/`. The report in
+`CWVault/Archive/Reports/Report-Survey-Ancient-Seas-02.md`: what was built, the numbers above, the
 pictures by number, what tears and where, and what it would take to bring the seas into the
 Time lab itself if Michael likes what he sees.
 

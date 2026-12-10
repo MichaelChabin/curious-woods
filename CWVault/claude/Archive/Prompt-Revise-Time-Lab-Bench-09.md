@@ -132,7 +132,7 @@ On the Mac at 1,024 x 768 and at iPad size (768 x 1,024), by pointer and by fing
 - the Earth drawing land at 262 Ma and at 20,700 years in both views, after the
   earth.js fix.
 
-Pictures in `CWVault/claude/Time-Lab-Bench-09-Nov19/`; the report in
-`CWVault/claude/Report-Time-Lab-Bench-09.md`, with what needs Michael's eye.
+Pictures in `CWVault/Archive/Reports/Time-Lab-Bench-09-Nov19/`; the report in
+`CWVault/Archive/Reports/Report-Time-Lab-Bench-09.md`, with what needs Michael's eye.
 
 Stop and report. Don't commit.

@@ -7,7 +7,7 @@ updated: 2026-12-01
 
 # The time band bench, step 1
 
-A new page, `cw-deploys/experiments/time-band.html`. Read `CWVault/00-BOARD.md`, `CWVault/claude/Worknote-Time-Band-01.md` and `CWVault/claude/Report-Time-Lab-Bench-13.md` first. Then open `CWVault/claude/Sketches-2026-12-01/composers-select-expand.html` in a browser and use it for a minute: it is the behaviour this page should have. If anything below disagrees with what the reports say the lab does, stop and say so before building.
+A new page, `cw-deploys/experiments/time-band.html`. Read `CWVault/00-BOARD.md`, `CWVault/Archive/Reports/Worknote-Time-Band-01.md` and `CWVault/Archive/Reports/Report-Time-Lab-Bench-13.md` first. Then open `CWVault/Archive/Reports/Sketches-2026-12-01/composers-select-expand.html` in a browser and use it for a minute: it is the behaviour this page should have. If anything below disagrees with what the reports say the lab does, stop and say so before building.
 
 **Do not change `experiments/time-lab.html`.** Borrow from it freely: its timeline, its handle, its event panels and Mores, its panel rules, its periods and their colours, its small Earth. Touch no shared script. If the small Earth needs something new inside `js/3d/earth.js`, stop and say what, before changing it.
 
@@ -128,6 +128,6 @@ On the Mac at 1,024 × 768 and at iPad size, upright and on its side (768 × 1,0
 
 Under *Needs Michael's eye*, say plainly: whether the band and the line read as one thing or two; anything that feels slow on an older iPad; and every place you chose where this prompt left a choice.
 
-Write `CWVault/claude/Report-Time-Band-Bench-01.md`, with pictures in `CWVault/claude/Time-Band-Bench-01-Dec01/` (or the day you run it). Save this prompt as it arrived, as earlier steps do. The page opens with the page standard and a `CW_VERSION` stamp; run `tools/check-deploys.sh`. Add the page and the data file to `cw-deploys/MANIFEST.md` and update the board in the same commit.
+Write `CWVault/Archive/Reports/Report-Time-Band-Bench-01.md`, with pictures in `CWVault/Archive/Reports/Time-Band-Bench-01-Dec01/` (or the day you run it). Save this prompt as it arrived, as earlier steps do. The page opens with the page standard and a `CW_VERSION` stamp; run `tools/check-deploys.sh`. Add the page and the data file to `cw-deploys/MANIFEST.md` and update the board in the same commit.
 
 **Before committing, run `git status` and make sure the index holds only this step's files.** Commit by naming your paths. Report first; commit and push only on Michael's word.

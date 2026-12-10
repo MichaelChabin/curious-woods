@@ -1,5 +1,5 @@
 ---
-status: Ready, 24 Oct 2026. The rebuild, steps R2 to R4 of `claude/Audit-Glass-Geometry-Oct23.md`, under the rulings in `claude/Prompt-Glass-Geometry-Go-Ahead-01.md`. Follows `claude/Report-Tidy-Glass-Geometry-01.md`.
+status: Ready, 24 Oct 2026. The rebuild, steps R2 to R4 of `Archive/Reports/Audit-Glass-Geometry-Oct23.md`, under the rulings in `claude/Prompt-Glass-Geometry-Go-Ahead-01.md`. Follows `Archive/Reports/Report-Tidy-Glass-Geometry-01.md`.
 role: Paste into Claude Code at the root of `_CW`. Three steps; stop and report after each; commit nothing until Michael says yes.
 related: Audit-Glass-Geometry-Oct23.md, Prompt-Glass-Geometry-Go-Ahead-01.md, Report-Tidy-Glass-Geometry-01.md, Inventory-Glass-Stories.md, Series-Glass-Geometry.md, Worknote-Fraction-Window.md
 ---
@@ -8,7 +8,7 @@ related: Audit-Glass-Geometry-Oct23.md, Prompt-Glass-Geometry-Go-Ahead-01.md, Re
 
 Thank you for the tidying report. It is clear, the check is convincing, and the harness in `tools/glass-states/` is the right tool for what follows: run it after every step.
 
-**The rule for this prompt: stop and report after each step, and do not commit until Michael has said yes to that step.** Read `claude/Prompt-Glass-Geometry-Go-Ahead-01.md` first; its twelve rulings govern everything here, and nothing below changes them. Then read `claude/Inventory-Glass-Stories.md` and `claude/Worknote-Fraction-Window.md`, because the shell being built here must serve every board on that list, not only the two that exist.
+**The rule for this prompt: stop and report after each step, and do not commit until Michael has said yes to that step.** Read `claude/Prompt-Glass-Geometry-Go-Ahead-01.md` first; its twelve rulings govern everything here, and nothing below changes them. Then read `Stories/Inventory-Glass-Stories.md` and `Archive/Reports/Worknote-Fraction-Window.md`, because the shell being built here must serve every board on that list, not only the two that exist.
 
 Where a ruling or the inventory leaves something open, leave it open and name it in the report. Do not invent.
 

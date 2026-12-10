@@ -7,7 +7,7 @@ updated: 2026-11-21
 
 # Add one event: First trilobites
 
-Read `CWVault/00-BOARD.md`, then `CWVault/claude/Event-First-Trilobites-01.md`.
+Read `CWVault/00-BOARD.md`, then `CWVault/Labs/Time/Event-First-Trilobites-01.md`.
 
 1. **Give the event a home the build will find.** The other deep-time events live in `Events-Deep-01.md` to `-07.md`. Put this one where `tools/deep-events-from-vault.py` will read it: a new `Events-Deep-08.md` holding this one event if the tool takes a new file without change, and otherwise say what it needs before you change the tool. Do not write over any existing batch file. Copy the event's words exactly; change none.
 2. **Mark it unchecked.** The new file's status line says: built on Michael's reading of 21 Nov 2026; not yet through the checkers; waiting for the next editor pass. Carry the event's "For the checkers" notes with it.

@@ -7,10 +7,10 @@ related: Spec-Earth-3D.md, Report-Earth-3D-Bench-06.md, Worknote-Time-Slider.md,
 # Prompt: the Earth, sixth bench revised
 
 > **First, two checks.**
-> - Read `CWVault/claude/Spec-Earth-3D.md`; under *Open*, the flat world's projection should say *Ruled 29 Oct (Michael): Equal Earth*. If it doesn't, stop and tell Michael. Don't write the spec yourself, and don't stash, restore or check out anything under `CWVault/`.
-> - Run `git status`. If `CWVault/claude/Spec-Earth-3D.md` is modified or `CWVault/claude/Archive/` is untracked, commit exactly those two, nothing else, with the message *The Earth's spec (Michael's rulings of 28–30 Oct) and the archive of finished prompts and reports*, and push. Michael has said yes to this.
+> - Read `CWVault/Labs/Time/Spec-Earth-3D.md`; under *Open*, the flat world's projection should say *Ruled 29 Oct (Michael): Equal Earth*. If it doesn't, stop and tell Michael. Don't write the spec yourself, and don't stash, restore or check out anything under `CWVault/`.
+> - Run `git status`. If `CWVault/Labs/Time/Spec-Earth-3D.md` is modified or `CWVault/claude/Archive/` is untracked, commit exactly those two, nothing else, with the message *The Earth's spec (Michael's rulings of 28–30 Oct) and the archive of finished prompts and reports*, and push. Michael has said yes to this.
 >
-> Then read your `CWVault/claude/Report-Earth-3D-Bench-06.md` and `CWVault/claude/Worknote-Time-Slider.md`. Same bench, `experiments/earth-3d.html`. Nothing a child can see changes. Where this prompt and the spec disagree, the spec wins.
+> Then read your `CWVault/Archive/Reports/Report-Earth-3D-Bench-06.md` and `CWVault/Archive/Reports/Worknote-Time-Slider.md`. Same bench, `experiments/earth-3d.html`. Nothing a child can see changes. Where this prompt and the spec disagree, the spec wins.
 >
 > **1. The turn close in, like a map.** Close in, dragging east now swings the globe in a way that looks nothing like a map. Close in, a drag moves the ground the way a map moves: east–west along the parallels, north–south along the meridians, north always up, the picture never rolling or swinging. Far out it stays the globe on a stand, as now. The change from one to the other is smooth as she zooms, with no point where the feel jumps. Say how you did it.
 >
@@ -34,4 +34,4 @@ related: Spec-Earth-3D.md, Report-Earth-3D-Bench-06.md, Worknote-Time-Slider.md,
 >
 > **Check before reporting**, on the Mac in the pane: the turn close in over the Alps, east and north, and far out, with a short sequence of pictures; Taiwan at today; the size readout while dragging; *Full screen* in and out; each of the seven views (`?view=`); the readout of tier and deepest level at a large window; the stretching slider both ways, three stretches deep and back out, with the pixel line at each step; a kept picture with a note, and the panel. Small JPEGs beside the report. Say plainly what needs Michael's eye.
 >
-> Name the bench's version in its stamp, update `MANIFEST.md` and `00-BOARD.md`, run `tools/check-deploys.sh`. Confirm the Time Machine, the Sun bench and a story map open unchanged. Write the report to `CWVault/claude/Report-Earth-3D-Bench-06b.md`. Stop and report. When Michael says so, commit and push.
+> Name the bench's version in its stamp, update `MANIFEST.md` and `00-BOARD.md`, run `tools/check-deploys.sh`. Confirm the Time Machine, the Sun bench and a story map open unchanged. Write the report to `CWVault/Archive/Reports/Report-Earth-3D-Bench-06b.md`. Stop and report. When Michael says so, commit and push.

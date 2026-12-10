@@ -63,6 +63,6 @@ The 13.8 rung; trips; the probe; *Cut open*; the front door; the swap and the re
 
 On the Mac at 1,024 × 768 and at iPad size (768 × 1,024), by pointer and by finger: each of the eight spans as a mosaic the width of the line; Civilization's three tiles apart; a period selected on each mosaic, the gathering and its reverse, with the time each took; a selection that had to merge; each *Select years* word chosen from a mosaic that holds it and from one that does not; the sound asked for once, then played, then turned off; reduced motion. Within a layout, nothing may change place except by the move itself.
 
-Pictures and a short screen recording of the move in `CWVault/claude/Time-Lab-Bench-06-Nov12/`; the report in `CWVault/claude/Report-Time-Lab-Bench-06.md`, with what needs Michael's eye.
+Pictures and a short screen recording of the move in `CWVault/Archive/Reports/Time-Lab-Bench-06-Nov12/`; the report in `CWVault/Archive/Reports/Report-Time-Lab-Bench-06.md`, with what needs Michael's eye.
 
 Stop and report. Don't commit.

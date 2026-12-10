@@ -219,5 +219,5 @@ All at the home view (lon 20, lat 15), the old ground, 768 px a stage; the 3D le
 - `cw-deploys/experiments/earth-3d.html` — the words, the shared seed, the slider's knots, the grade line, the readout,
   the stamp.
 - `cw-deploys/MANIFEST.md`, `cw-deploys/experiments/index.html`, `CWVault/00-BOARD.md` — the entries;
-  `CWVault/claude/Earth-3D-Deep-Oct28/` — the twenty-five pictures; `Prompt-Build-Earth-Bench-03.md` — a status line.
+  `CWVault/Archive/Reports/Earth-3D-Deep-Oct28/` — the twenty-five pictures; `Prompt-Build-Earth-Bench-03.md` — a status line.
 - Not changed: `globe.js`, `map.js`, `cw-style.js`, `scene.js`, the still, every story.

@@ -5,14 +5,14 @@ role: The prompt that applies the dates ruling to everything already built: the 
 
 # Prompt: convert the dates
 
-> Michael has ruled that Curious Woods stops writing dates as years "after the ice". Read `CWVault/00-BOARD.md`, then `CWVault/claude/Ruling-Dates-01.md` whole; it is the rule, and where it and an older page disagree, it wins. In short: a date she reads is the ordinary date, with BCE where it applies, followed by the years ago in parentheses, as in `1000 BCE (3,026 years ago)` or `About 6200 BCE (about 8,200 years ago)`. The parentheses go on the date line of a More, on a full story's subtitle, and on the date that opens a summary. Dates in running prose stay plain. The timeline keeps its name, *After the Ice*, and its starting point; only the count goes. Deep time is untouched.
+> Michael has ruled that Curious Woods stops writing dates as years "after the ice". Read `CWVault/00-BOARD.md`, then `CWVault/Foundations/Ruling-Dates-01.md` whole; it is the rule, and where it and an older page disagree, it wins. In short: a date she reads is the ordinary date, with BCE where it applies, followed by the years ago in parentheses, as in `1000 BCE (3,026 years ago)` or `About 6200 BCE (about 8,200 years ago)`. The parentheses go on the date line of a More, on a full story's subtitle, and on the date that opens a summary. Dates in running prose stay plain. The timeline keeps its name, *After the Ice*, and its starting point; only the count goes. Deep time is untouched.
 >
 > **First, survey and report; change nothing yet.** Find every place the count appears or is computed:
 >
 > - the stores: `cw-deploys/stories/timeline-events.json` (each event's `dateLine` holds `count`, `ordinary` and `ago`), and any other store with the same parts;
 > - the builders: `tools/events-from-vault.py` and anything else that parses the three stepped lines out of a batch file;
 > - the pages and scripts that draw a date: `cw-deploys/active/time-machine.html`, `cw-deploys/js/timeline.js`, `cw-deploys/js/cw-time.js`, `cw-deploys/experiments/time-lab.html`, `cw-deploys/template-story.html`, and the stories under `cw-deploys/active/` whose subtitle carries a count (Hokusai, Van Gogh, Vermeer, Necker, Have You Thought of a Story, Theophilus's World);
-> - the vault: every `Events-Batch-NN.md` and `Events-Daily-*.md` date line, the story files under `claude/Story-*.md`, and the pages that state the old rule (`Timeline-Stories.md`, `Rulings-Sept-2026.md`, `Prompt-Pool.md`, `Prompt-Upgrade-Timeline-Events.md`, `00-WHAT-CW-IS.md`, `Spec-Timeline-Intro.md`).
+> - the vault: every `Events-Batch-NN.md` and `Events-Daily-*.md` date line, the story files under `claude/Story-*.md`, and the pages that state the old rule (`Timeline-Stories.md`, `Rulings-Sept-2026.md`, `Prompt-Pool.md`, `Prompt-Upgrade-Timeline-Events.md`, `Foundations/What-CW-Is.md`, `Spec-Timeline-Intro.md`).
 >
 > Leave `outdated-files/`, `Archive/`, the dated bench folders and anything already retired alone. Tell Michael how many places you found of each kind, and anything that looks like more than a change of wording, then wait for his word.
 >

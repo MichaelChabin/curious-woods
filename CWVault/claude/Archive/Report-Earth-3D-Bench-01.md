@@ -222,5 +222,5 @@ shelf wash, and it matters more for Blue Marble than for the old ground.
 - `cw-deploys/js/3d/earth.js` — new.
 - `cw-deploys/experiments/earth-3d.html` — new; listed in `experiments/index.html`.
 - `cw-deploys/art/globe/blue-marble-july-8192.webp`, `-4096.webp`, `-2048.webp`, `earth-3d-still.webp` — new.
-- `cw-deploys/MANIFEST.md`, `CWVault/00-BOARD.md` — the entries; `CWVault/claude/Earth-3D-Bench-Oct27/` — the fifteen pairs.
+- `cw-deploys/MANIFEST.md`, `CWVault/00-BOARD.md` — the entries; `CWVault/Archive/Reports/Earth-3D-Bench-Oct27/` — the fifteen pairs.
 - `cw-deploys/_data/blue-marble/world.200407.3x21600x10800.jpg` — the source, ignored, not committed.

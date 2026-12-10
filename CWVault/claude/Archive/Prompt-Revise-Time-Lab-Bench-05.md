@@ -73,6 +73,6 @@ The new list under *Select years*, the mosaic's closing and its sound (step 6); 
 
 On the Mac at 1,024 × 768 and at iPad size (768 × 1,024), by pointer and by finger: every label on each mosaic in the short form, with no *million years ago* left anywhere but in the store's prose; the flags' years outside, neither flag covered; the handle on each flag, one label only; the span centred between the flags at their level, on a long line and a short one; the last 720 million years dragged through the final tile, ending at *now*; *focus* and *back* clear of every event label; each menu word doing its work; markers placed, carried through time, deleted, hidden and brought back; *Select years* beside each mosaic. Nothing in a layout may change place through any gesture.
 
-Pictures in `CWVault/claude/Time-Lab-Bench-05-Nov12/`; the report in `CWVault/claude/Report-Time-Lab-Bench-05.md`, with what needs Michael's eye.
+Pictures in `CWVault/Archive/Reports/Time-Lab-Bench-05-Nov12/`; the report in `CWVault/Archive/Reports/Report-Time-Lab-Bench-05.md`, with what needs Michael's eye.
 
 Stop and report. Don't commit.

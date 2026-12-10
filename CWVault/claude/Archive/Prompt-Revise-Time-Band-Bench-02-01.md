@@ -7,7 +7,7 @@ updated: 2026-12-02
 
 # The time band bench, step 2
 
-`cw-deploys/experiments/time-band.html`. Read `CWVault/00-BOARD.md`, `CWVault/claude/Report-Time-Band-Bench-01.md` and `CWVault/claude/Worknote-Time-Band-02.md` first. Step 1 must be committed before you start; if it is not, stop and say so. If anything below disagrees with what Report 01 says was built, stop and say so before changing anything.
+`cw-deploys/experiments/time-band.html`. Read `CWVault/00-BOARD.md`, `CWVault/Archive/Reports/Report-Time-Band-Bench-01.md` and `CWVault/Archive/Reports/Worknote-Time-Band-02.md` first. Step 1 must be committed before you start; if it is not, stop and say so. If anything below disagrees with what Report 01 says was built, stop and say so before changing anything.
 
 Do not change `experiments/time-lab.html`. Touch no shared script.
 
@@ -150,6 +150,6 @@ On the Mac at 1,024 × 768 and at iPad size both ways (768 × 1,024 and 1,024 ×
 
 Under *Needs Michael's eye*: whether the ribbons read as easily as his drawing; whether twenty-two ribbons are too many for an iPad on its side; anything in the table above that the store contradicts; and every place you chose where this prompt left a choice.
 
-Write `CWVault/claude/Report-Time-Band-Bench-02.md`, with pictures in `CWVault/claude/Time-Band-Bench-02-Dec02/` (or the day you run it). Save this prompt as it arrived. Bump the `CW_VERSION` stamp and run `tools/check-deploys.sh`. Update `cw-deploys/MANIFEST.md` and the board in the same commit.
+Write `CWVault/Archive/Reports/Report-Time-Band-Bench-02.md`, with pictures in `CWVault/Archive/Reports/Time-Band-Bench-02-Dec02/` (or the day you run it). Save this prompt as it arrived. Bump the `CW_VERSION` stamp and run `tools/check-deploys.sh`. Update `cw-deploys/MANIFEST.md` and the board in the same commit.
 
 **Before committing, run `git status` and make sure the index holds only this step's files.** Commit by naming your paths. Report first; commit and push only on Michael's word.

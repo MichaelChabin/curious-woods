@@ -6,7 +6,7 @@ related: Spec-Earth-3D.md, Report-Earth-3D-Bench-06b.md, Worknote-Time-Slider.md
 
 # Prompt: the Earth, sixth bench, second revision
 
-> Build on step 6b as it stands, committed or not; if it is uncommitted, the two go in together when Michael says. Read `CWVault/claude/Report-Earth-3D-Bench-06b.md` and `CWVault/claude/Worknote-Time-Slider.md`, and look at Glass Geometry's *How this works* and its panels (`cw-deploys/active/glass-geometry`). Don't write the spec, and don't stash, restore or check out anything under `CWVault/`. Nothing a child can see changes.
+> Build on step 6b as it stands, committed or not; if it is uncommitted, the two go in together when Michael says. Read `CWVault/Archive/Reports/Report-Earth-3D-Bench-06b.md` and `CWVault/Archive/Reports/Worknote-Time-Slider.md`, and look at Glass Geometry's *How this works* and its panels (`cw-deploys/active/glass-geometry`). Don't write the spec, and don't stash, restore or check out anything under `CWVault/`. Nothing a child can see changes.
 >
 > **1. The stretch belongs to the top line.** My prompt for 6b put it on a second line; that was wrong. The age slider itself stretches:
 > - Two small flags sit at the age slider's two ends. She drags them in to bracket the years she wants. (A tap on the line still sets the age, so placing marks by tapping is gone.)
@@ -54,4 +54,4 @@ related: Spec-Earth-3D.md, Report-Earth-3D-Bench-06b.md, Worknote-Time-Slider.md
 >
 > **Check before reporting**, on the Mac in the pane, at 1,280 × 800 and at a large window: the page opening (three reloads, three places, the whole globe, Blue Marble, today); a stretch three deep and back out, on the top line; the turn close in over the Alps; zooming out from a close view of Norway with the pointer off to one side; *How this works* and *Current year* panels open; the text box at today, 250 million years and 4,509; full screen at a laptop size. Small JPEGs beside the report. Say plainly what needs Michael's eye.
 >
-> Name the bench's version in its stamp, update `MANIFEST.md` and `00-BOARD.md`, run `tools/check-deploys.sh`. Confirm the Time Machine, the Sun bench and a story map open unchanged. Write the report to `CWVault/claude/Report-Earth-3D-Bench-06c.md`. Stop and report. When Michael says so, commit and push.
+> Name the bench's version in its stamp, update `MANIFEST.md` and `00-BOARD.md`, run `tools/check-deploys.sh`. Confirm the Time Machine, the Sun bench and a story map open unchanged. Write the report to `CWVault/Archive/Reports/Report-Earth-3D-Bench-06c.md`. Stop and report. When Michael says so, commit and push.

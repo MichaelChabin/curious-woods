@@ -208,4 +208,4 @@ lazily at the first age past 992 would move it off the load; not done, named.
 - `cw-deploys/experiments/earth-3d.html` — the paint words, the square-law slider, the readout, the stamp.
 - `cw-deploys/art/globe/earth-3d-still.webp` — remade.
 - `cw-deploys/MANIFEST.md`, `cw-deploys/experiments/index.html`, `CWVault/00-BOARD.md` — the entries;
-  `CWVault/claude/Earth-3D-Look-Oct27/` — the fifty pictures; `Prompt-Build-Earth-Bench-02.md` — a status line.
+  `CWVault/Archive/Reports/Earth-3D-Look-Oct27/` — the fifty pictures; `Prompt-Build-Earth-Bench-02.md` — a status line.

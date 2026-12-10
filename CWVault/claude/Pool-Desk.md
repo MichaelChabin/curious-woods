@@ -9,7 +9,7 @@ role: How the Pool Desk works, for Michael and for any chat or scheduled run tha
 
 ## The rule that keeps it tidy
 
-**The desk holds the lists and Michael's verdicts. The words stay in the vault.** A finished event's label, summary, More and references live in its batch file (`claude/Events-Deep-NN.md`, `claude/Events-Batch-NN.md`, `claude/Life-Trial-01.md`), which is what Claude Code builds the timeline from. The desk carries a copy of a draft only while it waits for review, so Michael can read it on the iPad. When he approves, the batch file is the one that counts. One home for each thing, never two that drift.
+**The desk holds the lists and Michael's verdicts. The words stay in the vault.** A finished event's label, summary, More and references live in its batch file (`claude/Events-Deep-NN.md`, `claude/Events-Batch-NN.md`, `Labs/Time/Life-Trial-01.md`), which is what Claude Code builds the timeline from. The desk carries a copy of a draft only while it waits for review, so Michael can read it on the iPad. When he approves, the batch file is the one that counts. One home for each thing, never two that drift.
 
 ## The rooms
 

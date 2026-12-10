@@ -2,10 +2,10 @@
 
 ## Read This First
 
-**Read these four first, in this order, every session:** `CWVault/00-WHAT-CW-IS.md` (what
-Curious Woods is), `CWVault/claude/Story-Voice.md` (how a story is written), `CWVault/claude/Rulings-Sept-2026.md`
+**Read these four first, in this order, every session:** `CWVault/Foundations/What-CW-Is.md` (what
+Curious Woods is), `CWVault/Stories/Story-Voice.md` (how a story is written), `CWVault/Foundations/Rulings-Sept-2026.md`
 (what has been settled: dates, pictures in a story and their placement, the Maya flag, the
-gallery), and `CWVault/00-PUBLISHING-A-STORY.md` (how a finished story reaches the site).
+gallery), and `CWVault/Stories/Publishing-a-Story.md` (how a finished story reaches the site).
 They override anything older in this file or the vault. The board says what is moving;
 those pages say what it is moving toward. If any of them contradicts another, stop and say so.
 
@@ -20,17 +20,17 @@ Three rules for every chat working on this project:
    the board points at.
 2. **Write the delta before finishing.** Update the board yourself. Never leave it to
    Michael to remember — that dependency is what broke the previous system.
-3. **Ideas go to `CWVault/03-SEEDS/` as faceted notes,** never into a flat list. Facet
-   values are closed; see `CWVault/00-FOUNDATION/Facet-Vocabulary.md`. Propose new values,
+3. **Ideas go to `CWVault/Ideas/Seeds/` as faceted notes,** never into a flat list. Facet
+   values are closed; see `CWVault/Foundations/Facet-Vocabulary.md`. Propose new values,
    never add them silently.
 4. **Anything that produces a file updates `cw-deploys/MANIFEST.md` and
    `CWVault/00-BOARD.md` in the same commit.** The disk is the coordination surface
    between chat sessions and Claude Code sessions, which cannot see each other. Three
    benches sat unregistered for a day because this rule did not exist.
 5. **Do not infer a document's contents from its filename.** On 5 August a board was
-   built from a folder listing while `01-ACTIVE/Plan-Plane-Extraction.md` sat unopened in
+   built from a folder listing while `Archive/2026-Aug-Active/Plan-Plane-Extraction.md` sat unopened in
    that same listing, and the resulting advice contradicted the active plan. If a file is
-   in `01-ACTIVE/`, open it.
+   in a lab folder or `Foundations/`, open it.
 6. **Every page under `cw-deploys/` opens with the page standard** — doctype, charset,
    viewport, a tab icon that is a file in `art/` (never a data URI; Safari ignores
    those), and a `CW_VERSION` stamp. The standard and its reasons are in
@@ -44,7 +44,7 @@ A note on staleness, learned the hard way: this project accumulated three docume
 claiming to describe current state, all five months old, one pointing at a directory that
 no longer existed. Sections of *this* file are dated too, and say so where they are. When
 something here contradicts `MANIFEST.md`, `00-BOARD.md`, or the most recent
-`01-ACTIVE/Decisions-*.md`, those win, and the contradiction should be reported rather
+`Foundations/Decisions.md` and `Foundations/Rulings-Sept-2026.md`, those win, and the contradiction should be reported rather
 than quietly worked around.
 
 ## What This Is
@@ -53,7 +53,7 @@ Curious Woods is an AI-guided learning platform for curious, independent childre
 
 The first Lab is **Euclid** — a compass-and-straightedge construction environment. *Glass* is Euclid's first story mode, where constructions become stained-glass windows. The destination is MIT OpenCourseWare and equivalents; the method is recursive decomposition of university material until accessible to a curious ten-year-old.
 
-This is not a typical edtech app. There is no tracking, no standardization, no curriculum alignment. Stories broaden experience and generate curiosity; Maya is an infinitely patient partner, not a tutor — and architecturally refuses to teach, reference educational standards, or follow current educational best practices. See [CWVault/00-FOUNDATION/CW-System-Foundation.md](CWVault/00-FOUNDATION/CW-System-Foundation.md) for the full philosophy.
+This is not a typical edtech app. There is no tracking, no standardization, no curriculum alignment. Stories broaden experience and generate curiosity; Maya is an infinitely patient partner, not a tutor — and architecturally refuses to teach, reference educational standards, or follow current educational best practices. See [CWVault/Foundations/CW-System-Foundation.md](CWVault/Foundations/CW-System-Foundation.md) for the full philosophy.
 
 ## Architecture
 
@@ -89,8 +89,8 @@ went stale while claiming to be current. Design state lives in exactly two place
 
 1. **`CWVault/00-BOARD.md`** — what is moving, what is parked, every thread's next action.
 2. **The ledgers and specs the board points at.** For interface work the authority chain
-   is `CWVault/01-ACTIVE/Spec-Interface-Standard-v2-Aug09.md` (sits above
-   Interface-Foundation and UI-Language), then the `01-ACTIVE/Decisions-*` ledgers,
+   is `CWVault/Foundations/Spec-Interface-Standard-v2-Aug09.md` (sits above
+   Interface-Foundation and UI-Language), then the August `Archive/2026-Aug-Active/Decisions-*` ledgers,
    newest first.
 
 The shape in one paragraph — dated 12 August 2026, and expected to go stale: two labs
@@ -112,14 +112,15 @@ the top of directory listings). Local disk only — git repos and iCloud sync do
 _CW/
 ├── CLAUDE.md              ← You are here
 ├── CWVault/               ← Obsidian vault (design docs, specs, planning)
+│   ├── 00-START-HERE.md   ← One page: what CW is, where everything lives
 │   ├── 00-BOARD.md        ← READ FIRST — the single statement of current state
-│   ├── 00-FOUNDATION/     ← Philosophy, UI foundations, facet vocabulary
-│   ├── 01-ACTIVE/         ← Decision ledgers, plans, specs in play
-│   ├── 02-CONSTELLATIONS/ ← Story constellations
-│   ├── 03-SEEDS/          ← Faceted idea notes (closed facet vocabulary)
-│   ├── 10-PROJECTS/  20-SPECS/  30-SKILLS/  50-PROTOTYPES/
-│   ├── 99-ARCHIVE/        ← Dated, superseded documents
-│   └── 99-IDEAS/          ← Closed to new writing; still holds unmigrated threads
+│   ├── Stories/           ← The main interface: the stories ledger, drafts, voice, constellations
+│   ├── Labs/              ← One folder per lab, each with a 00- front page; the labs serve the stories
+│   ├── Foundations/       ← What CW is, the rulings, philosophy, interface standard, facet vocabulary
+│   ├── Ideas/             ← Seeds (faceted idea notes) and older idea lists
+│   ├── claude/            ← The desk: files the scheduled tasks, the cw-ideas skill and the
+│   │                        timeline scripts read and write by path. Keep their paths. claude/Archive/ holds used prompts.
+│   └── Archive/           ← Everything superseded: reports and bench pictures, August ledgers, old versions
 ├── cw-deploys/            ← NETLIFY PUBLISH DIRECTORY — read MANIFEST.md before any file here
 │   ├── MANIFEST.md        ← What every deployed file is; kept current in the same commit
 │   ├── active/            ← Shipping labs: glass-geometry.html, glass-multiplication.html
@@ -128,7 +129,7 @@ _CW/
 │   └── art/ models/ stories/ text/  ← Assets, reached from pages with ../
 ├── prototypes/            ← Staging — NOT served; work that has not earned a URL
 ├── outdated-files/        ← Superseded versions, dated filenames; NOT served
-├── artifacts/             ← Salvaged 2025 artifacts — ideas, not code (03-SEEDS/artifact-salvage.md)
+├── artifacts/             ← Salvaged 2025 artifacts — ideas, not code (Ideas/Seeds/artifact-salvage.md)
 ├── plans/                 ← March-era sprint plans; historical
 └── tools/                 ← cw-dev-tools.js (injectable debug toolkit)
 ```
@@ -182,11 +183,11 @@ non-public staging is `prototypes/`. There is no third state.
 
 ## Key Specs (in Obsidian vault)
 
-- **Interface standard (sits above the two below):** `CWVault/01-ACTIVE/Spec-Interface-Standard-v2-Aug09.md`
-- **Layer 1 (construction engine):** `CWVault/20-SPECS/Layer 1 — Consolidated Specification.md`
-- **UI language:** `CWVault/00-FOUNDATION/UI-Language.md`
-- **Interface design:** `CWVault/00-FOUNDATION/Interface-Foundation.md`
-- **System philosophy:** `CWVault/00-FOUNDATION/CW-System-Foundation.md`
+- **Interface standard (sits above the two below):** `CWVault/Foundations/Spec-Interface-Standard-v2-Aug09.md`
+- **Layer 1 (construction engine):** `CWVault/Labs/Geometry/Layer 1 — Consolidated Specification.md`
+- **UI language:** `CWVault/Foundations/UI-Language.md`
+- **Interface design:** `CWVault/Foundations/Interface-Foundation.md`
+- **System philosophy:** `CWVault/Foundations/CW-System-Foundation.md`
 
 ## Five Cognitive Modes (Foundation)
 

@@ -10,8 +10,8 @@ updated: 2026-12-08
 `cw-deploys/experiments/time-band.html` and `cw-deploys/stories/band-life.json`. Read these first:
 
 - `CWVault/00-BOARD.md`
-- `CWVault/claude/Report-Audit-Time-Band-Bench-01.md`, your audit
-- `CWVault/claude/Report-Time-Band-Bench-04.md`, the page as it stands
+- `CWVault/Archive/Reports/Report-Audit-Time-Band-Bench-01.md`, your audit
+- `CWVault/Archive/Reports/Report-Time-Band-Bench-04.md`, the page as it stands
 
 Step 4 must be committed before you start; if it is not, stop and say so. If anything below disagrees with what the audit found, stop and say so before changing anything.
 
@@ -116,6 +116,6 @@ On the Mac at 1,024 × 768 and at iPad size both ways, with a mouse, and with re
 
 Under *Needs Michael's eye*: the rule that a class's own dates are kept and only widened; the line under the band for faults, and its words; where a kind's `text` sits in the panel; any picture that moved, and by how much; whether the header's three fields stayed; how far the repair in part 4 went; and every place you chose where this prompt left a choice.
 
-Write `CWVault/claude/Report-Time-Band-Bench-05.md`, with pictures in `CWVault/claude/Time-Band-Bench-05-Dec08/` (or the day you run it). Save this prompt as it arrived. Bump the `CW_VERSION` stamp and run `tools/check-deploys.sh`. Update `cw-deploys/MANIFEST.md` and the board in the same commit.
+Write `CWVault/Archive/Reports/Report-Time-Band-Bench-05.md`, with pictures in `CWVault/Archive/Reports/Time-Band-Bench-05-Dec08/` (or the day you run it). Save this prompt as it arrived. Bump the `CW_VERSION` stamp and run `tools/check-deploys.sh`. Update `cw-deploys/MANIFEST.md` and the board in the same commit.
 
 **Before committing, run `git status` and make sure the index holds only this step's files.** Commit by naming your paths. Report first; commit and push only on Michael's word.

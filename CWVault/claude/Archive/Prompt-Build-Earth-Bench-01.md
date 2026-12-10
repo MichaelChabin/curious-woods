@@ -6,7 +6,7 @@ related: Spec-Earth-3D.md, Audit-Earth-3D.md, Standard-Interactives.md, Report-3
 
 # Prompt: the Earth, first bench
 
-> Read `CWVault/claude/Spec-Earth-3D.md` in full; it is the brief. Then `CWVault/claude/Audit-Earth-3D.md`, sections 0 to 4 and 11, `CWVault/claude/Standard-Interactives.md`, and `CWVault/claude/Report-3D-Shelf-Oct26.md`. Then the shelf itself, `cw-deploys/js/3d/`, and `experiments/sun-3d.html` for how a page stands on it. Then `cw-deploys/js/globe.js`, its header and `plateMatrixAt`, for how a plate's turn is read at an age. Where this prompt and the spec disagree, the spec wins.
+> Read `CWVault/Labs/Time/Spec-Earth-3D.md` in full; it is the brief. Then `CWVault/Archive/Reports/Audit-Earth-3D.md`, sections 0 to 4 and 11, `CWVault/Foundations/Standard-Interactives.md`, and `CWVault/Archive/Reports/Report-3D-Shelf-Oct26.md`. Then the shelf itself, `cw-deploys/js/3d/`, and `experiments/sun-3d.html` for how a page stands on it. Then `cw-deploys/js/globe.js`, its header and `plateMatrixAt`, for how a plate's turn is read at an age. Where this prompt and the spec disagree, the spec wins.
 >
 > This is step 1 of the spec's *Getting there*. It builds one new page beside the Time Machine and changes nothing a child can see. `globe.js`, `map.js`, the Time Machine and every story stay exactly as they are.
 >

@@ -57,6 +57,6 @@ The 13.8 billion rung; trips and play; the probe; *Cut open*; *Globe* / *Map*; t
 
 On the Mac in the pane at 1,024 × 768 and at iPad size (768 × 1,024), by pointer and by finger events: the page at rest (no timeline, nothing greyed); a tap on *Dinosaurs* (the span lit, the line with its events, the handle at 252 million, the Earth at 252 million); a drag of the handle to 66 million with the Earth following, live and on release; a tap on an event and its *More*; *focus* and *back* with the handle; *Last 12,000* and a tap on a block (the Earth at today's continents, the sea at that year's level if the bench has it); the Earth turning and zooming while small; the Earth *large*. Nothing on the page may change place through any of it; say so if anything does. Frame rate on the Mac with the Earth small.
 
-Pictures in `CWVault/claude/Time-Lab-Bench-01-Nov04/`; the report in `CWVault/claude/Report-Time-Lab-Bench-01.md`, with what the Earth bench could and could not do at each age as this page found it, and what needs Michael's eye.
+Pictures in `CWVault/Archive/Reports/Time-Lab-Bench-01-Nov04/`; the report in `CWVault/Archive/Reports/Report-Time-Lab-Bench-01.md`, with what the Earth bench could and could not do at each age as this page found it, and what needs Michael's eye.
 
 Stop and report. Don't commit.

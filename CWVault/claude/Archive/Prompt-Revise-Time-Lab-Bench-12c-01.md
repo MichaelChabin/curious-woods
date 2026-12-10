@@ -73,6 +73,6 @@ Under *Needs Michael's eye*, say plainly:
 2. Whether a continent that is mostly sea at 480 Ma still reads as a continent.
 3. Anything that was land in the *as before* look and is sea now, or the other way round, that you did not expect.
 
-Pictures in `CWVault/claude/Time-Lab-Bench-12c-Nov24/`; the report in `CWVault/claude/Report-Time-Lab-Bench-12c.md`.
+Pictures in `CWVault/Archive/Reports/Time-Lab-Bench-12c-Nov24/`; the report in `CWVault/Archive/Reports/Report-Time-Lab-Bench-12c.md`.
 
 Stop and report. Don't commit.

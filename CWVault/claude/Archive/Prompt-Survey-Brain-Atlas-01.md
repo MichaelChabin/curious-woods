@@ -49,7 +49,7 @@ If the GLB turns out to be one fused lump, or its parts can't be named, say so p
 
 ## The pictures
 
-Michael needs to see it, not read about it. Make `CWVault/claude/Survey-Brain-Atlas-01/index.html`, a page that opens on the Mac by double-click with no server, holding pictures only (1,024 × 768), with a line of plain words under each:
+Michael needs to see it, not read about it. Make `CWVault/Archive/Reports/Survey-Brain-Atlas-01/index.html`, a page that opens on the Mac by double-click with no server, holding pictures only (1,024 × 768), with a line of plain words under each:
 
 1. The whole brain from the left side and from the front-left, as glass on the dark teal ground of `experiments/two-eyes.html`.
 2. The same two views with the basal ganglia lit: caudate, putamen and pallidum each in its own colour, partly transparent, outlines unmistakable, the near side plainly in front of the far side. This is the picture to set beside the Allen frame.
@@ -58,7 +58,7 @@ Michael needs to see it, not read about it. Make `CWVault/claude/Survey-Brain-At
 5. One picture of the simplified copy beside the full one, same view, so the loss can be judged.
 6. One picture of the Brainder brain in view 2, for comparison.
 
-Use Three.js for the rendering. The glass is a first attempt, not a ruling: get it believable and stop. Say in the report how you did it (material, how the transparent surfaces were ordered) and what still looks wrong. Put the pictures in `CWVault/claude/Survey-Brain-Atlas-01/pictures/`.
+Use Three.js for the rendering. The glass is a first attempt, not a ruling: get it believable and stop. Say in the report how you did it (material, how the transparent surfaces were ordered) and what still looks wrong. Put the pictures in `CWVault/Archive/Reports/Survey-Brain-Atlas-01/pictures/`.
 
 If you also leave a live page that turns with the mouse, it may need a local server. That is fine; say how to start it.
 
@@ -71,7 +71,7 @@ If you also leave a live page that turns with the mouse, it may need a local ser
 
 ## The report
 
-`CWVault/claude/Report-Survey-Brain-Atlas-01.md`, written for Michael, in plain words:
+`CWVault/Archive/Reports/Report-Survey-Brain-Atlas-01.md`, written for Michael, in plain words:
 
 - First, the answer in three or four sentences: can CW build its brain on the Allen atlas, yes, no, or yes with these gaps.
 - Then the findings under the headings above, with the table of wanted structures (found / not found / found under another name).

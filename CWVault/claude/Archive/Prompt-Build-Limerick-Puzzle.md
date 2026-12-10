@@ -1,11 +1,11 @@
 ---
 status: 28 Sept 2026. Replaces the 27 Sept drag-version prompt. The build prompt for Wordplay (the limerick puzzle), per Publishing-a-Story.md. Paste the quoted block into one Claude Code session at the root of `_CW`.
-role: Build prompt. The spec is CWVault/claude/Limericks-Puzzle.md; the tricks are CWVault/claude/Poetry-Tricks.md; the behaviour to match is CWVault/claude/mockups/limerick-compose-mockup.html (Michael's yes, 28 Sept). The older limerick-puzzle-mockup.html (dragging) is superseded; don't build from it.
+role: Build prompt. The spec is CWVault/Stories/Limericks-Puzzle.md; the tricks are CWVault/Stories/Poetry-Tricks.md; the behaviour to match is CWVault/Archive/Odds/mockups/limerick-compose-mockup.html (Michael's yes, 28 Sept). The older limerick-puzzle-mockup.html (dragging) is superseded; don't build from it.
 ---
 
 # Build prompt: Wordplay
 
-> Read `CWVault/claude/What-CW-Is.md`, then `cw-deploys/MANIFEST.md` (Page standard), then `CWVault/claude/Rulings-Sept-2026.md` and `CWVault/claude/Story-Voice.md`. Then read the spec, all of it, `CWVault/claude/Limericks-Puzzle.md`, and `CWVault/claude/Poetry-Tricks.md`. Then open the mockup, `CWVault/claude/mockups/limerick-compose-mockup.html`, in a browser and play it: the Opening and *Next*, three or four limericks (one with a wrong tap, one finished only with *Next line, please*, and Bright with its third and fourth lines tapped the other way round), a title given, a postcard with a note, a limerick kept and opened again from *My list*. Michael has used the mockup and said yes to it. The build matches its behaviour and its words; it is not a redesign. Ignore `limerick-puzzle-mockup.html`, the older dragging version.
+> Read `CWVault/claude/What-CW-Is.md`, then `cw-deploys/MANIFEST.md` (Page standard), then `CWVault/Foundations/Rulings-Sept-2026.md` and `CWVault/Stories/Story-Voice.md`. Then read the spec, all of it, `CWVault/Stories/Limericks-Puzzle.md`, and `CWVault/Stories/Poetry-Tricks.md`. Then open the mockup, `CWVault/Archive/Odds/mockups/limerick-compose-mockup.html`, in a browser and play it: the Opening and *Next*, three or four limericks (one with a wrong tap, one finished only with *Next line, please*, and Bright with its third and fourth lines tapped the other way round), a title given, a postcard with a note, a limerick kept and opened again from *My list*. Michael has used the mockup and said yes to it. The build matches its behaviour and its words; it is not a redesign. Ignore `limerick-puzzle-mockup.html`, the older dragging version.
 >
 > This is not a story page. It is a puzzle that hangs in the gallery, so it does not use `template-story.html`, and `check-story.sh` does not apply. It follows the Page standard in everything else (head, title, tab icon, Georgia, the Maya flag via `js/cw-flags.js`). Its name on the wall and in the tab is **Wordplay**.
 >
@@ -44,9 +44,9 @@ role: Build prompt. The spec is CWVault/claude/Limericks-Puzzle.md; the tricks a
 
 # Fixes, 29 Sept 2026 (Michael's testing)
 
-Paste this block into one Claude Code session at the root of `_CW`. The mockup `CWVault/claude/mockups/limerick-compose-mockup.html` has all four fixes in it; match it.
+Paste this block into one Claude Code session at the root of `_CW`. The mockup `CWVault/Archive/Odds/mockups/limerick-compose-mockup.html` has all four fixes in it; match it.
 
-> Read `cw-deploys/MANIFEST.md` (Page standard), then open the Wordplay page wherever it now is (`cw-deploys/experiments/wordplay.html`, or `active/` if it has been hung) and the updated mockup, `CWVault/claude/mockups/limerick-compose-mockup.html`. Four fixes; nothing else on the page changes.
+> Read `cw-deploys/MANIFEST.md` (Page standard), then open the Wordplay page wherever it now is (`cw-deploys/experiments/wordplay.html`, or `active/` if it has been hung) and the updated mockup, `CWVault/Archive/Odds/mockups/limerick-compose-mockup.html`. Four fixes; nothing else on the page changes.
 >
 > **1. ← goes back one page inside Wordplay.** Keep a trail of the pages she has seen in this visit: the Opening, and each limerick with her arrangement if she finished it. ← goes back to the previous one: a finished limerick comes back whole, as she composed it, with her title; an unfinished one comes back freshly scrambled. With nothing earlier in the trail, ← goes to the gallery. The trail is for this visit only and is never stored.
 >
@@ -62,9 +62,9 @@ Paste this block into one Claude Code session at the root of `_CW`. The mockup `
 
 # The column and her poems, 29 Sept 2026 (Michael)
 
-Paste this block into one Claude Code session at the root of `_CW`, after the *Fixes, 29 Sept* block has been done. The mockup `CWVault/claude/mockups/limerick-compose-mockup.html` has all of it; match it.
+Paste this block into one Claude Code session at the root of `_CW`, after the *Fixes, 29 Sept* block has been done. The mockup `CWVault/Archive/Odds/mockups/limerick-compose-mockup.html` has all of it; match it.
 
-> Read `cw-deploys/MANIFEST.md` (Page standard) and `CWVault/claude/Limericks-Puzzle.md` (the section *The column and her poems*). Open `cw-deploys/active/wordplay.html`, `cw-deploys/active/glass-geometry.html` and the updated mockup, `CWVault/claude/mockups/limerick-compose-mockup.html`. Wordplay's controls move into Glass Geometry's left column, and she gets a way to see her own poems. Use Glass Geometry's own column and panel code and look (`#htw-panel`, `.htw-item`, `.htw-action-word`, the `htw-canvas` window that drags and closes), not a copy that drifts from it; if that means lifting it into a shelf file both pages load, do so and say so.
+> Read `cw-deploys/MANIFEST.md` (Page standard) and `CWVault/Stories/Limericks-Puzzle.md` (the section *The column and her poems*). Open `cw-deploys/active/wordplay.html`, `cw-deploys/active/glass-geometry.html` and the updated mockup, `CWVault/Archive/Odds/mockups/limerick-compose-mockup.html`. Wordplay's controls move into Glass Geometry's left column, and she gets a way to see her own poems. Use Glass Geometry's own column and panel code and look (`#htw-panel`, `.htw-item`, `.htw-action-word`, the `htw-canvas` window that drags and closes), not a copy that drifts from it; if that means lifting it into a shelf file both pages load, do so and say so.
 >
 > **1. The column,** top left, as in Glass Geometry: *How this works*, then two bulleted items, **Compose** and **Save and Share**, then the italic command words *Share*, *Add to my list*, *Show my poems*, *Go to previous*. On a phone the column folds above the page, as Geometry's does.
 >
@@ -92,9 +92,9 @@ Paste this block into one Claude Code session at the root of `_CW`, after the *F
 
 Paste this block into one Claude Code session at the root of `_CW`.
 
-> The limericks now live in one place: `cw-deploys/stories/limericks.json`. `CWVault/claude/Limericks-Puzzle.md` no longer carries the poems' words; it keeps the decisions, sources and checks, and lists what is live (read its section *The limericks: where they live*). Three small edits, nothing else:
+> The limericks now live in one place: `cw-deploys/stories/limericks.json`. `CWVault/Stories/Limericks-Puzzle.md` no longer carries the poems' words; it keeps the decisions, sources and checks, and lists what is live (read its section *The limericks: where they live*). Three small edits, nothing else:
 >
-> 1. In `stories/limericks.json`, change `about` so it says the file is the only home of the texts (add a record to add a limerick), that Wordplay is at `active/wordplay.html`, and that the spec keeps decisions, sources and checks, not the words. Drop "Every word from CWVault/claude/Limericks-Puzzle.md".
+> 1. In `stories/limericks.json`, change `about` so it says the file is the only home of the texts (add a record to add a limerick), that Wordplay is at `active/wordplay.html`, and that the spec keeps decisions, sources and checks, not the words. Drop "Every word from CWVault/Stories/Limericks-Puzzle.md".
 > 2. In the comment at the top of `active/wordplay.html` and in Wordplay's line in `MANIFEST.md`, say the same in a sentence.
 > 3. In the spec, under *What changed at the build*, add one line per limerick that came in or went out at the build, saying what you found when you checked it (the pre-1931 printing and page, or why it was dropped). Don't change anything else in the spec.
 >

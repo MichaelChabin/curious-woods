@@ -122,4 +122,4 @@ land's shader, so I expect no measurable cost.
   `2026-10-28 4719840 · earth-3d step 4c`, `earth.js` at `?v=2026-10-28m`.
 - `cw-deploys/art/globe/blue-marble-sea-july-{8192,4096,2048}.webp`: removed.
 - `cw-deploys/MANIFEST.md`, `cw-deploys/experiments/index.html`, `CWVault/00-BOARD.md`: the entries.
-- `CWVault/claude/Earth-3D-Lift-Oct28/`: the pictures. `Prompt-Revise-Earth-Bench-04c.md`: a status line.
+- `CWVault/Archive/Reports/Earth-3D-Lift-Oct28/`: the pictures. `Prompt-Revise-Earth-Bench-04c.md`: a status line.

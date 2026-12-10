@@ -55,6 +55,6 @@ On the Mac at 1,024 × 768 and at iPad size (768 × 1,024):
 - the arrival on First trilobites, unchanged;
 - a city tapped, a place on the map tapped, Pick a time, still working.
 
-Pictures in `CWVault/claude/Time-Lab-Bench-12b-Nov23/`; the report in `CWVault/claude/Report-Time-Lab-Bench-12b.md`, with what needs Michael's eye.
+Pictures in `CWVault/Archive/Reports/Time-Lab-Bench-12b-Nov23/`; the report in `CWVault/Archive/Reports/Report-Time-Lab-Bench-12b.md`, with what needs Michael's eye.
 
 Stop and report. Don't commit.

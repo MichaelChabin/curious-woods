@@ -27,9 +27,9 @@ In Claude Code, in `_CW`, for pictures and for the store check:
 >
 > **First, read these, in this order.**
 >
-> 1. `00-WHAT-CW-IS.md`, at the top of the vault.
-> 2. `claude/Prose-Standard.md`, and the models it lists, whole (added 25 Oct 2026). It governs how every word reads, and it ends with a fresh reader: an agent that did not write the batch answers its four questions for each piece before checking, and the batch file carries the answers. Then `claude/Story-Voice.md`, the voice. E. B. White. Read it twice.
-> 3. `claude/Rulings-Sept-2026.md`, its last three sections: deep lines count *ago* only; the one timeline; the period tree.
+> 1. `Foundations/What-CW-Is.md`, at the top of the vault.
+> 2. `Stories/Prose-Standard.md`, and the models it lists, whole (added 25 Oct 2026). It governs how every word reads, and it ends with a fresh reader: an agent that did not write the batch answers its four questions for each piece before checking, and the batch file carries the answers. Then `Stories/Story-Voice.md`, the voice. E. B. White. Read it twice.
+> 3. `Foundations/Rulings-Sept-2026.md`, its last three sections: deep lines count *ago* only; the one timeline; the period tree.
 > 4. The insert for your kind, at the end of this page, and the kind's own brief where the insert names one. The insert says which batch files you must agree with, and you read every one of them whole before you write. List, as you read, every entry that falls inside your batch's span; your words must agree with each.
 > 5. The kind's ledger, `claude/<Kind>-Ledger.md`, if it exists: what is wanted, what is done, what came back unconfirmed. Your batch starts where the ledger says the last one stopped.
 >
@@ -80,7 +80,7 @@ In Claude Code, in `_CW`, for pictures and for the store check:
 
 **The ladder.** Every batch file's `status:` line starts with one word, moved by whoever did the step: *planned*, *researched*, *written*, *checked*, *awaiting Michael*, *read*, *changes applied*, *built*. A chat moves it to *checked* and then to *awaiting Michael*. Michael moves it to *read*. The Claude Code session that applies its *Changes to earlier files* moves it to *changes applied*, and the one that loads it into the store to *built*. A file stuck at *read* is a batch whose changes nobody has made; that is the usual way a step gets skipped, and the ladder is how it is found.
 
-**The inbox.** `claude/Pool-Inbox.md` holds only asks, under a heading per batch: at most five lines each, questions only, the shortest honest form. Empty means nothing waits for Michael. When a question is answered, the answer goes into the batch file's status line and the lines come out of the inbox. The older `00-FOR-MICHAEL.md` stays what it is, the manager chat's list of things only Michael can do; the inbox is narrower, the pool's questions only.
+**The inbox.** `claude/Pool-Inbox.md` holds only asks, under a heading per batch: at most five lines each, questions only, the shortest honest form. Empty means nothing waits for Michael. When a question is answered, the answer goes into the batch file's status line and the lines come out of the inbox. The older `Archive/Odds/00-FOR-MICHAEL.md` stays what it is, the manager chat's list of things only Michael can do; the inbox is narrower, the pool's questions only.
 
 **The sweep.** Once a week, a scheduled task reads the batch files and the inbox and posts: batches *awaiting Michael*, batches at *read* with changes unapplied, inbox lines older than a week, and the store check's last report. Nothing else.
 
@@ -90,7 +90,7 @@ In Claude Code, in `_CW`, for pictures and for the store check:
 
 *Superseded 17 Nov 2026 by Ruling-Dates-01.md.*
 
-**Brief.** `claude/Prompt-Deep-Time-Events.md`, whole: the fields (Age, Tail, Known from, Place now, Kind), the date line, the traps, and *Learned from earlier batches*. For events after the ice, `claude/Timeline-Stories.md` is the rulebook and `claude/Prompt-Upgrade-Timeline-Events.md` the brief.
+**Brief.** `Labs/Time/Prompt-Deep-Time-Events.md`, whole: the fields (Age, Tail, Known from, Place now, Kind), the date line, the traps, and *Learned from earlier batches*. For events after the ice, `Stories/Timeline-Stories.md` is the rulebook and `claude/Archive/Prompt-Upgrade-Timeline-Events.md` the brief.
 **Agree with.** `Events-Deep-01` to `-07`, the three period batches (`Periods-Deep-01` to `-03`), `Plots-Deep-01`, and for After the Ice `Events-Batch-01` to `-07`.
 **File.** `claude/Events-Deep-NN.md`, continuing the series; after the ice, `claude/Events-Batch-NN.md`.
 **Build.** `tools/deep-events-from-vault.py`; a load brief like `claude/Prompt-Load-Events-Batches-05-07.md`.
@@ -99,20 +99,20 @@ In Claude Code, in `_CW`, for pictures and for the store check:
 
 ### Periods
 
-**Brief.** `claude/Prompt-Deep-Time-Periods.md`, whole. All thirty periods are written and checked (batches 1 to 3, 10 Oct); this insert is for reruns, for the four periods before Animals if they ever get lines of their own, and for changes.
+**Brief.** `Labs/Time/Prompt-Deep-Time-Periods.md`, whole. All thirty periods are written and checked (batches 1 to 3, 10 Oct); this insert is for reruns, for the four periods before Animals if they ever get lines of their own, and for changes.
 **Agree with.** The events and plots inside the period, and its parent.
 **File.** `claude/Periods-Deep-NN.md`.
-**Build.** `tools/periods-from-vault.py`; `claude/Prompt-Load-Periods-03.md` is the model.
+**Build.** `tools/periods-from-vault.py`; `claude/Archive/Prompt-Load-Periods-03.md` is the model.
 
 ### Plots
 
-**Brief.** `claude/Prompt-Deep-Time-Plots.md`, whole: the fields (Span, Shines on, Unit and scale, Today, Known from, Links, Replaces), the Data section for Claude Code, the traps.
+**Brief.** `Labs/Time/Prompt-Deep-Time-Plots.md`, whole: the fields (Span, Shines on, Unit and scale, Today, Known from, Links, Replaces), the Data section for Claude Code, the traps.
 **Three grades of data**, said in the Data section and in the More, and shown in the band: *measured* (a published series, cited and licensed); *reconstructed* (our line through published curves, the band holding them all); *guessed for CW* (Michael's rule of 9 Oct: welcome if the More says so). A plot can change grade along its span; say where.
-**Where the data live.** Few places: PANGAEA, NOAA's paleoclimate archive, Our World in Data (CC BY), Zenodo, and the supplements of the papers the events already cite. The events are a map of the pool: every figure in a More that stands on a series ("fell by about seventy metres", "about fifty cold spells", "about four hundred days") is a plot waiting. The spec's own table of candidates (`20-SPECS/Spec-Deep-Time-Interface.md`, *Plots*) is the first worklist.
+**Where the data live.** Few places: PANGAEA, NOAA's paleoclimate archive, Our World in Data (CC BY), Zenodo, and the supplements of the papers the events already cite. The events are a map of the pool: every figure in a More that stands on a series ("fell by about seventy metres", "about fifty cold spells", "about four hundred days") is a plot waiting. The spec's own table of candidates (`Labs/Time/Spec-Deep-Time-Interface.md`, *Plots*) is the first worklist.
 **The label.** Michael's call, still open: whether a plot is labelled by its quantity (*Day length*) or by the question a child would ask (*How long was a day?*). Round 1 proposes both for each plot until he rules.
 **Agree with.** The events whose figures stand on the curve; `Plots-Deep-01`.
 **File.** `claude/Plots-Deep-NN.md`.
-**Build.** `tools/curves-deep-time.py`, by a brief like `claude/Prompt-Build-Plots-Deep-01.md`.
+**Build.** `tools/curves-deep-time.py`, by a brief like `claude/Archive/Prompt-Build-Plots-Deep-01.md`.
 **Ledger.** `claude/Plots-Ledger.md`, to be made at the first run from the spec's table and the *Wants* lines in `Plots-Deep-01`.
 
 ### Pictures
@@ -160,8 +160,8 @@ The manifest, `cw-deploys/art/stories/deep/manifest.json`, holds the same fields
 
 **Agree with.** The More the picture serves, and the *Pictures wanted* line.
 **File.** `claude/Pictures-Deep-NN.md`.
-**Build.** `tools/pictures-manifest.py` copies the checked files to `cw-deploys/art/stories/deep/` and writes `manifest.json`, keyed `period-<id>` and `event-<id>`; add the batch's entries to it, never edit the JSON. The page draws them by `claude/Prompt-Build-Pictures-in-the-Mores.md` (the first picture below the span line, a second level with the paragraph its `near` word names); a later batch needs no new build, only its entries and their `near` words.
-**Ledger.** `claude/Pictures-Ledger.md`, made by batch 1 from every *Pictures wanted* line in the batch files: what is wanted, the bin each landed in, what was found, and the ask list.
+**Build.** `tools/pictures-manifest.py` copies the checked files to `cw-deploys/art/stories/deep/` and writes `manifest.json`, keyed `period-<id>` and `event-<id>`; add the batch's entries to it, never edit the JSON. The page draws them by `claude/Archive/Prompt-Build-Pictures-in-the-Mores.md` (the first picture below the span line, a second level with the paragraph its `near` word names); a later batch needs no new build, only its entries and their `near` words.
+**Ledger.** `Labs/Time/Pictures-Ledger.md`, made by batch 1 from every *Pictures wanted* line in the batch files: what is wanted, the bin each landed in, what was found, and the ask list.
 **Order.** Batch 1 (11–13 Oct) was the twelve periods of `Periods-Deep-03.md`, the trial: eleven of twelve got a picture. Periods first, then events: batch 2 is `Periods-Deep-01.md`, batch 3 `Periods-Deep-02.md`, so all thirty period Mores are done before the events, whose Mores need no new build either.
 
 **Learned from batch 1.** `Pictures-Deep-01.md` is the model batch file. Commons throttles: pause about two seconds between calls, and treat an empty answer as "retry", not "nothing there". Trace any downloaded file back to its page and licence by its SHA-1 (the API's `list=allimages&aisha1=`); it works after a file has been renamed. Subagents can be cut off by the usage limit: have each save its files and notes to disk as it goes, so the round can be finished from them. A paper's single panel is often under 1,200 px; several panels together can clear the floor, credited with ", cropped". Before putting a museum on the ask list, try its open data: the NHM Data Portal and GBIF records carry their own licence fields (the Trafalgar Square tooth was there, CC BY 4.0). A press or Defense photograph of a real expedition can be public domain (the NEEM core). Look at every candidate whole, on a contact sheet: batch 1's "*Deinotherium* skull" was a bronze statue. A caption says only what the file and a source say; round 4 found four that said more.

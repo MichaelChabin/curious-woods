@@ -6,7 +6,7 @@ related: Standard-Interactives.md, Report-3D-Shelf-Oct26.md, Spec-Earth-3D.md, P
 
 # Prompt: the 3D shelf, brought up to the standard
 
-> Read `CWVault/claude/Standard-Interactives.md` in full, then the last section of `CWVault/claude/Report-3D-Shelf-Oct26.md` (*Read against the standard*). The shelf was built before the standard reached the disk; this session makes them agree. Where this prompt and the standard disagree, the standard wins. Change only `cw-deploys/js/3d/`, `experiments/sun-3d.html`, `js/cw-style.js` (colours only) and the one new bench below. `globe.js`, `map.js`, the Time Machine and every story stay exactly as they are. Do not start any step of `Prompt-Build-Earth-Bench-01.md`; it runs after this and adds the desk-globe turn to `scene.js`.
+> Read `CWVault/Foundations/Standard-Interactives.md` in full, then the last section of `CWVault/Archive/Reports/Report-3D-Shelf-Oct26.md` (*Read against the standard*). The shelf was built before the standard reached the disk; this session makes them agree. Where this prompt and the standard disagree, the standard wins. Change only `cw-deploys/js/3d/`, `experiments/sun-3d.html`, `js/cw-style.js` (colours only) and the one new bench below. `globe.js`, `map.js`, the Time Machine and every story stay exactly as they are. Do not start any step of `Prompt-Build-Earth-Bench-01.md`; it runs after this and adds the desk-globe turn to `scene.js`.
 >
 > **1. No idle turn.** Nothing spins when the page opens (§6). `scene.js` keeps the `turn` option but its default is zero, and the Sun bench passes none. The boiling still moves, since that motion shows something.
 >
@@ -28,4 +28,4 @@ related: Standard-Interactives.md, Report-3D-Shelf-Oct26.md, Spec-Earth-3D.md, P
 >
 > **Check before reporting**, on the Mac in the browser pane, on WebGPU and with `?gl=1`: the Sun opens still apart from the boiling; the notes sit beside the granules and follow the turn; a tap marks its zone in vermilion; the tier drop works when forced (`?tier=`) and the sag check fires when you slow the page; the kept picture carries its notes, caption and credit; each piece shows alone on the new bench; reduced motion (`?reduce=1`) and 375 px still behave. Confirm the Time Machine opens unchanged.
 >
-> Update `MANIFEST.md`, `experiments/index.html` and the line in `00-BOARD.md`; run `tools/check-deploys.sh`. Write the report to `CWVault/claude/Report-Revise-3D-Shelf-01.md`. Stop and report before committing.
+> Update `MANIFEST.md`, `experiments/index.html` and the line in `00-BOARD.md`; run `tools/check-deploys.sh`. Write the report to `CWVault/Archive/Reports/Report-Revise-3D-Shelf-01.md`. Stop and report before committing.

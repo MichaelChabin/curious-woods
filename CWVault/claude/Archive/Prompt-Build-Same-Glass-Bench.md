@@ -1,12 +1,12 @@
 ---
 status: Ready to paste, 15 Oct 2026. Items marked "Michael to rule" are Claude's guesses, which Michael agreed to try; the bench should make each one easy to see and change.
 role: Claude Code prompt for a bench where a child makes a number as a rectangle, holds its area, and sweeps the corner to find every exact way to make it, at resolutions she chooses. Story working title: "How Many Ways to Make 9." Grid lab, rectangles level. Intuition #11.
-related: claude/Prompt-Glass-Grid-Bench.md, claude/Worknote-Glass-Grid-24Sept.md, claude/Rectangle-Tool-worknote.md, claude/Map-Tool-Roadmap.md (act 2, "Reshape it", and act 4, "Cut finer")
+related: claude/Prompt-Glass-Grid-Bench.md, claude/Worknote-Glass-Grid-24Sept.md, Archive/Reports/Rectangle-Tool-worknote.md, Labs/Time/Map-Tool-Roadmap.md (act 2, "Reshape it", and act 4, "Cut finer")
 ---
 
 # Prompt: Same-glass bench (working name)
 
-Read `CWVault/00-WHAT-CW-IS.md`, then `cw-deploys/MANIFEST.md` (Page standard), then `CWVault/claude/Rulings-Sept-2026.md`. Then study Glass Geometry (`cw-deploys/active/glass-geometry`) for lead, glass fill, palette, pan and zoom, and the Glass grid bench (`cw-deploys/experiments/glass-grid-bench.html`, if built) for rectangles dragged on a grid. Name the files you used in your report.
+Read `CWVault/Foundations/What-CW-Is.md`, then `cw-deploys/MANIFEST.md` (Page standard), then `CWVault/Foundations/Rulings-Sept-2026.md`. Then study Glass Geometry (`cw-deploys/active/glass-geometry`) for lead, glass fill, palette, pan and zoom, and the Glass grid bench (`cw-deploys/experiments/glass-grid-bench.html`, if built) for rectangles dragged on a grid. Name the files you used in your report.
 
 **Read shared code; don't change it.** Use `js/plane.js` if it exists, but don't edit it, Glass Geometry, the grid bench or the multiplication lab. If the bench needs something they don't offer, put it in the bench and name it in the report.
 

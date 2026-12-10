@@ -16,7 +16,7 @@ updated: 2026-11-17
 Michael's word, 17 Nov 2026, on the contradiction step 7 reported: **Ga**. The ruling of 18 Oct in Rulings-Sept-2026 stands (*Ma*, *Ga*, *km*; never an invented form). Step 5's *Ba* is withdrawn.
 
 - Every *Ba* the page writes becomes *Ga*: the flags, the handle, the period area's first line, the event line, the ends of the mosaic's rows.
-- Append one dated line to Rulings-Sept-2026.md and to 00-DECISIONS.md saying so. Amend; do not replace.
+- Append one dated line to Rulings-Sept-2026.md and to Foundations/Decisions.md saying so. Amend; do not replace.
 - Report every place you changed, and any *Ba* left in a document that is still current.
 
 ## The text block: wider, so it can be shorter
@@ -68,6 +68,6 @@ The 13.8 billion years before the Sun and the thread; place marks on the Earth; 
 
 On the Mac at 1,024 × 768 and at iPad size (768 × 1,024): *Ga* on every label of the *4.6 billion*; the text block's height with the longest period and the longest summary showing together; an event's date line on *Civilization*, *Machines* and *Complex life*; both flags on *Civilization*; the first screen, with the timeline in sight; the sound question answered and gone; *from the start* on, then a move to *Humans* and back.
 
-Pictures in `CWVault/claude/Time-Lab-Bench-08-Nov17/`; the report in `CWVault/claude/Report-Time-Lab-Bench-08.md`, with what needs Michael's eye.
+Pictures in `CWVault/Archive/Reports/Time-Lab-Bench-08-Nov17/`; the report in `CWVault/Archive/Reports/Report-Time-Lab-Bench-08.md`, with what needs Michael's eye.
 
 Stop and report. Don't commit.

@@ -281,42 +281,42 @@ The entries below are from the chats of 3 to 6 Oct 2026 and are real. The 4 and 
 **Where it sits.** The Time Machine and Deep Time; Plan-Deep-Time.md Stage 7, which this restates in format terms.
 **Opens.** One instrument the whole way; the proportion felt by the funnel at every level; stories open the lab zoomed to their span and she can zoom out to the Big Bang.
 **Costs.** Retires the filled bars and with them *Hazen's colours are the bar* (loose); adds a rung above the Earth, against the plan's "not the universe"; the ruled six chunks become the periods of the format page, cut in different places (his table has five). The hand-over at the bottom rung is the same work as Stage 7.
-**Source.** Michael's chat of 8 Oct, filed as `claude/Timeline-Format-Thinking-Oct08.md`; current thinking, not rulings.
+**Source.** Michael's chat of 8 Oct, filed as `Archive/Reports/Timeline-Format-Thinking-Oct08.md`; current thinking, not rulings.
 
 ### The envelope snaps to periods   · 8 Oct 2026 · candidate
 **Idea.** The blue envelope keeps its free drag but clicks into place near a period boundary (a detent). Snapped, it is blue and the funnel's space shows the period's name; dragged off, it turns white and shows the span ("about 340 million years"). The colour may run down the funnel's edges.
 **Where it sits.** The Time Machine's Focus window, at every level of the one timeline.
 **Opens.** A period is a thing she can grab without aiming; the name appears when she has it and the duration when she has not.
 **Costs.** A blue envelope over a blue segment must not vanish, so segment colours stay quiet or the envelope gets a strong edge. Line labels want one phrase throughout (the Time Machine mixes "years after the ice" and "years after 0").
-**Source.** Michael's chat of 8 Oct, `claude/Timeline-Format-Thinking-Oct08.md`.
+**Source.** Michael's chat of 8 Oct, `Archive/Reports/Timeline-Format-Thinking-Oct08.md`.
 
 ### The 5 % rule: a period or an event   · 8 Oct 2026 · candidate
 **Idea.** The timeline holds periods (segments; tap one and it drops down into its own line) and events (points, or spans by the dot and tail). A segment narrower than about five percent of its bar (a 44-point tap target on the iPad) is not a period: it becomes an event or rides inside a larger period. One data pool holds every period and event; each knows its parent.
 **Where it sits.** The chunk tree and the event store; the hairline ruling (`A hairline is the lesson`), which this sharpens into a rule for what gets a bar at all.
 **Opens.** The uneven nesting decided by one number; the tree and the store become one pool.
 **Costs.** The ruled cuts (6 Oct) make After the ice a hairline on its parent, which this rule would demote to an event unless it rides inside a larger period; the number wants an iPad pass.
-**Source.** Michael's chat of 8 Oct, `claude/Timeline-Format-Thinking-Oct08.md`.
+**Source.** Michael's chat of 8 Oct, `Archive/Reports/Timeline-Format-Thinking-Oct08.md`.
 
 ### Zero at the left edge, or pinned to an event   · 8 Oct 2026 · candidate
 **Idea.** Each line's left edge reads both 0 and *years ago*, so the right edge reads as a duration with no subtraction. A dropped-down line resets zero to its own left edge; a story can pin zero to any event (zero at the impact, so later events read "years after the impact").
 **Where it sits.** The readout of every line; the shape page's "name a zero", applied inside the lab; a family of "how long after" stories (the impact to a full ecosystem, the ice's retreat to the last mammoths, the first grass to grass everywhere).
 **Opens.** Recovery and spread as stories a child can read off the line.
 **Costs.** The deep ruling says deep lines count *ago* only; this adds a count from the left edge beside it. The date line of a More (Timeline-Stories, Dates) would gain a pinned-zero form.
-**Source.** Michael's chat of 8 Oct, `claude/Timeline-Format-Thinking-Oct08.md`. *Superseded 9 Oct, night (Michael): the 0 at the left edge goes and lines count ago only; a measurement between two ends answers "how long", and a story sets the ends — Rulings, The one timeline 4, amended; the brief's lane D.*
+**Source.** Michael's chat of 8 Oct, `Archive/Reports/Timeline-Format-Thinking-Oct08.md`. *Superseded 9 Oct, night (Michael): the 0 at the left edge goes and lines count ago only; a measurement between two ends answers "how long", and a story sets the ends — Rulings, The one timeline 4, amended; the brief's lane D.*
 
 ### Landmarks on every line   · 8 Oct 2026 · candidate
 **Idea.** A small set of landmark events appears on every line where it falls, at every level — some to remember a period by (the oceans form, the meteor strike, the Siberian volcanoes), some great milestones (photosynthesis) — so that, absorbed, they give her a sense of scale she carries with her. Nineteen candidates from the Big Bang to the end of the ice, the strongest starred, on the format page. A pile-up rule is needed: from the meteor on, everything falls in the last 1.5 % of the full line, so a crowded stretch shows only the most important and the rest appear as she zooms.
 **Where it sits.** The event store (a field on a record) and the bar's label packing; the chunk tree's old sketches were the first draft of this.
 **Opens.** The scale of time as a handful of remembered marks, the thing the nested bar was for.
 **Costs.** A field the record does not have; the pile-up rule is the Time Machine's label packing done by importance across levels. Short list (about eight) or long and thinned is open.
-**Source.** Michael's chat of 8 Oct, `claude/Timeline-Format-Thinking-Oct08.md`.
+**Source.** Michael's chat of 8 Oct, `Archive/Reports/Timeline-Format-Thinking-Oct08.md`.
 
 ### Periods named plainly, five of them, and Before the Earth   · 8 Oct 2026 · loose
 **Idea.** Period names say what happened, plain and useful, never cute; Hazen is the reference for content, his names unused. Five periods on the Earth bar (the young Earth, First life, Oxygen arrives, Ancestors, Animals) with Animals dropping down to the sea, the land, the dinosaurs and after; and above the Earth, *Before the Earth* (13.8 to 4.57 billion years) with first stars, galaxies and the Sun.
 **Where it sits.** `stories/deep-time.json`; the six-chunk ruling of 6 Oct, which this would amend.
 **Opens.** A tree a child can say; the universe as one rung above, which the plan deferred until a story wanted it.
 **Costs.** The ruled cuts fall where the evidence changes kind; these fall where the story changes. Whether names say what happened or what the Earth was like, and whether Hazen's colour sequence colours the segments, are his open questions.
-**Source.** Michael's chat of 8 Oct, `claude/Timeline-Format-Thinking-Oct08.md`.
+**Source.** Michael's chat of 8 Oct, `Archive/Reports/Timeline-Format-Thinking-Oct08.md`.
 
 ### Pictures for the Mores, as a kind   · 11 Oct 2026 · candidate
 **Idea.** Give the events, periods and plots their pictures by the same pipeline that wrote them: the *Pictures wanted* lines are the candidates; research agents find free files and return the licence as data, not by eye; one chat chooses one picture per More and writes its caption; checkers confirm the file is the thing the caption says. "None" is an allowed answer, written down with its reason, and beats a wrong picture.
@@ -416,7 +416,7 @@ The entries below are from the chats of 3 to 6 Oct 2026 and are real. The 4 and 
 **Opens.** The young Earth as a story picture a child can watch without being distracted by it; a motion model that could later be told as a story (continents assembling).
 **Costs.** The look is cheap once the skin is cheap and the shelf is masked (the audit's steps 4 and 5). The collisions are the hard part: a stepped motion model with contact, run from the seed so *another guess* and replay agree, joined seamlessly to the real cratons at 1,000 million years, cached per age step. Last, after the look.
 **Source.** Michael's prompt of 19 Oct, *Coming later*; the audit's §8.
-*Built 21–22 Oct 2026 in three commits (the look, the outlines, the motion), from the brief `claude/Prompt-Build-Earliest-Continents.md`; MANIFEST entries of those dates. The motion is a stepped model from the seed: the plates leave the model at its own speed, wander, stick for 150 to 600 million years and break along a rift line; five numbers at the head of the model set how often they touch and how long they hold. Not yet seen by Michael.*
+*Built 21–22 Oct 2026 in three commits (the look, the outlines, the motion), from the brief `claude/Archive/Prompt-Build-Earliest-Continents.md`; MANIFEST entries of those dates. The motion is a stepped model from the seed: the plates leave the model at its own speed, wander, stick for 150 to 600 million years and break along a rift line; five numbers at the head of the model set how often they touch and how long they hold. Not yet seen by Michael.*
 
 ### A real 3D Earth you can cut open (working name)   · 25 Oct 2026 · loose
 **Idea.** A true 3D ball (WebGL) with a slice taken out, so she sees the surface and the inside at once: the early Earth's crust dripping down, melt rising, light rock gathering into rafts. Sketch made 25 Oct (claude.ai artifact *Early Earth, Cut Open*). Michael "hates having two approaches to the same problem", so the thought is to move the globe's per-pixel plate lookup onto the graphics card (a shader), making the Time Machine globe and the cut-away one object.
@@ -445,21 +445,21 @@ The entries below are from the chats of 3 to 6 Oct 2026 and are real. The 4 and 
 **Where it sits.** Maps and timelines; `js/3d/earth.js`.
 **Opens.** One way to look at the Alps instead of two; the hardest step of the plan gone.
 **Costs.** The map that pans and zooms on story pages retires; the tiles must be draped on the ball (step 5).
-**Source.** Michael and Claude, 26–27 Oct, Cowork chat. Ruled in `claude/Spec-Earth-3D.md`, *Close in, and flat*.
+**Source.** Michael and Claude, 26–27 Oct, Cowork chat. Ruled in `Labs/Time/Spec-Earth-3D.md`, *Close in, and flat*.
 
 ### A story map is the globe at the story's zoom (working name)   · 27 Oct 2026 · ruled
 **Idea.** The story maps match the globe, because they are the globe. A story chooses where it opens: Van Gogh's Provence close in (it looks like an ordinary map), Hokusai's blue far out, because a pigment from Berlin reaching Japan wants half the world turning.
 **Where it sits.** Maps; every story's world section.
 **Opens.** Routes at true scale; one look across the stories.
 **Costs.** A story page loads the 3D engine only if it asks; the small still maps' future is open.
-**Source.** Michael, 26 Oct. Ruled in `claude/Spec-Earth-3D.md`.
+**Source.** Michael, 26 Oct. Ruled in `Labs/Time/Spec-Earth-3D.md`.
 
 ### The photograph is today only; the past is green and rock   · 28 Oct 2026 · ruled
 **Idea.** Blue Marble (July 2004) is the skin of today's ground, with ETOPO's heights underneath as the data. Going back it fades to paint and is gone by 2.6 million years. The paint is one quiet green over rock while there are plants, bare rock before, near-black before oxygen. A softened photograph was tried and refused: it carried today's deserts and ice sheets back on the moving plates (Michael: "desert in the arctic?").
 **Where it sits.** Maps and timelines; the Earth's skin.
 **Opens.** The shift from photograph to paint shows the move from data to model before a word is read.
 **Costs.** A photograph under vermilion marks bends *no red on the earth*; labels may be harder to read. A bench question.
-**Source.** Michael, 26–28 Oct. Ruled in `claude/Spec-Earth-3D.md`.
+**Source.** Michael, 26–28 Oct. Ruled in `Labs/Time/Spec-Earth-3D.md`.
 
 ### Two honest signals: the surface and the edges (working name)   · 27 Oct 2026 · candidate
 **Idea.** The picture says two separate things. The surface says how sure we are of what the ground looked like (photograph or paint). The edges say how sure we are of where the pieces were (crisp for measured, inferred, fitted; soft and uneven for guessed and invented).
@@ -473,14 +473,14 @@ The entries below are from the chats of 3 to 6 Oct 2026 and are real. The 4 and 
 **Where it sits.** Maps and timelines.
 **Opens.** The past seen as itself, with today's outline there when she wants a bearing.
 **Costs.** Nothing known.
-**Source.** Michael, 26 Oct, prompted by Google's Ancient Earth globe. Ruled in `claude/Spec-Earth-3D.md`.
+**Source.** Michael, 26 Oct, prompted by Google's Ancient Earth globe. Ruled in `Labs/Time/Spec-Earth-3D.md`.
 
 ### The flooded continents: Scotese's heights for the past (working name)   · 27 Oct 2026 · candidate
 **Idea.** Scotese and Wright's PaleoDEMs (heights every 5 million years back to 540, CC BY) could put real mountains and shallow seas under the paint of the past, above all the seas that flooded the continents, like the one over Kansas in the age of dinosaurs. The data behind Google's Ancient Earth and dinosaurpictures.org.
 **Where it sits.** Maps and timelines; the Earth's paint between 2.6 and 540 million years.
 **Opens.** The past's own landscape instead of a rule; a story about walking where the sea was.
 **Costs.** Sits on Scotese's plate model, not Merdith's; snapshots, not pieces. Ruled: keep Merdith; a bench of three moments, ours beside his; look first for the same thing on Merdith's model.
-**Source.** Michael, 26 Oct; ruling 27 Oct in `claude/Spec-Earth-3D.md`.
+**Source.** Michael, 26 Oct; ruling 27 Oct in `Labs/Time/Spec-Earth-3D.md`.
 
 ### Three insides, lined up with the outside (working name)   · 27 Oct 2026 · candidate
 **Idea.** *Cut open* (a word, ruled 26 Oct) shows the inside at the same age as the outside, in three eras: molten (to 4,400), dripping (to about 2,500, the 25 Oct sketch), plates (after, with the inner core appearing late). The rafts at the cut's rim are the pieces on the outside where they cross it.
@@ -546,7 +546,7 @@ The entries below are from the chats of 3 to 6 Oct 2026 and are real. The 4 and 
 **Where it sits.** Every story's World section; the shape page's ruling that a story's timeline is fixed and only the lab adjustable, which this keeps by making the story a door into the lab.
 **Opens.** Stories stop carrying lines of their own; the lab is the one timeline.
 **Costs.** The World section as built (a fixed viewing on the page) becomes a call into the lab with settings; the marker and the snap-back are new to the Time Machine.
-**Source.** Michael's chat of 8 Oct, `claude/Timeline-Format-Thinking-Oct08.md`.
+**Source.** Michael's chat of 8 Oct, `Archive/Reports/Timeline-Format-Thinking-Oct08.md`.
 
 ### The Moon that filled the sky   · 12 Oct 2026 · loose
 **Idea.** A gallery story for the Moon's birth and the days after it: the Moon fifteen times closer than now, filling the sky, a day five hours long, the tides mountains high; and the slow drift outward that the Apollo mirrors still measure. The event *Moon forms* links to it.
@@ -693,7 +693,7 @@ The entries below are from the chats of 3 to 6 Oct 2026 and are real. The 4 and 
 
 ### Aim high, then scale   · 26 Oct 2026 · candidate
 **Idea.** Every interactive is made for the best machine we have (Michael's iPad Pro M5) and steps itself down on smaller machines through three tiers, full, middle and floor, chosen by timing its own frames, never by asking what the device is. The child never sees a setting. Each interactive names the one thing that must survive the floor. Phones get a still picture and *This one needs a bigger screen*. A picture she keeps is always made at full tier, whatever the live view runs at.
-**Where it sits.** Across the whole; `claude/Standard-Interactives.md` (draft, 26 Oct). The four other 3D chats build to it.
+**Where it sits.** Across the whole; `Foundations/Standard-Interactives.md` (draft, 26 Oct). The four other 3D chats build to it.
 **Opens.** Art made once at full size; no story held back by "a 5 year old platform" (Michael).
 **Costs.** Each interactive needs its tier numbers and its floor named in its spec, and a test on a lower machine than Michael's.
 **Source.** Michael, 25–26 Oct; the tier scheme Claude's.
@@ -711,7 +711,7 @@ The entries below are from the chats of 3 to 6 Oct 2026 and are real. The 4 and 
 **Opens.** The Earth, the Sun and the furnace all handle alike.
 **Costs.** In Glass one finger moves the view, so this is a new gesture; by the gestures ruling it waits for Michael.
 **Source.** Claude, in the standard of 26 Oct.
-*Ruled the same day:* Michael said yes; now in `claude/Standard-Interactives.md`, section 4.
+*Ruled the same day:* Michael said yes; now in `Foundations/Standard-Interactives.md`, section 4.
 
 ### A globe on a stand turns like a globe on a stand   · 27 Oct 2026 · ruled
 **Idea.** Things with an axis (the Earth) keep the deep-time ruling: north up at rest, the poles the limits of the tilt, a drag right moves the surface east. The free trackball stays for the Sun.
@@ -725,4 +725,4 @@ The entries below are from the chats of 3 to 6 Oct 2026 and are real. The 4 and 
 **Where it sits.** Across the whole; the standard's section 1.
 **Opens.** No second engine kept alive for phones.
 **Costs.** The standard needs a line for the exception.
-**Source.** Michael, 27 Oct. In `claude/Spec-Earth-3D.md`, *Where it runs*.
+**Source.** Michael, 27 Oct. In `Labs/Time/Spec-Earth-3D.md`, *Where it runs*.

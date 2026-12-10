@@ -6,7 +6,7 @@ related: Spec-Earth-3D.md, Report-Earth-3D-Bench-04b.md, Prompt-Revise-Earth-Ben
 
 # Prompt: the Earth, fourth bench, second revision
 
-> **First, check the spec.** Read `CWVault/claude/Spec-Earth-3D.md` and confirm it says *the land-only Blue Marble, over CW's own sea, at every age* under *The ground*. If it doesn't, stop and tell Michael: the vault's copy has been overwritten by an older one before. Don't write the spec yourself, and don't stash, restore or check out anything under `CWVault/`.
+> **First, check the spec.** Read `CWVault/Labs/Time/Spec-Earth-3D.md` and confirm it says *the land-only Blue Marble, over CW's own sea, at every age* under *The ground*. If it doesn't, stop and tell Michael: the vault's copy has been overwritten by an older one before. Don't write the spec yourself, and don't stash, restore or check out anything under `CWVault/`.
 >
 > **Michael's rulings on step 4b (28 Oct):**
 >

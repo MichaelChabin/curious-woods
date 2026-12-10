@@ -1,12 +1,12 @@
 ---
 status: 26 Sept 2026. A one-session Claude Code job; paste the prompt below whole. Written because the CW chat session's network cannot reach the Bodleian, Wikimedia or Wellcome image servers.
 role: Fetch the five images for Story-Have-You-Thought-of-a-Story.md into cw-deploys/art/, at the sizes the page standard wants, with source and licence recorded.
-related: claude/Story-Have-You-Thought-of-a-Story.md (the `image:` and `images:` frontmatter), Rulings-Sept-2026.md (Images that support a story), Story-Vermeer-Girl-with-a-Pearl-Earring.md (the sizes used there)
+related: Stories/Drafts/Story-Have-You-Thought-of-a-Story.md (the `image:` and `images:` frontmatter), Rulings-Sept-2026.md (Images that support a story), Story-Vermeer-Girl-with-a-Pearl-Earring.md (the sizes used there)
 ---
 
 # Prompt: fetch the Frankenstein images
 
-> Read `CWVault/00-WHAT-CW-IS.md`, then the `image:` and `images:` blocks in the frontmatter of `CWVault/claude/Story-Have-You-Thought-of-a-Story.md`. Fetch the five pictures below into `cw-deploys/art/`, resized as stated, and do nothing else to the story or the site. Keep the full-resolution originals outside git, in `_CW/art-originals/frankenstein/`, with the source URL in a `SOURCES.md` beside them. Stop and report before committing.
+> Read `CWVault/Foundations/What-CW-Is.md`, then the `image:` and `images:` blocks in the frontmatter of `CWVault/Stories/Drafts/Story-Have-You-Thought-of-a-Story.md`. Fetch the five pictures below into `cw-deploys/art/`, resized as stated, and do nothing else to the story or the site. Keep the full-resolution originals outside git, in `_CW/art-originals/frankenstein/`, with the source URL in a `SOURCES.md` beside them. Stop and report before committing.
 >
 > **1. The notebook page (the object).** Bodleian MS. Abinger c. 56, folio 21r. IIIF image: `https://iiif.bodleian.ox.ac.uk/iiif/image/5359a811-63e4-49d7-8cc1-e6b4308a7969` — fetch `/full/full/0/default.jpg` as the original (3847 × 5342) and save `art/frankenstein-draft-21r.jpg` at 1400 px wide, quality about 86, and `art/frankenstein-draft-21r-gallery.jpg` at 600 px wide, whole page, own proportions, never cropped. Confirm on the image that the top line under "Chapter 7th" reads "It was on a dreary night of November" and that "handsome" with "Beautiful" above it is about fifteen lines down; report the line count. Licence CC BY-NC 4.0; credit "MS. Abinger c. 56, fol. 21r. Image: Bodleian Libraries, University of Oxford", link `https://digital.bodleian.ox.ac.uk/`.
 >

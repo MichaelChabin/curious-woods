@@ -68,6 +68,6 @@ Keep the bench's own switches (A or B, year inside or a margin) in *How this wor
 
 ## Check, then stop
 
-On the Mac in the pane and at iPad size: the first 33 tiles selectable, by drag and by pulling the left flag; pulling either flag, short and held; the right flag at now; the step up a scale from a pull; *focus* and *back*; the names on rollover and the span while dragging; tap to select a period on each mosaic; the line above each mosaic; the timeline's ends under the tiles; the wider 12,000 mosaic. Small pictures in `CWVault/claude/Earth-3D-Bench-07c-Nov02/`; the report in `CWVault/claude/Report-Earth-3D-Bench-07c.md`.
+On the Mac in the pane and at iPad size: the first 33 tiles selectable, by drag and by pulling the left flag; pulling either flag, short and held; the right flag at now; the step up a scale from a pull; *focus* and *back*; the names on rollover and the span while dragging; tap to select a period on each mosaic; the line above each mosaic; the timeline's ends under the tiles; the wider 12,000 mosaic. Small pictures in `CWVault/Archive/Reports/Earth-3D-Bench-07c-Nov02/`; the report in `CWVault/Archive/Reports/Report-Earth-3D-Bench-07c.md`.
 
 Stop and report. Don't commit.

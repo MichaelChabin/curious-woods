@@ -6,7 +6,7 @@ related: Ruling-The-Plane-02.md (read it first; it is the authority), Harvest-Pl
 
 # Fix the places where the boards break the plane's rules
 
-Read `CWVault/claude/Ruling-The-Plane-02.md` first, whole. Michael ruled the eight questions from the survey on 12 Nov. This step fixes the places where the code disagrees with him. Your own `Report-Survey-Plane-Tools-01.md` says where those places are; check each against the code before changing it.
+Read `CWVault/Foundations/Ruling-The-Plane-02.md` first, whole. Michael ruled the eight questions from the survey on 12 Nov. This step fixes the places where the code disagrees with him. Your own `Report-Survey-Plane-Tools-01.md` says where those places are; check each against the code before changing it.
 
 If the ruling and this prompt disagree, the ruling wins. If the code is not as described here, stop and report what you found. Don't guess.
 
@@ -44,7 +44,7 @@ Commas in threes to the left of the decimal point. Thin spaces in threes to the 
 
 ### The Powers sketch is a vault file
 
-`CWVault/claude/Sketch-Powers-in-Glass-06.html` is not overwritten. Its changes (the commas, the tint, *Coloured came*) go into a new file, `Sketch-Powers-in-Glass-07.html`.
+`CWVault/Archive/Older-Versions/Sketch-Powers-in-Glass-06.html` is not overwritten. Its changes (the commas, the tint, *Coloured came*) go into a new file, `Sketch-Powers-in-Glass-07.html`.
 
 ## Two things to report, not change
 
@@ -68,7 +68,7 @@ Still open, so don't invent an answer: the look of the resolution control when a
 
 1. Open each changed page and check it by eye. On Glass 900 years ago, draw the circle on 0 through 1 and run the Gothic window demo; no minus sign and no slash should show.
 2. Search every changed page for a minus sign or a hyphen in front of a number written to the screen. Report anything left.
-3. Append to `00-DECISIONS.md`: "12 Nov 2026 — House rules for the plane ruled (Ruling-The-Plane-02.md). No negative numbers on an axis; fractions stacked; commas left of the point, thin spaces right; came never coloured."
+3. Append to `Foundations/Decisions.md`: "12 Nov 2026 — House rules for the plane ruled (Ruling-The-Plane-02.md). No negative numbers on an axis; fractions stacked; commas left of the point, thin spaces right; came never coloured."
 4. Update `MANIFEST.md` and `00-BOARD.md` as the repo's rules ask.
-5. Write `CWVault/claude/Report-Fix-Plane-Rules-01.md`: what changed, file by file, with a before and after for each thing she would see; the two things to report; anything you found that this prompt did not expect.
+5. Write `CWVault/Archive/Reports/Report-Fix-Plane-Rules-01.md`: what changed, file by file, with a before and after for each thing she would see; the two things to report; anything you found that this prompt did not expect.
 6. Show the diff and stop. Commit and push only after Michael says go.

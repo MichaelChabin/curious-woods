@@ -15,7 +15,7 @@ role: The build brief for three changes to the one timeline: how lines are label
 
 ## The prompt
 
-> You are Michael's Claude Code session for Curious Woods. This changes the one timeline on `active/deep-time.html` (and whatever in `js/` draws its lines). Read `CWVault/20-SPECS/Spec-Deep-Time-Interface.md` first; where this page disagrees with it, this page wins. Ask Michael before guessing, and show him each step on screen before going on.
+> You are Michael's Claude Code session for Curious Woods. This changes the one timeline on `active/deep-time.html` (and whatever in `js/` draws its lines). Read `CWVault/Labs/Time/Spec-Deep-Time-Interface.md` first; where this page disagrees with it, this page wins. Ask Michael before guessing, and show him each step on screen before going on.
 >
 > **What changes in the rulings.** Michael, 9 Oct: a line's left edge no longer reads 0. Lines count *ago* only. The question "how long did it take?" is answered by two markers instead (step 2). They also replace the spec's "a story can pin zero to an event": a story sets the two markers instead.
 >

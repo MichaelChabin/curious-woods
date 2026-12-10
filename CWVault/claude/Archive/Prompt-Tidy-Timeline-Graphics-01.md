@@ -1,5 +1,5 @@
 ---
-status: Michael's prompt of 19 Oct 2026, answering `claude/Audit-Timeline-Graphics-Oct19.md`; saved to disk by the session that ran it. The rulings are recorded in Rulings-Sept-2026 (*Timeline graphics, 19 Oct 2026*) and 00-DECISIONS.
+status: Michael's prompt of 19 Oct 2026, answering `Archive/Reports/Audit-Timeline-Graphics-Oct19.md`; saved to disk by the session that ran it. The rulings are recorded in Rulings-Sept-2026 (*Timeline graphics, 19 Oct 2026*) and 00-DECISIONS.
 role: The rulings on the audit's open questions and the go-ahead for the tidying steps 1 to 3.
 ---
 

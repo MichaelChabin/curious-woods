@@ -10,8 +10,8 @@ updated: 2026-12-08
 `cw-deploys/experiments/time-band.html` and `cw-deploys/stories/band-life.json`. Read these first:
 
 - `CWVault/00-BOARD.md`
-- `CWVault/claude/Report-Time-Band-Bench-05.md`, the page as it stands
-- `CWVault/claude/Draft-Fossil-Record-Kinds-04.md`, the list, with Michael's rulings at its head
+- `CWVault/Archive/Reports/Report-Time-Band-Bench-05.md`, the page as it stands
+- `CWVault/Labs/Time/Draft-Fossil-Record-Kinds-04.md`, the list, with Michael's rulings at its head
 
 Step 5 must be committed before you start; if it is not, stop and say so. If anything below disagrees with what Report 05 says was built, stop and say so before changing anything.
 
@@ -111,6 +111,6 @@ Say how the band rolls with the most rows it can now show, and whether any class
 
 Under *Needs Michael's eye*: the table of dates, and every date far from the list's; every record set aside; what the database holds for the five left out, and for orangutans; Brontosaurus; the reading of "the second level"; how an end close to now is worded; the 3 px floor; the two sentences; any name that falls inside its ribbon; and every place you chose where this prompt left a choice.
 
-Write `CWVault/claude/Report-Time-Band-Bench-06.md`, with pictures in `CWVault/claude/Time-Band-Bench-06-Dec08/` (or the day you run it). Save this prompt as it arrived. Bump the `CW_VERSION` stamp and run `tools/check-deploys.sh`. Update `cw-deploys/MANIFEST.md` and the board in the same commit.
+Write `CWVault/Archive/Reports/Report-Time-Band-Bench-06.md`, with pictures in `CWVault/claude/Time-Band-Bench-06-Dec08/` (or the day you run it). Save this prompt as it arrived. Bump the `CW_VERSION` stamp and run `tools/check-deploys.sh`. Update `cw-deploys/MANIFEST.md` and the board in the same commit.
 
 **Before committing, run `git status` and make sure the index holds only this step's files.** Commit by naming your paths. Report first; commit and push only on Michael's word.

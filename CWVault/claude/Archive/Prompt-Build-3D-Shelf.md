@@ -1,10 +1,10 @@
 # Prompt: build the shared 3D shelf, with one bench
 
-*26 Oct 2026. Paste the block below into Claude Code on the Mac. It builds to `claude/Standard-Interactives.md` (canonical 26 Oct).*
+*26 Oct 2026. Paste the block below into Claude Code on the Mac. It builds to `Foundations/Standard-Interactives.md` (canonical 26 Oct).*
 
 > We're setting up the shared 3D shelf for Curious Woods, and one bench that uses it.
 >
-> **Read first:** `CWVault/claude/Standard-Interactives.md` (the rules; where this prompt and that page disagree, the page wins), `CWVault/claude/Worknote-3D-Session-25Oct.md`, `cw-deploys/MANIFEST.md` (the page standard), `cw-deploys/js/cw-style.js`, and the two sketches in `prototypes/3d-sketches/`. Note the lesson in the worknote: the glow must be drawn first, or it bleeds onto the cut faces.
+> **Read first:** `CWVault/Foundations/Standard-Interactives.md` (the rules; where this prompt and that page disagree, the page wins), `CWVault/Archive/Reports/Worknote-3D-Session-25Oct.md`, `cw-deploys/MANIFEST.md` (the page standard), `cw-deploys/js/cw-style.js`, and the two sketches in `prototypes/3d-sketches/`. Note the lesson in the worknote: the glow must be drawn first, or it bleeds onto the cut faces.
 >
 > **1. three.js, pinned.** Copy the current three.js release (the standard says r186; use whatever is current today and report the number) into `cw-deploys/js/vendor/three-<release>/`, with only the files we need. Use its WebGPU renderer, with the automatic WebGL 2 fallback. No CDN, no build step, no framework.
 >

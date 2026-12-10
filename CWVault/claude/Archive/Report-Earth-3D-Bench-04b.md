@@ -194,4 +194,4 @@ separate the Earth's own cost; the strip is 5,688 triangles, against the land's 
 - `cw-deploys/art/globe/blue-marble-sea-july-{8192,4096,2048}.webp`: new; the source in `_data/blue-marble-bathy/`
   (ignored).
 - `cw-deploys/MANIFEST.md`, `cw-deploys/experiments/index.html`, `CWVault/00-BOARD.md`: the entries.
-- `CWVault/claude/Earth-3D-Sea-Oct28/`: the pictures. `Prompt-Revise-Earth-Bench-04.md`: a status line.
+- `CWVault/Archive/Reports/Earth-3D-Sea-Oct28/`: the pictures. `Prompt-Revise-Earth-Bench-04.md`: a status line.

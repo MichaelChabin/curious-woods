@@ -1,7 +1,7 @@
 ---
 status: 2 Oct 2026. Written for Michael to paste into Claude Code once he has said yes to the words of Draft 10. Stage 2 of Publishing-a-Story.
 role: The build prompt for The Glass Rose, the first story of the geometry series (circles only).
-related: claude/Story-The-Glass-Rose.md, claude/Publishing-a-Story.md, claude/Story-Pattern.md, claude/Geometry-Spine.md, claude/Spec-Timeline-and-Map.md, claude/Spec-Maps.md
+related: Stories/Drafts/Story-The-Glass-Rose.md, claude/Publishing-a-Story.md, Stories/Story-Pattern.md, Labs/Geometry/Geometry-Spine.md, Labs/Time/Spec-Timeline-and-Map.md, Labs/Time/Spec-Maps.md
 ---
 
 # Build The Glass Rose
@@ -14,7 +14,7 @@ Paste the line below into Claude Code. Everything else is in this file.
 
 ## The prompt
 
-Read, in this order: `CWVault/00-WHAT-CW-IS.md`; `cw-deploys/MANIFEST.md` (the Page standard, and `js/glass.js`, `js/timeline.js`, `js/map.js`, `js/stack.js`); `CWVault/claude/Rulings-Sept-2026.md`; `CWVault/claude/Story-Pattern.md`; `CWVault/claude/Spec-Timeline-and-Map.md` and `CWVault/claude/Spec-Maps.md` (*The world that moves*). Then the story: `CWVault/claude/Story-The-Glass-Rose.md`, Draft 10. Its text runs from the title to *References*; everything after that is notes for us, and its sections *Two endings* and *Settled 25 Sept* are history, not instructions. Where the notes disagree with the story's frontmatter or with Michael's rulings of 2 Oct (in the status line), the frontmatter and the 2 Oct rulings win.
+Read, in this order: `CWVault/Foundations/What-CW-Is.md`; `cw-deploys/MANIFEST.md` (the Page standard, and `js/glass.js`, `js/timeline.js`, `js/map.js`, `js/stack.js`); `CWVault/Foundations/Rulings-Sept-2026.md`; `CWVault/Stories/Story-Pattern.md`; `CWVault/Labs/Time/Spec-Timeline-and-Map.md` and `CWVault/Labs/Time/Spec-Maps.md` (*The world that moves*). Then the story: `CWVault/Stories/Drafts/Story-The-Glass-Rose.md`, Draft 10. Its text runs from the title to *References*; everything after that is notes for us, and its sections *Two endings* and *Settled 25 Sept* are history, not instructions. Where the notes disagree with the story's frontmatter or with Michael's rulings of 2 Oct (in the status line), the frontmatter and the 2 Oct rulings win.
 
 Build it as `cw-deploys/experiments/the-glass-rose.html`. Copy `cw-deploys/template-story.html`; do not start from a blank file. `active/vermeer-girl-with-a-pearl-earring.html` is the model for everything except the table, and `active/van-gogh-starry-night.html` for a World on the moving map.
 

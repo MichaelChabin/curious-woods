@@ -1,11 +1,11 @@
 ---
 status: 25 Sept 2026. The stage-2 prompt for Professor Necker's Drawing, per Publishing-a-Story.md. Paste the block below into one Claude Code session at the root of `_CW`.
-role: Build prompt. The story is CWVault/claude/Story-Professor-Neckers-Drawing.md (Draft 2.3, Michael's yes on the words, 25 Sept). A working mock-up with the drawing geometry is at CWVault/claude/mockups/professor-neckers-drawing-mockup.html.
+role: Build prompt. The story is CWVault/Stories/Drafts/Story-Professor-Neckers-Drawing.md (Draft 2.3, Michael's yes on the words, 25 Sept). A working mock-up with the drawing geometry is at CWVault/Archive/Odds/mockups/professor-neckers-drawing-mockup.html.
 ---
 
 # Build prompt: Professor Necker's Drawing
 
-> Read `CWVault/claude/What-CW-Is.md`, then `cw-deploys/MANIFEST.md` (Page standard), then `CWVault/claude/Rulings-Sept-2026.md`, `CWVault/claude/Story-Voice.md` and `CWVault/claude/Story-Pattern.md`. Then read the story: `CWVault/claude/Story-Professor-Neckers-Drawing.md`, all of it, including *Words on the page* and the notes. Then open `CWVault/claude/mockups/professor-neckers-drawing-mockup.html`: it is not the page and not the standard, but its drawings are right and its geometry is the one to use.
+> Read `CWVault/claude/What-CW-Is.md`, then `cw-deploys/MANIFEST.md` (Page standard), then `CWVault/Foundations/Rulings-Sept-2026.md`, `CWVault/Stories/Story-Voice.md` and `CWVault/Stories/Story-Pattern.md`. Then read the story: `CWVault/Stories/Drafts/Story-Professor-Neckers-Drawing.md`, all of it, including *Words on the page* and the notes. Then open `CWVault/Archive/Odds/mockups/professor-neckers-drawing-mockup.html`: it is not the page and not the standard, but its drawings are right and its geometry is the one to use.
 >
 > **1. Assets first.** Into `cw-deploys/art/` (three files are already there: `necker-letter-1832-pp336-337.png`, `crystal-calcite.jpg`, `crystal-fluorite.jpg`, all Michael's, no licence needed). Fetch four photographs from Wikimedia Commons, choosing files whose licence is CC0, public domain, CC BY or CC BY-SA, and record for each the file name on Commons, the author and the licence:
 > - `crystal-alum.jpg`: start with `File:Potassium_alum_octahedral_crystal.jpg`; it should show a clear octahedron.

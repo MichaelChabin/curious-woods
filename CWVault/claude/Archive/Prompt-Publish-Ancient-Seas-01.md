@@ -36,7 +36,7 @@ that "nothing is showing" on the Time lab bench itself.
    - `cw-deploys/experiments/ancient-seas/` (the pictures, `coasts.json`, `trex.json`)
    - the survey's own lines in `cw-deploys/MANIFEST.md`, `cw-deploys/experiments/index.html`
      and `CWVault/00-BOARD.md`
-   - `CWVault/claude/Report-Survey-Ancient-Seas-01.md`, `Creature-Trex-Finds-01.md` and
+   - `CWVault/Archive/Reports/Report-Survey-Ancient-Seas-01.md`, `Creature-Trex-Finds-01.md` and
      the `Ancient-Seas-Nov18/` folder
 3. Other sessions have uncommitted edits in the board, the manifest and the vault
    (including many deletions under `CWVault/claude/`). Leave them alone. Commit your own

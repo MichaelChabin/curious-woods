@@ -6,7 +6,7 @@ related: Spec-Earth-3D.md, Report-Earth-3D-Bench-05b.md, Standard-Interactives.m
 
 # Prompt: the Earth, sixth bench: flat
 
-> **First, check the spec.** Read `CWVault/claude/Spec-Earth-3D.md`. Under *Open*, the flat world's projection should say *Ruled 29 Oct (Michael): Equal Earth*. If it doesn't, stop and tell Michael. Don't write the spec yourself, and don't stash, restore or check out anything under `CWVault/`.
+> **First, check the spec.** Read `CWVault/Labs/Time/Spec-Earth-3D.md`. Under *Open*, the flat world's projection should say *Ruled 29 Oct (Michael): Equal Earth*. If it doesn't, stop and tell Michael. Don't write the spec yourself, and don't stash, restore or check out anything under `CWVault/`.
 >
 > Then read the spec's *Close in, and flat*, *How she handles it* and *The plates*, and your `CWVault/claude/Report-Earth-3D-Bench-05b.md`. In the code, `cw-deploys/js/3d/earth.js` as it stands, `scene.js`, `still.js`, and in `cw-deploys/js/map.js` the bars that stretch the map and the placer. Read them; don't infer them. Where this prompt and the spec disagree, the spec wins.
 >
@@ -35,4 +35,4 @@ related: Spec-Earth-3D.md, Report-Earth-3D-Bench-05b.md, Standard-Interactives.m
 >
 > **Leave open, and name:** the animation from ball to flat; marks on the flat world beyond places; sharper pictures for particular places on the globe (Michael's Egypt thought); plate boundaries; the probe.
 >
-> Name the bench's version in its stamp, update `MANIFEST.md` and `00-BOARD.md`, run `tools/check-deploys.sh`. Confirm the Time Machine, the Sun bench and a story map open unchanged. Write the report to `CWVault/claude/Report-Earth-3D-Bench-06.md`. Stop and report. When Michael says so, commit and push.
+> Name the bench's version in its stamp, update `MANIFEST.md` and `00-BOARD.md`, run `tools/check-deploys.sh`. Confirm the Time Machine, the Sun bench and a story map open unchanged. Write the report to `CWVault/Archive/Reports/Report-Earth-3D-Bench-06.md`. Stop and report. When Michael says so, commit and push.

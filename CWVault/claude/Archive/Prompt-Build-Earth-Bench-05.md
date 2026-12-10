@@ -7,11 +7,11 @@ related: Spec-Earth-3D.md (Close in, and flat), Report-Earth-3D-Bench-04c.md, Pr
 # Prompt: the Earth, fifth bench: close in
 
 > **First, three checks.**
-> - Read `CWVault/claude/Spec-Earth-3D.md`. Under *The ground* it should say *the land-only Blue Marble, over CW's own sea, at every age*. If it doesn't, stop and tell Michael. Don't write the spec yourself, and don't stash, restore or check out anything under `CWVault/`.
+> - Read `CWVault/Labs/Time/Spec-Earth-3D.md`. Under *The ground* it should say *the land-only Blue Marble, over CW's own sea, at every age*. If it doesn't, stop and tell Michael. Don't write the spec yourself, and don't stash, restore or check out anything under `CWVault/`.
 > - If `CWVault/claude/Report-Earth-3D-Bench-04d.md` doesn't exist, `Prompt-Revise-Earth-Bench-04d.md` hasn't run: do its two items first, in this session (the fine slider as a 3-million-year window around the main slider's age; *land lighter* defaulting to 100, its range to 200), and report them with the rest.
 > - `Prompt-Revise-Earth-Bench-04e.md` is folded into part 1 below; don't run it separately.
 >
-> Then read the spec's *Close in, and flat* and *Getting there*, your `CWVault/claude/Report-Earth-3D-Bench-04c.md`, `CWVault/claude/Audit-Earth-3D.md` sections 6, 9 and 11, and `CWVault/claude/Spec-Maps.md`, *The world that moves*. In the code: `cw-deploys/js/map.js`, its header and the tiles, the view, the placer and its weights, and the halo; `art/maps/world-pyramid.json` (six levels of 512-pixel tiles, with the ice and shelf layers and the floor data); and `cw-deploys/js/3d/earth.js` as it stands. Read them; don't infer them. Where this prompt and the spec disagree, the spec wins.
+> Then read the spec's *Close in, and flat* and *Getting there*, your `CWVault/claude/Report-Earth-3D-Bench-04c.md`, `CWVault/Archive/Reports/Audit-Earth-3D.md` sections 6, 9 and 11, and `CWVault/Labs/Time/Spec-Maps.md`, *The world that moves*. In the code: `cw-deploys/js/map.js`, its header and the tiles, the view, the placer and its weights, and the halo; `art/maps/world-pyramid.json` (six levels of 512-pixel tiles, with the ice and shelf layers and the floor data); and `cw-deploys/js/3d/earth.js` as it stands. Read them; don't infer them. Where this prompt and the spec disagree, the spec wins.
 >
 > This is step 5 of the spec's *Getting there*, on the same bench, `experiments/earth-3d.html`. Nothing a child can see changes: `globe.js`, `map.js`, the Time Machine and every story stay exactly as they are.
 >

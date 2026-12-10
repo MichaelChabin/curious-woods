@@ -12,7 +12,7 @@ related: Spec-Earth-3D.md, Report-Earth-3D-Bench-04.md, Prompt-Build-Earth-Bench
 > - **The impact's pace stays** at 6.5 million years.
 > - **At today the photograph shows its own sea.** As soon as she moves back, our sea takes over, because the sea level changes all the time and that change is worth seeing. The spec carries this now.
 >
-> Read `CWVault/claude/Spec-Earth-3D.md` again (*The ground*, *The sea*, *Today's lines on the past*, and the new open item on the slider), your `CWVault/claude/Report-Earth-3D-Bench-04.md`, and NASA's Blue Marble: Next Generation pages for the versions that include the ocean. Where this prompt and the spec disagree, the spec wins.
+> Read `CWVault/Labs/Time/Spec-Earth-3D.md` again (*The ground*, *The sea*, *Today's lines on the past*, and the new open item on the slider), your `CWVault/claude/Report-Earth-3D-Bench-04.md`, and NASA's Blue Marble: Next Generation pages for the versions that include the ocean. Where this prompt and the spec disagree, the spec wins.
 >
 > Same bench, `experiments/earth-3d.html`, the 2D globe still beside it. Nothing a child can see changes.
 >

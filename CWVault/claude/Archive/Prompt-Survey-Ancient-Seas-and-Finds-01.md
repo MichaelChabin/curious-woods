@@ -40,7 +40,7 @@ A creature is an event with two ends: when it lived, and where it was found. Try
 
 - **From the Paleobiology Database** (https://paleobiodb.org/data1.2/), every occurrence of *Tyrannosaurus rex*: the place now, the place then (68 Ma, using the database's own conversion), the formation, the age range, the reference. Say how many there are and how many look doubtful.
 - **Three to five famous specimens** (Sue is one). For each, from published sources: who found it, the year, where, where it can be seen now, and **how its age is known**: what was dated (an ash bed above or below, say), by what method, and what age that gave. Say plainly when the age rests on rocks dated elsewhere, or on the animals and pollen found with it, rather than on a date of its own. Mark each age *measured* (dated directly), *worked out* (reasoned from other rocks or fossils), or *a guess*.
-- Put the specimens in `CWVault/claude/Creature-Trex-Finds-01.md`, one entry each, with sources.
+- Put the specimens in `CWVault/Labs/Time/Creature-Trex-Finds-01.md`, one entry each, with sources.
 
 ## 3. How many kinds of animal, through time
 
@@ -91,6 +91,6 @@ Wiring any of it into `time-lab.html`; other creatures; pictures of creatures; t
 
 ## Report, then stop
 
-`CWVault/claude/Report-Survey-Ancient-Seas-01.md`, a section for each of the five, each ending with what it would take to bring it into the Time lab and what it would cost the child to download. Licences and credit lines in a table at the top. Pictures in `CWVault/claude/Ancient-Seas-Nov18/`, and a short recording of the century of quakes.
+`CWVault/Archive/Reports/Report-Survey-Ancient-Seas-01.md`, a section for each of the five, each ending with what it would take to bring it into the Time lab and what it would cost the child to download. Licences and credit lines in a table at the top. Pictures in `CWVault/Archive/Reports/Ancient-Seas-Nov18/`, and a short recording of the century of quakes.
 
 Say plainly what you could not fetch or could not check. Stop and report. Don't commit.

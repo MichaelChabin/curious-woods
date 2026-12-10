@@ -5,7 +5,7 @@ role: Loads batch 04 into the Time Machine, retires the old records it replaces,
 
 # Prompt: load events batch 04 into the Time Machine
 
-> Read `CWVault/00-WHAT-CW-IS.md`, then `CWVault/claude/Timeline-Stories.md` (the rulebook for events; read "The three kinds of prose", "Dates" and "What an event record holds"), then `CWVault/claude/Worknote-Time-Machine.md`.
+> Read `CWVault/Foundations/What-CW-Is.md`, then `CWVault/Stories/Timeline-Stories.md` (the rulebook for events; read "The three kinds of prose", "Dates" and "What an event record holds"), then `CWVault/claude/Worknote-Time-Machine.md`.
 >
 > **What changed in the vault today (1 Oct 2026):**
 >

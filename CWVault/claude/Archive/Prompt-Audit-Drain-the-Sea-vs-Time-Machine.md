@@ -1,6 +1,6 @@
 # Prompt: How Drain the Sea depends on the Time Machine
 
-*Status: run 24 Oct 2026, afternoon. The report is `claude/Audit-Drain-the-Sea-vs-Time-Machine-Oct24.md`.*
+*Status: run 24 Oct 2026, afternoon. The report is `Archive/Reports/Audit-Drain-the-Sea-vs-Time-Machine-Oct24.md`.*
 
 *19 Oct 2026. Read-only. Run alongside the timeline-graphics refactoring, after step 3 of the go-ahead or whenever convenient. Paste the block below whole.*
 
@@ -8,7 +8,7 @@
 
 > **This pass is read-only. Do not change any code.** A short, plain-language report, written for a designer.
 >
-> Read `CWVault/claude/Spec-Drain-the-Sea.md`, `CWVault/claude/Prompt-Revise-Drain-the-Sea-Bench-02.md`, `CWVault/claude/Audit-Timeline-Graphics-Oct19.md` and `CWVault/claude/Prompt-Timeline-Graphics-Go-Ahead.md`. Then look at `experiments/maps/drain-the-sea-bench.html` and everything it loads.
+> Read `CWVault/Labs/Time/Spec-Drain-the-Sea.md`, `CWVault/claude/Archive/Prompt-Revise-Drain-the-Sea-Bench-02.md`, `CWVault/Archive/Reports/Audit-Timeline-Graphics-Oct19.md` and `CWVault/claude/Archive/Prompt-Timeline-Graphics-Go-Ahead.md`. Then look at `experiments/maps/drain-the-sea-bench.html` and everything it loads.
 >
 > Drain the Sea is meant to be built on the Time Machine, not beside it. The Time Machine is now being refactored: one style file, one owner of the year, dead code removed, and the bracket replacing the Focus window. I want to know how much of Drain the Sea will follow that refactoring for free, and how much will be left behind.
 >

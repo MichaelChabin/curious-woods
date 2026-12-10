@@ -396,5 +396,5 @@ Blue Marble, land lighter 100, seed 1234, the full tier, the old globe hidden, t
 - `cw-deploys/art/globe/tiles/`: 5,873 WebP tiles and `blue-marble.json`, 104 MB.
 - `tools/blue-marble-tiles.py`: the tool that made them.
 - `cw-deploys/MANIFEST.md`, `cw-deploys/experiments/index.html`, `CWVault/00-BOARD.md`: the entries.
-- `CWVault/claude/Earth-3D-Close-Oct28/`: the 24 pictures. `Prompt-Build-Earth-Bench-05.md` and
+- `CWVault/Archive/Reports/Earth-3D-Close-Oct28/`: the 24 pictures. `Prompt-Build-Earth-Bench-05.md` and
   `Prompt-Revise-Earth-Bench-04d.md`: status lines.

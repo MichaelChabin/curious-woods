@@ -6,7 +6,7 @@ related: Spec-Earth-3D.md, Report-Earth-3D-Bench-05.md, Prompt-Build-Earth-Bench
 
 # Prompt: the Earth, fifth bench revised
 
-> **First, check the spec.** Read `CWVault/claude/Spec-Earth-3D.md`. It should say *This side of the seam the continents stay where they are today* under *The plates*. If it doesn't, stop and tell Michael. Don't write the spec yourself, and don't stash, restore or check out anything under `CWVault/`.
+> **First, check the spec.** Read `CWVault/Labs/Time/Spec-Earth-3D.md`. It should say *This side of the seam the continents stay where they are today* under *The plates*. If it doesn't, stop and tell Michael. Don't write the spec yourself, and don't stash, restore or check out anything under `CWVault/`.
 >
 > Then read your `CWVault/claude/Report-Earth-3D-Bench-05.md`. Same bench, `experiments/earth-3d.html`. Nothing a child can see changes. Where this prompt and the spec disagree, the spec wins.
 >

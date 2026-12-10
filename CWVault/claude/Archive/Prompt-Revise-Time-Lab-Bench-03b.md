@@ -47,6 +47,6 @@ The Earth's size as the child's control; the story strip; the 13.8 rung; trips; 
 
 On the Mac at 1,024 × 768 and at iPad size (768 × 1,024), by pointer and by finger: the column with *Full screen*, *Reset view* and *Map*, and the credit at its foot; the flat world at 12,026 years and at 252 million, a tap on a place on it, and *Globe* back; the text block at rest, on pointing at a period, on selecting one, on tapping an event, on dragging the handle, with nothing on the page moving through any of it; the three words of knowing at 12,026 years, 252 million and 4,400 million; the reminder lines; *Now* on the 4.6 row; the 12,000 row centred, with 2026 and its hairline, *Electricity* beside it, *Machines* below, no thousand-year numbers; the last million with its names over the ice and warm spells; the 12,000 and the last million at iPad width, where the rows wrap, saying what the names and the year do there; the tightened gaps. Confirm the three switches are gone and the page behaves as they were set.
 
-Pictures in `CWVault/claude/Time-Lab-Bench-03-Nov05/`; the report in `CWVault/claude/Report-Time-Lab-Bench-03.md`, with what needs Michael's eye.
+Pictures in `CWVault/Archive/Reports/Time-Lab-Bench-03-Nov05/`; the report in `CWVault/Archive/Reports/Report-Time-Lab-Bench-03.md`, with what needs Michael's eye.
 
 Stop and report. Don't commit.

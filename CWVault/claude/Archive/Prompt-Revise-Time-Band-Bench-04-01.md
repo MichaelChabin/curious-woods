@@ -10,9 +10,9 @@ updated: 2026-12-08
 `cw-deploys/experiments/time-band.html`. Read these first:
 
 - `CWVault/00-BOARD.md`
-- `CWVault/claude/Report-Time-Band-Bench-03.md`, the page as it stands
-- `CWVault/claude/Sketches-2026-12-08/focus-and-roll-10.html`, the sketch. Open it in a browser and use it before you read its source. Open *Backbones*, then *Shells*, then tap *focus*.
-- `CWVault/claude/Review-Time-Band-Cold-01.md`, a cold review of an earlier pass. It explains why much of this step exists. It is a reviewer's opinion, not Michael's word.
+- `CWVault/Archive/Reports/Report-Time-Band-Bench-03.md`, the page as it stands
+- `CWVault/Archive/Reports/Sketches-2026-12-08/focus-and-roll-10.html`, the sketch. Open it in a browser and use it before you read its source. Open *Backbones*, then *Shells*, then tap *focus*.
+- `CWVault/Archive/Reports/Review-Time-Band-Cold-01.md`, a cold review of an earlier pass. It explains why much of this step exists. It is a reviewer's opinion, not Michael's word.
 
 Step 3 must be committed before you start; if it is not, stop and say so. If anything below disagrees with what Report 03 says was built, stop and say so before changing anything.
 
@@ -149,6 +149,6 @@ On the Mac at 1,024 × 768 and at iPad size both ways, with a mouse, and with re
 
 Under *Needs Michael's eye*: the limit at 720 Ma; the rule that turns a record's layer into one date; every class date changed by spanning its children; the table for the kinds not yet checked; the composers' ages without thickening; where *focus* and *pin* sit; any name that still falls inside a ribbon; the row heights under a finger; the words you drafted; and every place you chose where this prompt left a choice.
 
-Write `CWVault/claude/Report-Time-Band-Bench-04.md`, with pictures in `CWVault/claude/Time-Band-Bench-04-Dec08/` (or the day you run it). Save this prompt as it arrived. Bump the `CW_VERSION` stamp and run `tools/check-deploys.sh`. Update `cw-deploys/MANIFEST.md` and the board in the same commit.
+Write `CWVault/Archive/Reports/Report-Time-Band-Bench-04.md`, with pictures in `CWVault/Archive/Reports/Time-Band-Bench-04-Dec08/` (or the day you run it). Save this prompt as it arrived. Bump the `CW_VERSION` stamp and run `tools/check-deploys.sh`. Update `cw-deploys/MANIFEST.md` and the board in the same commit.
 
 **Before committing, run `git status` and make sure the index holds only this step's files.** Commit by naming your paths. Report first; commit and push only on Michael's word.

@@ -1,5 +1,5 @@
 ---
-status: Michael's prompt of 19 Oct 2026, saved to disk by the session that answered it. The answer is `claude/Audit-Timeline-Graphics-Oct19.md`.
+status: Michael's prompt of 19 Oct 2026, saved to disk by the session that answered it. The answer is `Archive/Reports/Audit-Timeline-Graphics-Oct19.md`.
 role: The brief for the read-only audit of the Time Machine's map and globe graphics, and the ground rules for the passes that follow.
 ---
 
