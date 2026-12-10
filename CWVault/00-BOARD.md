@@ -1,7 +1,7 @@
 ---
 status: Live — the single place threads are parked
 role: The board. One entry per thread, a few lines each. Read first, written last.
-updated: 2026-12-10 (the experiments page: the Anomalocaris in, seven experiments retired to `outdated-files/experiments-retired-2026-12-10/`, the trilobite added from Michael's artifact; the Geometry front page rebuilt, thread 6; the vault sorted into Stories, Labs, Foundations, Ideas, claude and Archive; the board cut from 2,900 lines to this page. Everything it said before 10 Dec is in `Archive/Board-History-to-2026-12-10.md`, word for word.)
+updated: 2026-12-10 (the experiments page: the Anomalocaris in, seven experiments retired to `outdated-files/experiments-retired-2026-12-10/`, the trilobite added from Michael's artifact; the "strange shrimp" intro on the Anomalocaris entry; the Geometry front page rebuilt, thread 6; the vault sorted into Stories, Labs, Foundations, Ideas, claude and Archive; the board cut from 2,900 lines to this page. Everything it said before 10 Dec is in `Archive/Board-History-to-2026-12-10.md`, word for word.)
 ---
 
 # The Board
