@@ -135,3 +135,11 @@ Note, 2026-12-09: Events-Daily-2026-12-08-02.md replaces Events-Daily-2026-12-08
 2026-12-09 · Chinchorro mummies · about 5050 BCE · deep · not · read 16
 
 Note, 2026-12-10: Events-Daily-2026-12-09-02.md replaces Events-Daily-2026-12-09.md (the same five events, rechecked by the early-morning retry). Read the new file and leave the old one unread.
+
+2026-12-10 · Instant ramen · 1958 · recent · not · checked
+2026-12-10 · Io's volcanoes · 1979 · recent · not · checked
+2026-12-10 · Steamboat Arabia · 1856 · printing · shipwreck (a river wreck) · checked
+2026-12-10 · Pakal's tomb · 683 · iron · not · checked
+2026-12-10 · Lothagam North · about 2900 BCE · deep · not · checked
+
+Note, 2026-12-11: Events-Daily-2026-12-10-02.md replaces Events-Daily-2026-12-10.md (the same five events, rechecked by the early-morning retry). Read the new file and leave the old one unread.
