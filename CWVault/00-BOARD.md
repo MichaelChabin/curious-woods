@@ -57,7 +57,7 @@ committed and pushed 9 Dec (`a2d4df93`); report `Archive/Reports/Report-Time-Ban
 **2. Events, five a day** (Labs/Time; the routine in `claude/Routine-02.md`). Daily
 files and the ledger in `claude/`. Editor pass 16 (10 Dec, unattended) read fifteen
 events of 7, 8 and 9 Dec and loaded them as `claude/Events-Batch-13.md`: timeline store
-174 to 189, deep store 256 to 271; report `claude/Editor-Pass-16-02.md`; not yet committed.
+174 to 189, deep store 256 to 271; report `claude/Editor-Pass-16-02.md`; committed `a9af9ad4`, not yet pushed.
 The events of 10 Dec wait for pass 17.
 **Next:** editor pass 17. Holder: the scheduled editor pass, then Michael.
 
