@@ -72,7 +72,7 @@ The Anomalocaris and the trilobite are under Experiments since 10 Dec (`experime
 **Next:** the neuron series, starting with how Anomalocaris's eyes might have worked.
 Holder: Claude chat, then Michael.
 
-**5. The vault itself.** Sorted 10 Dec (`a4c714bc`), pushed on Michael's word, "Push it". A 20-file copy of the front pages and living files went to the project's file folder the same day. **Next:** a fresh, smaller copy of the front
+**5. The vault itself.** Sorted 10 Dec (`a4c714bc`), pushed on Michael's word, "Push it". A 20-file copy of the front pages and living files went to the project's file folder the same day. On 11 Dec, before the move to the new Mac, everything left in the checkout was committed in labelled commits (`46ecb4ae` to `e1bf5b6a`); the Beads videos and the raw picture downloads stay on disk, ignored, and the push waits for Michael's word. **Next:** a fresh, smaller copy of the front
 pages and living files for the project's file folder; Michael replaces the old copy.
 Holder: Claude, then Michael.
 
