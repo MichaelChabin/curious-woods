@@ -835,7 +835,7 @@ When creating new Curious Woods content:
 
 ## Implementation Reference
 
-**Prototype Location:** `/Users/michaelchabin/CuriousWoods/curious-woods-story-prototype_12.html`
+**Prototype Location:** `/Users/msc/CuriousWoods/curious-woods-story-prototype_12.html`
 
 This prototype demonstrates the Maya conversation system with:
 - Draggable Maya button + transcript unit

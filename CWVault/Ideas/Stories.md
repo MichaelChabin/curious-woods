@@ -6,7 +6,7 @@
 
 ## Event Stories
 
-- Montparnasse train crash, Paris 1895 — prototype exists in `/Users/michaelchabin/CuriousWoods/stories/montparnasse/`. See [[Stories/Project-Notes/Montparnasse]]
+- Montparnasse train crash, Paris 1895 — prototype exists in `/Users/msc/CuriousWoods/stories/montparnasse/`. See [[Stories/Project-Notes/Montparnasse]]
 - 
 
 ## Puzzle Stories

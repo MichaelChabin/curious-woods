@@ -1,8 +1,8 @@
-/Users/michaelchabin/CuriousWoods/CuriousWoods
+/Users/msc/CuriousWoods/CuriousWoods
 http://localhost:8000/
 192.168.4.100
 
-/Users/michaelchabin/CuriousWoods/cw-deploys/stories/necker-cube
+/Users/msc/CuriousWoods/cw-deploys/stories/necker-cube
 Wha
 
 

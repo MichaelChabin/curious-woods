@@ -1,7 +1,7 @@
 ---
 status: Ready to paste, 23 Oct 2026. From the Glass Geometry refactor chat. Read-only.
 role: The Claude Code prompt that audits `js/glass.js` and the boards built on it, before anything is refactored. The same first step the Time Machine took (`Prompt-Audit-Timeline-Graphics.md`). Its report is read by Michael, who rules; a go-ahead prompt follows.
-how to use: Paste the block below whole into a Claude Code session at the root of `_CW`. Ask it to write the report to `CWVault/Archive/Reports/Audit-Glass-Geometry-Oct23.md`.
+how to use: Paste the block below whole into a Claude Code session at the root of `cw`. Ask it to write the report to `CWVault/Archive/Reports/Audit-Glass-Geometry-Oct23.md`.
 ---
 
 # Prompt: audit Glass Geometry

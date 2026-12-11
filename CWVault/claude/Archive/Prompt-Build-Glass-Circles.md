@@ -1,7 +1,7 @@
 ---
 status: Draft — 3 Oct 2026, written by Claude Code from Michael's ask of 3 Oct, after reading `js/glass.js` (the region finder, the fill record, the circle drag, the levels table). Two decisions are left to Michael before pasting; they are listed under *Before pasting*.
 role: The prompt that builds a separate circles-only page of Glass Geometry with two changes — tap-to-fill (no edge selection) and the radius and area shown while a circle is being drawn. The page is Glass 1: Circles standing on its own, not a change to the shipping lab.
-how to use: Settle the two decisions, then paste the prompt below whole into a Claude Code session in `_CW/`. It works on top of the uncommitted 2 Oct changes to `js/glass.js` and does not commit.
+how to use: Settle the two decisions, then paste the prompt below whole into a Claude Code session in `cw/`. It works on top of the uncommitted 2 Oct changes to `js/glass.js` and does not commit.
 ---
 
 # Glass 1: Circles — tap to fill, and the circle measured as it is drawn

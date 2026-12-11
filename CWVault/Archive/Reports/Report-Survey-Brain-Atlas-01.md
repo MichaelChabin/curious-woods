@@ -18,7 +18,7 @@ I did not need the source volume to make surfaces. I did download it afterwards,
 
 ## What was fetched
 
-Everything is in `_CW/atlas-sources/brain/`, one folder per source, with licence texts and a `README.md` giving each address and the date (15 Nov 2026). The folder is kept out of git by a line in `.git/info/exclude`, which is local to this Mac and is not a tracked file.
+Everything is in `cw/atlas-sources/brain/`, one folder per source, with licence texts and a `README.md` giving each address and the date (15 Nov 2026). The folder is kept out of git by a line in `.git/info/exclude`, which is local to this Mac and is not a tracked file.
 
 - **Allen, by HuBMAP.** Female and male GLB, release **1.4**. The library page still links 1.2; 1.4 is on HuBMAP's newer server and is the newest. The two files hold the same model at the same size, to the triangle. I used the female one.
 - **Allen source volume.** Its README at first; then, on Michael's word ("Yes, identify it"), the two label volumes (1.1 and 1.8 MB) and the Allen structure list, to check the names.
@@ -230,7 +230,7 @@ Without doing any of it:
 
 ## To turn it with the mouse
 
-    cd /Users/michaelchabin/_CW/atlas-sources/brain
+    cd /Users/msc/cw/atlas-sources/brain
     python3 -m http.server 8791
 
 then open http://localhost:8791/viewer/index.html. Buttons light each set, change the view and swap in the simplified copy or Brainder.

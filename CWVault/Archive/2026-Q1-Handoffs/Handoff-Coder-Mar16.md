@@ -2,7 +2,7 @@
 
 **From:** Designer Chat
 **Supersedes:** constructions-redesign.md, Handoff-Coder-Mar8.md
-**Active file:** `/Users/michaelchabin/CuriousWoods/cw-deploys/geometry-v1.html`
+**Active file:** `/Users/msc/CuriousWoods/cw-deploys/geometry-v1.html`
 **Deploy:** drag `cw-deploys/` to Netlify → thecuriouswoods.netlify.app
 
 Read this document first. Then read Current-Status.md for broader project context.
@@ -195,13 +195,13 @@ These were debated and resolved. Do not reopen them during implementation.
 
 | Asset | Path |
 |-------|------|
-| Active file | `/Users/michaelchabin/CuriousWoods/cw-deploys/geometry-v1.html` |
-| Palettes JSON | `/Users/michaelchabin/CuriousWoods/cw-deploys/art/palettes.json` |
-| Art images | `/Users/michaelchabin/CuriousWoods/cw-deploys/art/` |
-| Model SVGs | `/Users/michaelchabin/CuriousWoods/cw-deploys/models/` |
-| Model logs | `/Users/michaelchabin/CuriousWoods/cw-deploys/models/logs/` |
-| Model previews | `/Users/michaelchabin/CuriousWoods/cw-deploys/models/previews/` |
-| Vault | `/Users/michaelchabin/CuriousWoods/CuriousWoods/` |
+| Active file | `/Users/msc/CuriousWoods/cw-deploys/geometry-v1.html` |
+| Palettes JSON | `/Users/msc/CuriousWoods/cw-deploys/art/palettes.json` |
+| Art images | `/Users/msc/CuriousWoods/cw-deploys/art/` |
+| Model SVGs | `/Users/msc/CuriousWoods/cw-deploys/models/` |
+| Model logs | `/Users/msc/CuriousWoods/cw-deploys/models/logs/` |
+| Model previews | `/Users/msc/CuriousWoods/cw-deploys/models/previews/` |
+| Vault | `/Users/msc/CuriousWoods/CuriousWoods/` |
 
 **Always use `filesystem:` MCP tools for all file writes — never bash_tool.**
 bash_tool writes to a Linux container Michael cannot see. This will waste significant time.

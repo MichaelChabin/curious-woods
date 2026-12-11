@@ -2,7 +2,7 @@
 ## Numbers Feature: Axis Labels
 
 **Session type:** Design + Implementation (single session, shipped)
-**File modified:** `/Users/michaelchabin/CuriousWoods/cw-deploys/geometry-v1.html`
+**File modified:** `/Users/msc/CuriousWoods/cw-deploys/geometry-v1.html`
 **Status:** Complete, ready to deploy
 
 ---
@@ -99,7 +99,7 @@ var showNumbers = true;
 
 ## Deploy
 
-Drag `/Users/michaelchabin/CuriousWoods/cw-deploys/` to Netlify.
+Drag `/Users/msc/CuriousWoods/cw-deploys/` to Netlify.
 Live at: `https://thecuriouswoods.netlify.app/geometry-v1.html`
 
 File size: ~136KB (was 133KB before this session).

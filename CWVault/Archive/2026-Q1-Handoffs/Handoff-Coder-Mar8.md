@@ -96,9 +96,9 @@ Before Eileen records curated constructions, the operation log schema must be co
 
 ## File and Path Notes
 
-- Single working file: `/Users/michaelchabin/CuriousWoods/prototypes/geometry-v1.html`
-- Model SVGs: `/Users/michaelchabin/CuriousWoods/prototypes/models/`
-- Operation log files (coming): `/Users/michaelchabin/CuriousWoods/prototypes/models/logs/`
+- Single working file: `/Users/msc/CuriousWoods/prototypes/geometry-v1.html`
+- Model SVGs: `/Users/msc/CuriousWoods/prototypes/models/`
+- Operation log files (coming): `/Users/msc/CuriousWoods/prototypes/models/logs/`
 - Use `filesystem:` tools for ALL file writes — never bash_tool
 
 **File naming discipline (established March 6 — do not deviate):**

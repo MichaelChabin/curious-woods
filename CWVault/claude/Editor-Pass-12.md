@@ -7,7 +7,7 @@ role: The twelfth page of the reading rung, and the second for the daily events.
 
 ## The page for Michael
 
-**What was read.** Twenty events, in four daily files: the second file of 19 November and the files of the 22nd, 23rd and 24th. The ledger showed twenty-five lines waiting. Two are duplicates, as its note says. Three more, *Merian in Suriname*, *Skuldelev ships* and *Kuk Swamp*, I could not read at all: they were in the first file of 19 November, which the second run wrote over, and it has not been restored. I searched the whole of `_CW` for it. Those three lines still say "checked".
+**What was read.** Twenty events, in four daily files: the second file of 19 November and the files of the 22nd, 23rd and 24th. The ledger showed twenty-five lines waiting. Two are duplicates, as its note says. Three more, *Merian in Suriname*, *Skuldelev ships* and *Kuk Swamp*, I could not read at all: they were in the first file of 19 November, which the second run wrote over, and it has not been restored. I searched the whole of `cw` for it. Those three lines still say "checked".
 
 **The verdict.** All twenty pass, and all twenty are loaded. Twelve are changed, most by a sentence; eight go through untouched (*Ulugh Beg*, *Pinatubo*, *Tenzing and Hillary*, *Sinan wreck*, *Cyprus cat*, *Tu Youyou*, *Chelyabinsk meteor*, *Bone flutes*). The checkers were thorough again. I found no wrong number, name or date. What I found is what a checker of facts does not look for, and there are six real faults.
 

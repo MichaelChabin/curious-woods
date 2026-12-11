@@ -1,6 +1,6 @@
 ---
 status: Ready, 24 Oct 2026. The rebuild, steps R2 to R4 of `Archive/Reports/Audit-Glass-Geometry-Oct23.md`, under the rulings in `claude/Prompt-Glass-Geometry-Go-Ahead-01.md`. Follows `Archive/Reports/Report-Tidy-Glass-Geometry-01.md`.
-role: Paste into Claude Code at the root of `_CW`. Three steps; stop and report after each; commit nothing until Michael says yes.
+role: Paste into Claude Code at the root of `cw`. Three steps; stop and report after each; commit nothing until Michael says yes.
 related: Audit-Glass-Geometry-Oct23.md, Prompt-Glass-Geometry-Go-Ahead-01.md, Report-Tidy-Glass-Geometry-01.md, Inventory-Glass-Stories.md, Series-Glass-Geometry.md, Worknote-Fraction-Window.md
 ---
 

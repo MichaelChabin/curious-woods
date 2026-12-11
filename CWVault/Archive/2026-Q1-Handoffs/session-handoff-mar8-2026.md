@@ -1,7 +1,7 @@
 # Session Handoff — March 12, 2026
 
 ## Active File
-`/Users/michaelchabin/CuriousWoods/cw-deploys/geometry-v1.html`
+`/Users/msc/CuriousWoods/cw-deploys/geometry-v1.html`
 Deploy: drag `cw-deploys/` to Netlify → thecuriouswoods.netlify.app
 
 ---

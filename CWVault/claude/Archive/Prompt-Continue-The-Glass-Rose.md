@@ -1,7 +1,7 @@
 ---
 status: Written 8 Oct 2026 by Claude Code at the end of the session that built the window profile and rewrote the Glass Rose page (7 Oct), for the session that continues it.
 role: The prompt that picks up The Glass Rose where the 7 Oct session stopped — nine files of uncommitted work awaiting Michael's read — and carries it to a commit and whatever Michael rules next.
-how to use: Paste the prompt below whole into a new Claude Code session in `_CW/`. Michael's rulings from his read go after it, or in the next message.
+how to use: Paste the prompt below whole into a new Claude Code session in `cw/`. Michael's rulings from his read go after it, or in the next message.
 ---
 
 # Continue The Glass Rose

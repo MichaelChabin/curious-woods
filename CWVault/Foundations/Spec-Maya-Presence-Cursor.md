@@ -413,8 +413,8 @@ selection or tap-away. Options like: Save, My Work, Color, Clean Up.
 
 ## File Location
 
-Copy: `/Users/michaelchabin/CuriousWoods/prototypes/geometry-layer1.html`
-To: `/Users/michaelchabin/CuriousWoods/prototypes/geometry-layer2.html`
+Copy: `/Users/msc/CuriousWoods/prototypes/geometry-layer1.html`
+To: `/Users/msc/CuriousWoods/prototypes/geometry-layer2.html`
 Keep Layer 1 as clean reference — do not modify it.
 
 **⚠️ Use `filesystem:` tools, NOT `bash_tool`.**

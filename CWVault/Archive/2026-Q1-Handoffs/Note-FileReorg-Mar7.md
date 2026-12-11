@@ -10,14 +10,14 @@
 
 ## Why
 
-The prototypes folder currently lives outside the vault at `/Users/michaelchabin/CuriousWoods/prototypes/`. As the project grows, keeping assets outside the vault creates confusion about what is current, makes vault-relative paths inconsistent, and means the file organization guide doesn't reflect reality. Moving everything inside the vault under `50-PROTOTYPES/` resolves this cleanly before the file count grows further.
+The prototypes folder currently lives outside the vault at `/Users/msc/CuriousWoods/prototypes/`. As the project grows, keeping assets outside the vault creates confusion about what is current, makes vault-relative paths inconsistent, and means the file organization guide doesn't reflect reality. Moving everything inside the vault under `50-PROTOTYPES/` resolves this cleanly before the file count grows further.
 
 ---
 
 ## Current State (verified March 7, 2026)
 
 ```
-/Users/michaelchabin/CuriousWoods/prototypes/
+/Users/msc/CuriousWoods/prototypes/
 ├── geometry-v1.html                  ← active working file
 ├── cw-default-page-lab.html          ← superseded layout file (keep for reference)
 ├── Original Default Page Lab.html    ← archive
@@ -63,14 +63,14 @@ The prototypes folder currently lives outside the vault at `/Users/michaelchabin
 ```
 
 **Vault destination (exists, currently empty):**
-`/Users/michaelchabin/CuriousWoods/CuriousWoods/50-PROTOTYPES/`
+`/Users/msc/CuriousWoods/CuriousWoods/50-PROTOTYPES/`
 
 ---
 
 ## Target State
 
 ```
-/Users/michaelchabin/CuriousWoods/CuriousWoods/50-PROTOTYPES/
+/Users/msc/CuriousWoods/CuriousWoods/50-PROTOTYPES/
 ├── geometry-v1.html                  ← active working file
 ├── cw-default-page-lab.html          ← keep for reference
 ├── Original Default Page Lab.html    ← keep for reference
@@ -83,7 +83,7 @@ The prototypes folder currently lives outside the vault at `/Users/michaelchabin
 ```
 
 The tools folder stays where it is — it is not a prototype asset:
-`/Users/michaelchabin/CuriousWoods/tools/cw-dev-tools.js` — no change.
+`/Users/msc/CuriousWoods/tools/cw-dev-tools.js` — no change.
 
 ---
 
@@ -122,12 +122,12 @@ All chats should reference files at the new paths going forward:
 
 | Asset | New Path |
 |-------|----------|
-| Active prototype | `/Users/michaelchabin/CuriousWoods/CuriousWoods/50-PROTOTYPES/geometry-v1.html` |
-| Model SVGs | `/Users/michaelchabin/CuriousWoods/CuriousWoods/50-PROTOTYPES/models/` |
-| Palette data | `/Users/michaelchabin/CuriousWoods/CuriousWoods/50-PROTOTYPES/art/palettes.json` |
-| Art images | `/Users/michaelchabin/CuriousWoods/CuriousWoods/50-PROTOTYPES/art/` |
-| Dev tools | `/Users/michaelchabin/CuriousWoods/tools/cw-dev-tools.js` (unchanged) |
-| Vault root | `/Users/michaelchabin/CuriousWoods/CuriousWoods/` (unchanged) |
+| Active prototype | `/Users/msc/CuriousWoods/CuriousWoods/50-PROTOTYPES/geometry-v1.html` |
+| Model SVGs | `/Users/msc/CuriousWoods/CuriousWoods/50-PROTOTYPES/models/` |
+| Palette data | `/Users/msc/CuriousWoods/CuriousWoods/50-PROTOTYPES/art/palettes.json` |
+| Art images | `/Users/msc/CuriousWoods/CuriousWoods/50-PROTOTYPES/art/` |
+| Dev tools | `/Users/msc/CuriousWoods/tools/cw-dev-tools.js` (unchanged) |
+| Vault root | `/Users/msc/CuriousWoods/CuriousWoods/` (unchanged) |
 
 PM will update Current-Status.md and PM-Handoff.md with new paths once Coder confirms completion.
 
@@ -135,4 +135,4 @@ PM will update Current-Status.md and PM-Handoff.md with new paths once Coder con
 
 ## Note on the `tools/` Folder
 
-`/Users/michaelchabin/CuriousWoods/tools/` contains `cw-dev-tools.js`. This is not a prototype — it is a development utility. It stays outside the vault for now. If it makes sense to move it later (e.g., into a `50-PROTOTYPES/tools/` subfolder), that is a separate decision.
+`/Users/msc/CuriousWoods/tools/` contains `cw-dev-tools.js`. This is not a prototype — it is a development utility. It stays outside the vault for now. If it makes sense to move it later (e.g., into a `50-PROTOTYPES/tools/` subfolder), that is a separate decision.

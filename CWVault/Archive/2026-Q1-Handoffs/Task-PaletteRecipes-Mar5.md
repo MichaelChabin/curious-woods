@@ -25,7 +25,7 @@ Add two fields to every color entry in `palettes.json`:
 The display logic is simple: show the recipe text, append "?" if uncertain is true.
 
 The file is at:
-`/Users/michaelchabin/CuriousWoods/prototypes/art/palettes.json`
+`/Users/msc/CuriousWoods/prototypes/art/palettes.json`
 
 ---
 
@@ -187,6 +187,6 @@ Add a new palette entry for the craft swatches — separate from the historical 
 ## When Done
 
 The updated palettes.json should be saved in place at:
-`/Users/michaelchabin/CuriousWoods/prototypes/art/palettes.json`
+`/Users/msc/CuriousWoods/prototypes/art/palettes.json`
 
 Flag the Degas and Café Terrace palettes clearly if color verification is still pending — don't block the rest of the work on those two.

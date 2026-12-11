@@ -1,6 +1,6 @@
 ---
 status: Ready, 24 Oct 2026. Michael's rulings on `Archive/Reports/Audit-Glass-Geometry-Oct23.md`, and the go-ahead for the tidying steps and the retirement of the straightedge board. The rebuild (R2 onward) has its own prompt later.
-role: Paste into Claude Code at the root of `_CW`. Follows the audit's order of work; settles the questions it left open as far as they bear on these steps.
+role: Paste into Claude Code at the root of `cw`. Follows the audit's order of work; settles the questions it left open as far as they bear on these steps.
 related: Audit-Glass-Geometry-Oct23.md, Inventory-Glass-Stories.md, Series-Glass-Geometry.md, Prompt-Audit-Glass-Geometry.md
 ---
 

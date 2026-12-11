@@ -105,11 +105,10 @@ walk of New, Open and Save as choice-panel candidates.
 
 ## File Layout
 
-Project root lives at `/Users/michaelchabin/_CW/` (the leading underscore floats it to
-the top of directory listings). Local disk only — git repos and iCloud sync don't mix.
+Project root lives at `/Users/msc/cw/`. Local disk only — git repos and iCloud sync don't mix.
 
 ```
-_CW/
+cw/
 ├── CLAUDE.md              ← You are here
 ├── CWVault/               ← Obsidian vault (design docs, specs, planning)
 │   ├── 00-START-HERE.md   ← One page: what CW is, where everything lives

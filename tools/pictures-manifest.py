@@ -1,7 +1,7 @@
 """tools/pictures-manifest.py: write cw-deploys/art/stories/deep/manifest.json and copy the files from
 prototypes/pictures-batch-NN/chosen/ (the working copies, not in git), from the checked entries of
 CWVault/claude/Pictures-Deep-01.md (round 4, 12 Oct 2026; Michael's answers, 13 Oct) and Pictures-Deep-02.md
-(round 4, 13 Oct). Each batch adds its block; never edit the JSON. Run from _CW with python3 -I."""
+(round 4, 13 Oct). Each batch adds its block; never edit the JSON. Run from cw with python3 -I."""
 import json, shutil, os, re, struct
 SRC = 'prototypes/pictures-batch-01/chosen/'; SRC2 = 'prototypes/pictures-batch-02/chosen/'; DST = 'cw-deploys/art/stories/deep/'
 C = 'https://commons.wikimedia.org/wiki/File:'

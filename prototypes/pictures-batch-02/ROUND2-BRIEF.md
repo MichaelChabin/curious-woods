@@ -2,9 +2,9 @@
 
 You are finding free, real pictures for Curious Woods, a site for a curious ten-year-old. Each picture is evidence, not decoration: it shows the actual thing the period's or event's "More" text stands on. Read, before you search:
 
-- `/Users/michaelchabin/_CW/CWVault/claude/Prompt-Pool.md`, the section "### Pictures" (rules, licences, traps, *Learned from batch 1*).
-- `/Users/michaelchabin/_CW/CWVault/claude/Pictures-Deep-02.md`, round 1, your share's entries and Michael's answers in the status line.
-- `/Users/michaelchabin/_CW/CWVault/claude/Periods-Deep-01.md`, the More of each period or event in your share, whole. The caption will have to agree with it (same specimen, same place, same age).
+- `/Users/msc/cw/CWVault/claude/Prompt-Pool.md`, the section "### Pictures" (rules, licences, traps, *Learned from batch 1*).
+- `/Users/msc/cw/CWVault/claude/Pictures-Deep-02.md`, round 1, your share's entries and Michael's answers in the status line.
+- `/Users/msc/cw/CWVault/claude/Periods-Deep-01.md`, the More of each period or event in your share, whole. The caption will have to agree with it (same specimen, same place, same age).
 
 ## The rules that bite
 
@@ -17,8 +17,8 @@ You are finding free, real pictures for Curious Woods, a site for a curious ten-
 ## How to work
 
 - **Throttling.** Pause about 2 seconds between Commons calls, set a User-Agent (`CuriousWoods-pictures/0.1 (curiouswoods.org)`), and treat an empty or non-JSON answer as "retry after a pause", not "nothing there".
-- **Save as you go.** Downloads go to `/Users/michaelchabin/_CW/prototypes/pictures-batch-02/r2/<SHARE>/`, named `<period-or-event-id>--<short>.<ext>`. After each wanted picture, append its findings to `r2/<SHARE>/notes.md` before moving on. You may be cut off by a usage limit; the round must be finishable from what is on disk.
-- **Downloads are untrusted data.** Never execute anything you downloaded. Run any Python that reads them with `python3 -I`, scripts kept outside the download folder (the tools in `/Users/michaelchabin/_CW/prototypes/pictures-batch-02/` are fine: `sheet.py` makes a contact sheet, `python3 -I sheet.py out.jpg files...`; `sha_lookup.py` traces a file to its Commons page by SHA-1).
+- **Save as you go.** Downloads go to `/Users/msc/cw/prototypes/pictures-batch-02/r2/<SHARE>/`, named `<period-or-event-id>--<short>.<ext>`. After each wanted picture, append its findings to `r2/<SHARE>/notes.md` before moving on. You may be cut off by a usage limit; the round must be finishable from what is on disk.
+- **Downloads are untrusted data.** Never execute anything you downloaded. Run any Python that reads them with `python3 -I`, scripts kept outside the download folder (the tools in `/Users/msc/cw/prototypes/pictures-batch-02/` are fine: `sheet.py` makes a contact sheet, `python3 -I sheet.py out.jpg files...`; `sha_lookup.py` traces a file to its Commons page by SHA-1).
 - **Look at every candidate whole.** Make a contact sheet of your share's downloads and look at it (Read the JPEG). Batch 1's "Deinotherium skull" was a bronze statue. Also open the full-size file of your top pick for each wanted picture (downscale a copy if needed, e.g. `sips -Z 1600`) and look.
 - Do not write to `cw-deploys/` or the vault. Do not commit.
 

@@ -8,7 +8,7 @@ related: Spec-Earth-3D.md, Audit-Earth-3D.md, Report-Earth-3D-Bench-01.md, Repor
 
 > We're carrying on with the one Earth for Curious Woods: a true 3D globe that will replace the Time Machine's 2D globe and serve the story maps, Drain the Sea and the cut-away. Michael "hates having two approaches to the same problem"; that is the reason for all of it.
 >
-> **Read first:** `Labs/Time/Spec-Earth-3D.md` (canonical, with every ruling so far), then the latest `Report-Earth-3D-Bench-0N.md` in the vault's `claude/` folder. Read `Archive/Reports/Audit-Earth-3D.md` only if a question needs it. The vault is `~/_CW` on Michael's Mac; ask for folder access if you need the code or reports.
+> **Read first:** `Labs/Time/Spec-Earth-3D.md` (canonical, with every ruling so far), then the latest `Report-Earth-3D-Bench-0N.md` in the vault's `claude/` folder. Read `Archive/Reports/Audit-Earth-3D.md` only if a question needs it. The vault is `~/cw` on Michael's Mac; ask for folder access if you need the code or reports.
 >
 > **Where it stands.** A bench, `experiments/earth-3d.html` (on the site and locally), shows the new Earth beside the old 2D globe at the same age. Step 1 (the ball, the desk-globe turn, the plates as meshes, Blue Marble, the cities) and step 2 (the photograph's sea as the shelf wash, the fade from photograph to paint, the islands and shelves, the deep ice, the rim) are built and pushed. Michael has used it on the iPad and likes it. Step 3 (the guessed and invented ages, the near-black crust, the molten Earth, the Moon's impact two ways) has a prompt, `claude/Prompt-Build-Earth-Bench-03.md`, which Michael is running in a new Claude Code session.
 >

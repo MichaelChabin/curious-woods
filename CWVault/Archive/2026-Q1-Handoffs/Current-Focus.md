@@ -51,7 +51,7 @@ Layer 1 (construction engine) is complete and being revised (5 changes + scaffol
 
 **Full design vision:** [[Labs/Geometry/Project-Notes/Geometry Workspace Overview|Geometry Workspace]]
 
-**Layer 1 prototype:** `/Users/michaelchabin/CuriousWoods/prototypes/geometry-layer1.html`
+**Layer 1 prototype:** `/Users/msc/CuriousWoods/prototypes/geometry-layer1.html`
 
 ---
 
@@ -101,7 +101,7 @@ For Layer 2, read:
 
 ## 🔧 Layer 1: IN ACTIVE DEBUGGING (as of February 22, 2026)
 
-**Prototype:** `/Users/michaelchabin/CuriousWoods/prototypes/geometry-layer1.html`
+**Prototype:** `/Users/msc/CuriousWoods/prototypes/geometry-layer1.html`
 
 **What works (confirmed):**
 - Pannable/zoomable canvas with warm parchment background
@@ -171,7 +171,7 @@ For Layer 2, read:
 - **Key technical note**: palette and menu both use `ctx.setTransform(dpr,0,0,dpr,0,0)` pattern for CSS-pixel-space drawing inside dpr-scaled canvas. This is the correct approach.
 - **Context window note**: this session hit the limit. File was delivered via container → present_files → download workflow (filesystem MCP writes to Mac not working reliably this session).
 - **Next session priorities**: (1) Fix Glass toggle — should hide all lines/circles not just scaffolds, (2) Arc-bounded fills (curved region detection), (3) Labels
-- File: `/Users/michaelchabin/CuriousWoods/prototypes/geometry-layer1.html`
+- File: `/Users/msc/CuriousWoods/prototypes/geometry-layer1.html`
 
 ### February 27, 2026 — Developer Toolkit Build Session (Toolkit chat)
 - `tools/cw-dev-tools.js` built and working — injectable, one script tag, no trace when removed
@@ -180,7 +180,7 @@ For Layer 2, read:
 - Key framing: left panel is a **context membrane** — tools appear contextually, dragging to canvas = commitment
 - Underlay tool confirmed as pedagogical mechanic: place rose window/tile pattern, child reverse-engineers it
 - Next toolkit additions: underlay scale/drag-to-position, geometry palette redesign, panel expansion logic, text component controls
-- To run: `python3 -m http.server 8080` from `/Users/michaelchabin/CuriousWoods`
+- To run: `python3 -m http.server 8080` from `/Users/msc/CuriousWoods`
 
 ### February 27, 2026 — UI Language + Developer Toolkit Session (Design chat + Toolkit chat)
 - UI Language document created: `Foundations/UI-Language.md` — authoritative for all new content
@@ -303,7 +303,7 @@ For Layer 2, read:
 
 ### February 17, 2026 — Layer 1 Build Session (Sonnet)
 - Built complete construction engine in one session using Layer-1-Build-Brief
-- Prototype at `/Users/michaelchabin/CuriousWoods/prototypes/geometry-layer1.html`
+- Prototype at `/Users/msc/CuriousWoods/prototypes/geometry-layer1.html`
 - All Layer 1 criteria met: equilateral triangle constructable, ghost previews work, intersections detected and usable, snap feels natural
 - Design decisions: Model B intersections (immediately usable), undo/clear via empty space taps, line extension via approach highlighting
 - Construction engine feels right in the hand — ready for Layer 2

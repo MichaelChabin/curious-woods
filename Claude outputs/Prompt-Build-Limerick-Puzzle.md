@@ -1,5 +1,5 @@
 ---
-status: 28 Sept 2026. Replaces the 27 Sept drag-version prompt. The build prompt for Wordplay (the limerick puzzle), per Publishing-a-Story.md. Paste the quoted block into one Claude Code session at the root of `_CW`.
+status: 28 Sept 2026. Replaces the 27 Sept drag-version prompt. The build prompt for Wordplay (the limerick puzzle), per Publishing-a-Story.md. Paste the quoted block into one Claude Code session at the root of `cw`.
 role: Build prompt. The spec is CWVault/claude/Limericks-Puzzle.md; the tricks are CWVault/claude/Poetry-Tricks.md; the behaviour to match is CWVault/claude/mockups/limerick-compose-mockup.html (Michael's yes, 28 Sept). The older limerick-puzzle-mockup.html (dragging) is superseded; don't build from it.
 ---
 

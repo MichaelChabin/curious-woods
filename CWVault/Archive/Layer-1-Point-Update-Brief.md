@@ -2,7 +2,7 @@
 
 **Date:** February 18, 2026  
 **Task:** Update point rendering in the existing Layer 1 prototype.  
-**File:** `/Users/michaelchabin/CuriousWoods/prototypes/geometry-layer1.html`  
+**File:** `/Users/msc/CuriousWoods/prototypes/geometry-layer1.html`  
 **Scope:** Small — point visuals only. No new features.
 
 ---

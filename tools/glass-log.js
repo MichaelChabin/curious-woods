@@ -23,7 +23,7 @@
    as a different point. 2 Oct 2026, for the canonical set (board, Glass).
 
    The lines board's option (create({ board: true }), g.free(u, v)) went with the board on 24 Oct 2026
-   (ruling 1, R1); its script is kept in _CW/outdated-files/glass-lines-retired-2026-10-24/.
+   (ruling 1, R1); its script is kept in cw/outdated-files/glass-lines-retired-2026-10-24/.
 
    The Wright window (19 Oct 2026): G.create({ wright: true }) opens on its 10 by 10 frame of whole
    steps (the init entry carries the frame, the shell's since R2; no points at all). g.resize(left, bottom,

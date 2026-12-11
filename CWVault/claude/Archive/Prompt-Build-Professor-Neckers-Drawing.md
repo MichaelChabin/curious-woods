@@ -1,5 +1,5 @@
 ---
-status: 25 Sept 2026. The stage-2 prompt for Professor Necker's Drawing, per Publishing-a-Story.md. Paste the block below into one Claude Code session at the root of `_CW`.
+status: 25 Sept 2026. The stage-2 prompt for Professor Necker's Drawing, per Publishing-a-Story.md. Paste the block below into one Claude Code session at the root of `cw`.
 role: Build prompt. The story is CWVault/Stories/Drafts/Story-Professor-Neckers-Drawing.md (Draft 2.3, Michael's yes on the words, 25 Sept). A working mock-up with the drawing geometry is at CWVault/Archive/Odds/mockups/professor-neckers-drawing-mockup.html.
 ---
 

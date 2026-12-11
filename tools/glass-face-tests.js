@@ -1,4 +1,4 @@
-const G = require('/Users/michaelchabin/_CW/tools/glass-log.js');
+const G = require('/Users/msc/cw/tools/glass-log.js');
 const S3 = 100 * Math.sqrt(3);
 let fails = 0;
 function check(name, g, x, y, expect) {

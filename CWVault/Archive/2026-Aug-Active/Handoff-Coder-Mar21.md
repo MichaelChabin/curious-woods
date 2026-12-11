@@ -23,9 +23,9 @@ Rounded rectangle shape.
 - White outer border
 - **Rotates to follow drag direction**
 
-Reference implementation: `drawEraserCursor()` in `/Users/michaelchabin/CuriousWoods/prototypes/proto-cursor-mar16.html`
+Reference implementation: `drawEraserCursor()` in `/Users/msc/CuriousWoods/prototypes/proto-cursor-mar16.html`
 
-Working prototype (eraser already integrated): `/Users/michaelchabin/CuriousWoods/prototypes/proto-cursor-modes.html`
+Working prototype (eraser already integrated): `/Users/msc/CuriousWoods/prototypes/proto-cursor-modes.html`
 
 These are the only two cursor states in scope for now. Additional states (approach glow, snap indicator, etc.) come when the full cursor spec arrives.
 

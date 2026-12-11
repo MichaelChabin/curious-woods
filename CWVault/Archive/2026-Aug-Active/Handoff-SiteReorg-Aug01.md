@@ -27,8 +27,8 @@ where everything lives.
 ```
 CURIOUS WOODS — SITE REORGANIZATION
 
-Repo: /Users/michaelchabin/_CW/cw-deploys (deploys to Netlify)
-Also touches: /Users/michaelchabin/_CW/prototypes
+Repo: /Users/msc/cw/cw-deploys (deploys to Netlify)
+Also touches: /Users/msc/cw/prototypes
 
 Use `git mv` for everything inside the repo so history survives.
 Commit at the end, but DO NOT PUSH. Michael tests locally first.
@@ -56,7 +56,7 @@ cw-deploys/
     clinks-triangular.html       (already there)
   art/  models/  stories/  text/   (unchanged, stay at root)
 
-/Users/michaelchabin/_CW/outdated-files/   (NEW — outside the repo, so Netlify never serves it)
+/Users/msc/cw/outdated-files/   (NEW — outside the repo, so Netlify never serves it)
   geometry-v1-20260321.html
   geometry-v1-20260325.html
   glass-multiplication.html      (the v1)

@@ -6,7 +6,7 @@ One brain for every page that needs one. Placed here 15 Nov 2026 for `experiment
 - **`allen-true-names.json`** — eight lines. Eight parts in HuBMAP's file wear each other's names; this puts them right as the model loads.
 - **`brain-names.json`** — Curious Woods' names, on top of the atlas's own. `names` is the CW names, each pointing at parts and marked true part, loose fit or placed by hand. `parts` gives every part's exact atlas name and a common name; a common name marked *proposed* has not been read by Michael. `placed` and `road` hold what CW adds by hand (the eyes, the optic nerve) and the road the signal runs.
 
-How the survey found all this: `CWVault/claude/Report-Survey-Brain-Atlas-01.md`. The original downloads are in `_CW/atlas-sources/brain/`, outside git.
+How the survey found all this: `CWVault/claude/Report-Survey-Brain-Atlas-01.md`. The original downloads are in `cw/atlas-sources/brain/`, outside git.
 
 ## Credit, which must travel with the model
 

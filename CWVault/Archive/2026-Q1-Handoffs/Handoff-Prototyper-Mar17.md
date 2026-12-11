@@ -8,7 +8,7 @@
 ## What We Built This Session
 
 ### 1. Cursor Modes Prototype
-**File:** `/Users/michaelchabin/CuriousWoods/prototypes/proto-cursor-modes.html`
+**File:** `/Users/msc/CuriousWoods/prototypes/proto-cursor-modes.html`
 **URL:** `http://localhost:8000/prototypes/proto-cursor-modes.html`
 
 A fresh standalone prototype (not iterating on proto-cursor-mar16) exploring
@@ -38,7 +38,7 @@ arrow. The crosshair is precision mode; the arrow is navigation mode.
 ---
 
 ### 2. Sound Workbench
-**File:** `/Users/michaelchabin/CuriousWoods/prototypes/proto-sound-workbench.html`
+**File:** `/Users/msc/CuriousWoods/prototypes/proto-sound-workbench.html`
 **URL:** `http://localhost:8000/prototypes/proto-sound-workbench.html`
 
 Three-panel workbench, all synthesized via Web Audio API, exports JSON.
@@ -149,18 +149,18 @@ the levers. How much contrast is enough vs. too much is an open question.
 
 | Item | Path |
 |------|------|
-| Cursor modes prototype | `/Users/michaelchabin/CuriousWoods/prototypes/proto-cursor-modes.html` |
-| Sound workbench | `/Users/michaelchabin/CuriousWoods/prototypes/proto-sound-workbench.html` |
-| Cursor vocabulary prototype (older) | `/Users/michaelchabin/CuriousWoods/prototypes/proto-cursor-mar16.html` |
-| Geometry tool | `/Users/michaelchabin/CuriousWoods/cw-deploys/geometry-v1.html` |
-| Vault active | `/Users/michaelchabin/CuriousWoods/CuriousWoods/01-ACTIVE/` |
+| Cursor modes prototype | `/Users/msc/CuriousWoods/prototypes/proto-cursor-modes.html` |
+| Sound workbench | `/Users/msc/CuriousWoods/prototypes/proto-sound-workbench.html` |
+| Cursor vocabulary prototype (older) | `/Users/msc/CuriousWoods/prototypes/proto-cursor-mar16.html` |
+| Geometry tool | `/Users/msc/CuriousWoods/cw-deploys/geometry-v1.html` |
+| Vault active | `/Users/msc/CuriousWoods/CuriousWoods/01-ACTIVE/` |
 
 ---
 
 ## Server Setup
 
 ```bash
-cd /Users/michaelchabin/CuriousWoods
+cd /Users/msc/CuriousWoods
 python3 -m http.server 8000
 ```
 

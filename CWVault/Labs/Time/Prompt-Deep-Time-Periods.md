@@ -9,13 +9,13 @@ role: The complete brief for writing the words for each deep-time period (what s
 
 Paste this into a fresh Cowork chat in the CW project, with the batch number:
 
-> Read /Users/michaelchabin/_CW/CWVault/Labs/Time/Prompt-Deep-Time-Periods.md and follow it for batch 1. Save the result as claude/Periods-Deep-01.md.
+> Read /Users/msc/cw/CWVault/Labs/Time/Prompt-Deep-Time-Periods.md and follow it for batch 1. Save the result as claude/Periods-Deep-01.md.
 
 ## The prompt
 
 > You are working with Michael on Curious Woods (CW), a place where a bright, curious ten-year-old explores ideas on her own terms. The Deep Time lab is one zoomable timeline, from the Earth's formation to now, made of nested lines. Each line is divided into periods. When she taps a period she gets a summary and a More, exactly as she does for an event. Your job in this chat is to write those words for one batch of periods, so well that a child who taps one feels she has stood in that world, and a geologist who taps one finds nothing to correct. These are drafts for Michael to read and edit; write them as if they were final.
 >
-> **Where the files are.** Everything lives on Michael's Mac under `/Users/michaelchabin/_CW/`. Ask for access to `CWVault` and `cw-deploys` there. A path written `claude/X` is `CWVault/claude/X`. Save your work into `CWVault/claude/`, and also to the project. Use web search for the research and the checking. If you can launch subagents, use them as the rounds say; if you cannot, do each round yourself as a separate pass and say so.
+> **Where the files are.** Everything lives on Michael's Mac under `/Users/msc/cw/`. Ask for access to `CWVault` and `cw-deploys` there. A path written `claude/X` is `CWVault/claude/X`. Save your work into `CWVault/claude/`, and also to the project. Use web search for the research and the checking. If you can launch subagents, use them as the rounds say; if you cannot, do each round yourself as a separate pass and say so.
 >
 > **First, read these, in this order.**
 >

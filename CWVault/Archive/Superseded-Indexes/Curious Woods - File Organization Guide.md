@@ -1,6 +1,6 @@
 **Last Updated:** February 16, 2026
 
-> **Note:** This document describes the HTML prototype file structure in `/Users/michaelchabin/CuriousWoods/stories/` and `/Users/michaelchabin/CuriousWoods/templates/` — NOT the Obsidian vault organization. For vault structure, see [[README]]. The four-page pattern described here predates the current five-page pattern (WHAT → WHERE → WHEN → STORY → WHY) documented in [[00-FOUNDATION/Story-Template]].
+> **Note:** This document describes the HTML prototype file structure in `/Users/msc/CuriousWoods/stories/` and `/Users/msc/CuriousWoods/templates/` — NOT the Obsidian vault organization. For vault structure, see [[README]]. The four-page pattern described here predates the current five-page pattern (WHAT → WHERE → WHEN → STORY → WHY) documented in [[00-FOUNDATION/Story-Template]].
 
 ---
 

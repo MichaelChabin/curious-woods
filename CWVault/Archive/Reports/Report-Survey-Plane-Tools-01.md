@@ -159,13 +159,13 @@ Engine: its own SVG. People sit on a circle; their clinks stack into a staircase
 
 ### Square
 
-#### 18. Rectangle Subdivision & Continued Fractions — `_CW/artifacts/continued-fraction-rectangle.tsx` · outside the site
+#### 18. Rectangle Subdivision & Continued Fractions — `cw/artifacts/continued-fraction-rectangle.tsx` · outside the site
 Engine: React with its own SVG. Not a coordinate plane: no axes, the rectangle anchored at its top-left corner, y down.
 - **She makes** a rectangle by two sliders (Width 2–13, Height 1–8) and peels it: "Next Step" removes the largest squares; the remainder is dashed red.
 - **The screen tells her** "8 × 5" in the rectangle before the first step, then "Step N" in each square; "Ratio: 8/5 ≈ 1.6000"; "Shorthand: [1;  1; 1, ...]" (the first separator doubled); the stacked continued fraction; "8.0 ÷ 5.0", "→ 1 square of size 5.0", "→ Remainder: 3.0".
 - **Words.** "Rectangle Subdivision & Continued Fractions" · "How it works: Each step removes the largest squares that fit, shown in different colors. The red dashed area is what remains. Click "Next Step" to continue subdividing." · "Width: 8" "Height: 5" "Next Step" "Reset" · "Accumulated Subdivision:" · "Each color represents squares removed in one step. Red dashed = remainder." · "Continued Fraction" "Steps:" "✓ Complete!" · "Try these:" "• 8/5 (Fibonacci: [1; 1, 1, ...])" "• 13/8 (closer to φ)" "• 7/3 (simple: [2; 3, ...])".
 
-#### 19. Continued fraction coordinates — `_CW/artifacts/continued-fraction-coordinates.tsx` · outside the site
+#### 19. Continued fraction coordinates — `cw/artifacts/continued-fraction-coordinates.tsx` · outside the site
 Engine: React with its own SVG.
 - **0 and 1.** 0 at the lower-left corner of a bounded 0–12 frame; 40 px a unit. Shift+drag zooms into a box; no pan.
 - **She makes** a rectangle from 0 to the point she clicks (whole numbers, or tenths with Decimals); "Next" squares off the smaller side, up to ten steps. A tall target spills its squares outside the rectangle (a bug).
@@ -233,7 +233,7 @@ Engine: its own (a sketch file with no page standard; light and dark themes).
 - **Words.** "Powers in Glass" · "Every power of a number, drawn as a rectangle from the corner at 0. Where rectangles meet, there is lead. Tap a colour, then tap the glass. Drag to move the board; pinch or scroll to zoom." · "Powers": "2ⁿ  from -6 to 6, lying down", "Add another power", "Take this one off" · "Powers of" · "From and to": "from" "−" "+" "to" "−" "+" · "Odd powers lie": "lying down" "standing up" "both ways" · "Steps": "whole" "halves" · "Quarters of the plane": "one" "two" "four" · "Lines from 0 through the corners": "upper right" "upper left" "lower left" "lower right" · "Colour": "Paint by power" "Paint by overlap" "Clear all the glass" · "View": "Numbers" "Coloured came" "Came only" "Glass only" "Reset view" "Start over" · "Tap a piece of glass to colour it, and its size appears here." · "Nothing but the 1. Raise *to* and the powers grow out of it."
 - **Across the six sketches:** 01 had bases 2, 3, 3⁄2, 4⁄3, 10 and a one-line fraction "2⁻⁶ = 1⁄64"; 02 added Start over; 03 stacked the fractions; 04 added Coloured came and Came only, bases 5, 1⁄2, 2⁄3, and four powers; 05 added the lines from 0 through the corners; 06 shows the layer's colour bar when a ray is on. All six open on 2ⁿ from −6 to 6, four quarters, painted by power.
 
-#### 28. Planetary Scale Explorer — `_CW/artifacts/planetary-scale-fixed-overlap.html` · outside the site
+#### 28. Planetary Scale Explorer — `cw/artifacts/planetary-scale-fixed-overlap.html` · outside the site
 Engine: its own CSS discs. **On the plane only in words**: "You can put 0 anywhere you like. That just says where you want to start." and "Let's put 0 at Earth's center and 1 at its surface." The grid it promises is never drawn ("Skip the detailed construction for now"). Sizes do obey the unit: Earth 48 px across, radius 1. (`planetary-visual-test.html` beside it is a debug page, not to scale; no card.)
 - **She makes** planets appear by name, nested round the Earth at true size; the Sun shrinks the box.
 - **The screen tells her** "Coordinate Scale: / 1 unit = Earth radius / Grid: -12 to +12 / Click planets to explore!" and one sentence per planet.
@@ -256,7 +256,7 @@ Engine: its own physics. A 1,000 × 600 frame, no numbers, y down.
 
 ### Walk
 
-#### 31. Random Walk to Bell Curve — `_CW/artifacts/random-walk-final.html` · outside the site
+#### 31. Random Walk to Bell Curve — `cw/artifacts/random-walk-final.html` · outside the site
 Engine: its own DOM. The two earlier versions: `random-walk-coins.html` (−20 to 20, 40 coins, labels at −20, 0, 20 only) and `random-walk-200-coins.html` (31 places, 100/200 coins, no bias).
 - **0 and 1.** A number line −15 to 15 with 0 at its centre; 20 px a step; the vertical is a coin count. Bounded.
 - **She makes** a walk: one coin, 100 or 200; "Start Walk", "Single Step", "Reset", a speed, a bias slider.

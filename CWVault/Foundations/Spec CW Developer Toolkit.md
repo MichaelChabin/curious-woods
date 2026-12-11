@@ -6,7 +6,7 @@
 
 **Date:** February 20, 2026
 
-**Output file:** `/Users/michaelchabin/CuriousWoods/tools/cw-dev-tools.js`
+**Output file:** `/Users/msc/CuriousWoods/tools/cw-dev-tools.js`
 
 **Status:** Ready to implement as a standalone session
 
@@ -56,7 +56,7 @@ Add one line to any HTML prototype:
 
 ```html
 
-<script src="/Users/michaelchabin/CuriousWoods/tools/cw-dev-tools.js"></script>
+<script src="/Users/msc/CuriousWoods/tools/cw-dev-tools.js"></script>
 
 ```
 
@@ -768,7 +768,7 @@ Document this convention so all canvas prototypes expose this function.
 
 ```
 
-/Users/michaelchabin/CuriousWoods/tools/cw-dev-tools.js
+/Users/msc/CuriousWoods/tools/cw-dev-tools.js
 
 ```
 

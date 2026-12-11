@@ -25,7 +25,7 @@ image:
   file: art/frankenstein-draft-21r.jpg
   source: "Bodleian Libraries, University of Oxford, MS. Abinger c. 56 (Frankenstein draft, Notebook A), folio 21r, Mary's page 75, the head of draft Chapter 7. IIIF: https://iiif.bodleian.ox.ac.uk/iiif/image/5359a811-63e4-49d7-8cc1-e6b4308a7969 (full/1600,/0/default.jpg for a 1600-wide copy). Transcription with hands marked: shelleygodwinarchive.org/sc/oxford/frankenstein/volume/i/#/p44."
   license: "Digital Bodleian images are CC BY-NC 4.0; the Shelley-Godwin Archive's content is CC BY-NC-SA 2.0. CW is non-commercial. Credit line: 'MS. Abinger c. 56, fol. 21r. Image: Bodleian Libraries, University of Oxford', with a link to the source."
-  note: "Fetched 26 Sept by Claude Code in two IIIF halves (the server caps a side at 4000 px) and joined; 1400 × 1944 and a 600 × 833 gallery copy. Originals and SOURCES.md in _CW/art-originals/frankenstein/. The four supporting pictures were fetched the same day; sources and trims are in SOURCES.md."
+  note: "Fetched 26 Sept by Claude Code in two IIIF halves (the server caps a side at 4000 px) and joined; 1400 × 1944 and a 600 × 833 gallery copy. Originals and SOURCES.md in cw/art-originals/frankenstein/. The four supporting pictures were fetched the same day; sources and trims are in SOURCES.md."
 images:                          # the four supporting pictures, each answering a question the text raises (Rulings, 16 Sept)
   - file: art/frankenstein-1818-title-page.jpg
     where: Afterwards, margin — "There was no name on it at all"

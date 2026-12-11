@@ -1,7 +1,7 @@
 # Layer 1 — Consolidated Specification
 **Date:** February 20, 2026 (revised)
 **Status:** Definitive. Supersedes all previous Layer 1 specs.
-**File to update:** `/Users/michaelchabin/CuriousWoods/prototypes/geometry-layer1.html`
+**File to update:** `/Users/msc/CuriousWoods/prototypes/geometry-layer1.html`
 
 Read this document in full before touching the code.
 

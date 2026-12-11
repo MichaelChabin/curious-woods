@@ -9,7 +9,7 @@ updated: 2026-11-21
 
 ## Start here
 
-1. Ask for access to `~/_CW/CWVault/claude` on the Mac. Code's reports live there, not in the project, and they are the truth about the page.
+1. Ask for access to `~/cw/CWVault/claude` on the Mac. Code's reports live there, not in the project, and they are the truth about the page.
 2. Ask Michael which of the three waiting prompts have run and been committed.
 3. Read the newest `Report-Time-Lab-Bench-*.md` in the vault before proposing anything.
 

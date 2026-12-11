@@ -103,7 +103,7 @@ Listed because they took time to reach and shouldn't have to be reconstructed:
 
 ## Notes on working with Michael
 
-- He prefers markdown written directly into the vault via filesystem tools, not via the outputs directory. Path: `/Users/michaelchabin/CuriousWoods/CuriousWoods/`. The `00-FOUNDATION/` folder holds foundational docs; `01-ACTIVE/` holds working notes.
+- He prefers markdown written directly into the vault via filesystem tools, not via the outputs directory. Path: `/Users/msc/CuriousWoods/CuriousWoods/`. The `00-FOUNDATION/` folder holds foundational docs; `01-ACTIVE/` holds working notes.
 - He works from both iPad and Mac. Filesystem write only works on the Mac. Ask if it matters.
 - He's vain about his prose (his word) and has good reason to be. When he gives me his existing text, read it carefully before suggesting edits.
 - He's broad-brush by self-description and trusts document structure / detailed implementation to collaborators. That means he genuinely wants help with structure, not just rubber-stamping.

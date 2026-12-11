@@ -1,5 +1,5 @@
 ---
-status: 26 Sept 2026, amended 27 Sept for Draft 2.1 (Michael's opening before the page). The stage-2 prompt for Have You Thought of a Story?, per Publishing-a-Story.md. Paste the block below into one Claude Code session at the root of `_CW`, after Prompt-Reorganise-Art.md has run (or before it; the prompt says how to tell).
+status: 26 Sept 2026, amended 27 Sept for Draft 2.1 (Michael's opening before the page). The stage-2 prompt for Have You Thought of a Story?, per Publishing-a-Story.md. Paste the block below into one Claude Code session at the root of `cw`, after Prompt-Reorganise-Art.md has run (or before it; the prompt says how to tell).
 role: Build prompt. The story is CWVault/Stories/Drafts/Story-Have-You-Thought-of-a-Story.md (Draft 2, Michael's yes on the words and on the three open choices, 26 Sept). The six pictures are already fetched; nothing new is fetched here.
 ---
 
@@ -35,7 +35,7 @@ role: Build prompt. The story is CWVault/Stories/Drafts/Story-Have-You-Thought-o
 
 # Stage-4 fixes, 27 Sept 2026 (Michael's read of the built page)
 
-Per Publishing-a-Story.md, anything wrong at stage 4 goes back to stage 2 as a fix, not a redesign. Paste this block into one Claude Code session at the root of `_CW`.
+Per Publishing-a-Story.md, anything wrong at stage 4 goes back to stage 2 as a fix, not a redesign. Paste this block into one Claude Code session at the root of `cw`.
 
 > Read `CWVault/claude/What-CW-Is.md`, then `cw-deploys/MANIFEST.md` (Page standard), then the frontmatter and the *Instructions (revised 27 Sept)* note in `CWVault/Stories/Drafts/Story-Have-You-Thought-of-a-Story.md`. Then open `cw-deploys/active/have-you-thought-of-a-story.html`. Three changes to the opening picture, five to More, and one to the World; nothing else on the page; the same page, the same address.
 >

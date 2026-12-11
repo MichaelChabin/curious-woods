@@ -47,7 +47,7 @@ He collaborates with Eileen (astronomer) on stories and content.
 ## Current Project State (February 27, 2026)
 
 **Construction Engine (Layer 1) — COMPLETE**
-- Prototype: `/Users/michaelchabin/CuriousWoods/prototypes/geometry-layer1.html`
+- Prototype: `/Users/msc/CuriousWoods/prototypes/geometry-layer1.html`
 - Spec: `Labs/Geometry/Layer 1 — Consolidated Specification.md`
 - All gestures, intersection detection, audio, emphasis, scaffold toggle — verified working
 - Live at: `curiouswoods.netlify.app`
@@ -74,7 +74,7 @@ He collaborates with Eileen (astronomer) on stories and content.
 - Files: `tools/cw-dev-tools.js` + `prototypes/cw-default-page-lab.html`
 - Injectable — one script tag, removing leaves no trace
 - Tools: Layout, Component, Lines, Color, Underlay, Coordinate inspector, Export
-- To run: `python3 -m http.server 8080` from `/Users/michaelchabin/CuriousWoods`
+- To run: `python3 -m http.server 8080` from `/Users/msc/CuriousWoods`
 - Next additions: underlay scale/drag-to-position, geometry palette redesign,
   panel expansion logic, text component controls
 
@@ -145,7 +145,7 @@ He collaborates with Eileen (astronomer) on stories and content.
 
 ## The Vault
 
-**Path:** `/Users/michaelchabin/CuriousWoods/CuriousWoods/`
+**Path:** `/Users/msc/CuriousWoods/CuriousWoods/`
 
 **Critical files (read all of these first):**
 1. `01-ACTIVE/Current-Focus.md` — what's happening now, session history

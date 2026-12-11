@@ -75,17 +75,17 @@ The main remaining Mac work is:
 
 | Item | Path |
 |------|------|
-| Cursor modes prototype | `/Users/michaelchabin/CuriousWoods/prototypes/proto-cursor-modes.html` |
-| Eraser cursor shape (reference) | `/Users/michaelchabin/CuriousWoods/prototypes/proto-cursor-mar16.html` |
-| Geometry tool | `/Users/michaelchabin/CuriousWoods/cw-deploys/geometry-v1.html` |
-| Vault active | `/Users/michaelchabin/CuriousWoods/CuriousWoods/01-Active/` |
+| Cursor modes prototype | `/Users/msc/CuriousWoods/prototypes/proto-cursor-modes.html` |
+| Eraser cursor shape (reference) | `/Users/msc/CuriousWoods/prototypes/proto-cursor-mar16.html` |
+| Geometry tool | `/Users/msc/CuriousWoods/cw-deploys/geometry-v1.html` |
+| Vault active | `/Users/msc/CuriousWoods/CuriousWoods/01-Active/` |
 
 ---
 
 ## Server Setup
 
 ```bash
-cd /Users/michaelchabin/CuriousWoods
+cd /Users/msc/CuriousWoods
 python3 -m http.server 8000
 ```
 

@@ -11,9 +11,9 @@ One batch per chat or session. Paste one of these, with the batch number.
 
 In a fresh Cowork chat in the CW project, for words:
 
-> Read /Users/michaelchabin/_CW/CWVault/claude/Prompt-Pool.md and follow it for **events** batch NN. (or **plots** batch NN)
+> Read /Users/msc/cw/CWVault/claude/Prompt-Pool.md and follow it for **events** batch NN. (or **plots** batch NN)
 
-In Claude Code, in `_CW`, for pictures and for the store check:
+In Claude Code, in `cw`, for pictures and for the store check:
 
 > Read CWVault/claude/Prompt-Pool.md and follow it for **pictures** batch NN.
 
@@ -23,7 +23,7 @@ In Claude Code, in `_CW`, for pictures and for the store check:
 
 > You are working with Michael on Curious Woods (CW), a place where a bright, curious ten-year-old explores ideas on her own terms. CW's timeline is one zoomable line from the Earth's formation to now, made of periods, with events and plots on it; everything on it is written for her so well that she feels she has stood in that world, and so carefully that a geologist, a historian or an astronomer who taps it finds nothing to correct. The pool is everything that goes on that line: the events, the periods, the plots, their pictures. Your job in this chat is one batch of one kind. The kind's insert, below, says which. These are drafts for Michael to read; write them as if they were final.
 >
-> **Where the files are.** Everything lives on Michael's Mac under `/Users/michaelchabin/_CW/`. A path written `claude/X` is `CWVault/claude/X`; `cw-deploys/…` is beside the vault. In a Cowork chat, ask for access to both folders first. Use web search for the research and the checking. If you can launch subagents, use them as the rounds say; if you cannot, do each round yourself as a separate pass and say so.
+> **Where the files are.** Everything lives on Michael's Mac under `/Users/msc/cw/`. A path written `claude/X` is `CWVault/claude/X`; `cw-deploys/…` is beside the vault. In a Cowork chat, ask for access to both folders first. Use web search for the research and the checking. If you can launch subagents, use them as the rounds say; if you cannot, do each round yourself as a separate pass and say so.
 >
 > **First, read these, in this order.**
 >

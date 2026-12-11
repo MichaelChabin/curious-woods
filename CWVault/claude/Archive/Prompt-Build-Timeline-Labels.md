@@ -11,7 +11,7 @@ role: The build brief for three changes to the one timeline: how lines are label
 
 ## How to start
 
-> Read /Users/michaelchabin/_CW/CWVault/claude/Prompt-Build-Timeline-Labels.md and follow it.
+> Read /Users/msc/cw/CWVault/claude/Prompt-Build-Timeline-Labels.md and follow it.
 
 ## The prompt
 

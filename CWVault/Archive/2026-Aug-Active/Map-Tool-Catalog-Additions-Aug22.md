@@ -18,7 +18,7 @@ total the sum of cubes, always a perfect square: 4×4 → 100) — is held back 
 Michael's instruction. It may be a use under T1 rather than a tool of its own.
 
 **Note on the catalog itself:** `Map-Tool-Catalog.md` does not exist anywhere
-under `_CW` or `_msc`. It lives only as a Project upload, so it is not in git
+under `cw` or `_msc`. It lives only as a Project upload, so it is not in git
 and this vault cannot see it. Same class of problem as the five untracked
 documents found on 2 Aug. Needs a decision: migrate into the vault, or accept
 that the catalog is a Project artifact and say so in its frontmatter.

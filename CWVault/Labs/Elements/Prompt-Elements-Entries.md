@@ -21,7 +21,7 @@ The batches:
 
 > You are working with Michael on Curious Woods (CW), a place where a bright, curious ten-year-old explores ideas on her own terms. CW's Elements lab is a shelf of tiles, one per element, that any story can call and that a child can wander on her own. Every tile opens to the same six-part entry, so that lead is the same lead in every story and no two entries disagree about what matters. Your job in this chat is one batch of about ten entries. These are drafts for Michael to read; write them as if they were final.
 >
-> **Where the files are.** The briefs and specs for the lab (this page, Lab-Elements.md, Schema-Elements.md, Laws-Macroscopic.md) are in the CW project; read them with the Projects tool. The batch files and the ledger are in the vault on Michael's Mac under `/Users/michaelchabin/_CW/CWVault/claude/`, and in the project. Where the vault and the project disagree, the vault is right. Use web search for the research and the checking. If you can launch subagents, use them as the rounds say; if you cannot, do each round yourself as a separate pass and say so.
+> **Where the files are.** The briefs and specs for the lab (this page, Lab-Elements.md, Schema-Elements.md, Laws-Macroscopic.md) are in the CW project; read them with the Projects tool. The batch files and the ledger are in the vault on Michael's Mac under `/Users/msc/cw/CWVault/claude/`, and in the project. Where the vault and the project disagree, the vault is right. Use web search for the research and the checking. If you can launch subagents, use them as the rounds say; if you cannot, do each round yourself as a separate pass and say so.
 >
 > **First, read these, in this order.**
 >

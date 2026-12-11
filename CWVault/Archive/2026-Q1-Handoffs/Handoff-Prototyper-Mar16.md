@@ -28,7 +28,7 @@ The Prototyper does not touch geometry-v1.html directly. That is the Coder's fil
 A pluggable development utility — drop a script tag into any HTML file and get
 on-screen measurement and inspection capabilities. Confirmed complete and on disk.
 
-**Location:** `/Users/michaelchabin/CuriousWoods/tools/cw-dev-tools.js`
+**Location:** `/Users/msc/CuriousWoods/tools/cw-dev-tools.js`
 
 Also in that folder: `Geomtryt underlay.png` (geometry reference image).
 
@@ -201,13 +201,13 @@ thing on screen.
 
 | Item | Path |
 |------|------|
-| Vault root | `/Users/michaelchabin/CuriousWoods/CuriousWoods/` |
-| Active geometry file | `/Users/michaelchabin/CuriousWoods/cw-deploys/geometry-v1.html` |
-| Deploy folder | `/Users/michaelchabin/CuriousWoods/cw-deploys/` |
-| Prototypes folder | `/Users/michaelchabin/CuriousWoods/CuriousWoods/50-PROTOTYPES/` |
-| Models/SVGs | `/Users/michaelchabin/CuriousWoods/cw-deploys/models/` |
-| Art/palettes | `/Users/michaelchabin/CuriousWoods/cw-deploys/art/` |
-| Dev tools | `/Users/michaelchabin/CuriousWoods/tools/cw-dev-tools.js` |
+| Vault root | `/Users/msc/CuriousWoods/CuriousWoods/` |
+| Active geometry file | `/Users/msc/CuriousWoods/cw-deploys/geometry-v1.html` |
+| Deploy folder | `/Users/msc/CuriousWoods/cw-deploys/` |
+| Prototypes folder | `/Users/msc/CuriousWoods/CuriousWoods/50-PROTOTYPES/` |
+| Models/SVGs | `/Users/msc/CuriousWoods/cw-deploys/models/` |
+| Art/palettes | `/Users/msc/CuriousWoods/cw-deploys/art/` |
+| Dev tools | `/Users/msc/CuriousWoods/tools/cw-dev-tools.js` |
 
 **All prototype files go in `50-PROTOTYPES/`.** Do not put prototype files in
 `cw-deploys/` — that folder is the Netlify deploy target and should stay clean.

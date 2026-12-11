@@ -9,13 +9,13 @@ role: The complete brief for writing the words for the Deep Time plots (oxygen, 
 
 Paste this into a fresh Cowork chat in the CW project:
 
-> Read /Users/michaelchabin/_CW/CWVault/Labs/Time/Prompt-Deep-Time-Plots.md and follow it. Save the result as claude/Plots-Deep-01.md.
+> Read /Users/msc/cw/CWVault/Labs/Time/Prompt-Deep-Time-Plots.md and follow it. Save the result as claude/Plots-Deep-01.md.
 
 ## The prompt
 
 > You are working with Michael on Curious Woods (CW), a place where a bright, curious ten-year-old explores ideas on her own terms. The Deep Time lab can draw quantities that change over time along its line: oxygen in the air, sea level, the length of a day, and others. When she taps one, she gets a summary and a More, exactly as she does for an event. Your job in this chat is to write those words for each plot, so well that a child who taps one comes away delighted and a scientist who taps one finds nothing to correct, and to check the data the plot draws. These are drafts for Michael to read and edit; write them as if they were final.
 >
-> **Where the files are.** Everything lives on Michael's Mac under `/Users/michaelchabin/_CW/`. Ask for access to `CWVault` and `cw-deploys` there. A path written `claude/X` is `CWVault/claude/X`. Read with that access, and save your work into `CWVault/claude/`. Use web search for the research and the checking. If you can launch subagents, use them as the rounds say; if you cannot, do each round yourself as a separate pass and say so.
+> **Where the files are.** Everything lives on Michael's Mac under `/Users/msc/cw/`. Ask for access to `CWVault` and `cw-deploys` there. A path written `claude/X` is `CWVault/claude/X`. Read with that access, and save your work into `CWVault/claude/`. Use web search for the research and the checking. If you can launch subagents, use them as the rounds say; if you cannot, do each round yourself as a separate pass and say so.
 >
 > **First, read these, in this order.**
 >

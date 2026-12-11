@@ -2,7 +2,7 @@
 
 **For:** Designer, Coder
 **From:** Prototyper session, March 19
-**Prototype:** `/Users/michaelchabin/CuriousWoods/prototypes/proto-cursor-modes.html`
+**Prototype:** `/Users/msc/CuriousWoods/prototypes/proto-cursor-modes.html`
 
 ---
 

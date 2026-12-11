@@ -1,5 +1,5 @@
 ---
-status: 28 Sept 2026. Replaces the 27 Sept drag-version prompt. The build prompt for Wordplay (the limerick puzzle), per Publishing-a-Story.md. Paste the quoted block into one Claude Code session at the root of `_CW`.
+status: 28 Sept 2026. Replaces the 27 Sept drag-version prompt. The build prompt for Wordplay (the limerick puzzle), per Publishing-a-Story.md. Paste the quoted block into one Claude Code session at the root of `cw`.
 role: Build prompt. The spec is CWVault/Stories/Limericks-Puzzle.md; the tricks are CWVault/Stories/Poetry-Tricks.md; the behaviour to match is CWVault/Archive/Odds/mockups/limerick-compose-mockup.html (Michael's yes, 28 Sept). The older limerick-puzzle-mockup.html (dragging) is superseded; don't build from it.
 ---
 
@@ -44,7 +44,7 @@ role: Build prompt. The spec is CWVault/Stories/Limericks-Puzzle.md; the tricks 
 
 # Fixes, 29 Sept 2026 (Michael's testing)
 
-Paste this block into one Claude Code session at the root of `_CW`. The mockup `CWVault/Archive/Odds/mockups/limerick-compose-mockup.html` has all four fixes in it; match it.
+Paste this block into one Claude Code session at the root of `cw`. The mockup `CWVault/Archive/Odds/mockups/limerick-compose-mockup.html` has all four fixes in it; match it.
 
 > Read `cw-deploys/MANIFEST.md` (Page standard), then open the Wordplay page wherever it now is (`cw-deploys/experiments/wordplay.html`, or `active/` if it has been hung) and the updated mockup, `CWVault/Archive/Odds/mockups/limerick-compose-mockup.html`. Four fixes; nothing else on the page changes.
 >
@@ -62,7 +62,7 @@ Paste this block into one Claude Code session at the root of `_CW`. The mockup `
 
 # The column and her poems, 29 Sept 2026 (Michael)
 
-Paste this block into one Claude Code session at the root of `_CW`, after the *Fixes, 29 Sept* block has been done. The mockup `CWVault/Archive/Odds/mockups/limerick-compose-mockup.html` has all of it; match it.
+Paste this block into one Claude Code session at the root of `cw`, after the *Fixes, 29 Sept* block has been done. The mockup `CWVault/Archive/Odds/mockups/limerick-compose-mockup.html` has all of it; match it.
 
 > Read `cw-deploys/MANIFEST.md` (Page standard) and `CWVault/Stories/Limericks-Puzzle.md` (the section *The column and her poems*). Open `cw-deploys/active/wordplay.html`, `cw-deploys/active/glass-geometry.html` and the updated mockup, `CWVault/Archive/Odds/mockups/limerick-compose-mockup.html`. Wordplay's controls move into Glass Geometry's left column, and she gets a way to see her own poems. Use Glass Geometry's own column and panel code and look (`#htw-panel`, `.htw-item`, `.htw-action-word`, the `htw-canvas` window that drags and closes), not a copy that drifts from it; if that means lifting it into a shelf file both pages load, do so and say so.
 >
@@ -90,7 +90,7 @@ Paste this block into one Claude Code session at the root of `_CW`, after the *F
 
 # One home for the texts, 29 Sept 2026 (Michael)
 
-Paste this block into one Claude Code session at the root of `_CW`.
+Paste this block into one Claude Code session at the root of `cw`.
 
 > The limericks now live in one place: `cw-deploys/stories/limericks.json`. `CWVault/Stories/Limericks-Puzzle.md` no longer carries the poems' words; it keeps the decisions, sources and checks, and lists what is live (read its section *The limericks: where they live*). Three small edits, nothing else:
 >

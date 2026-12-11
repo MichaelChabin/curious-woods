@@ -148,12 +148,12 @@ Floating freely over the canvas — roughly centered. Not anchored to the panel 
 ## 5. Art Repository and palettes.json ← NEW
 
 ### Folder
-`/Users/michaelchabin/CuriousWoods/prototypes/art/`
+`/Users/msc/CuriousWoods/prototypes/art/`
 
 This folder is the beginning of a system-wide art repository. For now it serves the palette picker. In future it will serve stories, geometry overlays, and other content. Structure it to grow — each painting could eventually have its own subfolder containing multiple image resolutions, palette, and notes. For now, flat folder with images and one JSON file is correct.
 
 ### palettes.json
-Location: `/Users/michaelchabin/CuriousWoods/prototypes/art/palettes.json`
+Location: `/Users/msc/CuriousWoods/prototypes/art/palettes.json`
 Already written. Contains 16 palettes — 3 defaults (with placeholder colors to be replaced) and 13 derived from images.
 
 **Palettes included:**

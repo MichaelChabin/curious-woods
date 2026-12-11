@@ -1,7 +1,7 @@
 ---
 status: Draft, 2 Oct 2026 — **not ready to paste.** Three things first, named under *Before pasting*. Michael to read the design note and this prompt together.
 role: The prompt that makes a child's palette the index to the World at the foot of a story. First use: *The Glass Rose* and Theophilus's World.
-how to use: When the three blockers are cleared, paste the prompt below whole into a Claude Code session in `_CW/`.
+how to use: When the three blockers are cleared, paste the prompt below whole into a Claude Code session in `cw/`.
 related: Labs/Time/Spec-Colours-on-the-Map.md, Stories/World-Theophilus.md, Labs/Time/Spec-Timeline-and-Map.md, claude/Archive/Prompt-Extract-Glass-Module.md
 ---
 

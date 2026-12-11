@@ -1,6 +1,6 @@
 ---
 status: Report, 9 Dec 2026, by a Claude Code session, on Michael's prompt `Prompt-Clear-The-Checkout-01.md` (from the third "time band" chat, on his word "Please do"). Part 1: looked, sorted, reported, changing nothing. Part 2 on Michael's word "Yes, with fixes", 9 Dec: the clear-out committed by itself (`f2ec8b3c`), with the two fixes; pushed on his word "Yes, push", the same day, and checked on curiouswoods.org.
-role: Everything uncommitted in `_CW` on 9 Dec, sorted into four heaps, and whether the 16 October clear-out can be committed by itself.
+role: Everything uncommitted in `cw` on 9 Dec, sorted into four heaps, and whether the 16 October clear-out can be committed by itself.
 related: Prompt-Clear-The-Checkout-01.md, Report-Time-Band-Bench-06.md, Report-Loose-Ends-01.md, ../../cw-deploys/MANIFEST.md
 updated: 2026-12-09
 ---
@@ -14,7 +14,7 @@ The October prompt files the prompt expected in A turned out to be December's: t
 
 A word on terms. *Committed* means saved into the project's history. *Pushed* means sent to GitHub, and from there to curiouswoods.org. Until the clear-out is committed **and** pushed, the 21 retired pages are still on the live site. I checked: `curiouswoods.org/experiments/globe-bench.html` still answers.
 
-There is one repository, not two. `CWVault/` and `cw-deploys/` both sit inside `_CW`, on `main`, level with GitHub (nothing waiting to push). Nothing was staged when I looked.
+There is one repository, not two. `CWVault/` and `cw-deploys/` both sit inside `cw`, on `main`, level with GitHub (nothing waiting to push). Nothing was staged when I looked.
 
 ## A. The 16 October clear-out: 45 items
 
@@ -130,7 +130,7 @@ Two files can't go to GitHub as they are. `Beads Cropped.mov` (255 MB) and `Bead
 
 - **A:** commit it by itself, with the 22 copies in `outdated-files/` so it reads as a move. Before that: strike `glass-module-bench` from the MANIFEST note and leave its stale copy out, and fix the three short redirects. Then push, on your word.
 - **B:** leave it to its owners. The time band chat can finish its own move into `Archive/` when it next commits. The dragon pages need a decision (below).
-- **C:** commit the vault writing, sketches and small pictures in one "vault backlog" commit. Tell git to ignore `prototypes/pictures-batch-*`, `Beads Analysis/` and `Beads Cropped.mov`, or move them out of `_CW`.
+- **C:** commit the vault writing, sketches and small pictures in one "vault backlog" commit. Tell git to ignore `prototypes/pictures-batch-*`, `Beads Analysis/` and `Beads Cropped.mov`, or move them out of `cw`.
 - **D:** delete the temporary file and `_to_delete/`, tell git to ignore `__pycache__`, move the Gaudí originals to `art-originals/`, and move the three spent ledger copies to `Archive/`.
 
 ## Needs Michael's eye

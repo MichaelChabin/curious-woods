@@ -181,7 +181,7 @@ New chats should be added to this table by the Project Manager when created.
 
 `cw-dev-tools.js` is a reusable overlay toolkit for prototype development.
 Spec: [[Spec CW Developer Toolkit]]
-File: `/Users/michaelchabin/CuriousWoods/tools/cw-dev-tools.js`
+File: `/Users/msc/CuriousWoods/tools/cw-dev-tools.js`
 
 Every coding chat should know this file exists and offer to include it
 (via `<script>` tag) when building any new prototype. The toolkit provides

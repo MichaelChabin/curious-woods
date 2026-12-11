@@ -2,7 +2,7 @@
 
 **For:** Prototyper, Designer, Coder
 **Built:** Prototyper session, March 17
-**File:** `/Users/michaelchabin/CuriousWoods/prototypes/proto-sound-workbench.html`
+**File:** `/Users/msc/CuriousWoods/prototypes/proto-sound-workbench.html`
 
 ---
 
@@ -107,7 +107,7 @@ This is the format the geometry tool's sound engine should consume.
 ## Server Setup
 
 ```bash
-cd /Users/michaelchabin/CuriousWoods
+cd /Users/msc/CuriousWoods
 python3 -m http.server 8000
 ```
 

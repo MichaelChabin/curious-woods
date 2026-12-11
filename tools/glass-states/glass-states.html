@@ -9,7 +9,7 @@
   hidden, so a canvas hash read there can be a stale frame. Here the frame loop runs on timers, pointer
   capture tolerates scripted gestures, and the clock is frozen for the hashed frame (the snap ring pulses).
 
-  How to run it, from _CW:
+  How to run it, from cw:
     git worktree add /tmp/committed HEAD               # the tree to compare against
     node tools/glass-states/serve.js /tmp/committed/cw-deploys 8777 &
     node tools/glass-states/serve.js cw-deploys 8775 &

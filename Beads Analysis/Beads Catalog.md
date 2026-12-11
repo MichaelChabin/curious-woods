@@ -1,6 +1,6 @@
 # Beads video — what's in it
 
-Source: `_CW/Beads Cropped.mov` (3:40, iPhone, Denver Art Museum).
+Source: `cw/Beads Cropped.mov` (3:40, iPhone, Denver Art Museum).
 Enhanced copy: `Beads Enhanced.mp4` (high-pass + gain; lines now read white on black; wall texture shows as faint contour ripples).
 Contact sheets (one frame every 3 s): `sheets/a.png` (0–75s), `b.png` (75–150s), `c.png` (150–220s).
 

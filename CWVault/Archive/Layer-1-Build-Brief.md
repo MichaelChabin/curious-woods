@@ -166,7 +166,7 @@ If a library is needed later (for complex object management or touch handling), 
 
 ## File Location
 
-Build at: `/Users/michaelchabin/CuriousWoods/CuriousWoods/` or `/Users/michaelchabin/CuriousWoods/prototypes/`
+Build at: `/Users/msc/CuriousWoods/CuriousWoods/` or `/Users/msc/CuriousWoods/prototypes/`
 
 Use `filesystem:` tools, NOT `bash_tool` — bash runs in a container without access to Michael's Mac filesystem.
 

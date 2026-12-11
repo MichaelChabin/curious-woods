@@ -8,8 +8,8 @@
 ## What We Built This Session
 
 ### Cursor Vocabulary Prototype
-**File:** `/Users/michaelchabin/CuriousWoods/prototypes/proto-cursor-mar16.html`
-**Server:** `cd /Users/michaelchabin/CuriousWoods && python3 -m http.server 8000`
+**File:** `/Users/msc/CuriousWoods/prototypes/proto-cursor-mar16.html`
+**Server:** `cd /Users/msc/CuriousWoods && python3 -m http.server 8000`
 **URL:** `http://localhost:8000/prototypes/proto-cursor-mar16.html`
 
 A fully interactive canvas prototype demonstrating the cursor vocabulary for
@@ -131,11 +131,11 @@ may need further refinement:
 
 | Item | Path |
 |------|------|
-| Cursor prototype | `/Users/michaelchabin/CuriousWoods/prototypes/proto-cursor-mar16.html` |
-| Prototypes folder | `/Users/michaelchabin/CuriousWoods/prototypes/` |
-| Geometry tool | `/Users/michaelchabin/CuriousWoods/cw-deploys/geometry-v1.html` |
-| Palettes JSON | `/Users/michaelchabin/CuriousWoods/cw-deploys/art/palettes.json` |
-| Vault active | `/Users/michaelchabin/CuriousWoods/CuriousWoods/01-ACTIVE/` |
+| Cursor prototype | `/Users/msc/CuriousWoods/prototypes/proto-cursor-mar16.html` |
+| Prototypes folder | `/Users/msc/CuriousWoods/prototypes/` |
+| Geometry tool | `/Users/msc/CuriousWoods/cw-deploys/geometry-v1.html` |
+| Palettes JSON | `/Users/msc/CuriousWoods/cw-deploys/art/palettes.json` |
+| Vault active | `/Users/msc/CuriousWoods/CuriousWoods/01-ACTIVE/` |
 
 ---
 
@@ -143,7 +143,7 @@ may need further refinement:
 
 Always launch from the CuriousWoods root so all folders are reachable:
 ```bash
-cd /Users/michaelchabin/CuriousWoods
+cd /Users/msc/CuriousWoods
 python3 -m http.server 8000
 ```
 

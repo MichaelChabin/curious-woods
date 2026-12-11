@@ -19,7 +19,7 @@ Every page or sketch that draws on a plane with 0 and 1, built, retired or sketc
 - **Benches:** `experiments/geo-2-glass-wright-window.html`, `same-glass-bench.html` (How many ways to make 9), `construct-coordinates.html` and `-v2.html`, `fog-map.html`, `glass-module-bench.html`, `clinks-triangular.html`, `bead-string.html`, `pi-beads.html`.
 - **Sketches:** `CWVault/Archive/Older-Versions/Sketch-Powers-in-Glass-01.html` to `-06.html` (look at `-06`; note only what changed across the six).
 - **Retired:** `outdated-files/geometry-v1-20260325.html`, `outdated-files/glass-multiplication.html`, `outdated-files/join-bench-2026-10-07.html`, and whatever in `outdated-files/experiments-retired-2026-10-16/` and `outdated-files/glass-lines-retired-2026-10-24/` is on the plane.
-- **Older, outside the repo:** `_msc/_mscVault/z_archive/coordinate-plane-control-panel_4.html` and `keypad_multiplication_4.html` (read only; don't copy them anywhere). `_CW/artifacts/continued-fraction-coordinates.tsx`, `continued-fraction-rectangle.tsx`, the three `random-walk-*.html`, and the two `planetary-scale-*.html`.
+- **Older, outside the repo:** `_msc/_mscVault/z_archive/coordinate-plane-control-panel_4.html` and `keypad_multiplication_4.html` (read only; don't copy them anywhere). `cw/artifacts/continued-fraction-coordinates.tsx`, `continued-fraction-rectangle.tsx`, the three `random-walk-*.html`, and the two `planetary-scale-*.html`.
 - **By name, if they exist anywhere:** `number-theory-v1.html`, a multiply bench, `multiplication-division-prototype`, `pi-counter-glass.html`, `bead-counter.html`.
 - **The engines:** `js/plane.js`, `js/glass.js`, `js/boards/`, `js/cw-number.js`. Say which pages use which, and which have their own drawing code.
 

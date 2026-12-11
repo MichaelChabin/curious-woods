@@ -89,7 +89,7 @@ Developed a complete design for a unified geometry construction environment — 
 
 ### Vault Path Correction
 
-The Obsidian vault is at `/Users/michaelchabin/CuriousWoods/CuriousWoods/` — not `/Users/michaelchabin/CuriousWoods/obsidian-vault/`. The startup prompt needs this path updated.
+The Obsidian vault is at `/Users/msc/CuriousWoods/CuriousWoods/` — not `/Users/msc/CuriousWoods/obsidian-vault/`. The startup prompt needs this path updated.
 
 ---
 
@@ -114,6 +114,6 @@ The coordinate plane is not handed to the child. She constructs it from two poin
 **Use `filesystem:` tools, NOT `bash_tool`** — bash runs in a container without access to Michael's Mac.
 
 **Allowed directories:**
-- /Users/michaelchabin/Desktop
-- /Users/michaelchabin/Documents
-- /Users/michaelchabin/CuriousWoods
+- /Users/msc/Desktop
+- /Users/msc/Documents
+- /Users/msc/CuriousWoods

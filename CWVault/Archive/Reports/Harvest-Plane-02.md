@@ -223,10 +223,10 @@ A slider on x squared onto y: the squares get denser but holes at 2, 3, 5 never 
 
 **Make a square** exists only in the 24 August panel build (above). Nothing live.
 
-**Rectangle Subdivision & Continued Fractions** · `_CW/artifacts/…rectangle.tsx` · outside the site
+**Rectangle Subdivision & Continued Fractions** · `cw/artifacts/…rectangle.tsx` · outside the site
 Two sliders make a rectangle; *Next Step* peels off the largest squares. No plane: no axes, y down.
 
-**Continued fraction coordinates** · `_CW/artifacts/…coordinates.tsx` · outside the site
+**Continued fraction coordinates** · `cw/artifacts/…coordinates.tsx` · outside the site
 A rectangle from 0 to where she clicks; *Next* squares off the smaller side.
 Keep: the convergents (1/1, 2/1, 3/2, 8/5) land as grid points, closing on the diagonal from both sides.
 
@@ -358,7 +358,7 @@ Keep: *Paint by overlap* bands the window by how deep the glass is stacked.
 Count beads round a circle, diameters 11 to 2,007; the closing gap drawn as a copper arc.
 Note: a bug. It divides by the beads on the diameter, so 101 across reads 3.1089, not 3.14.
 
-**Planetary Scale Explorer** · `_CW/artifacts/` · outside the site
+**Planetary Scale Explorer** · `cw/artifacts/` · outside the site
 "Let's put 0 at Earth's center and 1 at its surface." Planets at true size round the Earth. The grid it promises is never drawn.
 
 **Pull a bead** · bench. A plucked string. Not on the plane.
@@ -380,7 +380,7 @@ x + y = n, x · y = n, x² + y² = n as points; finer resolution fills in the cu
 
 ### Tools
 
-**Random Walk to Bell Curve** · `_CW/artifacts/` · outside the site
+**Random Walk to Bell Curve** · `cw/artifacts/` · outside the site
 Coins on a line from −15 to 15. Signed numbers.
 Keep: all the coins step together, so after N steps only every other place is filled: a comb, not a bell.
 

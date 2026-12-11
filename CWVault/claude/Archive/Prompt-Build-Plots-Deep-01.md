@@ -7,7 +7,7 @@ role: The build brief for the seven Deep Time plots: apply the data changes and 
 
 ## How to start
 
-> Read /Users/michaelchabin/_CW/CWVault/claude/Archive/Prompt-Build-Plots-Deep-01.md and follow it.
+> Read /Users/msc/cw/CWVault/claude/Archive/Prompt-Build-Plots-Deep-01.md and follow it.
 
 ## The prompt
 

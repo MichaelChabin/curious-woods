@@ -51,4 +51,4 @@ Michael: scope, style, the veto, and vouching for anything said in his name. Cla
 
 ## Where things are
 
-`_CW/` holds the vault and the deploys; the site is curiouswoods.org. `_msc/_mscVault/0. Claude/` is the iPad-visible copy of lists Claude keeps for Michael. Every chat reads this page first, then `Story-Voice.md` (how a story is written), `Rulings-Sept-2026.md` (what has been settled), and `Publishing-a-Story.md` (how a finished story reaches the site); Claude Code reads the board as well, for what is moving. The August ledgers are the record, not the map.
+`cw/` holds the vault and the deploys; the site is curiouswoods.org. `_msc/_mscVault/0. Claude/` is the iPad-visible copy of lists Claude keeps for Michael. Every chat reads this page first, then `Story-Voice.md` (how a story is written), `Rulings-Sept-2026.md` (what has been settled), and `Publishing-a-Story.md` (how a finished story reaches the site); Claude Code reads the board as well, for what is moving. The August ledgers are the record, not the map.

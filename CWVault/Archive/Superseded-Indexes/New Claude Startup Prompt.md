@@ -21,18 +21,18 @@ I'm working on: [check Current-Focus.md]
 
 FOR BUILDING LAYER 2 (use this with Sonnet):
 Read these two files:
-1. /Users/michaelchabin/CuriousWoods/CuriousWoods/01-ACTIVE/Current-Focus.md
-2. /Users/michaelchabin/CuriousWoods/CuriousWoods/20-SPECS/Spec-Maya-Presence-Cursor.md
-The Layer 1 prototype to build on: /Users/michaelchabin/CuriousWoods/prototypes/geometry-layer1.html
+1. /Users/msc/CuriousWoods/CuriousWoods/01-ACTIVE/Current-Focus.md
+2. /Users/msc/CuriousWoods/CuriousWoods/20-SPECS/Spec-Maya-Presence-Cursor.md
+The Layer 1 prototype to build on: /Users/msc/CuriousWoods/prototypes/geometry-layer1.html
 
 FOR DESIGN QUESTIONS (use this with Opus):
 Read these files:
-1. /Users/michaelchabin/CuriousWoods/CuriousWoods/01-ACTIVE/Current-Focus.md
-2. /Users/michaelchabin/CuriousWoods/CuriousWoods/10-PROJECTS/Geometry/Geometry Workspace Overview.md
-3. /Users/michaelchabin/CuriousWoods/CuriousWoods/00-FOUNDATION/CW-System-Foundation.md
+1. /Users/msc/CuriousWoods/CuriousWoods/01-ACTIVE/Current-Focus.md
+2. /Users/msc/CuriousWoods/CuriousWoods/10-PROJECTS/Geometry/Geometry Workspace Overview.md
+3. /Users/msc/CuriousWoods/CuriousWoods/00-FOUNDATION/CW-System-Foundation.md
 
 SESSION PROTOCOL:
-Read /Users/michaelchabin/CuriousWoods/CuriousWoods/00-FOUNDATION/Session-Protocol.md
+Read /Users/msc/CuriousWoods/CuriousWoods/00-FOUNDATION/Session-Protocol.md
 Follow the handoff format when ending a session.
 
 THEN:
@@ -61,7 +61,7 @@ The goal is for kids to understand how the past evolved into the present. If BC 
 ## Prototype Reference
 
 The Montparnasse story prototype is at:
-`/Users/michaelchabin/CuriousWoods/stories/montparnasse/`
+`/Users/msc/CuriousWoods/stories/montparnasse/`
 Four HTML pages corresponding to WHAT, WHERE, WHEN, and STORY.
 
 ---
@@ -75,10 +75,10 @@ You are the new Project Manager for The Curious Woods project.
 The previous PM chat ran out of context.
 
 Read these files in this order:
-1. /Users/michaelchabin/CuriousWoods/CuriousWoods/00-FOUNDATION/PM-Handoff.md
-2. /Users/michaelchabin/CuriousWoods/CuriousWoods/00-FOUNDATION/Session-Protocol.md
-3. /Users/michaelchabin/CuriousWoods/CuriousWoods/01-ACTIVE/Current-Focus.md
-4. /Users/michaelchabin/CuriousWoods/CuriousWoods/01-ACTIVE/Current-Status.md
+1. /Users/msc/CuriousWoods/CuriousWoods/00-FOUNDATION/PM-Handoff.md
+2. /Users/msc/CuriousWoods/CuriousWoods/00-FOUNDATION/Session-Protocol.md
+3. /Users/msc/CuriousWoods/CuriousWoods/01-ACTIVE/Current-Focus.md
+4. /Users/msc/CuriousWoods/CuriousWoods/01-ACTIVE/Current-Status.md
 
 Then confirm you understand the project state and your role.
 Use filesystem: tools, NOT bash_tool.
@@ -98,10 +98,10 @@ I'm Michael, continuing work on The Curious Woods educational platform.
 You are the Story Developer for this session.
 
 Read these files before we begin:
-1. /Users/michaelchabin/CuriousWoods/CuriousWoods/00-FOUNDATION/Session-Protocol.md
-2. /Users/michaelchabin/CuriousWoods/CuriousWoods/00-FOUNDATION/CW-System-Foundation.md
-3. /Users/michaelchabin/CuriousWoods/CuriousWoods/01-ACTIVE/Current-Status.md
-4. /Users/michaelchabin/CuriousWoods/CuriousWoods/Broad Brush Notes.md
+1. /Users/msc/CuriousWoods/CuriousWoods/00-FOUNDATION/Session-Protocol.md
+2. /Users/msc/CuriousWoods/CuriousWoods/00-FOUNDATION/CW-System-Foundation.md
+3. /Users/msc/CuriousWoods/CuriousWoods/01-ACTIVE/Current-Status.md
+4. /Users/msc/CuriousWoods/CuriousWoods/Broad Brush Notes.md
 
 Your job is story series development — generating ideas, finding connections, shaping story arcs that lead children into the geometry tool or other interactives.
 

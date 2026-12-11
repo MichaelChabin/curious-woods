@@ -10,7 +10,7 @@ updated: 2026-12-03
 ## Start here
 
 1. Read Worknote-Time-Band-01.md, then -02. Where they disagree, -02 wins. Where this page disagrees with either, this page wins.
-2. Read `CWVault/Archive/Reports/Report-Time-Band-Bench-02.md` on the Mac. Code's reports are the truth about the page. Ask for access to `~/_CW` if you don't have it.
+2. Read `CWVault/Archive/Reports/Report-Time-Band-Bench-02.md` on the Mac. Code's reports are the truth about the page. Ask for access to `~/cw` if you don't have it.
 3. Open the bench and use it: curiouswoods.org/experiments/time-band. Look at Life at 252 Ma and 66 Ma, and at the composers at 1787.
 
 ## What it is

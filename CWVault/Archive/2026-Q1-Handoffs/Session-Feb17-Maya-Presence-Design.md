@@ -212,7 +212,7 @@ A ten-year-old encountering this for the first time experiences it as magical. A
 
 ## Implementation Notes (For Sonnet)
 
-This is Layer 2 content. Layer 1 (construction engine) is complete at `/Users/michaelchabin/CuriousWoods/prototypes/geometry-layer1.html`.
+This is Layer 2 content. Layer 1 (construction engine) is complete at `/Users/msc/CuriousWoods/prototypes/geometry-layer1.html`.
 
 The wisp is technically tractable: a particle or light effect with state-driven behavior. Canvas or WebGL territory. Not trivial but nothing like animating a full character. The constraints of the form are an asset — you *can't* make her too expressive, so the design stays clean.
 

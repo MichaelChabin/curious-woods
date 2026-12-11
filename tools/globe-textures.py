@@ -11,7 +11,7 @@ noise on the sphere, so no seam and no pinch at the poles) and writes what the s
   cw-deploys/art/globe/rock-grain.png      a neutral rock grain for the inferred and fitted ages,
                                            the same noise recipe as molten.py's crust, one tone
                                            with grain and no climate in it (Michael, 12 Oct)
-Run from _CW/: python3 tools/globe-textures.py
+Run from cw/: python3 tools/globe-textures.py
 """
 import numpy as np
 from PIL import Image

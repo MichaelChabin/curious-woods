@@ -10,7 +10,7 @@ Last updated: March 16, 2026 by Project Manager
 ## Quick Status
 
 **✅ GLASS INTERACTIVE — SUBSTANTIALLY COMPLETE**
-- Active file: `/Users/michaelchabin/CuriousWoods/cw-deploys/geometry-v1.html`
+- Active file: `/Users/msc/CuriousWoods/cw-deploys/geometry-v1.html`
 - Construction engine, fill system, palette tool, Constructions panel (basic structure), tools menu — all working
 - Numbers feature (axis labels) shipped March 16 — see Handoff-Mar16-Numbers.md
 - New Coder starts from Handoff-Coder-Mar16.md — supersedes all earlier coder handoffs
@@ -35,7 +35,7 @@ See Handoff-Coder-Mar16.md for full design and implementation detail.
 ## What Has Been Built (as of March 16, 2026)
 
 ### Active File
-**`/Users/michaelchabin/CuriousWoods/cw-deploys/geometry-v1.html`**
+**`/Users/msc/CuriousWoods/cw-deploys/geometry-v1.html`**
 This is the single working file. All previous files superseded.
 Deploy: drag `cw-deploys/` folder to Netlify → curiouswoods.netlify.app
 
@@ -94,21 +94,21 @@ Deploy: drag `cw-deploys/` folder to Netlify → curiouswoods.netlify.app
 
 | Item | Path |
 |------|------|
-| Active file | `/Users/michaelchabin/CuriousWoods/cw-deploys/geometry-v1.html` |
-| Palettes JSON | `/Users/michaelchabin/CuriousWoods/cw-deploys/art/palettes.json` |
-| Art images | `/Users/michaelchabin/CuriousWoods/cw-deploys/art/` |
-| Model SVGs | `/Users/michaelchabin/CuriousWoods/cw-deploys/models/` |
-| Model logs | `/Users/michaelchabin/CuriousWoods/cw-deploys/models/logs/` |
-| Model previews | `/Users/michaelchabin/CuriousWoods/cw-deploys/models/previews/` |
-| Dev tools | `/Users/michaelchabin/CuriousWoods/tools/cw-dev-tools.js` |
-| Deploy folder | `/Users/michaelchabin/CuriousWoods/cw-deploys/` |
-| Vault root | `/Users/michaelchabin/CuriousWoods/CuriousWoods/` |
+| Active file | `/Users/msc/CuriousWoods/cw-deploys/geometry-v1.html` |
+| Palettes JSON | `/Users/msc/CuriousWoods/cw-deploys/art/palettes.json` |
+| Art images | `/Users/msc/CuriousWoods/cw-deploys/art/` |
+| Model SVGs | `/Users/msc/CuriousWoods/cw-deploys/models/` |
+| Model logs | `/Users/msc/CuriousWoods/cw-deploys/models/logs/` |
+| Model previews | `/Users/msc/CuriousWoods/cw-deploys/models/previews/` |
+| Dev tools | `/Users/msc/CuriousWoods/tools/cw-dev-tools.js` |
+| Deploy folder | `/Users/msc/CuriousWoods/cw-deploys/` |
+| Vault root | `/Users/msc/CuriousWoods/CuriousWoods/` |
 
 **Deploy workflow:** `cw-deploys/` is both the working folder and the deploy target.
 Drag `cw-deploys/` to Netlify to deploy. Root `index.html` routes to available tools.
 Verified working March 7.
 
-**Folder structure at `/Users/michaelchabin/CuriousWoods/`:**
+**Folder structure at `/Users/msc/CuriousWoods/`:**
 - `CuriousWoods/` — Obsidian vault (documents only)
 - `cw-deploys/` — working files + Netlify deploy target
 - `stories/` — story HTML files

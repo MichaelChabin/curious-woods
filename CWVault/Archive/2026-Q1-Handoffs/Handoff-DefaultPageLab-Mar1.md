@@ -16,13 +16,13 @@ simultaneously — that's intentional, not confusion.
 ## Files on disk
 
 ```
-/Users/michaelchabin/CuriousWoods/tools/cw-dev-tools.js
-/Users/michaelchabin/CuriousWoods/prototypes/cw-default-page-lab.html
+/Users/msc/CuriousWoods/tools/cw-dev-tools.js
+/Users/msc/CuriousWoods/prototypes/cw-default-page-lab.html
 ```
 
 Open the HTML file via local server (Safari has file:// restrictions):
 ```
-cd /Users/michaelchabin/CuriousWoods
+cd /Users/msc/CuriousWoods
 python3 -m http.server 8080
 ```
 Then open: http://localhost:8080/prototypes/cw-default-page-lab.html

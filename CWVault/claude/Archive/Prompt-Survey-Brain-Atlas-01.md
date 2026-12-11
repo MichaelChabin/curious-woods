@@ -25,7 +25,7 @@ This step does not build that. It finds out whether the data can carry it.
 
 ## What to fetch
 
-Put all downloads in a new folder, `_CW/atlas-sources/brain/`, with one subfolder per source. Don't add them to git. Save each source's licence text and README beside its files, and record the URL and the date fetched.
+Put all downloads in a new folder, `cw/atlas-sources/brain/`, with one subfolder per source. Don't add them to git. Save each source's licence text and README beside its files, and record the URL and the date fetched.
 
 1. **First choice: Allen Human Reference Atlas – 3D, 2020, as converted by HuBMAP.** The "Allen Brain" models (female and male) in GLB, from the CCF 3D Reference Object Library: `https://hubmapconsortium.github.io/ccf/pages/ccf-3d-reference-library.html`. Take the newest release. Both are stated to be CC BY 4.0.
 2. **Its source volume**, only if the GLB falls short (see below): `http://download.alleninstitute.org/informatics-archive/allen_human_reference_atlas_3d_2020/version_1/`. Read its README first. Note that the MRI template it was drawn on (ICBM 2009b, McGill) has its own terms; report them, don't assume.

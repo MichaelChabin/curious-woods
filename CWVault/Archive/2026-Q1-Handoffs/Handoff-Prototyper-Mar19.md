@@ -85,18 +85,18 @@ Faded segments remain fully selectable (single-click still works). This is consi
 
 | Item | Path |
 |------|------|
-| Cursor modes prototype | `/Users/michaelchabin/CuriousWoods/prototypes/proto-cursor-modes.html` |
-| Sound workbench | `/Users/michaelchabin/CuriousWoods/prototypes/proto-sound-workbench.html` |
-| Cursor vocabulary prototype (older, eraser shape) | `/Users/michaelchabin/CuriousWoods/prototypes/proto-cursor-mar16.html` |
-| Geometry tool | `/Users/michaelchabin/CuriousWoods/cw-deploys/geometry-v1.html` |
-| Vault active | `/Users/michaelchabin/CuriousWoods/CuriousWoods/01-Active/` |
+| Cursor modes prototype | `/Users/msc/CuriousWoods/prototypes/proto-cursor-modes.html` |
+| Sound workbench | `/Users/msc/CuriousWoods/prototypes/proto-sound-workbench.html` |
+| Cursor vocabulary prototype (older, eraser shape) | `/Users/msc/CuriousWoods/prototypes/proto-cursor-mar16.html` |
+| Geometry tool | `/Users/msc/CuriousWoods/cw-deploys/geometry-v1.html` |
+| Vault active | `/Users/msc/CuriousWoods/CuriousWoods/01-Active/` |
 
 ---
 
 ## Server Setup
 
 ```bash
-cd /Users/michaelchabin/CuriousWoods
+cd /Users/msc/CuriousWoods
 python3 -m http.server 8000
 ```
 

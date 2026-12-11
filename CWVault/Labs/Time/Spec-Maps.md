@@ -153,7 +153,7 @@ Same component in all three. `cwMap` does not know what box it is in.
 
 ## Where the ground comes from
 
-**ETOPO 2022** (NOAA), land and sea floor in one grid, ice-surface and bedrock versions both. Public domain. **Natural Earth** for country outlines and rivers. Public domain. Downloaded once, rendered once, never touched at runtime. Source grids live in `_CW/_data/`, outside the deploy tree.
+**ETOPO 2022** (NOAA), land and sea floor in one grid, ice-surface and bedrock versions both. Public domain. **Natural Earth** for country outlines and rivers. Public domain. Downloaded once, rendered once, never touched at runtime. Source grids live in `cw/_data/`, outside the deploy tree.
 
 **Ice is not a height.** Ice surface minus bedrock is thickness; where there is ice the colour comes from the ice ramp. Greenland is white because it is white. Today the ice is painted into the base picture; under the ruling below it becomes a layer.
 

@@ -9,7 +9,7 @@
 ## What Has Been Built
 
 The working prototype is a single file:
-`/Users/michaelchabin/CuriousWoods/prototypes/geometry-v1.html`
+`/Users/msc/CuriousWoods/prototypes/geometry-v1.html`
 
 It is substantially complete as a construction and coloring tool. The following are all working and tested:
 
@@ -111,18 +111,18 @@ The "fix / free" label (option 1) was described as fitting CW's "words not butto
 
 | Item | Path |
 |------|------|
-| Main prototype | `/Users/michaelchabin/CuriousWoods/prototypes/geometry-v1.html` |
-| Model SVGs | `/Users/michaelchabin/CuriousWoods/prototypes/models/` |
-| Palette data | `/Users/michaelchabin/CuriousWoods/prototypes/art/palettes.json` |
-| Dev tools | `/Users/michaelchabin/CuriousWoods/tools/cw-dev-tools.js` |
-| Vault root | `/Users/michaelchabin/CuriousWoods/CuriousWoods/` |
+| Main prototype | `/Users/msc/CuriousWoods/prototypes/geometry-v1.html` |
+| Model SVGs | `/Users/msc/CuriousWoods/prototypes/models/` |
+| Palette data | `/Users/msc/CuriousWoods/prototypes/art/palettes.json` |
+| Dev tools | `/Users/msc/CuriousWoods/tools/cw-dev-tools.js` |
+| Vault root | `/Users/msc/CuriousWoods/CuriousWoods/` |
 
 ---
 
 ## How to Start a Designer Session
 
 1. Read this document
-2. Open the prototype in Safari: `/Users/michaelchabin/CuriousWoods/prototypes/geometry-v1.html`
+2. Open the prototype in Safari: `/Users/msc/CuriousWoods/prototypes/geometry-v1.html`
 3. Try: hover Tools → Color → select a color → draw a construction → close a region (fill appears with glow) → tap the fill with a color selected
 4. Try: hover Tools → Drawing Guide → drag the guide → try to construct through it (this is the problem)
 5. The key question for the session is the Drawing Guide click-through solution
