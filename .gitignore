@@ -6,3 +6,14 @@ cw-deploys-2/
 cw-deploys/_data/
 art-originals/
 
+
+# Kept on disk, not in git (11 Dec 2026): large videos, and the raw pictures
+# downloaded while choosing pictures (the notes, scripts and chosen pictures are committed).
+Beads Cropped.mov
+Beads Analysis/Beads Enhanced.mp4
+prototypes/pictures-batch-*/r2/**/*.jpg
+prototypes/pictures-batch-*/r2/**/*.JPG
+prototypes/pictures-batch-*/r2/**/*.png
+prototypes/pictures-batch-*/r2/**/*.tif
+prototypes/pictures-batch-*/r2/**/*.html
+__pycache__/
