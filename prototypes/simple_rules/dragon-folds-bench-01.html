@@ -1,0 +1,50 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Dragon curve: folds</title>
+<style>
+:root{--text-primary:#2c2c2a;--text-secondary:#6b6a66;--surface-2:#f6f4ee;--border:#d8d5cc;--radius:8px;--font-mono:ui-monospace,Menlo,monospace;color-scheme:light}
+@media (prefers-color-scheme:dark){:root{--text-primary:#ecebe6;--text-secondary:#a9a79f;--surface-2:#22221f;--border:#44433e;color-scheme:dark}}
+body{font-family:system-ui,-apple-system,sans-serif;color:var(--text-primary);background:Canvas;max-width:560px;margin:24px auto;padding:0 16px}
+button{font:inherit;font-size:14px;padding:6px 12px;border:0.5px solid var(--border);border-radius:var(--radius);background:transparent;color:var(--text-primary);cursor:pointer}
+.ti{display:none}
+input[type=range]{accent-color:#1D9E75}
+</style></head><body>
+<div style="padding: 0.5rem 0;">
+<canvas id="c" style="width: 100%; aspect-ratio: 1; display: block; border: 0.5px solid var(--border); border-radius: var(--radius);"></canvas>
+<div style="display: flex; align-items: baseline; gap: 16px; margin: 12px 0 8px;">
+<span style="font-size: 14px; color: var(--text-secondary);">Folds <span id="fo" style="font-size: 20px; font-weight: 500; color: var(--text-primary);"></span></span>
+<span style="font-size: 14px; color: var(--text-secondary);">Pieces <span id="po" style="font-size: 20px; font-weight: 500; color: var(--text-primary);"></span></span>
+</div>
+<div id="tu" style="font-size: 13px; color: var(--text-secondary); font-family: var(--font-mono); word-break: break-all; min-height: 20px; margin-bottom: 10px;"></div>
+<div style="display: flex; align-items: center; gap: 8px; margin-bottom: 12px;">
+<button id="dn" aria-label="One fold fewer" style="min-width: 40px;">&minus;</button>
+<input type="range" id="f" min="0" max="14" step="1" value="4" style="flex: 1;">
+<button id="up" aria-label="One more fold" style="min-width: 40px;">+</button>
+</div>
+<label style="display: flex; align-items: center; gap: 8px; font-size: 14px;"><input type="checkbox" id="four"> Four dragons from one point</label>
+</div>
+<script>
+const $=id=>document.getElementById(id), cv=$('c'), ctx=cv.getContext('2d');
+const cols=['#1D9E75','#D85A30','#378ADD','#BA7517'];
+function css(v){return getComputedStyle(document.documentElement).getPropertyValue(v).trim()||'#000';}
+function turns(n){let s=[]; for(let i=0;i<n;i++){const back=s.slice().reverse().map(t=>-t); s=s.concat([1],back);} return s;}
+function path(seq,h0){const DX=[1,0,-1,0], DY=[0,1,0,-1]; let x=0,y=0,h=h0; const p=[[0,0]]; x+=DX[h]; y+=DY[h]; p.push([x,y]); for(const t of seq){h=(h+(t>0?1:3))%4; x+=DX[h]; y+=DY[h]; p.push([x,y]);} return p;}
+function size(){const w=cv.clientWidth,r=window.devicePixelRatio||1; cv.width=Math.round(w*r); cv.height=Math.round(w*r); draw();}
+function draw(){const n=+$('f').value, four=$('four').checked, seq=turns(n);
+const paths=(four?[0,1,2,3]:[0]).map(h=>path(seq,h));
+let mnx=1e9,mny=1e9,mxx=-1e9,mxy=-1e9; paths.forEach(p=>p.forEach(([x,y])=>{if(x<mnx)mnx=x; if(y<mny)mny=y; if(x>mxx)mxx=x; if(y>mxy)mxy=y;}));
+const W=cv.width, pad=W*0.06, sc=(W-2*pad)/Math.max(mxx-mnx,mxy-mny,1); const ox=pad+((W-2*pad)-(mxx-mnx)*sc)/2-mnx*sc, oy=pad+((W-2*pad)-(mxy-mny)*sc)/2-mny*sc;
+ctx.fillStyle=css('--surface-2'); ctx.fillRect(0,0,W,W); ctx.lineCap='round'; ctx.lineJoin='round';
+const lw=Math.max(1, Math.min(sc*0.35, 6*(window.devicePixelRatio||1)));
+paths.forEach((p,k)=>{ctx.strokeStyle=four?cols[k]:cols[0]; ctx.lineWidth=lw; ctx.beginPath(); ctx.moveTo(ox+p[0][0]*sc, oy+p[0][1]*sc); for(let i=1;i<p.length;i++) ctx.lineTo(ox+p[i][0]*sc, oy+p[i][1]*sc); ctx.stroke();});
+if(!four){const p=paths[0]; ctx.fillStyle=css('--text-primary'); ctx.beginPath(); ctx.arc(ox+p[0][0]*sc, oy+p[0][1]*sc, Math.max(3,lw*1.2), 0, 6.2832); ctx.fill();}
+$('fo').textContent=n; $('po').textContent=Math.pow(2,n).toLocaleString();
+$('tu').textContent= n===0 ? 'No creases yet' : (n<=5 ? 'Turns: '+seq.map(t=>t>0?'R':'L').join(' ') : 'Turns: too many to list ('+seq.length.toLocaleString()+')');}
+function setF(v){$('f').value=Math.max(0,Math.min(14,v)); draw();}
+$('f').oninput=draw; $('four').onchange=draw;
+$('dn').onclick=()=>setF(+$('f').value-1); $('up').onclick=()=>setF(+$('f').value+1);
+window.addEventListener('resize',size);
+size();
+</script>
+</body></html>

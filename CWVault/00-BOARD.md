@@ -99,6 +99,7 @@ by name.
 - Map tools, T8 and T9 waiting on Michael's read of the voice paragraphs.
 - Wordplay (the limerick puzzle) — hung; *The next 28* await Michael's yes.
 - The Frankenstein constellation — the hub waits on Michael's read.
+- The dragon curve — two unfinished benches (dots, folds) and a handoff, unstamped; moved out of `cw-deploys/experiments/simple_rules/` to `prototypes/simple_rules/` on 11 Dec so they are kept and not public.
 - Continued fractions; random walks on a lattice (*The Drunk Man and the Drunk Bird*); the Shortest Paths constellation; story panels; Maya's unasked-for door.
 
 ## Parked — cold
