@@ -1,0 +1,1154 @@
+{
+  "status": 200,
+  "responseCode": 1,
+  "response": {
+    "rows": [
+      {
+        "id": "sro-1663946979444-1663946994328-0",
+        "title": "A comparison of terpenoid and leaf fossil vegetation proxies in Paleocene and Eocene Bighorn Basin sediments",
+        "unitCode": "SLA_SRO",
+        "type": "edanmdm",
+        "url": "edanmdm:slasro_120854",
+        "content": {
+          "freetext": {
+            "date": [
+              {
+                "label": "Year",
+                "content": "2014"
+              }
+            ],
+            "name": [
+              {
+                "label": "Author",
+                "content": "Diefendorf, Aaron F."
+              },
+              {
+                "label": "Author",
+                "content": "Freeman, Katherine H."
+              },
+              {
+                "label": "Author",
+                "content": "Wing, Scott L."
+              }
+            ],
+            "notes": [
+              {
+                "label": "Citation",
+                "content": "Diefendorf, Aaron F., Freeman, Katherine H., and Wing, Scott L. 2014. \"<a href=\"https://repository.si.edu/handle/10088/22676\">A comparison of terpenoid and leaf fossil vegetation proxies in Paleocene and Eocene Bighorn Basin sediments</a>.\" <em>Organic Geochemistry</em>, 71 30–42. <a href=\"https://doi.org/10.1016/j.orggeochem.2014.04.004\">https://doi.org/10.1016/j.orggeochem.2014.04.004</a>."
+              }
+            ],
+            "dataSource": [
+              {
+                "label": "Data source",
+                "content": "Smithsonian Libraries and Archives"
+              }
+            ],
+            "identifier": [
+              {
+                "label": "Identifier",
+                "content": "120854"
+              },
+              {
+                "label": "DOI",
+                "content": "https://doi.org/10.1016/j.orggeochem.2014.04.004"
+              },
+              {
+                "label": "ISSN",
+                "content": "0146-6380"
+              }
+            ],
+            "objectType": [
+              {
+                "label": "Object Type",
+                "content": "Smithsonian staff publication"
+              }
+            ]
+          },
+          "indexedStructured": {
+            "date": [
+              "2010s"
+            ],
+            "name": [
+              {
+                "type": "author",
+                "content": "Diefendorf, Aaron F."
+              },
+              {
+                "type": "author",
+                "content": "Freeman, Katherine H."
+              },
+              {
+                "type": "author",
+                "content": "Wing, Scott L."
+              }
+            ],
+            "object_type": [
+              "Journal Article",
+              "Smithsonian staff publications"
+            ]
+          },
+          "descriptiveNonRepeating": {
+            "title": {
+              "label": "Title",
+              "content": "A comparison of terpenoid and leaf fossil vegetation proxies in Paleocene and Eocene Bighorn Basin sediments"
+            },
+            "record_ID": "slasro_120854",
+            "unit_code": "SLA_SRO",
+            "title_sort": "A COMPARISON OF TERPENOID AND LEAF FOSSIL VEGETATION PROXIES IN PALEOCENE AND EOCENE BIGHORN BASIN SEDIMENTS",
+            "data_source": "Smithsonian Libraries and Archives",
+            "record_link": "https://repository.si.edu/handle/10088/22676",
+            "metadata_usage": {
+              "access": "CC0"
+            }
+          }
+        },
+        "hash": "d58bdf5e2d30ecadfa26fa09bfd79197cd76129e",
+        "docSignature": "6939bff60946f789230bd893c101b30c",
+        "timestamp": "1663956051",
+        "lastTimeUpdated": "1788429621",
+        "version": "1788426416"
+      },
+      {
+        "id": "sro-1663946979444-1663947002626-1",
+        "title": "Fossil Araceae from a Paleocene Neotropical rainforest in Colombia",
+        "unitCode": "SLA_SRO",
+        "type": "edanmdm",
+        "url": "edanmdm:slasro_77728",
+        "content": {
+          "freetext": {
+            "date": [
+              {
+                "label": "Year",
+                "content": "2008"
+              }
+            ],
+            "name": [
+              {
+                "label": "Author",
+                "content": "Herrera, Fabiany A."
+              },
+              {
+                "label": "Author",
+                "content": "Jaramillo, Carlos A."
+              },
+              {
+                "label": "Author",
+                "content": "Dilcher, David L."
+              },
+              {
+                "label": "Author",
+                "content": "Wing, Scott L."
+              },
+              {
+                "label": "Author",
+                "content": "Gomez-N., Carolina"
+              }
+            ],
+            "notes": [
+              {
+                "label": "Citation",
+                "content": "Herrera, Fabiany A., Jaramillo, Carlos A., Dilcher, David L., Wing, Scott L., and Gomez-N., Carolina. 2008. \"<a href=\"https://repository.si.edu/handle/10088/8804\">Fossil Araceae from a Paleocene Neotropical rainforest in Colombia</a>.\" <em>American Journal of Botany</em>, 95, (12) 1569–1583. <a href=\"https://doi.org/10.3732/ajb.0800172\">https://doi.org/10.3732/ajb.0800172</a>."
+              }
+            ],
+            "dataSource": [
+              {
+                "label": "Data source",
+                "content": "Smithsonian Libraries and Archives"
+              }
+            ],
+            "identifier": [
+              {
+                "label": "Identifier",
+                "content": "77728"
+              },
+              {
+                "label": "DOI",
+                "content": "https://doi.org/10.3732/ajb.0800172"
+              },
+              {
+                "label": "ISSN",
+                "content": "0002-9122"
+              }
+            ],
+            "objectType": [
+              {
+                "label": "Object Type",
+                "content": "Smithsonian staff publication"
+              }
+            ]
+          },
+          "indexedStructured": {
+            "date": [
+              "2000s"
+            ],
+            "name": [
+              {
+                "type": "author",
+                "content": "Herrera, Fabiany A."
+              },
+              {
+                "type": "author",
+                "content": "Jaramillo, Carlos A."
+              },
+              {
+                "type": "author",
+                "content": "Dilcher, David L."
+              },
+              {
+                "type": "author",
+                "content": "Wing, Scott L."
+              },
+              {
+                "type": "author",
+                "content": "Gomez-N., Carolina"
+              }
+            ],
+            "object_type": [
+              "Journal Article",
+              "Smithsonian staff publications"
+            ]
+          },
+          "descriptiveNonRepeating": {
+            "title": {
+              "label": "Title",
+              "content": "Fossil Araceae from a Paleocene Neotropical rainforest in Colombia"
+            },
+            "record_ID": "slasro_77728",
+            "unit_code": "SLA_SRO",
+            "title_sort": "FOSSIL ARACEAE FROM A PALEOCENE NEOTROPICAL RAINFOREST IN COLOMBIA",
+            "data_source": "Smithsonian Libraries and Archives",
+            "record_link": "https://repository.si.edu/handle/10088/8804",
+            "metadata_usage": {
+              "access": "CC0"
+            }
+          }
+        },
+        "hash": "f50ebc02e36b47d4b724874fb405ffcd8fddb34c",
+        "docSignature": "ddc6c15ebd161135f562ff46bef4e10d",
+        "timestamp": "1663956098",
+        "lastTimeUpdated": "1789812636",
+        "version": "1789809420"
+      },
+      {
+        "id": "sro-1663946979444-1663946998513-2",
+        "title": "Phytogeographic implications of fossil endocarps of Menispermaceae from the Paleocene of Colombia",
+        "unitCode": "SLA_SRO",
+        "type": "edanmdm",
+        "url": "edanmdm:slasro_108670",
+        "content": {
+          "freetext": {
+            "date": [
+              {
+                "label": "Year",
+                "content": "2011"
+              }
+            ],
+            "name": [
+              {
+                "label": "Author",
+                "content": "Herrera, Fabiany"
+              },
+              {
+                "label": "Author",
+                "content": "Manchester, Steven R."
+              },
+              {
+                "label": "Author",
+                "content": "Hoot, Sara B."
+              },
+              {
+                "label": "Author",
+                "content": "Wefferling, Keir M."
+              },
+              {
+                "label": "Author",
+                "content": "Carvalho, Mónica R."
+              },
+              {
+                "label": "Author",
+                "content": "Jaramillo, Carlos A."
+              }
+            ],
+            "notes": [
+              {
+                "label": "Citation",
+                "content": "Herrera, Fabiany, Manchester, Steven R., Hoot, Sara B., Wefferling, Keir M., Carvalho, Mónica R., and Jaramillo, Carlos A. 2011. \"<a href=\"https://stri-apps.si.edu/docs/publications/pdfs/STRI-W_Jaramillo_2011_Herrera_etal_Menispermaceae_endocarps.pdf\">Phytogeographic implications of fossil endocarps of Menispermaceae from the Paleocene of Colombia</a>.\" <em>American Journal of Botany</em>, 98, (12) 2004–2017. <a href=\"https://doi.org/10.3732/ajb.1000461\">https://doi.org/10.3732/ajb.1000461</a>."
+              }
+            ],
+            "dataSource": [
+              {
+                "label": "Data source",
+                "content": "Smithsonian Libraries and Archives"
+              }
+            ],
+            "identifier": [
+              {
+                "label": "Identifier",
+                "content": "108670"
+              },
+              {
+                "label": "DOI",
+                "content": "https://doi.org/10.3732/ajb.1000461"
+              },
+              {
+                "label": "ISSN",
+                "content": "0002-9122"
+              }
+            ],
+            "objectType": [
+              {
+                "label": "Object Type",
+                "content": "Smithsonian staff publication"
+              }
+            ]
+          },
+          "indexedStructured": {
+            "date": [
+              "2010s"
+            ],
+            "name": [
+              {
+                "type": "author",
+                "content": "Herrera, Fabiany"
+              },
+              {
+                "type": "author",
+                "content": "Manchester, Steven R."
+              },
+              {
+                "type": "author",
+                "content": "Hoot, Sara B."
+              },
+              {
+                "type": "author",
+                "content": "Wefferling, Keir M."
+              },
+              {
+                "type": "author",
+                "content": "Carvalho, Mónica R."
+              },
+              {
+                "type": "author",
+                "content": "Jaramillo, Carlos A."
+              }
+            ],
+            "object_type": [
+              "Journal Article",
+              "Smithsonian staff publications"
+            ]
+          },
+          "descriptiveNonRepeating": {
+            "title": {
+              "label": "Title",
+              "content": "Phytogeographic implications of fossil endocarps of Menispermaceae from the Paleocene of Colombia"
+            },
+            "record_ID": "slasro_108670",
+            "unit_code": "SLA_SRO",
+            "title_sort": "PHYTOGEOGRAPHIC IMPLICATIONS OF FOSSIL ENDOCARPS OF MENISPERMACEAE FROM THE PALEOCENE OF COLOMBIA",
+            "data_source": "Smithsonian Libraries and Archives",
+            "record_link": "https://stri-apps.si.edu/docs/publications/pdfs/STRI-W_Jaramillo_2011_Herrera_etal_Menispermaceae_endocarps.pdf",
+            "metadata_usage": {
+              "access": "CC0"
+            }
+          }
+        },
+        "hash": "419dd5cb304b61a6e44e37c98d95667a805d0f1c",
+        "docSignature": "aeaa1e52bca6f7b99d10961a6e7eeed2",
+        "timestamp": "1663956044",
+        "lastTimeUpdated": "1788429621",
+        "version": "1788426416"
+      },
+      {
+        "id": "sro-1663946979444-1663947002234-0",
+        "title": "Late Paleocene fossils from the Cerrejón Formation, Colombia, are the earliest record of Neotropical rainforest",
+        "unitCode": "SLA_SRO",
+        "type": "edanmdm",
+        "url": "edanmdm:slasro_80574",
+        "content": {
+          "freetext": {
+            "date": [
+              {
+                "label": "Year",
+                "content": "2009"
+              }
+            ],
+            "name": [
+              {
+                "label": "Author",
+                "content": "Wing, Scott L."
+              },
+              {
+                "label": "Author",
+                "content": "Herrera, Fabiany"
+              },
+              {
+                "label": "Author",
+                "content": "Jaramillo, Carlos A."
+              },
+              {
+                "label": "Author",
+                "content": "Gómez-Navarro, Carolina"
+              },
+              {
+                "label": "Author",
+                "content": "Wilf, Peter"
+              },
+              {
+                "label": "Author",
+                "content": "Labandeira, Conrad C."
+              }
+            ],
+            "notes": [
+              {
+                "label": "Citation",
+                "content": "Wing, Scott L., Herrera, Fabiany, Jaramillo, Carlos A., Gómez-Navarro, Carolina, Wilf, Peter, and Labandeira, Conrad C. 2009. \"<a href=\"https://repository.si.edu/handle/10088/8393\">Late Paleocene fossils from the Cerrejón Formation, Colombia, are the earliest record of Neotropical rainforest</a>.\" <em>Proceedings of the National Academy of Sciences of the United States of America</em>, 106, (44) 18627–18632. <a href=\"https://doi.org/10.1073/pnas.0905130106\">https://doi.org/10.1073/pnas.0905130106</a>."
+              }
+            ],
+            "dataSource": [
+              {
+                "label": "Data source",
+                "content": "Smithsonian Libraries and Archives"
+              }
+            ],
+            "identifier": [
+              {
+                "label": "Identifier",
+                "content": "80574"
+              },
+              {
+                "label": "DOI",
+                "content": "https://doi.org/10.1073/pnas.0905130106"
+              },
+              {
+                "label": "ISSN",
+                "content": "0027-8424"
+              }
+            ],
+            "objectType": [
+              {
+                "label": "Object Type",
+                "content": "Smithsonian staff publication"
+              }
+            ]
+          },
+          "indexedStructured": {
+            "date": [
+              "2000s"
+            ],
+            "name": [
+              {
+                "type": "author",
+                "content": "Wing, Scott L."
+              },
+              {
+                "type": "author",
+                "content": "Herrera, Fabiany"
+              },
+              {
+                "type": "author",
+                "content": "Jaramillo, Carlos A."
+              },
+              {
+                "type": "author",
+                "content": "Gómez-Navarro, Carolina"
+              },
+              {
+                "type": "author",
+                "content": "Wilf, Peter"
+              },
+              {
+                "type": "author",
+                "content": "Labandeira, Conrad C."
+              }
+            ],
+            "object_type": [
+              "Journal Article",
+              "Smithsonian staff publications"
+            ]
+          },
+          "descriptiveNonRepeating": {
+            "title": {
+              "label": "Title",
+              "content": "Late Paleocene fossils from the Cerrejón Formation, Colombia, are the earliest record of Neotropical rainforest"
+            },
+            "record_ID": "slasro_80574",
+            "unit_code": "SLA_SRO",
+            "title_sort": "LATE PALEOCENE FOSSILS FROM THE CERREJÓN FORMATION, COLOMBIA, ARE THE EARLIEST RECORD OF NEOTROPICAL RAINFOREST",
+            "data_source": "Smithsonian Libraries and Archives",
+            "record_link": "https://repository.si.edu/handle/10088/8393",
+            "metadata_usage": {
+              "access": "CC0"
+            }
+          }
+        },
+        "hash": "ea0e62e3d9ea2acb319f8a35bbdf6f146a1c1127",
+        "docSignature": "7124073c374be2cc766a1071596b6d27",
+        "timestamp": "1663956100",
+        "lastTimeUpdated": "1788429621",
+        "version": "1788426416"
+      },
+      {
+        "id": "ld1-1646149545906-1646150726393-1",
+        "title": "Stratigrafiia i dvustvorchatye molliuski datskikh i paleotsenovykh otlozheniĭ Zakaspiia / G.S. Panteleev",
+        "unitCode": "SIL",
+        "type": "edanmdm",
+        "url": "edanmdm:siris_sil_380899",
+        "content": {
+          "freetext": {
+            "date": [
+              {
+                "label": "Date",
+                "content": "1974"
+              },
+              {
+                "label": "Date",
+                "content": "Cretaceous"
+              },
+              {
+                "label": "Date",
+                "content": "Paleocene"
+              }
+            ],
+            "name": [
+              {
+                "label": "Author",
+                "content": "Panteleev, G. S (German Sergeevich)"
+              }
+            ],
+            "notes": [
+              {
+                "label": "Notes",
+                "content": "On leaf preceding t.p.: Akademiia nauk SSSR. Moskovskoe obshchestvo ispytateleĭ prirody."
+              }
+            ],
+            "place": [
+              {
+                "label": "Place",
+                "content": "Caspian Sea Region"
+              }
+            ],
+            "topic": [
+              {
+                "label": "Topic",
+                "content": "Bivalves, Fossil"
+              },
+              {
+                "label": "Topic",
+                "content": "Paleontology"
+              }
+            ],
+            "dataSource": [
+              {
+                "label": "Data Source",
+                "content": "Smithsonian Libraries"
+              }
+            ],
+            "identifier": [
+              {
+                "label": "Call number",
+                "content": "QE811.P35X"
+              }
+            ],
+            "objectType": [
+              {
+                "label": "Type",
+                "content": "Books"
+              }
+            ],
+            "physicalDescription": [
+              {
+                "label": "Physical description",
+                "content": "151 p., [23] leaves of plates (5 fold.) : ill. ; 27 cm"
+              }
+            ]
+          },
+          "indexedStructured": {
+            "date": [
+              "1970s"
+            ],
+            "name": [
+              "Panteleev, G. S"
+            ],
+            "place": [
+              "Caspian Sea Region"
+            ],
+            "topic": [
+              "Bivalves, Fossil",
+              "Paleontology"
+            ],
+            "language": [
+              "Russian language"
+            ],
+            "usage_flag": [
+              "BHLEX"
+            ],
+            "object_type": [
+              "Books"
+            ]
+          },
+          "descriptiveNonRepeating": {
+            "title": {
+              "label": "Title",
+              "content": "Stratigrafiia i dvustvorchatye molliuski datskikh i paleotsenovykh otlozheniĭ Zakaspiia / G.S. Panteleev"
+            },
+            "record_ID": "siris_sil_380899",
+            "unit_code": "SIL",
+            "title_sort": "STRATIGRAFIIA I DVUSTVORCHATYE MOLLIUSKI DATSKIKH I PALEOTSENOVYKH OTLOZHENIĬ ZAKASPIIA GS PANTELEEV",
+            "data_source": "Smithsonian Libraries",
+            "record_link": "https://siris-libraries.si.edu/ipac20/ipac.jsp?&profile=liball&source=~!silibraries&uri=full=3100001~!380899~!0#focus",
+            "metadata_usage": {
+              "text": "",
+              "access": "CC0"
+            }
+          }
+        },
+        "hash": "6a7cd09b427c926273cf6f0456c51dab8a1ff1fc",
+        "docSignature": "3a45ab09d9a6b8d3fc4b04512449887d",
+        "timestamp": "1498154099",
+        "lastTimeUpdated": "1661976332",
+        "version": "0"
+      },
+      {
+        "id": "ld1-1643406112513-1643406114396-0",
+        "title": "Fossil Dicot",
+        "unitCode": "NMNHEDUCATION",
+        "type": "edanmdm",
+        "url": "edanmdm:nmnheducation_10019743",
+        "content": {
+          "freetext": {
+            "date": [
+              {
+                "label": "Collection Date",
+                "content": "1974"
+              }
+            ],
+            "name": [
+              {
+                "label": "Collector",
+                "content": "L. Hickey et al."
+              },
+              {
+                "label": "Discipline",
+                "content": "Paleobiology"
+              },
+              {
+                "label": "Region",
+                "content": "US High Plains and Rocky Mountains (ID, MT, ND, SD, WY, CO)"
+              }
+            ],
+            "notes": [
+              {
+                "label": "Description",
+                "content": "This object is part of the Education and Outreach collection, some of which are in the Q?rius science education center and available to see."
+              },
+              {
+                "label": "Geologic Age",
+                "content": "Cenozoic / Paleogene / Paleocene"
+              },
+              {
+                "label": "Notes",
+                "content": "Fragment of fossilized impressions of a dicot leaf left in rock. It measures around 19 cm x 14 cm x 5 cm in size or less. These fossils show evidence of hole feeding and margin feeding insect damage. Hole feeding is caused when an insect with chewing mouthparts eats through a portion of a leaf. Margin feeding is when an insect with chewing mouthparts eats from the edge in towards the center of the leaf. The specific type of hole feeding is identified as damage type (DT) 01: small-sized circular perforations, less than 1 mm in maximum diameter. Two specific types of margin feeding are identified as damage types DT12: circular, shallow to deep excision of leaf margin, < 180 degrees of arc and DT15: a deeply incised or otherwise trenched excision of the leaf blade that expands inwardly from the leaf margin."
+              },
+              {
+                "label": "Number of objects in this record",
+                "content": "1"
+              },
+              {
+                "label": "Record Last Modified",
+                "content": "3 Aug 2024"
+              },
+              {
+                "label": "Stratigraphy",
+                "content": "/ Fort Union Fm"
+              }
+            ],
+            "place": [
+              {
+                "label": "Collecting Locality",
+                "content": "Foster Gulch, North America, United States, Montana, Carbon County"
+              }
+            ],
+            "topic": [
+              {
+                "label": "Topic",
+                "content": "Education & Outreach"
+              }
+            ],
+            "setName": [
+              {
+                "label": "See more items in",
+                "content": "Q?rius, The Coralyn W. Whitney Science Education Center"
+              }
+            ],
+            "publisher": [
+              {
+                "label": "Scientific Name",
+                "content": "Magnoliopsida"
+              }
+            ],
+            "identifier": [
+              {
+                "label": "USNM Number",
+                "content": "EO50198"
+              }
+            ],
+            "objectType": [
+              {
+                "label": "Object Type",
+                "content": "Education and Outreach collections"
+              }
+            ],
+            "taxonomicName": [
+              {
+                "label": "Taxonomy",
+                "content": "Plantae, Tracheophyta, Spermatophytina, Magnoliopsida"
+              }
+            ]
+          },
+          "indexedStructured": {
+            "place": [
+              "Montana",
+              "United States",
+              "Carbon County"
+            ],
+            "topic": [
+              "Magnoliopsida"
+            ],
+            "tax_class": [
+              "Magnoliopsida"
+            ],
+            "tax_phylum": [
+              "Tracheophyta"
+            ],
+            "common_name": [
+              "Fossil Dicot"
+            ],
+            "geoLocation": [
+              {
+                "L2": {
+                  "type": "Country",
+                  "content": "United States"
+                },
+                "L3": {
+                  "type": "State",
+                  "content": "Montana"
+                },
+                "L4": {
+                  "type": "County",
+                  "content": "Carbon County"
+                },
+                "Other": {
+                  "type": "Locality",
+                  "content": "Foster Gulch"
+                }
+              }
+            ],
+            "geo_age-era": [
+              "Cenozoic"
+            ],
+            "object_type": [
+              "Education and Outreach collections"
+            ],
+            "tax_kingdom": [
+              "Plantae"
+            ],
+            "geo_age-series": [
+              "Paleocene"
+            ],
+            "geo_age-system": [
+              "Paleogene"
+            ],
+            "scientific_name": [
+              "Magnoliopsida"
+            ],
+            "strat_formation": [
+              "Fort Union Fm"
+            ],
+            "online_media_type": [
+              "Images"
+            ]
+          },
+          "descriptiveNonRepeating": {
+            "guid": "http://n2t.net/ark:/65665/3f499d053-d6ba-4b72-afb1-ec0f0bbb00d9",
+            "title": {
+              "label": "title",
+              "content": "Fossil Dicot"
+            },
+            "record_ID": "nmnheducation_10019743",
+            "unit_code": "NMNHEDUCATION",
+            "title_sort": "FOSSIL DICOT",
+            "data_source": "NMNH - Education & Outreach",
+            "record_link": "http://n2t.net/ark:/65665/3f499d053-d6ba-4b72-afb1-ec0f0bbb00d9",
+            "online_media": {
+              "media": [
+                {
+                  "id": "media:NMNH-EO_050198_Fossil_Dicot_Magnoliopsida_001",
+                  "guid": "http://n2t.net/ark:/65665/m37a5b6ffc-5293-4a24-9f96-2f85cea2f068",
+                  "type": "Images",
+                  "idsId": "ark:/65665/m37a5b6ffc52934a249f962f85cea2f068",
+                  "usage": {
+                    "access": "CC0"
+                  },
+                  "content": "https://ids.si.edu/ids/deliveryService/id/ark:/65665/m37a5b6ffc52934a249f962f85cea2f068",
+                  "thumbnail": "https://ids.si.edu/ids/deliveryService/id/ark:/65665/m37a5b6ffc52934a249f962f85cea2f068/90",
+                  "altTextAccessibility": "",
+                  "extDescrAccessibility": "",
+                  "resources": [
+                    {
+                      "label": "High-resolution JPEG",
+                      "url": "https://ids.si.edu/ids/download?id=NMNH-EO_050198_Fossil_Dicot_Magnoliopsida_001.jpg",
+                      "width": 2500,
+                      "height": 1660,
+                      "dimensions": "2500x1660"
+                    },
+                    {
+                      "label": "Screen Image",
+                      "url": "https://ids.si.edu/ids/download?id=NMNH-EO_050198_Fossil_Dicot_Magnoliopsida_001_screen"
+                    },
+                    {
+                      "label": "Thumbnail Image",
+                      "url": "https://ids.si.edu/ids/download?id=NMNH-EO_050198_Fossil_Dicot_Magnoliopsida_001_thumb"
+                    }
+                  ]
+                },
+                {
+                  "id": "media:NMNH-EO_050198_Fossil_Dicot_Magnoliopsida_002",
+                  "guid": "http://n2t.net/ark:/65665/m3e3eecd9e-6233-4e79-9a28-4f295a2b511a",
+                  "type": "Images",
+                  "idsId": "ark:/65665/m3e3eecd9e62334e799a284f295a2b511a",
+                  "usage": {
+                    "access": "CC0"
+                  },
+                  "content": "https://ids.si.edu/ids/deliveryService/id/ark:/65665/m3e3eecd9e62334e799a284f295a2b511a",
+                  "thumbnail": "https://ids.si.edu/ids/deliveryService/id/ark:/65665/m3e3eecd9e62334e799a284f295a2b511a/90",
+                  "altTextAccessibility": "",
+                  "extDescrAccessibility": "",
+                  "resources": [
+                    {
+                      "label": "High-resolution JPEG",
+                      "url": "https://ids.si.edu/ids/download?id=NMNH-EO_050198_Fossil_Dicot_Magnoliopsida_002.jpg",
+                      "width": 2500,
+                      "height": 1660,
+                      "dimensions": "2500x1660"
+                    },
+                    {
+                      "label": "Screen Image",
+                      "url": "https://ids.si.edu/ids/download?id=NMNH-EO_050198_Fossil_Dicot_Magnoliopsida_002_screen"
+                    },
+                    {
+                      "label": "Thumbnail Image",
+                      "url": "https://ids.si.edu/ids/download?id=NMNH-EO_050198_Fossil_Dicot_Magnoliopsida_002_thumb"
+                    }
+                  ]
+                },
+                {
+                  "id": "media:NMNH-EO_050198_Fossil_Dicot_Magnoliopsida_003",
+                  "guid": "http://n2t.net/ark:/65665/m369ed176c-813b-49c9-b3ec-58960cefa030",
+                  "type": "Images",
+                  "idsId": "ark:/65665/m369ed176c813b49c9b3ec58960cefa030",
+                  "usage": {
+                    "access": "CC0"
+                  },
+                  "content": "https://ids.si.edu/ids/deliveryService/id/ark:/65665/m369ed176c813b49c9b3ec58960cefa030",
+                  "thumbnail": "https://ids.si.edu/ids/deliveryService/id/ark:/65665/m369ed176c813b49c9b3ec58960cefa030/90",
+                  "altTextAccessibility": "",
+                  "extDescrAccessibility": "",
+                  "resources": [
+                    {
+                      "label": "High-resolution JPEG",
+                      "url": "https://ids.si.edu/ids/download?id=NMNH-EO_050198_Fossil_Dicot_Magnoliopsida_003.jpg",
+                      "width": 2500,
+                      "height": 1660,
+                      "dimensions": "2500x1660"
+                    },
+                    {
+                      "label": "Screen Image",
+                      "url": "https://ids.si.edu/ids/download?id=NMNH-EO_050198_Fossil_Dicot_Magnoliopsida_003_screen"
+                    },
+                    {
+                      "label": "Thumbnail Image",
+                      "url": "https://ids.si.edu/ids/download?id=NMNH-EO_050198_Fossil_Dicot_Magnoliopsida_003_thumb"
+                    }
+                  ]
+                }
+              ],
+              "mediaCount": 3
+            },
+            "metadata_usage": {
+              "access": "CC0"
+            }
+          }
+        },
+        "hash": "713a1540fc8cd1cdf0f67c89f04f87f415186b40",
+        "docSignature": "cda154fea63860463e095bd95d2864e0",
+        "timestamp": "1663781097",
+        "lastTimeUpdated": "1778676681",
+        "version": "1778663949"
+      },
+      {
+        "id": "ld1-1646149545906-1646150143542-1",
+        "title": "Morphology and evolution of turtles : proceedings of the Gaffney Turtle Symposium (2009) in honor of Eugene S. Gaffney / edited by Donald B. Brinkman, Patricia Holroyd, James D. Gardner",
+        "unitCode": "SIL",
+        "type": "edanmdm",
+        "url": "edanmdm:siris_sil_984133",
+        "content": {
+          "freetext": {
+            "date": [
+              {
+                "label": "Date",
+                "content": "2012"
+              },
+              {
+                "label": "Date",
+                "content": "[2012], c2013"
+              }
+            ],
+            "name": [
+              {
+                "label": "Author",
+                "content": "Gaffney Turtle Symposium (2009 : Royal Tyrrell Museum of Palaeontology)"
+              },
+              {
+                "label": "Author",
+                "content": "Brinkman, Donald"
+              },
+              {
+                "label": "Author",
+                "content": "Holroyd, Patricia A"
+              },
+              {
+                "label": "Author",
+                "content": "Gardner, James (James D.)"
+              },
+              {
+                "label": "Author",
+                "content": "Gaffney, Eugene S"
+              },
+              {
+                "label": "Subject",
+                "content": "Gaffney, Eugene S"
+              }
+            ],
+            "notes": [
+              {
+                "label": "Contents",
+                "content": "Eugene S. Gaffney : a professional biography and bibliography / Robert L. Carroll -- Autobiography (through May 2009) / Eugene S. Gaffney -- Problems of the ancestry of turtles / Robert L. Carroll -- Origin of the turtle body plan : the folding theory to illustrate turtle-specific developmental repatterning / Hiroshi Nagashima ... [et al.] -- The evolution of the turtle shell / Olivier Rieppel -- Three ways to tackle the turtle : integrating fossils, comparative embryology, and microanatomy / Torsten M. Scheyer ... [et al.] -- Geometric and developmental perspectives on the evolution of the skull and internal carotid circulation in turtles / Tetsuyo Miyashita -- New material of the platychelyid turtle Notoemys zapatocaensis from the early Cretaceous of Colombia : implications for understanding Pleurodira evolution / Edwin A. Cadena, Carlos A. Jaramillo and Jonathan I. Bloch -- Spoochelys ormondea gen. et sp. nov., an archaic meiolaniid-like turtle from the early Cretaceous of Lightning Ridge, Australia / Elizabeth T. Smith and Benjamin P. Kear -- Turtles from the Jurassic Shishugou Formation of the Junggar Basin, People's Republic of China, with comments on the basicranial region of basal eucryptodires / Donald B. Brinkman ... [et al.] -- Rediscovery of the carapace of the lost holotype of the Purbeck turtle Chelone obovata Owen 1842 / Andrew R. Milner -- Kappachelys okurai gen. et sp. nov., a new stem soft-shelled turtle from the early Cretaceous of Japan / Ren Hirayama, Shinji Isaji and Tsuyoshi Hibino -- Morphology and relationships of Brachyopsemys tingitana gen. et sp. nov. from the early Paleocene of Morocco and recognition of the new eucryptodiran turtle family, Sandownidae / Haiyan Tong and Peter Meylan -- A new long-necked turtle, Laganemys tenerensis (Pleurodira, Araripemydidae), from the Elrhaz Formation (Aptian-Albian) of Niger / Paul C. Sereno and Sara J. ElShafie -- Two synchronic and sympatric Bothremydidae taxa (Chelonii, Pleurodira) in the late Cretaceous site of \"Lo Hueco\" (Cuenca, Spain) / Adán Pérez-García, Francisco Ortega and Xabier Murelaga -- New information about Pelomedusoides (Testudines, Pleurodira) from the Cretaceous of Brazil / Pedro S.R. Romano ... [et al.] -- Nostimochelone lampra gen. et sp. nov., an enigmatic new podocnemidoidean turtle from the early Miocene of northern Greece / Georgios L. Georgalis ... [et al.] -- A new species of Bairdemys (Pelomedusoides, Podocnemididae) from the Oligocene (early Chattian) Chandler Bridge Formation of South Carolina, USA, and its paleobiogeographic implications for the genus / Robert E. Weems and James L. Knight -- Preliminary overview of late Cretaceous turtle diversity in eastern Central Europe (Austria, Hungary, and Romania) / Márton Rabi, Mátyás Vremir and Haiyan Tong -- Re-assessment of late Campanian (Kirtlandian) turtles from the Upper Cretaceous Fruitland and Kirtland formations, San Juan Basin, New Mexico, USA / Robert M. Sullivan, Steven E. Jasinski and Spencer G. Lucas -- A new species of Neurankylus from the Milk River Formation (Cretaceous, Santonian) of Alberta, Canada, and a revision of the type species N. eximius / Derek W. Larson ... [et al.] -- Redescription of Zangerlia dzamynchondi (Testudines, Nanhsiungchelyidae) from the late Cretaceous of Mongolia, with a reassessment of the phylogenetic position and relationships of Zangerlia / Igor G. Danilov, Vladimir B. Sukhanov and Elena V. Syromyatnikova -- Cretaceous trionychids of Asia : an expanded review of their record and biogeography / Igor G. Danilov and Natasha S. Vitek -- Fossil European sea turtles : a historical perspective / Richard T.J. Moody, Cyril A. Walker and Sandra D. Chapman -- Fossil Kinosternidae from the Oligocene and Miocene of Florida, USA / Jason R. Bourque -- New turtles from the Paleogene of North America / J. Howard Hutchison -- Osseous and other hard tissue pathologies in turtles and abnormalities of mineral deposition / Bruce M. Rothschild, Hans-Peter Schultze and Rodrigo Pellegrini -- Morphological variation in the carapace and plastron of Terrapene coahuila Schmidt and Owens 1944 / Robert W. Burroughs ... [et al.]"
+              }
+            ],
+            "title": [
+              {
+                "label": "Title",
+                "content": "Proceedings of the Gaffney Turtle Symposium (2009) in honor of Eugene S. Gaffney"
+              }
+            ],
+            "topic": [
+              {
+                "label": "Topic",
+                "content": "Turtles, Fossil"
+              },
+              {
+                "label": "Topic",
+                "content": "Turtles--Morphology"
+              },
+              {
+                "label": "Topic",
+                "content": "Turtles--Evolution"
+              }
+            ],
+            "dataSource": [
+              {
+                "label": "Data Source",
+                "content": "Smithsonian Libraries"
+              }
+            ],
+            "identifier": [
+              {
+                "label": "Call number",
+                "content": "QE862.C5 G338 2009"
+              }
+            ],
+            "objectType": [
+              {
+                "label": "Type",
+                "content": "Congresses"
+              }
+            ],
+            "physicalDescription": [
+              {
+                "label": "Physical description",
+                "content": "xix, 577 p. : ill. (some col.), maps ; 29 cm"
+              }
+            ]
+          },
+          "indexedStructured": {
+            "date": [
+              "2010s"
+            ],
+            "name": [
+              "Gaffney, Eugene S",
+              "Holroyd, Patricia A",
+              "Gaffney Turtle Symposium",
+              "Brinkman, Donald",
+              "Gardner, James"
+            ],
+            "topic": [
+              "Turtles, Fossil",
+              "Morphology",
+              "Turtles",
+              "Evolution"
+            ],
+            "language": [
+              "English language"
+            ],
+            "object_type": [
+              "Conferences"
+            ]
+          },
+          "descriptiveNonRepeating": {
+            "title": {
+              "label": "Title",
+              "content": "Morphology and evolution of turtles : proceedings of the Gaffney Turtle Symposium (2009) in honor of Eugene S. Gaffney / edited by Donald B. Brinkman, Patricia Holroyd, James D. Gardner"
+            },
+            "record_ID": "siris_sil_984133",
+            "unit_code": "SIL",
+            "title_sort": "MORPHOLOGY AND EVOLUTION OF TURTLES : PROCEEDINGS OF THE GAFFNEY TURTLE SYMPOSIUM 2009 IN HONOR OF EUGENE S GAFFNEY EDITED BY DONALD B BRINKMAN PATRICIA HOLROYD JAMES D GARDNER",
+            "data_source": "Smithsonian Libraries",
+            "record_link": "https://siris-libraries.si.edu/ipac20/ipac.jsp?&profile=liball&source=~!silibraries&uri=full=3100001~!984133~!0#focus",
+            "metadata_usage": {
+              "text": "",
+              "access": "CC0"
+            }
+          }
+        },
+        "hash": "6b4514dec214d557b3852fee69c10b0a15919e68",
+        "docSignature": "0bb3772a2eeffddc3663af9db108fc2d",
+        "timestamp": "1498153750",
+        "lastTimeUpdated": "1661961903",
+        "version": "0"
+      },
+      {
+        "id": "ld1-1646149545906-1646149775029-1",
+        "title": "Foundations of paleoecology classic papers with commentaries editors, S. Kathleen Lyons, Anna K. Behrensmeyer, and Peter J. Wagner",
+        "unitCode": "SIL",
+        "type": "edanmdm",
+        "url": "edanmdm:siris_sil_1153401",
+        "content": {
+          "freetext": {
+            "date": [
+              {
+                "label": "Date",
+                "content": "2019"
+              }
+            ],
+            "name": [
+              {
+                "label": "editor",
+                "content": "Lyons, S. Kathleen"
+              },
+              {
+                "label": "editor",
+                "content": "Behrensmeyer, Anna K"
+              },
+              {
+                "label": "editor",
+                "content": "Wagner, Peter J"
+              }
+            ],
+            "notes": [
+              {
+                "label": "Notes",
+                "content": "Includes index"
+              },
+              {
+                "label": "Notes",
+                "content": "DONOR note: Purchased from the Ripley Endowment"
+              },
+              {
+                "label": "Notes",
+                "content": "MSRLSI copy 39088020700712: Gift from Kay Behrensmeyer ; signed by authors."
+              },
+              {
+                "label": "Contents",
+                "content": "Preface -- Introduction: Paleoecology as the quintessence of earth studies / Peter J. Wagner, S. Kathleen Lyons, and Anna K. Behrensmeyer -- Part one. Community and ecosystem dynamics / edited by S. Kathleen Lyons, Cindy V. Looy, and Surangi Punyasena. 1. Congruent fossil communities from Ordovician and Devonian carbonates of New York / K.R. Walker and L.F. Laporte (1970). Journal of paleontology 44:928-44. Commentary / by Mark E. Patzkowsky ; 2. Mammalian evolution and the Great American Interchange / L.G. Marshall, S.D. Webb, J.J. Sepkoski Jr., and D.M. Raup (1982). Science 215:1351-57. Commentary / by Larisa R.G. DeSantis ; 3. Resource supply and species diversity patterns / J.W. Valentine (1971). Lethaia 4:51-61. Commentary / by Seth Finnegan ; 4. Leaf assemblages across the Cretaceous-Tertiary boundary in the Raton Basin, New Mexico and Colorado / J.A. Wolfe and G.R. Upchurch Jr. (1987). Proceedings of the National Academy of Sciences USA 84:5096-5100. Commentary / by Dena M. Smith ; 5. Climatic changes in southern Connecticut recorded by pollen deposition at Rogers Lake / M.B. Davis (1969). Ecology 50:409-22. Commentary / by Eric C. Grimm and Shinya Sugita ; 6. Species diversity : benthonic Foraminifera in western North Atlantic / M.A. Buzas and T.G. Gibson (1969). Science 163:72-75. Commentary / by Ellen Thomas ; 7. Trophic diversity in past and present guilds of large predatory mammals / B. Van Valkenburgh (1988). Paleobiology 14:155-73. Commentary / by Nicholas D. Pyenson ; 8. Fossil charcoal : a plant-fossil record preserved by fire / A.C. Scott and T.P. Jones (1991). Geology today 7:214-16. Commentary / by Claire M. Belcher -- Part two. Community reconstruction / edited by Scott L. Wing and Marty Buzas. 9. Coenocorrelation : gradient analysis of fossil communities and its applications in stratigraphy / J.L. Cisne and B.D. Rabe (1978). Lethaia 11:341-64. Commentary / by Mark E. Patzkowsky ; 10. Silurian marine communities and their environmental significance / A.M. Ziegler (1965). Nature 207:270-72. Commentary / by Thomas D. Olszewski ; 11. Early Cretaceous fossil evidence for angiosperm evolution / L.J. Hickey and J.A. Doyle (1977). Botanical review 43:2-104. Commentary / by Scott L. Wing and Nathan Jud ; 12. The community approach to paleoecology / R.G. Johnson (1964). In Approaches to paleoecology, 107-34 / ed. J. Imbrie and N.D. Newell (New York : Wiley). Commentary / by Marty Buzas ; 13. Paleobotany of permineralized peat (coal balls) from the Herrin (no. 6) coal member of the Illinois Basin / T.L. Phillips, A.B. Kunz, and D.J. Mickish (1977). In Interdisciplinary studies of peat and coal origins, 18-49 / ed. P.H. Given and A.D. Cohen. (Geological Society of America microform publications ; vol. 7) (Boulder, CO : Geological Society of America). Commentary / by Ian Glasspool ; 14. Paleoecology of Permian reefs in the Guadalupe Mountains area / N.D. Newell (1957). Geological Society of America memoir 67:407-36. Commentary / by Richard K. Bambach -- Part three. Diversity dynamics / edited by Peter J. Wagner and Gene Hunt. 15. Taxonomic diversity during the Phanerozoic / D.M. Raup (1972). Science 177:1065-71. Commentary / by Shanan E. Peters ; 16. Onshore-offshore patterns in the evolution of Phanerozoic shelf communities / D. Jablonski, D.J. Bottjer, J.J. Sepkoski Jr., and P.M. Sheehan (1983). Science 222:1123-25. Commentary / by Richard B. Aronson ; 17. Patterns of taxonomic and ecological structure of the shelf benthos during Phanerozoic time / J.W. Valentine (1969). Palaeontology 12:684-709. Commentary / by Michael Foote ; 18. A kinetic model of Phanerozoic taxonomic diversity. I, Analysis of marine orders / J.J. Sepkoski Jr. (1978). Paleobiology 4:223-51. Commentary / by Arnold I. Miller ; 19. Plate-tectonic regulation of faunal diversity and sea level : a model / J.W. Valentine and E.M. Moores (1970). Nature 228:657-59. Commentary / by Matthew G. Powell ; 20. Species richness in marine benthic habitats through the Phanerozoic / R.K. Bambach (1977). Paleobiology 3:152-67. Commentary / by Andrew M. Bush ; 21. Seed size, dispersal syndromes, and the rise of the angiosperms : evidence and hypothesis / B.H. Tiffney (1984). Annals of the Missouri Botanical Garden 71:551-76. Commentary / by Hallie J. Sims ; 22. Patterns of ecological diversity in fossil and modern mammalian faunas / P. Andrews, J.M. Lord, and E.M. Nesbit Evans (1979). Biological journal of the Linnean Society 11:177-205. Commentary / by Catherine Badgley -- Part four. Paleoenvironmental reconstruction / edited by Anna K. Behrensmeyer and Caroline A.E. Strömberg. 23. The temperature- and depth-distribution for some recent and fossil Foraminifera in the Southern California region / M.L. Natland (1933). Bulletin of the Scripps Institution for Oceanography, Technical series 3:225-30. Commentary / by Marty Buzas ; 24. Isotopic evidence for early maize cultivation in New York State / J.C. Vogel and N.J. Van der Merwe (1977). American antiquity 42:238-42. Commentary / by Noreen Tuross ; 25. Depth of deposition of the Big Blue (late Paleozoic) sediments of Kansas / M.K. Elias (1937). Geological Society of America bulletin 48:403-32. Commentary / by Thomas D. Olszewski ; 26. Geochemical evidence for suppression of pelagic marine productivity at the Cretaceous/Tertiary boundary / J.C. Zachos, M.A. Arthur, and W.E. Dean (1989). Nature 337:61-64. Commentary / by Steven D'Hondt ; 27. Expansion of C₄ ecosystems as an indicator of global ecological change in the late Miocene / T.E. Cerling, Y. Wang, and J. Quade (1993). Nature 361:344-45. Commentary / by David L. Fox ; 28. A paleobotanical interpretation of Tertiary climates in the Northern Hemisphere / J.A. Wolfe (1978). American scientist 66:694-703. Commentary / by Peter Wilf -- Part five. Species interaction / edited by Conrad C. Labandeira and Hans-Dieter Sues. 29. Neotropical anachronisms : the fruits the gomphotheres ate / D.H. Janzen and P.S. Martin (1982). Science 215:19-27. Commentary / by Jessica Theodor ; 30. Biological bulldozers and the evolution of marine benthic communities / C.W. Thayer (1979). Science 203:458-61. Commentary / by Mary Droser ; 31. The Mesozoic marine revolution : evidence from snails, predators, and grazers / G.J. Vermeij (1977). Paleobiology 3:245-58. Commentary / by Patricia H. Kelley ; 32. Response of plant-insect associations to Paleocene-Eocene warming / P. Wilf and C.C. Labandeira (1999). Science 284:2153-56. Commentary / by Ellen D. Currano ; 33. Community evolution and the origin of mammals / E.C. Olson (1966). Ecology 47:291-302. Commentary / by Kenneth D. Angielczyk ; 34. The discovery of America / P.S. Martin (1973). Science 179:969-74. Commentary / by Anthony D. Barnosky ; 35. A new evolutionary law / L. Van Valen (1973). Evolutionary theory 1:1-30. Commentary / by Andy Purvis -- Part six. Taphonomy / edited by Nicholas D. Pyenson. 36. An approach to the paleoecology of mammals / J.A. Shotwell (1955). Ecology 36:327-37. Commentary / by Patricia A. Holroyd and Susumu Tomiya ; 37. Live and dead molluscs in a coastal lagoon / J.E. Warme (1969). Journal of paleontology 43:141-50. Commentary / by Susan Kidwell ; 38. Taphonomy : new branch of paleontology / I.A. Efremov (1940). Pan-American geologist 74:81-93. Commentary / by Anna K. Behrensmeyer ; 39. Taphonomic and ecological information from bone weathering / A.K. Behrensmeyer (1978). Paleobiology 4:150-62. Commentary / by Raymond R. Rogers ; 40. Conceptual framework for the analysis and classification of fossil concentrations / S.M. Kidwell, F.T. Fursich, and T. Aigner (1986). Palaios 1:228-38. Commentary / by Adam Tomašových ; 41. Quantitative studies of the Bridge Creek flora / R.W. Chaney (1924). American journal of science, 5th ser., 8:124-44. Commentary / by Leo J. Hickey ; 42. Taphonomy and information losses in fossil communities / D.R. Lawrence (1968). Geological Society of America bulletin 79:1315-30. Commentary / by Carlton E. Brett ; 43. Models and methods for analysis of the mode of formation of fossil assemblages / R.G. Johnson (1960). Geological Society of America bulletin 71:1075-86. Commentary / by Richard K. Bambach ; 44. Sedimentological, ecological, and temporal patterns of fossil Lagerstätten / A. Seilacher, W.-E. Reif, and F. Westphal (1985). Philosophical transactions of the Royal Society of London B 311:5-24. Commentary / by Derek E.G. Briggs"
+              },
+              {
+                "label": "Summary",
+                "content": "\"\"This book brings together forty-four classic papers published between 1924 and 1999 that trace the origins and development of paleoecology. the articles cross taxonomic groups, habitat types, geographic areas, and time, and they have made substantial contributions to our knowledge of the evolution of life.\" --Back cover"
+              }
+            ],
+            "topic": [
+              {
+                "label": "Topic",
+                "content": "Paleoecology"
+              },
+              {
+                "label": "Topic",
+                "content": "Paléoécologie"
+              }
+            ],
+            "dataSource": [
+              {
+                "label": "Data Source",
+                "content": "Smithsonian Libraries"
+              }
+            ],
+            "objectType": [
+              {
+                "label": "Type",
+                "content": "Books"
+              }
+            ],
+            "physicalDescription": [
+              {
+                "label": "Physical description",
+                "content": "xvi, 770 pages illustrations, maps 25 cm"
+              }
+            ]
+          },
+          "indexedStructured": {
+            "date": [
+              "2010s"
+            ],
+            "name": [
+              "Lyons, S. Kathleen",
+              "Behrensmeyer, Anna K",
+              "Wagner, Peter J"
+            ],
+            "topic": [
+              "Paleoecology",
+              "Paléoécologie"
+            ],
+            "language": [
+              "English language"
+            ],
+            "object_type": [
+              "Books"
+            ]
+          },
+          "descriptiveNonRepeating": {
+            "title": {
+              "label": "Title",
+              "content": "Foundations of paleoecology classic papers with commentaries editors, S. Kathleen Lyons, Anna K. Behrensmeyer, and Peter J. Wagner"
+            },
+            "record_ID": "siris_sil_1153401",
+            "unit_code": "SIL",
+            "title_sort": "FOUNDATIONS OF PALEOECOLOGY CLASSIC PAPERS WITH COMMENTARIES EDITORS S KATHLEEN LYONS ANNA K BEHRENSMEYER AND PETER J WAGNER",
+            "data_source": "Smithsonian Libraries",
+            "record_link": "https://siris-libraries.si.edu/ipac20/ipac.jsp?&profile=liball&source=~!silibraries&uri=full=3100001~!1153401~!0#focus",
+            "metadata_usage": {
+              "access": "CC0"
+            }
+          }
+        },
+        "hash": "8e2cc1d9d16a0185279c616a43c32401f62047fd",
+        "docSignature": "6a24c1ca4cd8b6c603ec97b91e913a4a",
+        "timestamp": "1663785056",
+        "lastTimeUpdated": "1747221179",
+        "version": "1747218986"
+      }
+    ],
+    "facets": {},
+    "rowCount": 8,
+    "message": "content found"
+  }
+}

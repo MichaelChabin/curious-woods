@@ -1,0 +1,283 @@
+### File:Ashfall Fossil Beds - Hubbard Rhino Barn 1.JPG
+  url: https://upload.wikimedia.org/wikipedia/commons/8/86/Ashfall_Fossil_Beds_-_Hubbard_Rhino_Barn_1.JPG?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original
+  size: 2560x1570 image/jpeg
+  page: https://commons.wikimedia.org/wiki/File:Ashfall_Fossil_Beds_-_Hubbard_Rhino_Barn_1.JPG
+  LicenseShortName: CC0
+  License: cc0
+  UsageTerms: Creative Commons Zero, Public Domain Dedication
+  LicenseUrl: http://creativecommons.org/publicdomain/zero/1.0/deed.en
+  Artist: Ammodramus
+  Credit: Own work
+  DateTimeOriginal: 2012-09-09 14:16:10
+  ImageDescription: Hubbard Rhino Barn at Ashfall Fossil Beds, Antelope County, Nebraska.  A yellow flag poorly visible just below the left edge of the building marks the site of the original fossil discovery.
+### File:Ashfall Fossil Beds - Hubbard Rhino Barn 2.JPG
+  url: https://upload.wikimedia.org/wikipedia/commons/8/8f/Ashfall_Fossil_Beds_-_Hubbard_Rhino_Barn_2.JPG?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original
+  size: 2560x1920 image/jpeg
+  page: https://commons.wikimedia.org/wiki/File:Ashfall_Fossil_Beds_-_Hubbard_Rhino_Barn_2.JPG
+  LicenseShortName: CC0
+  License: cc0
+  UsageTerms: Creative Commons Zero, Public Domain Dedication
+  LicenseUrl: http://creativecommons.org/publicdomain/zero/1.0/deed.en
+  Artist: Ammodramus
+  Credit: Own work
+  DateTimeOriginal: 2012-09-09 14:20:38
+  ImageDescription: Interior of Hubbard Rhino Barn at Ashfall Fossil Beds in Antelope County, Nebraska.  View is from the north corner (the long axis of the building is oriented northwest-southeast).  Only the portion in the upper left corner of the photo has been excavated in detail.
+### File:Ashfall Fossil Beds - Hubbard Rhino Barn 3.JPG
+  url: https://upload.wikimedia.org/wikipedia/commons/7/7a/Ashfall_Fossil_Beds_-_Hubbard_Rhino_Barn_3.JPG?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original
+  size: 2560x1920 image/jpeg
+  page: https://commons.wikimedia.org/wiki/File:Ashfall_Fossil_Beds_-_Hubbard_Rhino_Barn_3.JPG
+  LicenseShortName: CC0
+  License: cc0
+  UsageTerms: Creative Commons Zero, Public Domain Dedication
+  LicenseUrl: http://creativecommons.org/publicdomain/zero/1.0/deed.en
+  Artist: Ammodramus
+  Credit: Own work
+  DateTimeOriginal: 2012-09-09 14:23:03
+  ImageDescription: Interior of Hubbard Rhino Barn at Ashfall Fossil Beds in Antelope County, Nebraska.  View is from the south corner (the long axis of the building is oriented northwest-southeast).  Extensive excavation has taken place in the portion at left; the portion at right is largely unexcavated.
+### File:Ashfall Fossil Beds - Mare, foal, and baby rhino.JPG
+  url: https://upload.wikimedia.org/wikipedia/commons/6/62/Ashfall_Fossil_Beds_-_Mare%2C_foal%2C_and_baby_rhino.JPG?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original
+  size: 1860x2256 image/jpeg
+  page: https://commons.wikimedia.org/wiki/File:Ashfall_Fossil_Beds_-_Mare,_foal,_and_baby_rhino.JPG
+  LicenseShortName: CC0
+  License: cc0
+  UsageTerms: Creative Commons Zero, Public Domain Dedication
+  LicenseUrl: http://creativecommons.org/publicdomain/zero/1.0/deed.en
+  Artist: Ammodramus
+  Credit: Own work
+  DateTimeOriginal: 2012-09-09 14:23:57
+  ImageDescription: Ashfall Fossil Beds in Antelope County, Nebraska: fossils of Neohipparion affine mare, foal, and baby Teleoceras rhino inside Hubbard Rhino Barn.
+### File:Ashfall Fossil Beds - Teleoceras female and calf.jpg
+  url: https://upload.wikimedia.org/wikipedia/commons/a/a8/Ashfall_Fossil_Beds_-_Teleoceras_female_and_calf.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original
+  size: 2463x1711 image/jpeg
+  page: https://commons.wikimedia.org/wiki/File:Ashfall_Fossil_Beds_-_Teleoceras_female_and_calf.jpg
+  LicenseShortName: CC0
+  License: cc0
+  UsageTerms: Creative Commons Zero, Public Domain Dedication
+  LicenseUrl: http://creativecommons.org/publicdomain/zero/1.0/deed.en
+  Artist: Ammodramus
+  Credit: Own work
+  DateTimeOriginal: 2012-09-09 14:24:34
+  ImageDescription: Ashfall Fossil Beds in Antelope County, Nebraska.  According to a nearby sign, the "3" marker is on the skeleton of an adult female Teleoceras major, nicknamed "Sandy"; just above, with its skull adjacent to hers, is a baby Teleoceras calf, dubbed "Justin".  According to the sign, the close positioning may suggest that "Justin" was "Sandy's" calf.
+### File:Axel Heiberg Geodetic Hills 1997-08-03.jpg
+  url: https://upload.wikimedia.org/wikipedia/commons/5/50/Axel_Heiberg_Geodetic_Hills_1997-08-03.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original
+  size: 605x403 image/jpeg
+  page: https://commons.wikimedia.org/wiki/File:Axel_Heiberg_Geodetic_Hills_1997-08-03.jpg
+  LicenseShortName: CC BY-SA 3.0
+  License: cc-by-sa-3.0
+  UsageTerms: Creative Commons Attribution-Share Alike 3.0
+  LicenseUrl: https://creativecommons.org/licenses/by-sa/3.0
+  Artist: Ansgar Walk
+  Credit: Own work
+  DateTimeOriginal: 1997-08-03
+  ImageDescription: Axel Heiberg Island - Geodetic Hills
+### File:Axel Heiberg Island Mummified Forest 2 1997-08-03.jpg
+  url: https://upload.wikimedia.org/wikipedia/commons/7/76/Axel_Heiberg_Island_Mummified_Forest_2_1997-08-03.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original
+  size: 661x447 image/jpeg
+  page: https://commons.wikimedia.org/wiki/File:Axel_Heiberg_Island_Mummified_Forest_2_1997-08-03.jpg
+  LicenseShortName: CC BY-SA 3.0
+  License: cc-by-sa-3.0
+  UsageTerms: Creative Commons Attribution-Share Alike 3.0
+  LicenseUrl: https://creativecommons.org/licenses/by-sa/3.0
+  Artist: Ansgar Walk
+  Credit: Own work
+  DateTimeOriginal: 1997-08-03
+  ImageDescription: Axel Heiberg Island: Mummified loam and forest floor, Mummified forest on Geodetic Hills
+### File:Axel Heiberg Island Mummified Forest 3 1997-08-03.jpg
+  url: https://upload.wikimedia.org/wikipedia/commons/e/e7/Axel_Heiberg_Island_Mummified_Forest_3_1997-08-03.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original
+  size: 660x446 image/jpeg
+  page: https://commons.wikimedia.org/wiki/File:Axel_Heiberg_Island_Mummified_Forest_3_1997-08-03.jpg
+  LicenseShortName: CC BY-SA 3.0
+  License: cc-by-sa-3.0
+  UsageTerms: Creative Commons Attribution-Share Alike 3.0
+  LicenseUrl: https://creativecommons.org/licenses/by-sa/3.0
+  Artist: Ansgar Walk
+  Credit: Own work
+  DateTimeOriginal: 1997-08-03
+  ImageDescription: Axel Heiberg Island: Mummified forest floor and loam, Mummified forest on Geodetic Hills
+### File:Fossil Quarry - 1 (7569315806).jpg
+  url: https://upload.wikimedia.org/wikipedia/commons/4/46/Fossil_Quarry_-_1_%287569315806%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original
+  size: 1944x2592 image/jpeg
+  page: https://commons.wikimedia.org/wiki/File:Fossil_Quarry_-_1_(7569315806).jpg
+  LicenseShortName: CC BY-SA 2.0
+  License: cc-by-sa-2.0
+  UsageTerms: Creative Commons Attribution-Share Alike 2.0
+  LicenseUrl: https://creativecommons.org/licenses/by-sa/2.0
+  Artist: Penny Higgins from Williamson, NY, USA
+  Credit: Fossil Quarry - 1
+  DateTimeOriginal: 2012-06-29 13:37
+  ImageDescription: Fossil Quarry - 1
+### File:Fossil rhino.jpg
+  url: https://upload.wikimedia.org/wikipedia/commons/1/1e/Fossil_rhino.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original
+  size: 2113x1388 image/jpeg
+  page: https://commons.wikimedia.org/wiki/File:Fossil_rhino.jpg
+  LicenseShortName: CC BY-SA 2.0
+  License: cc-by-sa-2.0
+  UsageTerms: Creative Commons Attribution-Share Alike 2.0
+  LicenseUrl: https://creativecommons.org/licenses/by-sa/2.0
+  Artist: Greg Goebel from Loveland CO, USA
+  Credit: Ybash_2b
+
+Uploaded by FunkMonk
+  DateTimeOriginal: 2008-05-06 09:15
+  ImageDescription: Rhino Barn detail, Ashfall State Park, Nebraska / 2008
+### File:Mammal fossils.jpg
+  url: https://upload.wikimedia.org/wikipedia/commons/9/99/Mammal_fossils.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original
+  size: 2026x1842 image/jpeg
+  page: https://commons.wikimedia.org/wiki/File:Mammal_fossils.jpg
+  LicenseShortName: CC BY-SA 2.0
+  License: cc-by-sa-2.0
+  UsageTerms: Creative Commons Attribution-Share Alike 2.0
+  LicenseUrl: https://creativecommons.org/licenses/by-sa/2.0
+  Artist: Greg Goebel from Loveland CO, USA
+  Credit: Ybash_1b
+
+Uploaded by FunkMonk
+  DateTimeOriginal: 2008-05-06 09:18
+  ImageDescription: Rhino Barn detail, Ashfall State Park, Nebraska / 2008
+### File:Metasequoia occidentalis Mummified Forest 1997-08-03.jpg
+  url: https://upload.wikimedia.org/wikipedia/commons/2/2e/Metasequoia_occidentalis_Mummified_Forest_1997-08-03.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original
+  size: 5244x3516 image/jpeg
+  page: https://commons.wikimedia.org/wiki/File:Metasequoia_occidentalis_Mummified_Forest_1997-08-03.jpg
+  LicenseShortName: CC BY-SA 2.5
+  License: cc-by-sa-2.5
+  UsageTerms: Creative Commons Attribution-Share Alike 2.5
+  LicenseUrl: https://creativecommons.org/licenses/by-sa/2.5
+  Artist: Ansgar Walk
+  Credit: photo taken by Ansgar Walk
+  Attribution: Ansgar Walk
+  DateTimeOriginal: created August 03, 1997
+  ImageDescription: Mummified stump of a Metasequoia (dawn redwood) tree on Geodetic Hills of Axel Heiberg Island
+### File:Metasequoia occidentalis Mummified Forest 4 1997-08-03.jpg
+  url: https://upload.wikimedia.org/wikipedia/commons/f/f7/Metasequoia_occidentalis_Mummified_Forest_4_1997-08-03.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original
+  size: 662x446 image/jpeg
+  page: https://commons.wikimedia.org/wiki/File:Metasequoia_occidentalis_Mummified_Forest_4_1997-08-03.jpg
+  LicenseShortName: CC BY-SA 3.0
+  License: cc-by-sa-3.0
+  UsageTerms: Creative Commons Attribution-Share Alike 3.0
+  LicenseUrl: https://creativecommons.org/licenses/by-sa/3.0
+  Artist: Ansgar Walk
+  Credit: Own work
+  Attribution: Ansgar Walk
+  DateTimeOriginal: 1997-08-03
+  ImageDescription: Axel Heiberg Island: Mummified Metasequoia ocidentalis stump and forest floor, Mummified forest on Geodetic Hills
+### File:Metasequoia occidentalis Mummified Forest 5 1997-08-03.jpg
+  url: https://upload.wikimedia.org/wikipedia/commons/5/54/Metasequoia_occidentalis_Mummified_Forest_5_1997-08-03.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original
+  size: 637x637 image/jpeg
+  page: https://commons.wikimedia.org/wiki/File:Metasequoia_occidentalis_Mummified_Forest_5_1997-08-03.jpg
+  LicenseShortName: CC BY-SA 3.0
+  License: cc-by-sa-3.0
+  UsageTerms: Creative Commons Attribution-Share Alike 3.0
+  LicenseUrl: https://creativecommons.org/licenses/by-sa/3.0
+  Artist: Ansgar Walk
+  Credit: Own work
+  Attribution: Ansgar Walk
+  DateTimeOriginal: 1997-08-03
+  ImageDescription: Axel Heiberg Island: Mummified Metasequoia occidentalis stump, Mummified forest on Geodetic Hills
+### File:Petrified Wood with Knots on Axel Heiberg Island in Nunavut in Canada.jpg
+  url: https://upload.wikimedia.org/wikipedia/commons/c/cb/Petrified_Wood_with_Knots_on_Axel_Heiberg_Island_in_Nunavut_in_Canada.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original
+  size: 1944x2592 image/jpeg
+  page: https://commons.wikimedia.org/wiki/File:Petrified_Wood_with_Knots_on_Axel_Heiberg_Island_in_Nunavut_in_Canada.jpg
+  LicenseShortName: CC BY-SA 2.0
+  License: cc-by-sa-2.0
+  UsageTerms: Creative Commons Attribution-Share Alike 2.0
+  LicenseUrl: https://creativecommons.org/licenses/by-sa/2.0
+  Artist: Penny Higgins (paleololigo on Flickr) https://www.flickr.com/photos/paleololigo/
+  Credit: https://www.flickr.com/photos/paleololigo/7569373586/
+  DateTimeOriginal: 2012-07-06
+  ImageDescription: Knotty Wood. 
+Petrified wood with knots, on Axel Heiberg Island in Nunavut in Canada.
+### File:Strathcona Fiord Fossil Forest and fossil vertebrate site P201088-2 - Eberele et al 2020.png
+  url: https://upload.wikimedia.org/wikipedia/commons/b/b7/Strathcona_Fiord_Fossil_Forest_and_fossil_vertebrate_site_P201088-2_-_Eberele_et_al_2020.png?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original
+  size: 1762x1248 image/png
+  page: https://commons.wikimedia.org/wiki/File:Strathcona_Fiord_Fossil_Forest_and_fossil_vertebrate_site_P201088-2_-_Eberele_et_al_2020.png
+  LicenseShortName: CC BY 4.0
+  License: cc-by-4.0
+  UsageTerms: Creative Commons Attribution 4.0
+  LicenseUrl: https://creativecommons.org/licenses/by/4.0
+  Artist: Jaelyn J. Eberle, Wighart von Koenigswald snd David A. Eberth
+  Credit: Jaelyn J. Eberle, Wighart von Koenigswald snd David A. Eberth: Using tooth enamel microstructure to identify mammalian fossils at an Eocene Arctic forest. PLoS ONE 15 (9), 2020, pp. e0239073 (fig. 2), doi:10.1371/journal.pone.0239073
+  DateTimeOriginal: 2020
+  ImageDescription: Images of the Strathcona Fiord Fossil Forest and fossil vertebrate site P201088-2 (NU). (A) P201088-2 (NU) is less than a meter stratigraphically above the coal containing the fossil forest; (B) and (C) show close-ups of petrified tree stumps in the fossil forest.
+### File:Teleoceras major (fossil barrel-bodied rhino) in fossiliferous volcanic tuff (Ash Hollow Formation, Miocene, 11.83 Ma; Ashfall Fossil Beds, Nebraska, USA) 1.jpg
+  url: https://upload.wikimedia.org/wikipedia/commons/0/0d/Teleoceras_major_%28fossil_barrel-bodied_rhino%29_in_fossiliferous_volcanic_tuff_%28Ash_Hollow_Formation%2C_Miocene%2C_11.83_Ma%3B_Ashfall_Fossil_Beds%2C_Nebraska%2C_USA%29_1.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original
+  size: 3008x2000 image/jpeg
+  page: https://commons.wikimedia.org/wiki/File:Teleoceras_major_(fossil_barrel-bodied_rhino)_in_fossiliferous_volcanic_tuff_(Ash_Hollow_Formation,_Miocene,_11.83_Ma;_Ashfall_Fossil_Beds,_Nebraska,_USA)_1.jpg
+  LicenseShortName: CC BY 2.0
+  License: cc-by-2.0
+  UsageTerms: Creative Commons Attribution 2.0
+  LicenseUrl: https://creativecommons.org/licenses/by/2.0
+  Artist: James St. John
+  Credit: https://www.flickr.com/photos/47445767@N05/52275287303/
+  DateTimeOriginal: 2011-08-05 13:43:15
+  ImageDescription: Teleoceras major Hatcher, 1894 - fossil barrel-bodied rhinoceros in fossiliferous volcanic tuff in the Miocene of Nebraska, USA.
+Volcanic tuff is a fine-grained, clastic-textured, extrusive igneous rock - basically a solidified volcanic ash deposit.  Volcanic tuff can be well to poorly indurated / lithified.  This exposure is at Nebraska's Ashfall Fossil Beds.  The ash is derived from the Bruneau-Jarbidge Volcanic Field in southwestern Idaho's Snake River Plain.  The wind-blown ash buried a vertebrate-rich biota at what was originally a Miocene waterhole.
+The skull seen here is from a barrel-b
+### File:Teleoceras major (fossil barrel-bodied rhino) in volcanic tuff (Ash Hollow Formation, Miocene, 11.83 Ma; Ashfall Fossil Beds, Nebraska, USA) 23.jpg
+  url: https://upload.wikimedia.org/wikipedia/commons/8/8b/Teleoceras_major_%28fossil_barrel-bodied_rhino%29_in_volcanic_tuff_%28Ash_Hollow_Formation%2C_Miocene%2C_11.83_Ma%3B_Ashfall_Fossil_Beds%2C_Nebraska%2C_USA%29_23.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original
+  size: 2666x1717 image/jpeg
+  page: https://commons.wikimedia.org/wiki/File:Teleoceras_major_(fossil_barrel-bodied_rhino)_in_volcanic_tuff_(Ash_Hollow_Formation,_Miocene,_11.83_Ma;_Ashfall_Fossil_Beds,_Nebraska,_USA)_23.jpg
+  LicenseShortName: CC BY 2.0
+  License: cc-by-2.0
+  UsageTerms: Creative Commons Attribution 2.0
+  LicenseUrl: https://creativecommons.org/licenses/by/2.0
+  Artist: James St. John
+  Credit: https://www.flickr.com/photos/47445767@N05/52279955391/
+  DateTimeOriginal: 2011-08-05 13:08:34
+  ImageDescription: Teleoceras major Hatcher, 1894 - fossil barrel-bodied rhinoceros jawbone in the Miocene of Nebraska, USA.
+
+From on-site info.:
+Baby Rhino Jaw
+
+
+The most abundant large animal discovered in the volcanic ash bed is an extinct rhinoceros with a body shape similar to today's hippopotamus.  Like hippos, barrel-bodied rhinos may have wallowed in the waterholes that dotted the ancient savannas of the Great Plains.  Unlike modern-day rhinos, which are primarily solitary creatures, the Nebraska rhino probably was a social species that formed herds.  By studying the age and sex of more than 100 skeleton
+### File:Teleoceras major (fossil barrel-bodied rhino) in volcanic tuff (Ash Hollow Formation, Miocene, 11.83 Ma; Ashfall Fossil Beds, Nebraska, USA) 35.jpg
+  url: https://upload.wikimedia.org/wikipedia/commons/7/7b/Teleoceras_major_%28fossil_barrel-bodied_rhino%29_in_volcanic_tuff_%28Ash_Hollow_Formation%2C_Miocene%2C_11.83_Ma%3B_Ashfall_Fossil_Beds%2C_Nebraska%2C_USA%29_35.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original
+  size: 3008x2000 image/jpeg
+  page: https://commons.wikimedia.org/wiki/File:Teleoceras_major_(fossil_barrel-bodied_rhino)_in_volcanic_tuff_(Ash_Hollow_Formation,_Miocene,_11.83_Ma;_Ashfall_Fossil_Beds,_Nebraska,_USA)_35.jpg
+  LicenseShortName: CC BY 2.0
+  License: cc-by-2.0
+  UsageTerms: Creative Commons Attribution 2.0
+  LicenseUrl: https://creativecommons.org/licenses/by/2.0
+  Artist: James St. John
+  Credit: https://www.flickr.com/photos/47445767@N05/52288729102/
+  DateTimeOriginal: 2011-08-05 13:25:18
+  ImageDescription: Teleoceras major Hatcher, 1894 - fossil barrel-bodied rhino skeleton in fossiliferous volcanic tuff in the Miocene of Nebraska, USA.
+Volcanic tuff is a fine-grained, clastic-textured, extrusive igneous rock - basically a solidified volcanic ash deposit.  Volcanic tuff can be well to poorly indurated / lithified.  This exposure is at Nebraska's Ashfall Fossil Beds.  The ash is derived from the Bruneau-Jarbidge Volcanic Field in southwestern Idaho's Snake River Plain.  The wind-blown ash buried a vertebrate-rich biota at what was originally a Miocene waterhole.
+The skeleton seen here is a barrel
+### File:Titanoboa @ Summer Live Vancouver 125 (5927332494).jpg
+  url: https://upload.wikimedia.org/wikipedia/commons/0/01/Titanoboa_%40_Summer_Live_Vancouver_125_%285927332494%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original
+  size: 3648x2736 image/jpeg
+  page: https://commons.wikimedia.org/wiki/File:Titanoboa_@_Summer_Live_Vancouver_125_(5927332494).jpg
+  LicenseShortName: CC BY 2.0
+  License: cc-by-2.0
+  UsageTerms: Creative Commons Attribution 2.0
+  LicenseUrl: https://creativecommons.org/licenses/by/2.0
+  Artist: Guilhem Vellut from Annecy, France
+  Credit: Titanoboa @ Summer Live / Vancouver 125
+  DateTimeOriginal: 2011-07-10 17:11
+  ImageDescription: Titanoboa @ Summer Live / Vancouver 125
+### File:Titanoboa OC Harfa Praha.jpg
+  url: https://upload.wikimedia.org/wikipedia/commons/a/ac/Titanoboa_OC_Harfa_Praha.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original
+  size: 4608x3456 image/jpeg
+  page: https://commons.wikimedia.org/wiki/File:Titanoboa_OC_Harfa_Praha.jpg
+  LicenseShortName: CC BY-SA 4.0
+  License: cc-by-sa-4.0
+  UsageTerms: Creative Commons Attribution-Share Alike 4.0
+  LicenseUrl: https://creativecommons.org/licenses/by-sa/4.0
+  Artist: Mojmir Churavy
+  Credit: Own work
+  DateTimeOriginal: 2021-11-20 16:17:56
+  ImageDescription: A model of the dinosaur "Titanoboa" in Prague's Harfa Dinosaur Park on the roof of the Galerie Harfa shopping centre (located at the address: OC Galerie Harfa, Českomoravská 15a, 190 93 Prague 9). GPS coordinates: N50° 06' 16.323", E14° 29' 30.761" 
+Time: Tertiary, Paleocene, 60 to 55 million years ago; site: Colombia; food: carnivore; length: 14 meters.
+### File:Titanoboa paratype precloacal vertebra UF-IGM 2.jpg
+  url: https://upload.wikimedia.org/wikipedia/commons/b/ba/Titanoboa_paratype_precloacal_vertebra_UF-IGM_2.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original
+  size: 3024x2957 image/jpeg
+  page: https://commons.wikimedia.org/wiki/File:Titanoboa_paratype_precloacal_vertebra_UF-IGM_2.jpg
+  LicenseShortName: CC0
+  License: cc0
+  UsageTerms: Creative Commons Zero, Public Domain Dedication
+  LicenseUrl: http://creativecommons.org/publicdomain/zero/1.0/deed.en
+  Artist: Anfecaro
+  Credit: Own work
+  DateTimeOriginal: 2019-06-20 14:10:02
+  ImageDescription: Fossilized Titanoboa vertebra on display at the José Royo &amp; Gómez Geological Museum in Bogotá, Colombia.

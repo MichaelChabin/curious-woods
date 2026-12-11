@@ -1,0 +1,5 @@
+# Round 4 addition: Corral Bluffs (period-mammals)
+Found by the round-4 checker for entries 9 to 12 (Openverse): Mark Byzewski's Flickr set, about 51 photographs, A-0493 to A-0672, 7 Dec 2019, each described "A visit to Corral Bluffs where the amazing new mammal fossils were found just above the K-T Boundary".
+Chosen: A-0600, https://www.flickr.com/photos/markbyzewski/49200022111/ — licence read from the page: https://creativecommons.org/licenses/by/2.0/ ; realname "mark byzewski"; dateTaken 2019-12-07 11:07:49; description "A visit to Corral Bluffs where the amazing new mammal fossils were found just above the K-T Boundary. Golden Eagle, Bird, Landscape, Tree, Concretion, and Pikes Peak. Colorado."
+Original https://live.staticflickr.com/65535/49200022111_f8fb05acb1_o.jpg, 6000 x 4000, Canon EOS Rebel T6i, SHA-1 a7ba80bb1475241244a3706fdb7e2a6d8c2fbc25 (first fetch rate-limited; refetched with a referer). Saved for the page at 2400 x 1600 (chosen/mammals-corral-bluffs.jpg).
+Looked at whole: a layered, ledged bluff of pale sandstone and mudstone over grassland, Pikes Peak snow-capped behind.

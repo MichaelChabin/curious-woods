@@ -1,0 +1,418 @@
+### File:Deinotherium-Schädel.jpg
+  url: https://upload.wikimedia.org/wikipedia/commons/a/a0/Deinotherium-Sch%C3%A4del.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original
+  size: 685x915 image/jpeg
+  page: https://commons.wikimedia.org/wiki/File:Deinotherium-Sch%C3%A4del.jpg
+  LicenseShortName: CC BY-SA 3.0
+  License: cc-by-sa-3.0
+  UsageTerms: Creative Commons Attribution-Share Alike 3.0
+  LicenseUrl: http://creativecommons.org/licenses/by-sa/3.0/
+  Artist: Achim Raschka (Benutzer:Necrophorus), GNU FDL
+  Credit: Transferred from de.wikipedia to Commons by Boteas using CommonsHelper.
+  DateTimeOriginal: 14 February 2004 (original upload date)
+  ImageDescription: Deinotherium-Schädel aus dem Naturkundemuseum Berlin,
+### File:Deinotherium1.jpg
+  url: https://upload.wikimedia.org/wikipedia/commons/2/27/Deinotherium1.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original
+  size: 1500x1131 image/jpeg
+  page: https://commons.wikimedia.org/wiki/File:Deinotherium1.jpg
+  LicenseShortName: CC BY 2.5
+  License: cc-by-2.5
+  UsageTerms: Creative Commons Attribution 2.5
+  LicenseUrl: https://creativecommons.org/licenses/by/2.5
+  Artist: User:Ghedo
+  Credit: Own work
+  DateTimeOriginal: 2007-04-25
+  ImageDescription: Deinotherium, an extinct proboscidean.
+### File:Deinotherium12.jpg
+  url: https://upload.wikimedia.org/wikipedia/commons/8/8b/Deinotherium12.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original
+  size: 3500x3191 image/jpeg
+  page: https://commons.wikimedia.org/wiki/File:Deinotherium12.jpg
+  LicenseShortName: CC BY 3.0
+  License: cc-by-3.0
+  UsageTerms: Creative Commons Attribution 3.0
+  LicenseUrl: https://creativecommons.org/licenses/by/3.0
+  Artist: Creator:Dmitry Bogdanov
+  Credit: dmitrchel@mail.ru
+  DateTimeOriginal: 2009
+  ImageDescription: Deinotherium giganteum, based on photo of skeleton from Kiev museum.
+### File:Deinotherium (7991522985).jpg
+  url: https://upload.wikimedia.org/wikipedia/commons/9/9a/Deinotherium_%287991522985%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original
+  size: 670x1024 image/jpeg
+  page: https://commons.wikimedia.org/wiki/File:Deinotherium_(7991522985).jpg
+  LicenseShortName: CC BY 2.0
+  License: cc-by-2.0
+  UsageTerms: Creative Commons Attribution 2.0
+  LicenseUrl: https://creativecommons.org/licenses/by/2.0
+  Artist: Gyik Toma  (Tommy the paleobear) from Romania
+  Credit: Deinotherium
+  DateTimeOriginal: 2012-09-16 14:37
+  ImageDescription: Naturhistorisches Museum Wien (Franzensbad P. bavaricum)
+### File:Deinotherium Gigantissimum skeleton.jpg
+  url: https://upload.wikimedia.org/wikipedia/commons/f/f3/Deinotherium_Gigantissimum_skeleton.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original
+  size: 4174x3447 image/jpeg
+  page: https://commons.wikimedia.org/wiki/File:Deinotherium_Gigantissimum_skeleton.jpg
+  LicenseShortName: CC BY-SA 4.0
+  License: cc-by-sa-4.0
+  UsageTerms: Creative Commons Attribution-Share Alike 4.0
+  LicenseUrl: https://creativecommons.org/licenses/by-sa/4.0
+  Artist: Tiia Monto
+  Credit: Own work
+  DateTimeOriginal: Taken on 28 May 2016, 13:48:54
+  ImageDescription: Deinotherium Gigantissimum skeleton in Grigore Antipa Natural History Museum.
+### File:Deinotherium giganteum-IMG 4181.jpg
+  url: https://upload.wikimedia.org/wikipedia/commons/0/00/Deinotherium_giganteum-IMG_4181.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original
+  size: 2848x4272 image/jpeg
+  page: https://commons.wikimedia.org/wiki/File:Deinotherium_giganteum-IMG_4181.jpg
+  LicenseShortName: CC BY-SA 2.0 fr
+  License: cc-by-sa-2.0-fr
+  UsageTerms: Creative Commons Attribution-Share Alike 2.0 fr
+  LicenseUrl: https://creativecommons.org/licenses/by-sa/2.0/fr/deed.en
+  Artist: Rama
+  Credit: Own work
+  DateTimeOriginal: Taken on 5 May 2015, 17:12 (according to Exif data)
+  ImageDescription: Replica skull of a Deinotherium in Sedgwick Museum of Earth Sciences, Cambridge. Plaster replica of a skull found in Darmstadt in 1835, purchased by Adam Sedgwick for the geological museum of the University of Cambridge.
+### File:Deinotherium giganteum.jpg
+  url: https://upload.wikimedia.org/wikipedia/commons/0/02/Deinotherium_giganteum.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original
+  size: 800x622 image/jpeg
+  page: https://commons.wikimedia.org/wiki/File:Deinotherium_giganteum.jpg
+  LicenseShortName: CC BY 3.0
+  License: cc-by-3.0
+  UsageTerms: Creative Commons Attribution 3.0
+  LicenseUrl: https://creativecommons.org/licenses/by/3.0
+  Artist: Nobu Tamura (https://spinops.blogspot.com)
+  Credit: Own work
+  DateTimeOriginal: 2009-04-22
+  ImageDescription: Deinotherium giganteum, Pleistocene of Europe. Digital.
+### File:Deinotherium giganteum (Musée d'Histoire Naturelle à Londres).jpg
+  url: https://upload.wikimedia.org/wikipedia/commons/4/47/Deinotherium_giganteum_%28Mus%C3%A9e_d%27Histoire_Naturelle_%C3%A0_Londres%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original
+  size: 3024x4032 image/jpeg
+  page: https://commons.wikimedia.org/wiki/File:Deinotherium_giganteum_(Mus%C3%A9e_d%27Histoire_Naturelle_%C3%A0_Londres).jpg
+  LicenseShortName: Public domain
+  License: pd
+  UsageTerms: Public domain
+  Artist: Unknown authorUnknown author
+  Credit: Voyage
+  DateTimeOriginal: NC
+  ImageDescription: Deinotherium giganteum (Musée d'Histoire Naturelle à Londres)
+### File:Deinotherium giganteum 9845.jpg
+  url: https://upload.wikimedia.org/wikipedia/commons/0/0a/Deinotherium_giganteum_9845.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original
+  size: 1816x2169 image/jpeg
+  page: https://commons.wikimedia.org/wiki/File:Deinotherium_giganteum_9845.jpg
+  LicenseShortName: CC BY-SA 4.0
+  License: cc-by-sa-4.0
+  UsageTerms: Creative Commons Attribution-Share Alike 4.0
+  LicenseUrl: https://creativecommons.org/licenses/by-sa/4.0
+  Artist: Ghedoghedo
+  Credit: Own work
+  DateTimeOriginal: 2015-08-20 09:04:08
+  ImageDescription: Skull of extinct large proboscid mammal Deinotherium in palatal view, on display at the Natural History Museum, Basel
+### File:Deinotherium giganteum Eppelsheim.jpg
+  url: https://upload.wikimedia.org/wikipedia/commons/5/50/Deinotherium_giganteum_Eppelsheim.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original
+  size: 748x1280 image/jpeg
+  page: https://commons.wikimedia.org/wiki/File:Deinotherium_giganteum_Eppelsheim.jpg
+  LicenseShortName: CC BY-SA 4.0
+  License: cc-by-sa-4.0
+  UsageTerms: Creative Commons Attribution-Share Alike 4.0
+  LicenseUrl: https://creativecommons.org/licenses/by-sa/4.0
+  Artist: Rudolf H. Boettcher
+  Credit: Own work
+  DateTimeOriginal: 2006-05-20
+  ImageDescription: Deinotherium giganteum, copy of the skull found in the Dinotherium sands (Miocene) of Eppelsheim near Mainz, Germany, in 1835, on display at the Eppelsheim Dinotherium Museum
+### File:Deinotherium giganteum IMG 0992.jpg
+  url: https://upload.wikimedia.org/wikipedia/commons/1/11/Deinotherium_giganteum_IMG_0992.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original
+  size: 1623x1074 image/jpeg
+  page: https://commons.wikimedia.org/wiki/File:Deinotherium_giganteum_IMG_0992.jpg
+  LicenseShortName: CC0
+  License: cc0
+  UsageTerms: Creative Commons Zero, Public Domain Dedication
+  LicenseUrl: http://creativecommons.org/publicdomain/zero/1.0/deed.en
+  Artist: Don McCulley
+  Credit: Own work
+  DateTimeOriginal: 2018-10-07 13:47:50
+  ImageDescription: Deinotherium giganteum at the Smithsonian National Museum of Natural History in Washington D.C. on October 7, 2018. Identified by sign.
+### File:Deinotherium giganteum Kaup - Палеонтологичен музей - Асеновград.jpg
+  url: https://upload.wikimedia.org/wikipedia/commons/a/ad/Deinotherium_giganteum_Kaup_-_%D0%9F%D0%B0%D0%BB%D0%B5%D0%BE%D0%BD%D1%82%D0%BE%D0%BB%D0%BE%D0%B3%D0%B8%D1%87%D0%B5%D0%BD_%D0%BC%D1%83%D0%B7%D0%B5%D0%B9_-_%D0%90%D1%81%D0%B5%D0%BD%D0%BE%D0%B2%D0%B3%D1%80%D0%B0%D0%B4.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original
+  size: 3648x2736 image/jpeg
+  page: https://commons.wikimedia.org/wiki/File:Deinotherium_giganteum_Kaup_-_%D0%9F%D0%B0%D0%BB%D0%B5%D0%BE%D0%BD%D1%82%D0%BE%D0%BB%D0%BE%D0%B3%D0%B8%D1%87%D0%B5%D0%BD_%D0%BC%D1%83%D0%B7%D0%B5%D0%B9_-_%D0%90%D1%81%D0%B5%D0%BD%D0%BE%D0%B2%D0%B3%D1%80%D0%B0%D0%B4.jpg
+  LicenseShortName: CC BY-SA 4.0
+  License: cc-by-sa-4.0
+  UsageTerms: Creative Commons Attribution-Share Alike 4.0
+  LicenseUrl: https://creativecommons.org/licenses/by-sa/4.0
+  Artist: Durji
+  Credit: Own work
+  DateTimeOriginal: 2012-11-14
+  ImageDescription: Reconstruction of Deinotherium giganteum Kaup - exhibit of the Paleontology Museum of Asenovgrad, Bulgaria
+### File:Deinotherium giganteum Teylers.JPG
+  url: https://upload.wikimedia.org/wikipedia/commons/7/74/Deinotherium_giganteum_Teylers.JPG?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original
+  size: 2871x2106 image/jpeg
+  page: https://commons.wikimedia.org/wiki/File:Deinotherium_giganteum_Teylers.JPG
+  LicenseShortName: CC BY-SA 3.0
+  License: cc-by-sa-3.0
+  UsageTerms: Creative Commons Attribution-Share Alike 3.0
+  LicenseUrl: https://creativecommons.org/licenses/by-sa/3.0
+  Artist: Ghedoghedo
+  Credit: Own work
+  DateTimeOriginal: 2013-08-27 12:48:08
+  ImageDescription: Fossil of Deinotherium, an extinct mammal- Took the picture at Teylers Museum, Haarlem
+### File:Deinotherium giganteum front.jpg
+  url: https://upload.wikimedia.org/wikipedia/commons/4/41/Deinotherium_giganteum_front.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original
+  size: 3000x4000 image/jpeg
+  page: https://commons.wikimedia.org/wiki/File:Deinotherium_giganteum_front.jpg
+  LicenseShortName: CC BY-SA 4.0
+  License: cc-by-sa-4.0
+  UsageTerms: Creative Commons Attribution-Share Alike 4.0
+  LicenseUrl: https://creativecommons.org/licenses/by-sa/4.0
+  Artist: Ghedoghedo
+  Credit: Own work
+  DateTimeOriginal: 2015-08-18 17:11:34
+  ImageDescription: Fossil of Deinotherium- Took the picture at Natural History Museum, Wiesbaden
+### File:Deinotherium giganteum skull.JPG
+  url: https://upload.wikimedia.org/wikipedia/commons/d/da/Deinotherium_giganteum_skull.JPG?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original
+  size: 1736x2075 image/jpeg
+  page: https://commons.wikimedia.org/wiki/File:Deinotherium_giganteum_skull.JPG
+  LicenseShortName: CC BY-SA 3.0
+  License: cc-by-sa-3.0
+  UsageTerms: Creative Commons Attribution-Share Alike 3.0
+  LicenseUrl: http://creativecommons.org/licenses/by-sa/3.0/
+  Artist: Ballista at English Wikipedia
+  Credit: Transferred from en.wikipedia to Commons.
+  Attribution: Ballista at the English-language Wikipedia
+  DateTimeOriginal: 20 June 2006 (original upload date)
+  ImageDescription: Deinotherium skull from Oxford University Museum of Natural History.
+### File:Deinotherium giganteum skull 789.jpg
+  url: https://upload.wikimedia.org/wikipedia/commons/7/78/Deinotherium_giganteum_skull_789.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original
+  size: 2752x2910 image/jpeg
+  page: https://commons.wikimedia.org/wiki/File:Deinotherium_giganteum_skull_789.jpg
+  LicenseShortName: CC BY-SA 4.0
+  License: cc-by-sa-4.0
+  UsageTerms: Creative Commons Attribution-Share Alike 4.0
+  LicenseUrl: https://creativecommons.org/licenses/by-sa/4.0
+  Artist: Ghedo
+  Credit: Own work
+  DateTimeOriginal: 2019-06-20 15:11:57
+  ImageDescription: Deinotherium giganteum - Galerie de Paleontologie Paris
+### File:Deinotherium skull.jpg
+  url: https://upload.wikimedia.org/wikipedia/commons/3/38/Deinotherium_skull.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original
+  size: 1294x1392 image/jpeg
+  page: https://commons.wikimedia.org/wiki/File:Deinotherium_skull.jpg
+  LicenseShortName: CC BY-SA 3.0
+  License: cc-by-sa-3.0
+  UsageTerms: Creative Commons Attribution-Share Alike 3.0
+  LicenseUrl: http://creativecommons.org/licenses/by-sa/3.0/
+  Artist: Franco Atirador
+  Credit: Own work
+  Attribution: I, Atirador
+  DateTimeOriginal: 2007-07-07
+  ImageDescription: Skull of Deinotherium giganteum (reconstruction)
+### File:Deinotherium skull in Paris.jpg
+  url: https://upload.wikimedia.org/wikipedia/commons/d/d3/Deinotherium_skull_in_Paris.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original
+  size: 1076x1148 image/jpeg
+  page: https://commons.wikimedia.org/wiki/File:Deinotherium_skull_in_Paris.jpg
+  LicenseShortName: CC BY-SA 4.0
+  License: cc-by-sa-4.0
+  UsageTerms: Creative Commons Attribution-Share Alike 4.0
+  LicenseUrl: https://creativecommons.org/licenses/by-sa/4.0
+  Artist: LovelyLythronax
+  Credit: Own work
+  DateTimeOriginal: 2022-08-29
+  ImageDescription: A skull of Deinotherium giganteum on display at La Galerie de Paléontologie et d'Anatomie comparée in Paris.
+### File:Dinotherium giganteum head.jpg
+  url: https://upload.wikimedia.org/wikipedia/commons/6/67/Dinotherium_giganteum_head.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original
+  size: 550x600 image/jpeg
+  page: https://commons.wikimedia.org/wiki/File:Dinotherium_giganteum_head.jpg
+  LicenseShortName: Public domain
+  License: pd
+  UsageTerms: Public domain
+  Artist: File:Dinotherium giganteum head and jaw.jpg: Project Rastko
+derivative work: Niusereset
+  Credit: 
+  DateTimeOriginal: 2011-09-13
+  ImageDescription: Skull of Dinotherium giganteum
+### File:Equidae leg bones - MUSE.JPG
+  url: https://upload.wikimedia.org/wikipedia/commons/8/8c/Equidae_leg_bones_-_MUSE.JPG?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original
+  size: 2731x1536 image/jpeg
+  page: https://commons.wikimedia.org/wiki/File:Equidae_leg_bones_-_MUSE.JPG
+  LicenseShortName: CC BY-SA 3.0
+  License: cc-by-sa-3.0
+  UsageTerms: Creative Commons Attribution-Share Alike 3.0
+  LicenseUrl: https://creativecommons.org/licenses/by-sa/3.0
+  Credit: Matteo De Stefano/MUSE
+
+
+
+
+This file was uploaded by MUSE - Science Museum of Trento in cooperation with Wikimedia Italia.
+  ImageDescription: Quattro zampe di equini:
+Cavallo (Equus ferus caballus). Replica
+Dinoippo (Dinohippus leidyanus). Ricostruzione in scala 1.1. Pilocene. Ca. 5 milioni di anni
+Merichippo (Merychippus isonesus). Replica. Miocene. Ca. 15 milioni di anni
+Mesoippo (Mesohippus bairdi). Replica. Oligocene inferiore. Ca. 30 milioni di anni.
+### File:Mesohippis Vienna.jpg
+  url: https://upload.wikimedia.org/wikipedia/commons/f/f7/Mesohippis_Vienna.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original
+  size: 1488x1024 image/jpeg
+  page: https://commons.wikimedia.org/wiki/File:Mesohippis_Vienna.jpg
+  LicenseShortName: CC BY 2.0
+  License: cc-by-2.0
+  UsageTerms: Creative Commons Attribution 2.0
+  LicenseUrl: https://creativecommons.org/licenses/by/2.0
+  Artist: Tommy from Arad
+  Credit: Mesohippus
+
+Uploaded by FunkMonk
+  DateTimeOriginal: 2012-09-01 09:47
+  ImageDescription: Naturhistorisches Museum Wien
+### File:Mesohippus.png
+  url: https://upload.wikimedia.org/wikipedia/commons/6/69/Mesohippus.png?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original
+  size: 714x232 image/png
+  page: https://commons.wikimedia.org/wiki/File:Mesohippus.png
+  LicenseShortName: CC BY-SA 3.0
+  License: cc-by-sa-3.0
+  UsageTerms: Creative Commons Attribution-Share Alike 3.0
+  LicenseUrl: http://creativecommons.org/licenses/by-sa/3.0/
+  Artist: Original uploader was Mcy jerry at en.wikipedia
+  Credit: This file was derived from:  Horseevolution.png
+
+Later version(s) were uploaded by Obli at en.wikipedia.
+  DateTimeOriginal: 30 July 2005 (original upload date)
+  ImageDescription: Mesohippus drawing (derived from Image:Horseevolution.png a GFDL wikimedia image)
+Legend for molar tooth (right) - legenda per il molare (a destra):
+
+(en): dark=enamel; dotted=dentine; white=cement
+(it): scuro=smalto; punteggiato=dentina; bianco=cemento
+### File:Mesohippus 01.jpg
+  url: https://upload.wikimedia.org/wikipedia/commons/7/7c/Mesohippus_01.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original
+  size: 5826x1474 image/jpeg
+  page: https://commons.wikimedia.org/wiki/File:Mesohippus_01.jpg
+  LicenseShortName: CC BY-SA 3.0
+  License: cc-by-sa-3.0
+  UsageTerms: Creative Commons Attribution-Share Alike 3.0
+  LicenseUrl: https://creativecommons.org/licenses/by-sa/3.0
+  Artist: H. Zell
+  Credit: Own work
+  DateTimeOriginal: 2010-08-19
+  ImageDescription: Mesohippus, Equidae; Oligocene, USA (Replica of a specimen of the American Museum of Natural History, New York); Cranium, complete skeleton, left forefoot frontal, left forefoot lateral; Staatliches Museum für Naturkunde Karlsruhe, Germany.
+### File:Mesohippus Schädel Lauf.jpg
+  url: https://upload.wikimedia.org/wikipedia/commons/3/3b/Mesohippus_Sch%C3%A4del_Lauf.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original
+  size: 533x1139 image/jpeg
+  page: https://commons.wikimedia.org/wiki/File:Mesohippus_Sch%C3%A4del_Lauf.jpg
+  LicenseShortName: CC BY-SA 3.0
+  License: cc-by-sa-3.0
+  UsageTerms: Creative Commons Attribution-Share Alike 3.0
+  LicenseUrl: http://creativecommons.org/licenses/by-sa/3.0/
+  Artist: Stahlkocher
+  Credit: Own work
+  ImageDescription: Mesohippus Schädel Lauf
+### File:Mesohippus bairdi (fossil horse) (Middle Oligocene; Badland Creek, Nebraska, USA) 1 (32356331322).jpg
+  url: https://upload.wikimedia.org/wikipedia/commons/e/e5/Mesohippus_bairdi_%28fossil_horse%29_%28Middle_Oligocene%3B_Badland_Creek%2C_Nebraska%2C_USA%29_1_%2832356331322%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original
+  size: 3425x2117 image/jpeg
+  page: https://commons.wikimedia.org/wiki/File:Mesohippus_bairdi_(fossil_horse)_(Middle_Oligocene;_Badland_Creek,_Nebraska,_USA)_1_(32356331322).jpg
+  LicenseShortName: CC BY 2.0
+  License: cc-by-2.0
+  UsageTerms: Creative Commons Attribution 2.0
+  LicenseUrl: https://creativecommons.org/licenses/by/2.0
+  Artist: James St. John
+  Credit: Mesohippus bairdi (fossil horse) (Middle Oligocene; Badland Creek, Nebraska, USA) 1
+  DateTimeOriginal: 2012-11-17 15:28
+  ImageDescription: Mesohippus bairdi Leidy, 1850 - fossil horse skeleton from the Oligocene of Nebraska, USA. (CM 961, Carnegie Museum of Natural History, Pittsburgh, Pennsylvania, USA)
+From museum signage:
+"About the size of a greyhound dog, Mesohippus was larger than its wee ancestor, the dawn horse.  This horse had pads, as well as hooves, on its three-toed feet, and was a common animal in North America 30 million years ago.
+As forests gave way to more open country, horses were no longer confined to scampering among the undergrowth.  Mesohippus’ small size would have made it easy prey on the wide open plains.
+### File:Mesohippus bairdi (fossil horse) (Middle Oligocene; Badland Creek, Nebraska, USA) 2 (32386468581).jpg
+  url: https://upload.wikimedia.org/wikipedia/commons/8/88/Mesohippus_bairdi_%28fossil_horse%29_%28Middle_Oligocene%3B_Badland_Creek%2C_Nebraska%2C_USA%29_2_%2832386468581%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original
+  size: 2610x1553 image/jpeg
+  page: https://commons.wikimedia.org/wiki/File:Mesohippus_bairdi_(fossil_horse)_(Middle_Oligocene;_Badland_Creek,_Nebraska,_USA)_2_(32386468581).jpg
+  LicenseShortName: CC BY 2.0
+  License: cc-by-2.0
+  UsageTerms: Creative Commons Attribution 2.0
+  LicenseUrl: https://creativecommons.org/licenses/by/2.0
+  Artist: James St. John
+  Credit: Mesohippus bairdi (fossil horse) (Middle Oligocene; Badland Creek, Nebraska, USA) 2
+  DateTimeOriginal: 2006-07-21 13:32
+  ImageDescription: Mesohippus bairdi Leidy, 1850 - fossil horse skeleton from the Oligocene of Nebraska, USA. (CM 961, Carnegie Museum of Natural History, Pittsburgh, Pennsylvania, USA)
+From museum signage:
+"About the size of a greyhound dog, Mesohippus was larger than its wee ancestor, the dawn horse.  This horse had pads, as well as hooves, on its three-toed feet, and was a common animal in North America 30 million years ago.
+As forests gave way to more open country, horses were no longer confined to scampering among the undergrowth.  Mesohippus’ small size would have made it easy prey on the wide open plains.
+### File:Mesohippus bairdi (fossil horse) (Middle Oligocene; Badland Creek, Nebraska, USA) 3 (32386462431).jpg
+  url: https://upload.wikimedia.org/wikipedia/commons/7/7e/Mesohippus_bairdi_%28fossil_horse%29_%28Middle_Oligocene%3B_Badland_Creek%2C_Nebraska%2C_USA%29_3_%2832386462431%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original
+  size: 2577x1494 image/jpeg
+  page: https://commons.wikimedia.org/wiki/File:Mesohippus_bairdi_(fossil_horse)_(Middle_Oligocene;_Badland_Creek,_Nebraska,_USA)_3_(32386462431).jpg
+  LicenseShortName: CC BY 2.0
+  License: cc-by-2.0
+  UsageTerms: Creative Commons Attribution 2.0
+  LicenseUrl: https://creativecommons.org/licenses/by/2.0
+  Artist: James St. John
+  Credit: Mesohippus bairdi (fossil horse) (Middle Oligocene; Badland Creek, Nebraska, USA) 3
+  DateTimeOriginal: 2006-07-21 13:32
+  ImageDescription: Mesohippus bairdi Leidy, 1850 - fossil horse skeleton from the Oligocene of Nebraska, USA. (CM 961, Carnegie Museum of Natural History, Pittsburgh, Pennsylvania, USA)
+From museum signage:
+"About the size of a greyhound dog, Mesohippus was larger than its wee ancestor, the dawn horse.  This horse had pads, as well as hooves, on its three-toed feet, and was a common animal in North America 30 million years ago.
+As forests gave way to more open country, horses were no longer confined to scampering among the undergrowth.  Mesohippus’ small size would have made it easy prey on the wide open plains.
+### File:Mesohippus sp. (fossil horse) (Middle Oligocene; Sioux County, Nebraska, USA) 1 (32468649246).jpg
+  url: https://upload.wikimedia.org/wikipedia/commons/0/01/Mesohippus_sp._%28fossil_horse%29_%28Middle_Oligocene%3B_Sioux_County%2C_Nebraska%2C_USA%29_1_%2832468649246%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original
+  size: 2507x980 image/jpeg
+  page: https://commons.wikimedia.org/wiki/File:Mesohippus_sp._(fossil_horse)_(Middle_Oligocene;_Sioux_County,_Nebraska,_USA)_1_(32468649246).jpg
+  LicenseShortName: CC BY 2.0
+  License: cc-by-2.0
+  UsageTerms: Creative Commons Attribution 2.0
+  LicenseUrl: https://creativecommons.org/licenses/by/2.0
+  Artist: James St. John
+  Credit: Mesohippus sp. (fossil horse) (Middle Oligocene; Sioux County, Nebraska, USA) 1
+  DateTimeOriginal: 2011-07-17 13:11
+  ImageDescription: Mesohippus sp. - fossil horse skeleton from the Oligocene of Nebraska, USA. (public display, Nebraska State Museum of Natural History, Lincoln, Nebraska, USA)
+Classification: Animalia, Chordata, Vertebrata, Mammalia, Perissodactyla, Equidae
+Locality: unrecorded/undisclosed site in Sioux County, Nebraska, USA
+
+
+See info. at:
+
+&lt;a href="https://en.wikipedia.org/wiki/Mesohippus" rel="nofollow"&gt;en.wikipedia.org/wiki/Mesohippus&lt;/a&gt;
+### File:Mesohippus sp partial skeleton.jpg
+  url: https://upload.wikimedia.org/wikipedia/commons/d/d6/Mesohippus_sp_partial_skeleton.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original
+  size: 800x1281 image/jpeg
+  page: https://commons.wikimedia.org/wiki/File:Mesohippus_sp_partial_skeleton.jpg
+  LicenseShortName: CC0
+  License: cc0
+  UsageTerms: Creative Commons Zero, Public Domain Dedication
+  LicenseUrl: http://creativecommons.org/publicdomain/zero/1.0/deed.en
+  Artist: https://www.si.edu/object/mesohippus-sp:nmnhpaleobiology_3439461
+  Credit: https://www.si.edu/object/mesohippus-sp:nmnhpaleobiology_3439461
+  DateTimeOriginal: 2010-05-18 10:44:20
+  ImageDescription: Mesohippus sp partial skeleton
+### File:Naturhistorisches Museum Mainz- (1)-Deinotherium Giganteum.jpg
+  url: https://upload.wikimedia.org/wikipedia/commons/8/82/Naturhistorisches_Museum_Mainz-_%281%29-Deinotherium_Giganteum.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original
+  size: 5096x3402 image/jpeg
+  page: https://commons.wikimedia.org/wiki/File:Naturhistorisches_Museum_Mainz-_(1)-Deinotherium_Giganteum.jpg
+  LicenseShortName: CC BY-SA 4.0
+  License: cc-by-sa-4.0
+  UsageTerms: Creative Commons Attribution-Share Alike 4.0
+  LicenseUrl: https://creativecommons.org/licenses/by-sa/4.0
+  Artist: Bodow
+  Credit: Own work
+  DateTimeOriginal: 2019-10-04 15:01:16
+  ImageDescription: Im Eingangsbereich das Deinotherium Giganteum ("riesiges Schreckenstier"), das vor 3,5 Millionen Jahren das Rheintal bevölkerte.
+### File:Naturhistorisches Museum Mainz- (2)-Deinotherium Giganteum.jpg
+  url: https://upload.wikimedia.org/wikipedia/commons/0/04/Naturhistorisches_Museum_Mainz-_%282%29-Deinotherium_Giganteum.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original
+  size: 3515x5026 image/jpeg
+  page: https://commons.wikimedia.org/wiki/File:Naturhistorisches_Museum_Mainz-_(2)-Deinotherium_Giganteum.jpg
+  LicenseShortName: CC BY-SA 4.0
+  License: cc-by-sa-4.0
+  UsageTerms: Creative Commons Attribution-Share Alike 4.0
+  LicenseUrl: https://creativecommons.org/licenses/by-sa/4.0
+  Artist: Bodow
+  Credit: Own work
+  DateTimeOriginal: 2019-10-04 16:17:18
+  ImageDescription: Naturhistorisches Museum Mainz - Im Eingangsbereich das Deinotherium Giganteum ("riesiges Schreckenstier"), das vor 3,5 Millionen Jahren das Rheintal bevölkerte.
+### File:Reconstruction of Mesohippus bairdi (fossil horse) (Middle Oligocene; Badland Creek, Nebraska, USA) (32129631440).jpg
+  url: https://upload.wikimedia.org/wikipedia/commons/4/44/Reconstruction_of_Mesohippus_bairdi_%28fossil_horse%29_%28Middle_Oligocene%3B_Badland_Creek%2C_Nebraska%2C_USA%29_%2832129631440%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original
+  size: 2055x1222 image/jpeg
+  page: https://commons.wikimedia.org/wiki/File:Reconstruction_of_Mesohippus_bairdi_(fossil_horse)_(Middle_Oligocene;_Badland_Creek,_Nebraska,_USA)_(32129631440).jpg
+  LicenseShortName: CC BY 2.0
+  License: cc-by-2.0
+  UsageTerms: Creative Commons Attribution 2.0
+  LicenseUrl: https://creativecommons.org/licenses/by/2.0
+  Artist: James St. John
+  Credit: Reconstruction of Mesohippus bairdi (fossil horse) (Middle Oligocene; Badland Creek, Nebraska, USA)
+  DateTimeOriginal: 2006-07-21 13:32
+  ImageDescription: Mesohippus bairdi Leidy, 1850 - reconstruction of a fossil horse from the Oligocene of Nebraska, USA. (public signage, Carnegie Museum of Natural History, Pittsburgh, Pennsylvania, USA)
+Museum info.:
+"About the size of a greyhound dog, Mesohippus was larger than its wee ancestor, the dawn horse.  This horse had pads, as well as hooves, on its three-toed feet, and was a common animal in North America 30 million years ago.
+As forests gave way to more open country, horses were no longer confined to scampering among the undergrowth.  Mesohippus’ small size would have made it easy prey on the wide 

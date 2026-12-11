@@ -1,0 +1,604 @@
+{
+  "status": 200,
+  "responseCode": 1,
+  "response": {
+    "rows": [
+      {
+        "id": "sro-1663946979444-1663947002481-0",
+        "title": "Menispermaceae from the Cerrejon Formation, middle to late Paleocene, Colombia",
+        "unitCode": "SLA_SRO",
+        "type": "edanmdm",
+        "url": "edanmdm:slasro_74261",
+        "content": {
+          "freetext": {
+            "date": [
+              {
+                "label": "Year",
+                "content": "2008"
+              }
+            ],
+            "name": [
+              {
+                "label": "Author",
+                "content": "Doria, Gabriela"
+              },
+              {
+                "label": "Author",
+                "content": "Jaramillo, Carlos A."
+              },
+              {
+                "label": "Author",
+                "content": "Herrera, Fabiany"
+              }
+            ],
+            "notes": [
+              {
+                "label": "Citation",
+                "content": "Doria, Gabriela, Jaramillo, Carlos A., and Herrera, Fabiany. 2008. \"<a href=\"https://repository.si.edu/handle/10088/8095\">Menispermaceae from the Cerrejon Formation, middle to late Paleocene, Colombia</a>.\" <em>American Journal of Botany</em>, 95, (8) 954–973. <a href=\"https://doi.org/10.3732/ajb.2007216\">https://doi.org/10.3732/ajb.2007216</a>."
+              }
+            ],
+            "dataSource": [
+              {
+                "label": "Data source",
+                "content": "Smithsonian Libraries and Archives"
+              }
+            ],
+            "identifier": [
+              {
+                "label": "Identifier",
+                "content": "74261"
+              },
+              {
+                "label": "DOI",
+                "content": "https://doi.org/10.3732/ajb.2007216"
+              },
+              {
+                "label": "ISSN",
+                "content": "0002-9122"
+              }
+            ],
+            "objectType": [
+              {
+                "label": "Object Type",
+                "content": "Smithsonian staff publication"
+              }
+            ]
+          },
+          "indexedStructured": {
+            "date": [
+              "2000s"
+            ],
+            "name": [
+              {
+                "type": "author",
+                "content": "Doria, Gabriela"
+              },
+              {
+                "type": "author",
+                "content": "Jaramillo, Carlos A."
+              },
+              {
+                "type": "author",
+                "content": "Herrera, Fabiany"
+              }
+            ],
+            "object_type": [
+              "Journal Article",
+              "Smithsonian staff publications"
+            ]
+          },
+          "descriptiveNonRepeating": {
+            "title": {
+              "label": "Title",
+              "content": "Menispermaceae from the Cerrejon Formation, middle to late Paleocene, Colombia"
+            },
+            "record_ID": "slasro_74261",
+            "unit_code": "SLA_SRO",
+            "title_sort": "MENISPERMACEAE FROM THE CERREJON FORMATION, MIDDLE TO LATE PALEOCENE, COLOMBIA",
+            "data_source": "Smithsonian Libraries and Archives",
+            "record_link": "https://repository.si.edu/handle/10088/8095",
+            "metadata_usage": {
+              "access": "CC0"
+            }
+          }
+        },
+        "hash": "2e149e5408f081d20e67a0e79204c51a1e99062e",
+        "docSignature": "215262e6e1f81c5b71d3ac41857cff92",
+        "timestamp": "1663956097",
+        "lastTimeUpdated": "1788429621",
+        "version": "1788426416"
+      },
+      {
+        "id": "sro-1663946979444-1663947003878-0",
+        "title": "The palynology of the Cerrejon Formation (upper Paleocene) of northern Colombia",
+        "unitCode": "SLA_SRO",
+        "type": "edanmdm",
+        "url": "edanmdm:slasro_53725",
+        "content": {
+          "freetext": {
+            "date": [
+              {
+                "label": "Year",
+                "content": "2007"
+              }
+            ],
+            "name": [
+              {
+                "label": "Author",
+                "content": "Jaramillo, Carlos A."
+              },
+              {
+                "label": "Author",
+                "content": "Pardo-Trujillo, A."
+              },
+              {
+                "label": "Author",
+                "content": "Rueda, Milton J."
+              },
+              {
+                "label": "Author",
+                "content": "Torres, V."
+              },
+              {
+                "label": "Author",
+                "content": "Harrington, Guy J."
+              },
+              {
+                "label": "Author",
+                "content": "Mora, G."
+              }
+            ],
+            "notes": [
+              {
+                "label": "Citation",
+                "content": "Jaramillo, Carlos A., Pardo-Trujillo, A., Rueda, Milton J., Torres, V., Harrington, Guy J., and Mora, G. 2007. \"<a href=\"https://repository.si.edu/handle/10088/11955\">The palynology of the Cerrejon Formation (upper Paleocene) of northern Colombia</a>.\" <em>Palynology</em>, 31 153–189."
+              }
+            ],
+            "dataSource": [
+              {
+                "label": "Data source",
+                "content": "Smithsonian Libraries and Archives"
+              }
+            ],
+            "identifier": [
+              {
+                "label": "Identifier",
+                "content": "53725"
+              },
+              {
+                "label": "ISSN",
+                "content": "0191-6122"
+              }
+            ],
+            "objectType": [
+              {
+                "label": "Object Type",
+                "content": "Smithsonian staff publication"
+              }
+            ]
+          },
+          "indexedStructured": {
+            "date": [
+              "2000s"
+            ],
+            "name": [
+              {
+                "type": "author",
+                "content": "Jaramillo, Carlos A."
+              },
+              {
+                "type": "author",
+                "content": "Pardo-Trujillo, A."
+              },
+              {
+                "type": "author",
+                "content": "Rueda, Milton J."
+              },
+              {
+                "type": "author",
+                "content": "Torres, V."
+              },
+              {
+                "type": "author",
+                "content": "Harrington, Guy J."
+              },
+              {
+                "type": "author",
+                "content": "Mora, G."
+              }
+            ],
+            "object_type": [
+              "Journal Article",
+              "Smithsonian staff publications"
+            ]
+          },
+          "descriptiveNonRepeating": {
+            "title": {
+              "label": "Title",
+              "content": "The palynology of the Cerrejon Formation (upper Paleocene) of northern Colombia"
+            },
+            "record_ID": "slasro_53725",
+            "unit_code": "SLA_SRO",
+            "title_sort": "THE PALYNOLOGY OF THE CERREJON FORMATION (UPPER PALEOCENE) OF NORTHERN COLOMBIA",
+            "data_source": "Smithsonian Libraries and Archives",
+            "record_link": "https://repository.si.edu/handle/10088/11955",
+            "metadata_usage": {
+              "access": "CC0"
+            }
+          }
+        },
+        "hash": "5eee9dc3c6cd1c6fde362bd345cf6504ee0963f5",
+        "docSignature": "895bde3f8a4ccdd73c19e81409cde2ac",
+        "timestamp": "1663956092",
+        "lastTimeUpdated": "1788429621",
+        "version": "1788426416"
+      },
+      {
+        "id": "sro-1663946979444-1663947001991-0",
+        "title": "Spontaneous combustion of the Upper Paleocene Cerrejón Formation coal and generation of clinker in La Guajira Peninsula (Caribbean Region of Colombia)",
+        "unitCode": "SLA_SRO",
+        "type": "edanmdm",
+        "url": "edanmdm:slasro_81519",
+        "content": {
+          "freetext": {
+            "date": [
+              {
+                "label": "Year",
+                "content": "2009"
+              }
+            ],
+            "name": [
+              {
+                "label": "Author",
+                "content": "Quintero, J. A."
+              },
+              {
+                "label": "Author",
+                "content": "Candela, S. A."
+              },
+              {
+                "label": "Author",
+                "content": "Rios, C. A."
+              },
+              {
+                "label": "Author",
+                "content": "Montes, Camilo"
+              },
+              {
+                "label": "Author",
+                "content": "Uribe, C."
+              }
+            ],
+            "notes": [
+              {
+                "label": "Citation",
+                "content": "Quintero, J. A., Candela, S. A., Rios, C. A., Montes, Camilo, and Uribe, C. 2009. \"<a href=\"https://repository.si.edu/handle/10088/15941\">Spontaneous combustion of the Upper Paleocene Cerrejón Formation coal and generation of clinker in La Guajira Peninsula (Caribbean Region of Colombia)</a>.\" <em>International Journal of Coal Geology</em>, 80, (3-4) 196–210. <a href=\"https://doi.org/10.1016/j.coal.2009.09.004\">https://doi.org/10.1016/j.coal.2009.09.004</a>."
+              }
+            ],
+            "dataSource": [
+              {
+                "label": "Data source",
+                "content": "Smithsonian Libraries and Archives"
+              }
+            ],
+            "identifier": [
+              {
+                "label": "Identifier",
+                "content": "81519"
+              },
+              {
+                "label": "DOI",
+                "content": "https://doi.org/10.1016/j.coal.2009.09.004"
+              },
+              {
+                "label": "ISSN",
+                "content": "0166-5162"
+              }
+            ],
+            "objectType": [
+              {
+                "label": "Object Type",
+                "content": "Smithsonian staff publication"
+              }
+            ]
+          },
+          "indexedStructured": {
+            "date": [
+              "2000s"
+            ],
+            "name": [
+              {
+                "type": "author",
+                "content": "Quintero, J. A."
+              },
+              {
+                "type": "author",
+                "content": "Candela, S. A."
+              },
+              {
+                "type": "author",
+                "content": "Rios, C. A."
+              },
+              {
+                "type": "author",
+                "content": "Montes, Camilo"
+              },
+              {
+                "type": "author",
+                "content": "Uribe, C."
+              }
+            ],
+            "object_type": [
+              "Journal Article",
+              "Smithsonian staff publications"
+            ]
+          },
+          "descriptiveNonRepeating": {
+            "title": {
+              "label": "Title",
+              "content": "Spontaneous combustion of the Upper Paleocene Cerrejón Formation coal and generation of clinker in La Guajira Peninsula (Caribbean Region of Colombia)"
+            },
+            "record_ID": "slasro_81519",
+            "unit_code": "SLA_SRO",
+            "title_sort": "SPONTANEOUS COMBUSTION OF THE UPPER PALEOCENE CERREJÓN FORMATION COAL AND GENERATION OF CLINKER IN LA GUAJIRA PENINSULA (CARIBBEAN REGION OF COLOMBIA)",
+            "data_source": "Smithsonian Libraries and Archives",
+            "record_link": "https://repository.si.edu/handle/10088/15941",
+            "metadata_usage": {
+              "access": "CC0"
+            }
+          }
+        },
+        "hash": "0cf56536a4270c9707ab739680c5508bac1e420c",
+        "docSignature": "9c433dd2b17adc5eb42579375ad0ba3a",
+        "timestamp": "1663956100",
+        "lastTimeUpdated": "1788429621",
+        "version": "1788426416"
+      },
+      {
+        "id": "sro-1663946979444-1663946996854-1",
+        "title": "New pelomedusoid turtles from the late Palaeocene Cerrejón Formation of Colombia and their implications for phylogeny and body size evolution",
+        "unitCode": "SLA_SRO",
+        "type": "edanmdm",
+        "url": "edanmdm:slasro_111522",
+        "content": {
+          "freetext": {
+            "date": [
+              {
+                "label": "Year",
+                "content": "2012"
+              }
+            ],
+            "name": [
+              {
+                "label": "Author",
+                "content": "Cadena, Edwin A."
+              },
+              {
+                "label": "Author",
+                "content": "Ksepka, Daniel T."
+              },
+              {
+                "label": "Author",
+                "content": "Jaramillo, Carlos A."
+              },
+              {
+                "label": "Author",
+                "content": "Bloch, Jonathan I."
+              }
+            ],
+            "notes": [
+              {
+                "label": "Citation",
+                "content": "Cadena, Edwin A., Ksepka, Daniel T., Jaramillo, Carlos A., and Bloch, Jonathan I. 2012. \"<a href=\"https://stri-apps.si.edu/docs/publications/pdfs/STRI-W_Jaramillo_2012_Cadena_carbonemys_cerrejon.pdf\">New pelomedusoid turtles from the late Palaeocene Cerrejón Formation of Colombia and their implications for phylogeny and body size evolution</a>.\" <em>Journal of Systematic Palaeontology</em>, 10, (2) 313–331. <a href=\"https://doi.org/10.1080/14772019.2011.569031\">https://doi.org/10.1080/14772019.2011.569031</a>."
+              }
+            ],
+            "dataSource": [
+              {
+                "label": "Data source",
+                "content": "Smithsonian Libraries and Archives"
+              }
+            ],
+            "identifier": [
+              {
+                "label": "Identifier",
+                "content": "111522"
+              },
+              {
+                "label": "DOI",
+                "content": "https://doi.org/10.1080/14772019.2011.569031"
+              },
+              {
+                "label": "ISSN",
+                "content": "1477-2019"
+              }
+            ],
+            "objectType": [
+              {
+                "label": "Object Type",
+                "content": "Smithsonian staff publication"
+              }
+            ]
+          },
+          "indexedStructured": {
+            "date": [
+              "2010s"
+            ],
+            "name": [
+              {
+                "type": "author",
+                "content": "Cadena, Edwin A."
+              },
+              {
+                "type": "author",
+                "content": "Ksepka, Daniel T."
+              },
+              {
+                "type": "author",
+                "content": "Jaramillo, Carlos A."
+              },
+              {
+                "type": "author",
+                "content": "Bloch, Jonathan I."
+              }
+            ],
+            "object_type": [
+              "Journal Article",
+              "Smithsonian staff publications"
+            ]
+          },
+          "descriptiveNonRepeating": {
+            "title": {
+              "label": "Title",
+              "content": "New pelomedusoid turtles from the late Palaeocene Cerrejón Formation of Colombia and their implications for phylogeny and body size evolution"
+            },
+            "record_ID": "slasro_111522",
+            "unit_code": "SLA_SRO",
+            "title_sort": "NEW PELOMEDUSOID TURTLES FROM THE LATE PALAEOCENE CERREJÓN FORMATION OF COLOMBIA AND THEIR IMPLICATIONS FOR PHYLOGENY AND BODY SIZE EVOLUTION",
+            "data_source": "Smithsonian Libraries and Archives",
+            "record_link": "https://stri-apps.si.edu/docs/publications/pdfs/STRI-W_Jaramillo_2012_Cadena_carbonemys_cerrejon.pdf",
+            "metadata_usage": {
+              "access": "CC0"
+            }
+          }
+        },
+        "hash": "c3569ae99bdc775bccafbe04823fc58ae799eadc",
+        "docSignature": "1a26bf0331a75a5a2fdbbdfbcd72154c",
+        "timestamp": "1663956046",
+        "lastTimeUpdated": "1788429621",
+        "version": "1788426416"
+      },
+      {
+        "id": "sro-1663946979444-1663947002234-0",
+        "title": "Late Paleocene fossils from the Cerrejón Formation, Colombia, are the earliest record of Neotropical rainforest",
+        "unitCode": "SLA_SRO",
+        "type": "edanmdm",
+        "url": "edanmdm:slasro_80574",
+        "content": {
+          "freetext": {
+            "date": [
+              {
+                "label": "Year",
+                "content": "2009"
+              }
+            ],
+            "name": [
+              {
+                "label": "Author",
+                "content": "Wing, Scott L."
+              },
+              {
+                "label": "Author",
+                "content": "Herrera, Fabiany"
+              },
+              {
+                "label": "Author",
+                "content": "Jaramillo, Carlos A."
+              },
+              {
+                "label": "Author",
+                "content": "Gómez-Navarro, Carolina"
+              },
+              {
+                "label": "Author",
+                "content": "Wilf, Peter"
+              },
+              {
+                "label": "Author",
+                "content": "Labandeira, Conrad C."
+              }
+            ],
+            "notes": [
+              {
+                "label": "Citation",
+                "content": "Wing, Scott L., Herrera, Fabiany, Jaramillo, Carlos A., Gómez-Navarro, Carolina, Wilf, Peter, and Labandeira, Conrad C. 2009. \"<a href=\"https://repository.si.edu/handle/10088/8393\">Late Paleocene fossils from the Cerrejón Formation, Colombia, are the earliest record of Neotropical rainforest</a>.\" <em>Proceedings of the National Academy of Sciences of the United States of America</em>, 106, (44) 18627–18632. <a href=\"https://doi.org/10.1073/pnas.0905130106\">https://doi.org/10.1073/pnas.0905130106</a>."
+              }
+            ],
+            "dataSource": [
+              {
+                "label": "Data source",
+                "content": "Smithsonian Libraries and Archives"
+              }
+            ],
+            "identifier": [
+              {
+                "label": "Identifier",
+                "content": "80574"
+              },
+              {
+                "label": "DOI",
+                "content": "https://doi.org/10.1073/pnas.0905130106"
+              },
+              {
+                "label": "ISSN",
+                "content": "0027-8424"
+              }
+            ],
+            "objectType": [
+              {
+                "label": "Object Type",
+                "content": "Smithsonian staff publication"
+              }
+            ]
+          },
+          "indexedStructured": {
+            "date": [
+              "2000s"
+            ],
+            "name": [
+              {
+                "type": "author",
+                "content": "Wing, Scott L."
+              },
+              {
+                "type": "author",
+                "content": "Herrera, Fabiany"
+              },
+              {
+                "type": "author",
+                "content": "Jaramillo, Carlos A."
+              },
+              {
+                "type": "author",
+                "content": "Gómez-Navarro, Carolina"
+              },
+              {
+                "type": "author",
+                "content": "Wilf, Peter"
+              },
+              {
+                "type": "author",
+                "content": "Labandeira, Conrad C."
+              }
+            ],
+            "object_type": [
+              "Journal Article",
+              "Smithsonian staff publications"
+            ]
+          },
+          "descriptiveNonRepeating": {
+            "title": {
+              "label": "Title",
+              "content": "Late Paleocene fossils from the Cerrejón Formation, Colombia, are the earliest record of Neotropical rainforest"
+            },
+            "record_ID": "slasro_80574",
+            "unit_code": "SLA_SRO",
+            "title_sort": "LATE PALEOCENE FOSSILS FROM THE CERREJÓN FORMATION, COLOMBIA, ARE THE EARLIEST RECORD OF NEOTROPICAL RAINFOREST",
+            "data_source": "Smithsonian Libraries and Archives",
+            "record_link": "https://repository.si.edu/handle/10088/8393",
+            "metadata_usage": {
+              "access": "CC0"
+            }
+          }
+        },
+        "hash": "ea0e62e3d9ea2acb319f8a35bbdf6f146a1c1127",
+        "docSignature": "7124073c374be2cc766a1071596b6d27",
+        "timestamp": "1663956100",
+        "lastTimeUpdated": "1788429621",
+        "version": "1788426416"
+      }
+    ],
+    "facets": {},
+    "rowCount": 5,
+    "message": "content found"
+  }
+}

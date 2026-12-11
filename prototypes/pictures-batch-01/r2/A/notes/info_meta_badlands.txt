@@ -1,0 +1,393 @@
+### File:A642, Metasequoia glyptostroboides, the dawn redwood, Morris Arboretum, Chestnut Hill, Philadelphia, 2018.jpg
+  url: https://upload.wikimedia.org/wikipedia/commons/3/3d/A642%2C_Metasequoia_glyptostroboides%2C_the_dawn_redwood%2C_Morris_Arboretum%2C_Chestnut_Hill%2C_Philadelphia%2C_2018.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original
+  size: 1200x1800 image/jpeg
+  page: https://commons.wikimedia.org/wiki/File:A642,_Metasequoia_glyptostroboides,_the_dawn_redwood,_Morris_Arboretum,_Chestnut_Hill,_Philadelphia,_2018.jpg
+  LicenseShortName: FAL
+  UsageTerms: Free Art License
+  LicenseUrl: http://artlibre.org/licence/lal/en
+  Artist: Brian W. Schaller
+  Credit: Own work
+  DateTimeOriginal: 2018-06-30
+  ImageDescription: Metasequoia glyptostroboides, the dawn redwood, Morris Arboretum, Chestnut Hill, Philadelphia
+### File:Badlands National Park - Yellow Mounds 1.jpg
+  url: https://upload.wikimedia.org/wikipedia/commons/4/44/Badlands_National_Park_-_Yellow_Mounds_1.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original
+  size: 4608x3456 image/jpeg
+  page: https://commons.wikimedia.org/wiki/File:Badlands_National_Park_-_Yellow_Mounds_1.jpg
+  LicenseShortName: CC0
+  License: cc0
+  UsageTerms: Creative Commons Zero, Public Domain Dedication
+  LicenseUrl: http://creativecommons.org/publicdomain/zero/1.0/deed.en
+  Artist: Eekim
+  Credit: Own work
+  DateTimeOriginal: 2017-08-25 17:11:02
+  ImageDescription: Yellow Mounds in the Badlands
+### File:Badlands National Park - Yellow Mounds 2.jpg
+  url: https://upload.wikimedia.org/wikipedia/commons/b/ba/Badlands_National_Park_-_Yellow_Mounds_2.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original
+  size: 4608x3456 image/jpeg
+  page: https://commons.wikimedia.org/wiki/File:Badlands_National_Park_-_Yellow_Mounds_2.jpg
+  LicenseShortName: CC0
+  License: cc0
+  UsageTerms: Creative Commons Zero, Public Domain Dedication
+  LicenseUrl: http://creativecommons.org/publicdomain/zero/1.0/deed.en
+  Artist: Eekim
+  Credit: Own work
+  DateTimeOriginal: 2017-08-25 17:19:26
+  ImageDescription: Yellow Mounds in the Badlands
+### File:Badlands National Park BADL3231.jpg
+  url: https://upload.wikimedia.org/wikipedia/commons/f/f0/Badlands_National_Park_BADL3231.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original
+  size: 3072x2048 image/jpeg
+  page: https://commons.wikimedia.org/wiki/File:Badlands_National_Park_BADL3231.jpg
+  LicenseShortName: Public domain
+  License: pd
+  UsageTerms: Public domain
+  Artist: National Park Service Digital Image Archives
+  Credit: http://www.nps.gov/storage/images/badl/Webpages/originals/359.jpg
+  DateTimeOriginal: Unknown date
+  ImageDescription: Location Badlands National Park
+Description  Containing the world’s richest Oligocene epoch fossil beds, dating 37-28 million years old, the evolutionary stories of mammals such as the horse and rhinoceros arise from the 244,000 acres of sharply eroded buttes, pinnacles, and spires. Bison, bighorn sheep, endangered black-footed ferrets, and swift fox roam one of the largest, protected mixed-grass prairies in the United States.
+### File:Badlands National Park BADL3680.jpg
+  url: https://upload.wikimedia.org/wikipedia/commons/f/f6/Badlands_National_Park_BADL3680.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original
+  size: 3072x2048 image/jpeg
+  page: https://commons.wikimedia.org/wiki/File:Badlands_National_Park_BADL3680.jpg
+  LicenseShortName: Public domain
+  License: pd
+  UsageTerms: Public domain
+  Artist: National Park Service Digital Image Archives
+  Credit: http://www.nps.gov/storage/images/badl/Webpages/originals/360.jpg
+  DateTimeOriginal: Unknown date
+  ImageDescription: Location Badlands National Park
+Description  Containing the world’s richest Oligocene epoch fossil beds, dating 37-28 million years old, the evolutionary stories of mammals such as the horse and rhinoceros arise from the 244,000 acres of sharply eroded buttes, pinnacles, and spires. Bison, bighorn sheep, endangered black-footed ferrets, and swift fox roam one of the largest, protected mixed-grass prairies in the United States.
+### File:Badlands National Park BADL3687.jpg
+  url: https://upload.wikimedia.org/wikipedia/commons/5/5c/Badlands_National_Park_BADL3687.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original
+  size: 3072x2048 image/jpeg
+  page: https://commons.wikimedia.org/wiki/File:Badlands_National_Park_BADL3687.jpg
+  LicenseShortName: Public domain
+  License: pd
+  UsageTerms: Public domain
+  Artist: National Park Service Digital Image Archives
+  Credit: http://www.nps.gov/storage/images/badl/Webpages/originals/365.jpg
+  DateTimeOriginal: Unknown date
+  ImageDescription: Location Badlands National Park
+Description  Containing the world’s richest Oligocene epoch fossil beds, dating 37-28 million years old, the evolutionary stories of mammals such as the horse and rhinoceros arise from the 244,000 acres of sharply eroded buttes, pinnacles, and spires. Bison, bighorn sheep, endangered black-footed ferrets, and swift fox roam one of the largest, protected mixed-grass prairies in the United States.
+### File:Badlands Viewed Across the Prairie, Badlands National Park (a5ed8145-1238-4efe-8d8b-d8a4dfa3815b).jpg
+  url: https://upload.wikimedia.org/wikipedia/commons/c/c8/Badlands_Viewed_Across_the_Prairie%2C_Badlands_National_Park_%28a5ed8145-1238-4efe-8d8b-d8a4dfa3815b%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original
+  size: 720x359 image/jpeg
+  page: https://commons.wikimedia.org/wiki/File:Badlands_Viewed_Across_the_Prairie,_Badlands_National_Park_(a5ed8145-1238-4efe-8d8b-d8a4dfa3815b).jpg
+  LicenseShortName: Public domain
+  License: pd
+  UsageTerms: Public domain
+  Artist: NPS staff
+  Credit: NPGallery
+  ImageDescription: Badlands Viewed Across the Prairie, Badlands National Park
+Keywords: badl; Landscape -- Badlands National Park; (LCSH); National parks and reserves
+### File:Badlands Wall - Badlands National Park (52643718369).jpg
+  url: https://upload.wikimedia.org/wikipedia/commons/c/c6/Badlands_Wall_-_Badlands_National_Park_%2852643718369%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original
+  size: 5472x3648 image/jpeg
+  page: https://commons.wikimedia.org/wiki/File:Badlands_Wall_-_Badlands_National_Park_(52643718369).jpg
+  LicenseShortName: CC BY 2.0
+  License: cc-by-2.0
+  UsageTerms: Creative Commons Attribution 2.0
+  LicenseUrl: https://creativecommons.org/licenses/by/2.0
+  Artist: Andrew Parlette from Elkridge,MD, US
+  Credit: Badlands Wall - Badlands National Park
+  DateTimeOriginal: 2018-07-14 18:42
+  ImageDescription: The Badlands Wall is the primary feature of the Badlands National Park. As the White River carved into the landscape, it created a valley with badlands formations on either side with an erosional "wall" on the north side of the valley. The Badlands wall, consisting of the rock formations the park is famous for, separates the lower prairie to the south and upper prairie to the north. (from NPS.gov).
+This photo was from drives and hikes along the edge of the Badlands wall looking out towards the plains in the south.
+
+This feature is where Wall, SD gets its name from, and of course the renowned W
+### File:Berlin Botanischer Volkspark lub 2024-09-01 img05 Urwaldmammutbaum.jpg
+  url: https://upload.wikimedia.org/wikipedia/commons/e/ea/Berlin_Botanischer_Volkspark_lub_2024-09-01_img05_Urwaldmammutbaum.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original
+  size: 3024x4032 image/jpeg
+  page: https://commons.wikimedia.org/wiki/File:Berlin_Botanischer_Volkspark_lub_2024-09-01_img05_Urwaldmammutbaum.jpg
+  LicenseShortName: CC BY 4.0
+  License: cc-by-4.0
+  UsageTerms: Creative Commons Attribution 4.0
+  LicenseUrl: https://creativecommons.org/licenses/by/4.0
+  Artist: Lukas Beck
+  Credit: Own work
+  DateTimeOriginal: 2024-09-01 13:58:45
+  ImageDescription: Dawn redwood in Berlin, Germany
+### File:Changing Scenes Overlook (Yellow Mounds).jpg
+  url: https://upload.wikimedia.org/wikipedia/commons/e/ee/Changing_Scenes_Overlook_%28Yellow_Mounds%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original
+  size: 5295x1063 image/jpeg
+  page: https://commons.wikimedia.org/wiki/File:Changing_Scenes_Overlook_(Yellow_Mounds).jpg
+  LicenseShortName: CC BY-SA 4.0
+  License: cc-by-sa-4.0
+  UsageTerms: Creative Commons Attribution-Share Alike 4.0
+  LicenseUrl: https://creativecommons.org/licenses/by-sa/4.0
+  Artist: Chris Light
+  Credit: Own work
+  DateTimeOriginal: 2011-10-10
+  ImageDescription: Changing Scene Overlook, Badlands National Park.
+### File:Dawn redwood grove in Kell Park 1.jpg
+  url: https://upload.wikimedia.org/wikipedia/commons/7/7e/Dawn_redwood_grove_in_Kell_Park_1.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original
+  size: 4608x3456 image/jpeg
+  page: https://commons.wikimedia.org/wiki/File:Dawn_redwood_grove_in_Kell_Park_1.jpg
+  LicenseShortName: CC BY 4.0
+  License: cc-by-4.0
+  UsageTerms: Creative Commons Attribution 4.0
+  LicenseUrl: https://creativecommons.org/licenses/by/4.0
+  Artist: Bjankuloski06
+  Credit: Own work
+  DateTimeOriginal: 2019-06-03
+  ImageDescription: A dawn redwood grove in Kell Park, Albany, Auckland.
+### File:Dawn redwood grove in Kell Park 3.jpg
+  url: https://upload.wikimedia.org/wikipedia/commons/c/c4/Dawn_redwood_grove_in_Kell_Park_3.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original
+  size: 3456x4608 image/jpeg
+  page: https://commons.wikimedia.org/wiki/File:Dawn_redwood_grove_in_Kell_Park_3.jpg
+  LicenseShortName: CC BY 4.0
+  License: cc-by-4.0
+  UsageTerms: Creative Commons Attribution 4.0
+  LicenseUrl: https://creativecommons.org/licenses/by/4.0
+  Artist: Bjankuloski06
+  Credit: Own work
+  DateTimeOriginal: 2019-06-03
+  ImageDescription: The edge of a dawn redwood grove in Kell Park, Albany, Auckland.
+### File:Dillon Pass, Yellow Mounds Overlook, Badlands National Park, Wall, SD.jpg
+  url: https://upload.wikimedia.org/wikipedia/commons/a/ad/Dillon_Pass%2C_Yellow_Mounds_Overlook%2C_Badlands_National_Park%2C_Wall%2C_SD.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original
+  size: 4032x3024 image/jpeg
+  page: https://commons.wikimedia.org/wiki/File:Dillon_Pass,_Yellow_Mounds_Overlook,_Badlands_National_Park,_Wall,_SD.jpg
+  LicenseShortName: CC BY-SA 2.0
+  License: cc-by-sa-2.0
+  UsageTerms: Creative Commons Attribution-Share Alike 2.0
+  LicenseUrl: https://creativecommons.org/licenses/by-sa/2.0
+  Artist: w_lemay
+  Credit: https://www.flickr.com/photos/59081381@N03/53751879329/
+  DateTimeOriginal: 2023-07-27 20:45:25
+  ImageDescription: Badlands National Park
+### File:Forest of metasequoia glyptostroboides at Nagai Botanical Garden, February 2024 - 8010.jpg
+  url: https://upload.wikimedia.org/wikipedia/commons/9/99/Forest_of_metasequoia_glyptostroboides_at_Nagai_Botanical_Garden%2C_February_2024_-_8010.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original
+  size: 6720x4480 image/jpeg
+  page: https://commons.wikimedia.org/wiki/File:Forest_of_metasequoia_glyptostroboides_at_Nagai_Botanical_Garden,_February_2024_-_8010.jpg
+  LicenseShortName: CC BY-SA 4.0
+  License: cc-by-sa-4.0
+  UsageTerms: Creative Commons Attribution-Share Alike 4.0
+  LicenseUrl: https://creativecommons.org/licenses/by-sa/4.0
+  Artist: Laitche
+  Credit: Own work
+  Attribution: © Laitche / Wikimedia Commons / CC BY-SA 4.0
+  DateTimeOriginal: 2024-02-12 16:07:29
+  ImageDescription: Forest of Metasequoia glyptostroboides at Nagai Botanical Garden.
+### File:MK00609 Badlands.jpg
+  url: https://upload.wikimedia.org/wikipedia/commons/b/b9/MK00609_Badlands.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original
+  size: 2539x1693 image/jpeg
+  page: https://commons.wikimedia.org/wiki/File:MK00609_Badlands.jpg
+  LicenseShortName: CC BY-SA 3.0
+  License: cc-by-sa-3.0
+  UsageTerms: Creative Commons Attribution-Share Alike 3.0
+  LicenseUrl: https://creativecommons.org/licenses/by-sa/3.0
+  Artist: Martin Kraft
+  Credit: Own work
+  DateTimeOriginal: 2013-09-13
+  ImageDescription: Badlands National Park
+### File:MK00667-75 Badlands Pinnacles overlook.jpg
+  url: https://upload.wikimedia.org/wikipedia/commons/4/43/MK00667-75_Badlands_Pinnacles_overlook.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original
+  size: 3167x1357 image/jpeg
+  page: https://commons.wikimedia.org/wiki/File:MK00667-75_Badlands_Pinnacles_overlook.jpg
+  LicenseShortName: CC BY-SA 3.0
+  License: cc-by-sa-3.0
+  UsageTerms: Creative Commons Attribution-Share Alike 3.0
+  LicenseUrl: https://creativecommons.org/licenses/by-sa/3.0
+  Artist: Martin Kraft
+  Credit: Own work
+  DateTimeOriginal: 2013-09-13
+  ImageDescription: View from Pinaceles Overlook in the Badlands National Park
+### File:Metasequoia Grove in Heiwa Park (1), Heiwakoen 2-chome, Chikusa Ward Nagoya City 2023.jpg
+  url: https://upload.wikimedia.org/wikipedia/commons/d/d9/Metasequoia_Grove_in_Heiwa_Park_%281%29%2C_Heiwakoen_2-chome%2C_Chikusa_Ward_Nagoya_City_2023.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original
+  size: 1500x1000 image/jpeg
+  page: https://commons.wikimedia.org/wiki/File:Metasequoia_Grove_in_Heiwa_Park_(1),_Heiwakoen_2-chome,_Chikusa_Ward_Nagoya_City_2023.jpg
+  LicenseShortName: CC BY-SA 4.0
+  License: cc-by-sa-4.0
+  UsageTerms: Creative Commons Attribution-Share Alike 4.0
+  LicenseUrl: https://creativecommons.org/licenses/by-sa/4.0
+  Artist: Tomio344456
+  Credit: Own work
+  DateTimeOriginal: Taken on 27 April 2023 12:52:02
+  ImageDescription: 平和公園にあるメタセコイア広場（名古屋市千種区平和公園二丁目、2023年〈令和5年〉4月）
+### File:Metasequoia glyptostroboides (MSU).jpg
+  url: https://upload.wikimedia.org/wikipedia/commons/2/25/Metasequoia_glyptostroboides_%28MSU%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original
+  size: 3000x4000 image/jpeg
+  page: https://commons.wikimedia.org/wiki/File:Metasequoia_glyptostroboides_(MSU).jpg
+  LicenseShortName: CC0
+  License: cc0
+  UsageTerms: Creative Commons Zero, Public Domain Dedication
+  LicenseUrl: http://creativecommons.org/publicdomain/zero/1.0/deed.en
+  Artist: Викидим
+  Credit: Own work
+  DateTimeOriginal: 2026-05-18 17:02:13
+  ImageDescription: Metasequoia glyptostroboides at the botanic garden of the Moscow State University
+### File:Metasequoia glyptostroboides Hu & Cheng JdP.jpg
+  url: https://upload.wikimedia.org/wikipedia/commons/5/53/Metasequoia_glyptostroboides_Hu_%26_Cheng_JdP.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original
+  size: 3344x2224 image/jpeg
+  page: https://commons.wikimedia.org/wiki/File:Metasequoia_glyptostroboides_Hu_%26_Cheng_JdP.jpg
+  LicenseShortName: Public domain
+  License: pd
+  UsageTerms: Public domain
+  Artist: Jebulon
+  Credit: Own work
+  DateTimeOriginal: 2010-10-09
+  ImageDescription: Metasequoia glyptostroboides Hu &amp; Cheng. Historical tree of the Jardin des Plantes de Paris, planted in 1948. buds of male flowers. Critically endangered species
+### File:Metasequoia glyptostroboides National Museum of Nature and Science, Japan.jpg
+  url: https://upload.wikimedia.org/wikipedia/commons/2/2c/Metasequoia_glyptostroboides_National_Museum_of_Nature_and_Science%2C_Japan.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original
+  size: 1367x1336 image/jpeg
+  page: https://commons.wikimedia.org/wiki/File:Metasequoia_glyptostroboides_National_Museum_of_Nature_and_Science,_Japan.jpg
+  LicenseShortName: CC BY 4.0
+  License: cc-by-4.0
+  UsageTerms: Creative Commons Attribution 4.0
+  LicenseUrl: https://creativecommons.org/licenses/by/4.0
+  Artist: Geekgecko
+  Credit: Own work
+  DateTimeOriginal: 2025-06-11 12:02:10
+  ImageDescription: Fossil seed of Metasequoia glyptostroboides from the Pliocene of Tokyo Prefecture, Japan, at the National Museum of Nature and Science, Japan
+### File:Metasequoia glyptostroboides at Nagai Botanical Garden, January 2024 - 0001.jpg
+  url: https://upload.wikimedia.org/wikipedia/commons/b/b4/Metasequoia_glyptostroboides_at_Nagai_Botanical_Garden%2C_January_2024_-_0001.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original
+  size: 3589x5428 image/jpeg
+  page: https://commons.wikimedia.org/wiki/File:Metasequoia_glyptostroboides_at_Nagai_Botanical_Garden,_January_2024_-_0001.jpg
+  LicenseShortName: CC BY-SA 4.0
+  License: cc-by-sa-4.0
+  UsageTerms: Creative Commons Attribution-Share Alike 4.0
+  LicenseUrl: https://creativecommons.org/licenses/by-sa/4.0
+  Artist: Laitche
+  Credit: Own work
+  Attribution: © Laitche / Wikimedia Commons / CC BY-SA 4.0
+  DateTimeOriginal: Template:Oakaphoto
+  ImageDescription: Metasequoia glyptostroboides at Nagai Botanical Garden.
+### File:Metasequoia glyptostroboides in Golden Valley Tree Park, May 2022 01.jpg
+  url: https://upload.wikimedia.org/wikipedia/commons/e/e6/Metasequoia_glyptostroboides_in_Golden_Valley_Tree_Park%2C_May_2022_01.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original
+  size: 3264x2448 image/jpeg
+  page: https://commons.wikimedia.org/wiki/File:Metasequoia_glyptostroboides_in_Golden_Valley_Tree_Park,_May_2022_01.jpg
+  LicenseShortName: CC BY-SA 4.0
+  License: cc-by-sa-4.0
+  UsageTerms: Creative Commons Attribution-Share Alike 4.0
+  LicenseUrl: https://creativecommons.org/licenses/by-sa/4.0
+  Artist: Calistemon
+  Credit: Own work
+  DateTimeOriginal: 2022-05-21 13:35:39
+  ImageDescription: Three Metasequoia glyptostroboides in Golden Valley Tree Park, Western Australia. The trees were planted in 1987.
+### File:Metasequoia glyptostroboides kz01.jpg
+  url: https://upload.wikimedia.org/wikipedia/commons/7/7c/Metasequoia_glyptostroboides_kz01.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original
+  size: 3717x2478 image/jpeg
+  page: https://commons.wikimedia.org/wiki/File:Metasequoia_glyptostroboides_kz01.jpg
+  LicenseShortName: CC BY-SA 4.0
+  License: cc-by-sa-4.0
+  UsageTerms: Creative Commons Attribution-Share Alike 4.0
+  LicenseUrl: https://creativecommons.org/licenses/by-sa/4.0
+  Artist: Krzysztof Ziarnek, Kenraiz
+  Credit: Own work
+  DateTimeOriginal: 2020-05-06 11:49:45
+  ImageDescription: Metasequoia glyptostroboides (foliage) in Dendrological Garden in Przelewice
+### File:Metasequoia glyptostroboides mature habit.jpg
+  url: https://upload.wikimedia.org/wikipedia/commons/9/90/Metasequoia_glyptostroboides_mature_habit.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original
+  size: 675x900 image/jpeg
+  page: https://commons.wikimedia.org/wiki/File:Metasequoia_glyptostroboides_mature_habit.jpg
+  LicenseShortName: CC BY-SA 4.0
+  License: cc-by-sa-4.0
+  UsageTerms: Creative Commons Attribution-Share Alike 4.0
+  LicenseUrl: https://creativecommons.org/licenses/by-sa/4.0
+  Artist: Willow Coville
+  Credit: Own work
+  DateTimeOriginal: 2021-11-09
+  ImageDescription: The image features a mature Metasequoia glyptostroboides tree in the autumn.
+### File:Metasequoia trees in summer.jpg
+  url: https://upload.wikimedia.org/wikipedia/commons/2/27/Metasequoia_trees_in_summer.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original
+  size: 1936x2592 image/jpeg
+  page: https://commons.wikimedia.org/wiki/File:Metasequoia_trees_in_summer.jpg
+  LicenseShortName: CC BY-SA 4.0
+  License: cc-by-sa-4.0
+  UsageTerms: Creative Commons Attribution-Share Alike 4.0
+  LicenseUrl: https://creativecommons.org/licenses/by-sa/4.0
+  Artist: Beatlehoon
+  Credit: Own work
+  DateTimeOriginal: 2011-08-23 13:48:06
+  ImageDescription: Metasequoia trees in July
+### File:Red Shirt Table Overlook (9c7d3c15-d9f1-4b75-8978-ddc49cafd524).jpg
+  url: https://upload.wikimedia.org/wikipedia/commons/7/7e/Red_Shirt_Table_Overlook_%289c7d3c15-d9f1-4b75-8978-ddc49cafd524%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original
+  size: 1285x850 image/jpeg
+  page: https://commons.wikimedia.org/wiki/File:Red_Shirt_Table_Overlook_(9c7d3c15-d9f1-4b75-8978-ddc49cafd524).jpg
+  LicenseShortName: Public domain
+  License: pd
+  UsageTerms: Public domain
+  Artist: NPS
+  Credit: NPGallery
+  ImageDescription: Badlands rock formations, containing orange and grey layers, expand across the entire landscape with a few juniper trees on a perch in the upper right
+Red Shirt Table Overlook in the South Unit offers extensive views of the Badlands layers.
+### File:YellowMounds2024.jpg
+  url: https://upload.wikimedia.org/wikipedia/commons/f/f8/YellowMounds2024.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original
+  size: 2048x1536 image/jpeg
+  page: https://commons.wikimedia.org/wiki/File:YellowMounds2024.jpg
+  LicenseShortName: CC BY 4.0
+  License: cc-by-4.0
+  UsageTerms: Creative Commons Attribution 4.0
+  LicenseUrl: https://creativecommons.org/licenses/by/4.0
+  Artist: MikeCamps
+  Credit: Own work
+  DateTimeOriginal: 2024-07-28 17:52:53
+  ImageDescription: A picture of the Yellow Mounds in Badlands National Park, South Dakota, USA
+### File:Yellow Mounds Overlook, Badlands National Park, Wall, SD - 53751892179.jpg
+  url: https://upload.wikimedia.org/wikipedia/commons/e/e3/Yellow_Mounds_Overlook%2C_Badlands_National_Park%2C_Wall%2C_SD_-_53751892179.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original
+  size: 3024x4032 image/jpeg
+  page: https://commons.wikimedia.org/wiki/File:Yellow_Mounds_Overlook,_Badlands_National_Park,_Wall,_SD_-_53751892179.jpg
+  LicenseShortName: CC BY-SA 2.0
+  License: cc-by-sa-2.0
+  UsageTerms: Creative Commons Attribution-Share Alike 2.0
+  LicenseUrl: https://creativecommons.org/licenses/by-sa/2.0
+  Artist: w_lemay
+  Credit: https://www.flickr.com/photos/59081381@N03/53751892179/
+  DateTimeOriginal: 2023-07-27 20:32:58
+  ImageDescription: Badlands National Park
+### File:Yellow Mounds Overlook kz01.jpg
+  url: https://upload.wikimedia.org/wikipedia/commons/5/56/Yellow_Mounds_Overlook_kz01.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original
+  size: 4272x2636 image/jpeg
+  page: https://commons.wikimedia.org/wiki/File:Yellow_Mounds_Overlook_kz01.jpg
+  LicenseShortName: CC BY-SA 4.0
+  License: cc-by-sa-4.0
+  UsageTerms: Creative Commons Attribution-Share Alike 4.0
+  LicenseUrl: https://creativecommons.org/licenses/by-sa/4.0
+  Artist: Krzysztof Ziarnek, Kenraiz
+  Credit: Own work
+  DateTimeOriginal: 2016-09-26 03:52:45
+  ImageDescription: View from Yellow Mounds Overlook in Badlands NP, South Dakota
+### File:Yellow Mounds Overlook kz02.jpg
+  url: https://upload.wikimedia.org/wikipedia/commons/c/cf/Yellow_Mounds_Overlook_kz02.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original
+  size: 4608x3072 image/jpeg
+  page: https://commons.wikimedia.org/wiki/File:Yellow_Mounds_Overlook_kz02.jpg
+  LicenseShortName: CC BY-SA 4.0
+  License: cc-by-sa-4.0
+  UsageTerms: Creative Commons Attribution-Share Alike 4.0
+  LicenseUrl: https://creativecommons.org/licenses/by-sa/4.0
+  Artist: Krzysztof Ziarnek, Kenraiz
+  Credit: Own work
+  DateTimeOriginal: 2016-09-26 04:00:59
+  ImageDescription: View from Yellow Mounds Overlook in Badlands NP, South Dakota
+### File:Yellow Mounds Overlook kz03.jpg
+  url: https://upload.wikimedia.org/wikipedia/commons/4/46/Yellow_Mounds_Overlook_kz03.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original
+  size: 4608x3072 image/jpeg
+  page: https://commons.wikimedia.org/wiki/File:Yellow_Mounds_Overlook_kz03.jpg
+  LicenseShortName: CC BY-SA 4.0
+  License: cc-by-sa-4.0
+  UsageTerms: Creative Commons Attribution-Share Alike 4.0
+  LicenseUrl: https://creativecommons.org/licenses/by-sa/4.0
+  Artist: Krzysztof Ziarnek, Kenraiz
+  Credit: Own work
+  DateTimeOriginal: 2016-09-26 04:03:01
+  ImageDescription: View from Yellow Mounds Overlook in Badlands NP, South Dakota
+### File:Yellow Mounds Paleosol & Interior Paleosol (Upper Eocene; White River Badlands, South Dakota, USA) 1.jpg
+  url: https://upload.wikimedia.org/wikipedia/commons/d/d4/Yellow_Mounds_Paleosol_%26_Interior_Paleosol_%28Upper_Eocene%3B_White_River_Badlands%2C_South_Dakota%2C_USA%29_1.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original
+  size: 3944x2472 image/jpeg
+  page: https://commons.wikimedia.org/wiki/File:Yellow_Mounds_Paleosol_%26_Interior_Paleosol_(Upper_Eocene;_White_River_Badlands,_South_Dakota,_USA)_1.jpg
+  LicenseShortName: CC BY 2.0
+  License: cc-by-2.0
+  UsageTerms: Creative Commons Attribution 2.0
+  LicenseUrl: https://creativecommons.org/licenses/by/2.0
+  Artist: James St. John
+  Credit: https://www.flickr.com/photos/47445767@N05/53074041912/
+  DateTimeOriginal: 2023-06-23 16:39:26
+  ImageDescription: The White River Badlands of South Dakota consist of a scenic landscape of differentially weathered and eroded, nonmarine sedimentary rocks of Tertiary age.  The most visually-striking areas have been set aside as an American national park (Badlands).
+The simplified stratigraphic succession in Badlands National Park is:
+Sharps Formation (Oligocene)
+Brule Formation (Oligocene)
+Chadron Formation (Eocene)
+Chamberlain Pass Formation (Eocene)
+Fox Hills Formation (Cretaceous-Paleocene?)
+Pierre Shale (Cretaceous)
+The Brule and Chadron Formations make up the White River Group, which along with the over

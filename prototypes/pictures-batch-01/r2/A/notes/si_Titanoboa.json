@@ -1,0 +1,1336 @@
+{
+  "status": 200,
+  "responseCode": 1,
+  "response": {
+    "rows": [
+      {
+        "id": "ld1-1646149545906-1646149899569-0",
+        "title": "Dinosaur! : dinosaurs and other amazing prehistoric creatures as you've never seen them before / written by John Woodward ; consultant, Darren Naish ; illustrators, Peter Minister, Arran Lewis, Andrew Kerr, Peter Bull, Vlad Konstantinov",
+        "unitCode": "SIL",
+        "type": "edanmdm",
+        "url": "edanmdm:siris_sil_1036570",
+        "content": {
+          "freetext": {
+            "date": [
+              {
+                "label": "Date",
+                "content": "2014"
+              }
+            ],
+            "name": [
+              {
+                "label": "Author",
+                "content": "Woodward, John 1954-"
+              },
+              {
+                "label": "Author",
+                "content": "Naish, Darren"
+              },
+              {
+                "label": "illustrator",
+                "content": "Minister, Peter"
+              },
+              {
+                "label": "illustrator",
+                "content": "Lewis, Arran"
+              },
+              {
+                "label": "illustrator",
+                "content": "Kerr, Andrew"
+              },
+              {
+                "label": "illustrator",
+                "content": "Bull, Peter 1960-"
+              },
+              {
+                "label": "illustrator",
+                "content": "Konstantinov, Vlad"
+              }
+            ],
+            "notes": [
+              {
+                "label": "Notes",
+                "content": "Includes index."
+              },
+              {
+                "label": "Contents",
+                "content": "The dinosaurs -- Triassic life -- Jurassic life -- Cretaceous life -- A new era -- Dinosaur science"
+              },
+              {
+                "label": "Contents",
+                "content": "Life on Earth -- Animals with backbones -- What is a dinosaur? -- Dinosaur diversity -- Life in the Mesozoic -- TRIASSIC LIFE - The Triassic World - Nothosaurus - Placerias - Eoraptor - Postosuchus - False alarm - Plateosaurus - Eudimorphodon - Isanosaurus - Coelophysis - JURASSIC LIFE - Jurassic World - Megazostrodon - Heterodontosaurus - Scelidosaurus - Cryolophosaurus - Stenopterygius - Monolophosaurus - Liopleurodon - Anchiornis - Allosaurus attack - Rhamphorhynchus - Kentrosaurus - Diplodocus - Pterodactylus - Stegosaurus - Allosaurus - Giraffatitan - Archaeopteryx -- CRETACEOUS LIFE - The Cretaceous World - Iguanodon - Sinosauropteryx - Repenomamus - Hypsilophodon - Confuciusornis - Psittacosaurus - Muttaburrasaurus - Pterodaustro - Sauropelta - Alarm calls - Spinosaurus - Argentinosaurus - Pteranodon - Velociraptor - Albertonectes - Struthiomimus - Citipati - Therizinosaurus - Deinosuchus - Nemegtbaatar - Euoplocephalus - Parasaurolophus - Saltasaurus - Mosasaurus - Edmontosaurus - Pachycephalosaurus - Quetzalcoatlus - Triceratops - Tyrannosaurus -- A NEW ERA - The Cenozoic World - Titanoboa - Gastornis - Icaronycteris - Uintatherium - Darwinius - Forest threat - Andrewsarchus - Carcharodon megalodon - Megatherium - Smilodon - Woolly mammoth"
+              },
+              {
+                "label": "Summary",
+                "content": "Profiles a range of dinosaur and prehistoric animal species from the Triassic, Jurassic, and Cretaceous Eras, featuring such animals as allosaurus, diplodocus, and mosasaurus."
+              }
+            ],
+            "title": [
+              {
+                "label": "Title",
+                "content": "DK Smithsonian Dinosaur!"
+              }
+            ],
+            "topic": [
+              {
+                "label": "Topic",
+                "content": "Dinosaurs"
+              }
+            ],
+            "dataSource": [
+              {
+                "label": "Data Source",
+                "content": "Smithsonian Libraries"
+              }
+            ],
+            "objectType": [
+              {
+                "label": "Type",
+                "content": "Pictorial works"
+              },
+              {
+                "label": "Type",
+                "content": "Juvenile literature"
+              },
+              {
+                "label": "Type",
+                "content": "Juvenile works"
+              }
+            ],
+            "physicalDescription": [
+              {
+                "label": "Physical description",
+                "content": "208 pages : color illustrations, color maps ; 31 cm"
+              }
+            ]
+          },
+          "indexedStructured": {
+            "date": [
+              "2010s"
+            ],
+            "name": [
+              "Naish, Darren",
+              "Konstantinov, Vlad",
+              "Woodward, John",
+              "Lewis, Arran",
+              "Kerr, Andrew",
+              "Bull, Peter",
+              "Minister, Peter"
+            ],
+            "topic": [
+              "Dinosaurs"
+            ],
+            "language": [
+              "English language"
+            ],
+            "object_type": [
+              "Juvenile materials",
+              "Pictorial works",
+              "Juvenile literature"
+            ]
+          },
+          "descriptiveNonRepeating": {
+            "title": {
+              "label": "Title",
+              "content": "Dinosaur! : dinosaurs and other amazing prehistoric creatures as you've never seen them before / written by John Woodward ; consultant, Darren Naish ; illustrators, Peter Minister, Arran Lewis, Andrew Kerr, Peter Bull, Vlad Konstantinov"
+            },
+            "record_ID": "siris_sil_1036570",
+            "unit_code": "SIL",
+            "title_sort": "DINOSAUR : DINOSAURS AND OTHER AMAZING PREHISTORIC CREATURES AS YOUVE NEVER SEEN THEM BEFORE WRITTEN BY JOHN WOODWARD CONSULTANT DARREN NAISH ILLUSTRATORS PETER MINISTER ARRAN LEWIS ANDREW KERR PETER BULL VLAD KONSTANTINOV",
+            "data_source": "Smithsonian Libraries",
+            "record_link": "https://siris-libraries.si.edu/ipac20/ipac.jsp?&profile=liball&source=~!silibraries&uri=full=3100001~!1036570~!0#focus",
+            "metadata_usage": {
+              "text": "",
+              "access": "CC0"
+            }
+          }
+        },
+        "hash": "445e44e5f4b0b3e90914d27bb5b7638e73ab7ef2",
+        "docSignature": "11b7f64d2f13e38a02f20fee2c08fa4e",
+        "timestamp": "1498153816",
+        "lastTimeUpdated": "1661963277",
+        "version": "0"
+      },
+      {
+        "id": "ld1-1646149545906-1646149833567-0",
+        "title": "Productions, 2010-2012",
+        "unitCode": "SIA",
+        "type": "edanmdm",
+        "url": "edanmdm:siris_arc_362715",
+        "content": {
+          "freetext": {
+            "date": [
+              {
+                "label": "Date",
+                "content": "2010"
+              },
+              {
+                "label": "Date",
+                "content": "2010-2012"
+              }
+            ],
+            "name": [
+              {
+                "label": "Creator",
+                "content": "Smithsonian Channel"
+              },
+              {
+                "label": "Uniform title",
+                "content": "Aerial America (Television series)"
+              },
+              {
+                "label": "Uniform title",
+                "content": "Air Disasters (Television series)"
+              },
+              {
+                "label": "Uniform title",
+                "content": "Apocalypse: The Second World War (Television series)"
+              },
+              {
+                "label": "Uniform title",
+                "content": "Asia's Deadliest Snakes (Television program)"
+              },
+              {
+                "label": "Uniform title",
+                "content": "Black Wings (Television program)"
+              },
+              {
+                "label": "Uniform title",
+                "content": "Chilean Mine Rescue (Television program)"
+              },
+              {
+                "label": "Uniform title",
+                "content": "Creatures of the Lagoon (Television program)"
+              },
+              {
+                "label": "Uniform title",
+                "content": "Death Beach (Television program)"
+              },
+              {
+                "label": "Uniform title",
+                "content": "Design with the Other 90% (Television series)"
+              },
+              {
+                "label": "Uniform title",
+                "content": "Dino Stampede (Television program)"
+              },
+              {
+                "label": "Uniform title",
+                "content": "Forensic Firsts (Television series)"
+              },
+              {
+                "label": "Uniform title",
+                "content": "Freud's Naked Truths (Television program)"
+              },
+              {
+                "label": "Uniform title",
+                "content": "Grammar of Happiness (Television program)"
+              },
+              {
+                "label": "Uniform title",
+                "content": "Haunt of the Harpy (Television program)"
+              },
+              {
+                "label": "Uniform title",
+                "content": "Hunt for Bin Laden (Television program)"
+              },
+              {
+                "label": "Uniform title",
+                "content": "Jefferson's Secret Bible (Television program)"
+              },
+              {
+                "label": "Uniform title",
+                "content": "The King's Speech Revealed (Television program)"
+              },
+              {
+                "label": "Uniform title",
+                "content": "Mighty Ships (Television series)"
+              },
+              {
+                "label": "Uniform title",
+                "content": "MLK Assassination Tapes (Television program)"
+              },
+              {
+                "label": "Uniform title",
+                "content": "Mussolini in Color: Scourge in Fascism (Television program)"
+              },
+              {
+                "label": "Uniform title",
+                "content": "Mussolini in Color: Sword in Fascism (Television program)"
+              },
+              {
+                "label": "Uniform title",
+                "content": "Mystery Files (Television series)"
+              },
+              {
+                "label": "Uniform title",
+                "content": "Ninja Shadow Warriors (Television program)"
+              },
+              {
+                "label": "Uniform title",
+                "content": "Origins of Oz (Television program)"
+              },
+              {
+                "label": "Uniform title",
+                "content": "Pioneers Turned Millionaires (Television series)"
+              },
+              {
+                "label": "Uniform title",
+                "content": "The Real Story (Television series)"
+              },
+              {
+                "label": "Uniform title",
+                "content": "Russian Revolution in Color: Fear and Paranoia (Television program)"
+              },
+              {
+                "label": "Uniform title",
+                "content": "Russian Revolution in Color: Freedom and Hope (Television program)"
+              },
+              {
+                "label": "Uniform title",
+                "content": "Secret Life of the Rain Forest (Television program)"
+              },
+              {
+                "label": "Uniform title",
+                "content": "Skateboard Nation (Television program)"
+              },
+              {
+                "label": "Uniform title",
+                "content": "Skin Deep (Television program)"
+              },
+              {
+                "label": "Uniform title",
+                "content": "Space Shuttle: Final Countdown (Television program)"
+              },
+              {
+                "label": "Uniform title",
+                "content": "Titanic's Final Mystery (Television program)"
+              },
+              {
+                "label": "Uniform title",
+                "content": "Titanoboa: Monster Snake (Television program)"
+              },
+              {
+                "label": "Uniform title",
+                "content": "Wildlife: Dancers on Fire (Television program)"
+              },
+              {
+                "label": "Subject",
+                "content": "Showtime Networks"
+              },
+              {
+                "label": "Subject",
+                "content": "Smithsonian Institution"
+              },
+              {
+                "label": "Subject",
+                "content": "Smithsonian Networks (Firm)"
+              }
+            ],
+            "notes": [
+              {
+                "label": "Notes",
+                "content": "Item List in accession file."
+              },
+              {
+                "label": "Notes",
+                "content": "Electronic List in accession file."
+              },
+              {
+                "label": "Organization",
+                "content": "Alphabetical"
+              },
+              {
+                "label": "Summary",
+                "content": "Smithsonian Networks is a joint venture between Showtime Networks and the Smithsonian Institution. It was formed to create channels featuring programs largely inspired by the assets of the Smithsonian Institution, the world's largest museum and research complex. Smithsonian Channel features award-winning original documentaries, series and ground-breaking programs highlighting America's historical, cultural and scientific heritage. This accession consists of programs created for the Smithsonian Channel that cover a range of topics including aeronautics, astronautics, science, nature, and American culture and history. Materials are in electronic format."
+              },
+              {
+                "label": "Repository Loc.",
+                "content": "Smithsonian Institution Archives Capital Gallery, Suite 3000, MRC 507; 600 Maryland Avenue, SW; Washington, DC 20024-2520"
+              }
+            ],
+            "place": [
+              {
+                "label": "Place",
+                "content": "United States"
+              }
+            ],
+            "topic": [
+              {
+                "label": "Topic",
+                "content": "Documentary television programs"
+              },
+              {
+                "label": "Topic",
+                "content": "Educational television programs"
+              },
+              {
+                "label": "Topic",
+                "content": "Museums and television"
+              },
+              {
+                "label": "Topic",
+                "content": "Nature"
+              },
+              {
+                "label": "Topic",
+                "content": "Science--History"
+              },
+              {
+                "label": "Topic",
+                "content": "History"
+              },
+              {
+                "label": "Topic",
+                "content": "Social life and customs"
+              }
+            ],
+            "dataSource": [
+              {
+                "label": "Data Source",
+                "content": "Smithsonian Institution Archives"
+              }
+            ],
+            "identifier": [
+              {
+                "label": "Local number",
+                "content": "SIA Acc. 13-157"
+              }
+            ],
+            "objectType": [
+              {
+                "label": "Type",
+                "content": "Digital versatile discs"
+              },
+              {
+                "label": "Type",
+                "content": "Collection descriptions"
+              },
+              {
+                "label": "Type",
+                "content": "Electronic records"
+              }
+            ],
+            "objectRights": [
+              {
+                "label": "Restrictions & Rights",
+                "content": "Special restrictions on use of these materials apply. See Record of Transfer, Appendix B, Transferring office; Record of Transfer, August 25, 2009; Contact reference staff for details"
+              }
+            ],
+            "physicalDescription": [
+              {
+                "label": "Physical description",
+                "content": "0.36 cu. ft. (1 5x8 box)"
+              }
+            ]
+          },
+          "indexedStructured": {
+            "date": [
+              "2010s"
+            ],
+            "name": [
+              {
+                "type": "corporate_main",
+                "content": "Smithsonian Channel"
+              },
+              {
+                "type": "corporate_subj",
+                "content": "Showtime Networks"
+              },
+              {
+                "type": "corporate_subj",
+                "content": "Smithsonian Institution"
+              },
+              {
+                "type": "corporate_subj",
+                "content": "Smithsonian Networks (Firm)"
+              }
+            ],
+            "place": [
+              "United States"
+            ],
+            "topic": [
+              "Nature",
+              "Documentary television programs",
+              "Education",
+              "Science",
+              "Society",
+              "Museums and television",
+              "History"
+            ],
+            "usage_flag": [
+              "SuppressFromCSC",
+              "Personal Paper Deposit"
+            ],
+            "geoLocation": [
+              {
+                "L1": {
+                  "type": "Continent",
+                  "content": "North America"
+                },
+                "L2": {
+                  "type": "Country",
+                  "content": "United States of America"
+                }
+              }
+            ],
+            "object_type": [
+              "Archival materials",
+              "DVDs",
+              "Records (documents)",
+              "Collection descriptions"
+            ],
+            "online_media_type": [
+              "Finding aids"
+            ]
+          },
+          "descriptiveNonRepeating": {
+            "title": {
+              "label": "Title",
+              "content": "Productions, 2010-2012"
+            },
+            "record_ID": "siris_arc_362715",
+            "unit_code": "SIA",
+            "title_sort": "PRODUCTIONS 20102012",
+            "data_source": "Smithsonian Institution Archives",
+            "record_link": "https://siarchives.si.edu/collections/siris_arc_362715",
+            "metadata_usage": {
+              "access": "CC0"
+            }
+          }
+        },
+        "hash": "0034932f24186609004178340684751d6e25a728",
+        "docSignature": "e48d473eeed82153037d3af702cd25d0",
+        "timestamp": "1629880578",
+        "lastTimeUpdated": "1661963595",
+        "version": "0"
+      },
+      {
+        "id": "ld1-1746787020087-1746787021138-0",
+        "title": "Exhibition Records, 1961, 1968-1981, 1989-2022, and undated",
+        "unitCode": "SIA",
+        "type": "edanmdm",
+        "url": "edanmdm:siris_arc_405048",
+        "content": {
+          "freetext": {
+            "date": [
+              {
+                "label": "Date",
+                "content": "1961"
+              },
+              {
+                "label": "Date",
+                "content": "1961-2022"
+              },
+              {
+                "label": "Date",
+                "content": "1961, 1968-1981, 1989-2022, and undated"
+              }
+            ],
+            "name": [
+              {
+                "label": "Creator",
+                "content": "Smithsonian Institution Traveling Exhibition Service"
+              },
+              {
+                "label": "Subject",
+                "content": "Romare Bearden: A Black Odyssey (Traveling exhibition) (2012-2015)"
+              },
+              {
+                "label": "Subject",
+                "content": "Voyages and Visions: Nineteenth-Century European Images of the Middle East from the Victoria and Albert Museum (Traveling exhibition) (1995-1997)"
+              },
+              {
+                "label": "Subject",
+                "content": "More Than Words: Illustrated Letters from the Smithsonian's Archives of American Art (Traveling exhibition) (2006-2009)"
+              },
+              {
+                "label": "Subject",
+                "content": "The Dancer Within (Traveling exhibition) (2008-2010)"
+              },
+              {
+                "label": "Subject",
+                "content": "Native Words, Native Warriors (Traveling exhibition) (2006-2014)"
+              },
+              {
+                "label": "Subject",
+                "content": "Freedom's Sisters (Traveling exhibition) (2008-2012)"
+              },
+              {
+                "label": "Subject",
+                "content": "In Search of Giant Squid (Traveling exhibition) (2004-2009)"
+              },
+              {
+                "label": "Subject",
+                "content": "Two Eagles/Dos Aguilas: A Natural History of the Mexican-American Boundary (Traveling exhibition) (1993-1997)"
+              },
+              {
+                "label": "Subject",
+                "content": "View from Space: American Astronaut Photography, 1962-1972 (Traveling exhibition) (1989-1993)"
+              },
+              {
+                "label": "Subject",
+                "content": "American Letterpress: The Art of Hatch Show Print (Traveling exhibition) (2008-2012)"
+              },
+              {
+                "label": "Subject",
+                "content": "American Sabor: Latinos in U.S. Popular Music (Traveling exhibition) (2011-2015)"
+              },
+              {
+                "label": "Subject",
+                "content": "Destination Moon: The Apollo 11 Mission (Traveling exhibition) (2017-2020)"
+              },
+              {
+                "label": "Subject",
+                "content": "Titanoboa: Monster Snake (Traveling exhibition) (2013-2018)"
+              },
+              {
+                "label": "Subject",
+                "content": "Bittersweet Harvest: The Bracero Program, 1942-1964 (Traveling exhibition) (2010-2017)"
+              },
+              {
+                "label": "Subject",
+                "content": "What's Up, Doc? The Animation Art of Chuck Jones (Traveling exhibition) (2014-2017)"
+              },
+              {
+                "label": "Subject",
+                "content": "Women and Flight (Traveling exhibition) (1997-2003)"
+              },
+              {
+                "label": "Subject",
+                "content": "I Want the Wide American Earth: An Asian Pacific American Story (Traveling exhibition) (2013-2016)"
+              },
+              {
+                "label": "Subject",
+                "content": "Beyond Bollywood: Indian Americans Shape the Nation (Traveling exhibition) (2015-2020)"
+              },
+              {
+                "label": "Subject",
+                "content": "English Silver: Masterpieces by Omar Ramsden from the Campbell Collection (Traveling exhibition) (1992-1995)"
+              },
+              {
+                "label": "Subject",
+                "content": "Five Centuries of Italian Textiles (Traveling exhibition) (1985-1988)"
+              },
+              {
+                "label": "Subject",
+                "content": "Water/Ways (Traveling exhibition)"
+              },
+              {
+                "label": "Subject",
+                "content": "H20 Today (Traveling exhibition)"
+              },
+              {
+                "label": "Subject",
+                "content": "India Along the Ganges: Photographs by Raghubir Singh (Traveling exhibition) (1990-1992)"
+              },
+              {
+                "label": "Subject",
+                "content": "William H. Johnson: An American Modern (Traveling exhibition) (2011-2014)"
+              },
+              {
+                "label": "Subject",
+                "content": "Community Industries of the Shakers (Traveling exhibition) (1986-1988)"
+              },
+              {
+                "label": "Subject",
+                "content": "Italy: One Hundred Years of Photography (Traveling exhibition) (1987-1993)"
+              },
+              {
+                "label": "Subject",
+                "content": "Visions of Flight: A Retrospective from the NASA Art Collection (Traveling exhibition) (1988-1991)"
+              },
+              {
+                "label": "Subject",
+                "content": "The Artist and the Space Shuttle (Traveling exhibition) (1983-1986)"
+              },
+              {
+                "label": "Subject",
+                "content": "America's Star: The U.S. Marshals, 1789-1989 (Traveling exhibition) (1988-1991)"
+              },
+              {
+                "label": "Subject",
+                "content": "Savory Suppers and Fashionable Feasts: Dining in Victorian America (Traveling exhibition) (1987-1989)"
+              },
+              {
+                "label": "Subject",
+                "content": "Robert Rauschenberg, Artist-Citizen: Posters for a Better World (Traveling exhibition) (2005-2007)"
+              },
+              {
+                "label": "Subject",
+                "content": "Singgalot (The Ties That Bind): Filipinos in America, from Colonial Subjects to Citizens (Traveling exhibition) (2008-2012)"
+              },
+              {
+                "label": "Subject",
+                "content": "Vanishing Pollinators (Traveling exhibition) (2001-2005)"
+              },
+              {
+                "label": "Subject",
+                "content": "Lunch Box Memories (Traveling exhibition) (2002-2006)"
+              },
+              {
+                "label": "Subject",
+                "content": "Doodles, Drafts, and Designs: Industrial Drawings from the Smithsonian Institution (Traveling exhibition) (2004-2006)"
+              },
+              {
+                "label": "Subject",
+                "content": "Strong Hearts: Native American Visions and Voices (Traveling exhibition) (1996-1997)"
+              },
+              {
+                "label": "Subject",
+                "content": "IndiVisible: African-Native American Lives in the Americas (Traveling exhibition) (2009-2016)"
+              },
+              {
+                "label": "Subject",
+                "content": "Serving Home and Community: Women of Southern Appalachia: Photographs by Barbara T. Beirne (Traveling exhibition) (1999-2003)"
+              },
+              {
+                "label": "Subject",
+                "content": "Hannelore Baron: Works from 1969 to 1987 (Traveling exhibition) (2002-2004)"
+              },
+              {
+                "label": "Subject",
+                "content": "The Graceful Envelope (Traveling exhibition) (2002-2005)"
+              },
+              {
+                "label": "Subject",
+                "content": "These Rare Lands (Traveling exhibition) (2000-2006)"
+              },
+              {
+                "label": "Subject",
+                "content": "Picturing the Century: One Hundred Years of Photography from the National Archives (Traveling exhibition) (2000-2007)"
+              },
+              {
+                "label": "Subject",
+                "content": "American Voices: Latino Photographers in the United States (Traveling exhibition) (circa 1997)"
+              },
+              {
+                "label": "Subject",
+                "content": "Art of Jack Delano (Traveling exhibition) (1997-2000)"
+              },
+              {
+                "label": "Subject",
+                "content": "The Working White House: Two Centuries of Traditions and Memories (Traveling exhibition) (2008-2012)"
+              },
+              {
+                "label": "Subject",
+                "content": "Mail Call (Traveling exhibition) (2012-2016)"
+              },
+              {
+                "label": "Subject",
+                "content": "Ramp It Up: Skateboard Culture in Native America (Traveling exhibition) (2012-2015)"
+              },
+              {
+                "label": "Subject",
+                "content": "Patios, Pools, and the Invention of the American Backyard (Traveling exhibition) (2015-2021)"
+              },
+              {
+                "label": "Subject",
+                "content": "Searching for the Seventies: The DOCUMERICA Photography Project (Traveling exhibition) (2015-2019)"
+              },
+              {
+                "label": "Subject",
+                "content": "Lasting Light: 125 Years of Grand Canyon Photography (Traveling exhibition) (2009-2014)"
+              },
+              {
+                "label": "Subject",
+                "content": "Transitions: Photographs by Robert Creamer (Traveling exhibition) (2006-2010)"
+              },
+              {
+                "label": "Subject",
+                "content": "The Art of the Stamp (Traveling exhibition) (2005-2008)"
+              },
+              {
+                "label": "Subject",
+                "content": "July 1942: United We Stand (Traveling exhibition) (2003-2005)"
+              },
+              {
+                "label": "Subject",
+                "content": "American Heroes: Japanese American WWII Nisei Soldiers and the Congressional Gold Medal (Traveling exhibition) (2012-2014)"
+              },
+              {
+                "label": "Subject",
+                "content": "Covered Bridges: Spanning the American Landscape (Traveling exhibition) (2006-2009)"
+              },
+              {
+                "label": "Subject",
+                "content": "A Magic Web: The Tropical Forest of Barro Colorado Island (Traveling exhibition) (2003-2008)"
+              },
+              {
+                "label": "Subject",
+                "content": "Through My Father's Eyes: The Filipino American Photographs of Ricardo Ocreto Alvarado (1914-1976) (Traveling exhibition) (2003-2006)"
+              },
+              {
+                "label": "Subject",
+                "content": "Southern Africa, 1936-1949: Photographs by Constance Stuart Larrabee (Traveling exhibition) (2000-2003)"
+              },
+              {
+                "label": "Subject",
+                "content": "Tongass: Alaska's Magnificent Rain Forest (Traveling exhibition) (1994-1999)"
+              },
+              {
+                "label": "Subject",
+                "content": "Small Wonder: Worlds in a Box (Traveling exhibition) (2001-2003)"
+              },
+              {
+                "label": "Subject",
+                "content": "Sculptures from the Flames: Ceramics by Gustav and Ulla Kraitz (Exhibition) (1994: Washington, D.C.)"
+              },
+              {
+                "label": "Subject",
+                "content": "Wenceslaus Hollar: 17th-century Prints from the Museum Boymans-van Beunigen, Rotterdam (Exhibition) (1994-1995: Washington, D.C.)"
+              },
+              {
+                "label": "Subject",
+                "content": "Piano 300: Celebrating Three Centuries of People and Pianos (Exhibition) (2000-2001: Washington, D.C.)"
+              },
+              {
+                "label": "Subject",
+                "content": "Artists at Work: A Smithsonian Celebration of Staff Creativity (Exhibition) (1996: Washington, D.C.)"
+              },
+              {
+                "label": "Subject",
+                "content": "Imperial China and Ottoman Turkey: Chinese Porcelain from the Topkapi Palace in Istanbul (Proposed exhibition)"
+              },
+              {
+                "label": "Subject",
+                "content": "Facing the Gods: Ritual Masks of the Himalayas (Traveling exhibition) (1989-1991)"
+              },
+              {
+                "label": "Subject",
+                "content": "Jewels of Lalique (Exhibition) (1998: New York, N.Y.)"
+              },
+              {
+                "label": "Subject",
+                "content": "Close Up in Black: African American Film Posters (Exhibition) (2005: Washington, D.C.)"
+              },
+              {
+                "label": "Subject",
+                "content": "Creativity and Resistance: Maroon Cultures in the Americas (Traveling exhibition) (1999-2006)"
+              },
+              {
+                "label": "Subject",
+                "content": "On Miniature Wings: Model Aircraft from the National Air and Space Museum (Traveling exhibition) (1999-2002)"
+              },
+              {
+                "label": "Subject",
+                "content": "Out of Time: Designs for the 20th Century Future (Traveling exhibition) (2000-2003)"
+              }
+            ],
+            "notes": [
+              {
+                "label": "Notes",
+                "content": "Electronic List in accession file."
+              },
+              {
+                "label": "Notes",
+                "content": "Folder List in accession file."
+              },
+              {
+                "label": "Notes",
+                "content": "For a description of the record series of which these materials form a part, refer to the \"Forms part of\" above."
+              },
+              {
+                "label": "Organization",
+                "content": "By exhibition"
+              },
+              {
+                "label": "Summary",
+                "content": "This accession consists of records documenting the activities of the Smithsonian Institution Traveling Exhibition Service (SITES) regarding the planning, execution, administration, and promotion of traveling exhibitions. Materials include correspondence, memoranda, checklists, contracts and agreements, reports, articles, itineraries, loan information, object lists, design, exhibition installation, scripts, promotional materials, press releases, floor plans, newsletters, brochures, concepts, calendars and events, catalogs, notes, rights and permissions, clippings, surveys, fundraising, proposals and applications, marketing information, meeting agendas, books, publications, visitor comments, budget summaries, audiovisual materials, photographs, slides, transparencies, negatives, and related materials. Some materials are in electronic format."
+              },
+              {
+                "label": "Repository Loc.",
+                "content": "Smithsonian Institution Archives Capital Gallery, Suite 3000, MRC 507; 600 Maryland Avenue, SW; Washington, DC 20024-2520"
+              }
+            ],
+            "topic": [
+              {
+                "label": "Topic",
+                "content": "Traveling exhibitions"
+              },
+              {
+                "label": "Topic",
+                "content": "Contracts"
+              },
+              {
+                "label": "Topic",
+                "content": "Loans"
+              }
+            ],
+            "setName": [
+              {
+                "label": "See more items in",
+                "content": "Exhibition Records circa 1950, 1952-2022 [Smithsonian Institution Traveling Exhibition Service]"
+              }
+            ],
+            "dataSource": [
+              {
+                "label": "Data Source",
+                "content": "Smithsonian Institution Archives"
+              }
+            ],
+            "identifier": [
+              {
+                "label": "Local number",
+                "content": "SIA Acc. 24-002"
+              }
+            ],
+            "objectType": [
+              {
+                "label": "Type",
+                "content": "Brochures"
+              },
+              {
+                "label": "Type",
+                "content": "Collection descriptions"
+              },
+              {
+                "label": "Type",
+                "content": "Clippings"
+              },
+              {
+                "label": "Type",
+                "content": "Manuscripts"
+              },
+              {
+                "label": "Type",
+                "content": "Newsletters"
+              },
+              {
+                "label": "Type",
+                "content": "Pamphlets"
+              },
+              {
+                "label": "Type",
+                "content": "Transcripts"
+              },
+              {
+                "label": "Type",
+                "content": "Compact discs"
+              },
+              {
+                "label": "Type",
+                "content": "Digital versatile discs"
+              },
+              {
+                "label": "Type",
+                "content": "Floppy disks"
+              },
+              {
+                "label": "Type",
+                "content": "Electronic records"
+              },
+              {
+                "label": "Type",
+                "content": "Ephemera"
+              },
+              {
+                "label": "Type",
+                "content": "Floor plans"
+              },
+              {
+                "label": "Type",
+                "content": "Drawings"
+              },
+              {
+                "label": "Type",
+                "content": "Black-and-white negatives"
+              },
+              {
+                "label": "Type",
+                "content": "Black-and-white photographs"
+              },
+              {
+                "label": "Type",
+                "content": "Color negatives"
+              },
+              {
+                "label": "Type",
+                "content": "Color photographs"
+              },
+              {
+                "label": "Type",
+                "content": "Color transparencies"
+              },
+              {
+                "label": "Type",
+                "content": "Black-and-white transparencies"
+              },
+              {
+                "label": "Type",
+                "content": "Audiotapes"
+              },
+              {
+                "label": "Type",
+                "content": "Videotapes"
+              }
+            ],
+            "objectRights": [
+              {
+                "label": "Restrictions & Rights",
+                "content": "Restricted for 15 years, until Jan-01-2038; Transferring office; 9/27/1984 memorandum, Glenn to Loar; Contact reference staff for details"
+              }
+            ],
+            "physicalDescription": [
+              {
+                "label": "Physical description",
+                "content": "36 cu. ft. (36 record storage boxes)"
+              }
+            ]
+          },
+          "indexedStructured": {
+            "date": [
+              "2020s",
+              "2010s",
+              "2000s",
+              "1990s",
+              "1960s",
+              "1980s",
+              "1970s"
+            ],
+            "name": [
+              {
+                "type": "corporate_main",
+                "content": "Smithsonian Institution"
+              },
+              {
+                "type": "event_subj",
+                "content": "Romare Bearden: A Black Odyssey (Traveling exhibition)"
+              },
+              {
+                "type": "event_subj",
+                "content": "Voyages and Visions: Nineteenth-Century European Images of the Middle East from the Victoria and Albert Museum (Traveling exhibition)"
+              },
+              {
+                "type": "event_subj",
+                "content": "More Than Words: Illustrated Letters from the Smithsonian's Archives of American Art (Traveling exhibition)"
+              },
+              {
+                "type": "event_subj",
+                "content": "The Dancer Within (Traveling exhibition)"
+              },
+              {
+                "type": "event_subj",
+                "content": "Native Words, Native Warriors (Traveling exhibition)"
+              },
+              {
+                "type": "event_subj",
+                "content": "Freedom's Sisters (Traveling exhibition)"
+              },
+              {
+                "type": "event_subj",
+                "content": "In Search of Giant Squid (Traveling exhibition)"
+              },
+              {
+                "type": "event_subj",
+                "content": "Two Eagles/Dos Aguilas: A Natural History of the Mexican-American Boundary (Traveling exhibition)"
+              },
+              {
+                "type": "event_subj",
+                "content": "View from Space: American Astronaut Photography, 1962-1972 (Traveling exhibition)"
+              },
+              {
+                "type": "event_subj",
+                "content": "American Letterpress: The Art of Hatch Show Print (Traveling exhibition)"
+              },
+              {
+                "type": "event_subj",
+                "content": "American Sabor: Latinos in U.S. Popular Music (Traveling exhibition)"
+              },
+              {
+                "type": "event_subj",
+                "content": "Destination Moon: The Apollo 11 Mission (Traveling exhibition)"
+              },
+              {
+                "type": "event_subj",
+                "content": "Titanoboa: Monster Snake (Traveling exhibition)"
+              },
+              {
+                "type": "event_subj",
+                "content": "Bittersweet Harvest: The Bracero Program, 1942-1964 (Traveling exhibition)"
+              },
+              {
+                "type": "event_subj",
+                "content": "What's Up, Doc? The Animation Art of Chuck Jones (Traveling exhibition)"
+              },
+              {
+                "type": "event_subj",
+                "content": "Women and Flight (Traveling exhibition)"
+              },
+              {
+                "type": "event_subj",
+                "content": "I Want the Wide American Earth: An Asian Pacific American Story (Traveling exhibition)"
+              },
+              {
+                "type": "event_subj",
+                "content": "Beyond Bollywood: Indian Americans Shape the Nation (Traveling exhibition)"
+              },
+              {
+                "type": "event_subj",
+                "content": "English Silver: Masterpieces by Omar Ramsden from the Campbell Collection (Traveling exhibition)"
+              },
+              {
+                "type": "event_subj",
+                "content": "Five Centuries of Italian Textiles (Traveling exhibition)"
+              },
+              {
+                "type": "event_subj",
+                "content": "Water/Ways (Traveling exhibition)"
+              },
+              {
+                "type": "event_subj",
+                "content": "H20 Today (Traveling exhibition)"
+              },
+              {
+                "type": "event_subj",
+                "content": "India Along the Ganges: Photographs by Raghubir Singh (Traveling exhibition)"
+              },
+              {
+                "type": "event_subj",
+                "content": "William H. Johnson: An American Modern (Traveling exhibition)"
+              },
+              {
+                "type": "event_subj",
+                "content": "Community Industries of the Shakers (Traveling exhibition)"
+              },
+              {
+                "type": "event_subj",
+                "content": "Italy: One Hundred Years of Photography (Traveling exhibition)"
+              },
+              {
+                "type": "event_subj",
+                "content": "Visions of Flight: A Retrospective from the NASA Art Collection (Traveling exhibition)"
+              },
+              {
+                "type": "event_subj",
+                "content": "The Artist and the Space Shuttle (Traveling exhibition)"
+              },
+              {
+                "type": "event_subj",
+                "content": "America's Star: The U.S. Marshals, 1789-1989 (Traveling exhibition)"
+              },
+              {
+                "type": "event_subj",
+                "content": "Savory Suppers and Fashionable Feasts: Dining in Victorian America (Traveling exhibition)"
+              },
+              {
+                "type": "event_subj",
+                "content": "Robert Rauschenberg, Artist-Citizen: Posters for a Better World (Traveling exhibition)"
+              },
+              {
+                "type": "event_subj",
+                "content": "Singgalot (The Ties That Bind): Filipinos in America, from Colonial Subjects to Citizens (Traveling exhibition)"
+              },
+              {
+                "type": "event_subj",
+                "content": "Vanishing Pollinators (Traveling exhibition)"
+              },
+              {
+                "type": "event_subj",
+                "content": "Lunch Box Memories (Traveling exhibition)"
+              },
+              {
+                "type": "event_subj",
+                "content": "Doodles, Drafts, and Designs: Industrial Drawings from the Smithsonian Institution (Traveling exhibition)"
+              },
+              {
+                "type": "event_subj",
+                "content": "Strong Hearts: Native American Visions and Voices (Traveling exhibition)"
+              },
+              {
+                "type": "event_subj",
+                "content": "IndiVisible: African-Native American Lives in the Americas (Traveling exhibition)"
+              },
+              {
+                "type": "event_subj",
+                "content": "Serving Home and Community: Women of Southern Appalachia: Photographs by Barbara T. Beirne (Traveling exhibition)"
+              },
+              {
+                "type": "event_subj",
+                "content": "Hannelore Baron: Works from 1969 to 1987 (Traveling exhibition)"
+              },
+              {
+                "type": "event_subj",
+                "content": "The Graceful Envelope (Traveling exhibition)"
+              },
+              {
+                "type": "event_subj",
+                "content": "These Rare Lands (Traveling exhibition)"
+              },
+              {
+                "type": "event_subj",
+                "content": "Picturing the Century: One Hundred Years of Photography from the National Archives (Traveling exhibition)"
+              },
+              {
+                "type": "event_subj",
+                "content": "American Voices: Latino Photographers in the United States (Traveling exhibition)"
+              },
+              {
+                "type": "event_subj",
+                "content": "Art of Jack Delano (Traveling exhibition)"
+              },
+              {
+                "type": "event_subj",
+                "content": "The Working White House: Two Centuries of Traditions and Memories (Traveling exhibition)"
+              },
+              {
+                "type": "event_subj",
+                "content": "Mail Call (Traveling exhibition)"
+              },
+              {
+                "type": "event_subj",
+                "content": "Ramp It Up: Skateboard Culture in Native America (Traveling exhibition)"
+              },
+              {
+                "type": "event_subj",
+                "content": "Patios, Pools, and the Invention of the American Backyard (Traveling exhibition)"
+              },
+              {
+                "type": "event_subj",
+                "content": "Searching for the Seventies: The DOCUMERICA Photography Project (Traveling exhibition)"
+              },
+              {
+                "type": "event_subj",
+                "content": "Lasting Light: 125 Years of Grand Canyon Photography (Traveling exhibition)"
+              },
+              {
+                "type": "event_subj",
+                "content": "Transitions: Photographs by Robert Creamer (Traveling exhibition)"
+              },
+              {
+                "type": "event_subj",
+                "content": "The Art of the Stamp (Traveling exhibition)"
+              },
+              {
+                "type": "event_subj",
+                "content": "July 1942: United We Stand (Traveling exhibition)"
+              },
+              {
+                "type": "event_subj",
+                "content": "American Heroes: Japanese American WWII Nisei Soldiers and the Congressional Gold Medal (Traveling exhibition)"
+              },
+              {
+                "type": "event_subj",
+                "content": "Covered Bridges: Spanning the American Landscape (Traveling exhibition)"
+              },
+              {
+                "type": "event_subj",
+                "content": "A Magic Web: The Tropical Forest of Barro Colorado Island (Traveling exhibition)"
+              },
+              {
+                "type": "event_subj",
+                "content": "Through My Father's Eyes: The Filipino American Photographs of Ricardo Ocreto Alvarado (1914-1976) (Traveling exhibition)"
+              },
+              {
+                "type": "event_subj",
+                "content": "Southern Africa, 1936-1949: Photographs by Constance Stuart Larrabee (Traveling exhibition)"
+              },
+              {
+                "type": "event_subj",
+                "content": "Tongass: Alaska's Magnificent Rain Forest (Traveling exhibition)"
+              },
+              {
+                "type": "event_subj",
+                "content": "Small Wonder: Worlds in a Box (Traveling exhibition)"
+              },
+              {
+                "type": "event_subj",
+                "content": "Sculptures from the Flames: Ceramics by Gustav and Ulla Kraitz (Exhibition)"
+              },
+              {
+                "type": "event_subj",
+                "content": "Wenceslaus Hollar: 17th-century Prints from the Museum Boymans-van Beunigen, Rotterdam (Exhibition)"
+              },
+              {
+                "type": "event_subj",
+                "content": "Piano 300: Celebrating Three Centuries of People and Pianos (Exhibition)"
+              },
+              {
+                "type": "event_subj",
+                "content": "Artists at Work: A Smithsonian Celebration of Staff Creativity (Exhibition)"
+              },
+              {
+                "type": "event_subj",
+                "content": "Imperial China and Ottoman Turkey: Chinese Porcelain from the Topkapi Palace in Istanbul (Proposed exhibition)"
+              },
+              {
+                "type": "event_subj",
+                "content": "Facing the Gods: Ritual Masks of the Himalayas (Traveling exhibition)"
+              },
+              {
+                "type": "event_subj",
+                "content": "Jewels of Lalique (Exhibition)"
+              },
+              {
+                "type": "event_subj",
+                "content": "Close Up in Black: African American Film Posters (Exhibition)"
+              },
+              {
+                "type": "event_subj",
+                "content": "Creativity and Resistance: Maroon Cultures in the Americas (Traveling exhibition)"
+              },
+              {
+                "type": "event_subj",
+                "content": "On Miniature Wings: Model Aircraft from the National Air and Space Museum (Traveling exhibition)"
+              },
+              {
+                "type": "event_subj",
+                "content": "Out of Time: Designs for the 20th Century Future (Traveling exhibition)"
+              }
+            ],
+            "topic": [
+              "Loans",
+              "Traveling exhibitions",
+              "Contracts"
+            ],
+            "usage_flag": [
+              "SI Record Transfer"
+            ],
+            "object_type": [
+              "DVDs",
+              "Floor plans",
+              "Newsletters",
+              "Pamphlets",
+              "Ephemera",
+              "Manuscripts",
+              "Drawings",
+              "Clippings (information artifacts)",
+              "Archival materials",
+              "Brochures",
+              "Audiotapes",
+              "Compact discs",
+              "Videotapes",
+              "Records (documents)",
+              "Collection descriptions",
+              "Photographs",
+              "Floppy disks",
+              "Transcripts"
+            ]
+          },
+          "descriptiveNonRepeating": {
+            "title": {
+              "label": "Title",
+              "content": "Exhibition Records, 1961, 1968-1981, 1989-2022, and undated"
+            },
+            "record_ID": "siris_arc_405048",
+            "unit_code": "SIA",
+            "title_sort": "EXHIBITION RECORDS 1961 19681981 19892022 AND UNDATED",
+            "data_source": "Smithsonian Institution Archives",
+            "record_link": "https://siarchives.si.edu/collections/siris_arc_405048",
+            "metadata_usage": {
+              "access": "CC0"
+            }
+          }
+        },
+        "hash": "702d74867f2c2f320a631d6c937f86048b870d50",
+        "docSignature": "6a20602bf82ca077a32bd3df30d1ed28",
+        "timestamp": "1746789870",
+        "lastTimeUpdated": "1747062908",
+        "version": "1747049888"
+      }
+    ],
+    "facets": {},
+    "rowCount": 3,
+    "message": "content found"
+  }
+}

@@ -1,0 +1,140 @@
+{
+  "status": 200,
+  "responseCode": 1,
+  "response": {
+    "rows": [
+      {
+        "id": "sro-1663946979444-1663947002234-0",
+        "title": "Late Paleocene fossils from the Cerrejón Formation, Colombia, are the earliest record of Neotropical rainforest",
+        "unitCode": "SLA_SRO",
+        "type": "edanmdm",
+        "url": "edanmdm:slasro_80574",
+        "content": {
+          "freetext": {
+            "date": [
+              {
+                "label": "Year",
+                "content": "2009"
+              }
+            ],
+            "name": [
+              {
+                "label": "Author",
+                "content": "Wing, Scott L."
+              },
+              {
+                "label": "Author",
+                "content": "Herrera, Fabiany"
+              },
+              {
+                "label": "Author",
+                "content": "Jaramillo, Carlos A."
+              },
+              {
+                "label": "Author",
+                "content": "Gómez-Navarro, Carolina"
+              },
+              {
+                "label": "Author",
+                "content": "Wilf, Peter"
+              },
+              {
+                "label": "Author",
+                "content": "Labandeira, Conrad C."
+              }
+            ],
+            "notes": [
+              {
+                "label": "Citation",
+                "content": "Wing, Scott L., Herrera, Fabiany, Jaramillo, Carlos A., Gómez-Navarro, Carolina, Wilf, Peter, and Labandeira, Conrad C. 2009. \"<a href=\"https://repository.si.edu/handle/10088/8393\">Late Paleocene fossils from the Cerrejón Formation, Colombia, are the earliest record of Neotropical rainforest</a>.\" <em>Proceedings of the National Academy of Sciences of the United States of America</em>, 106, (44) 18627–18632. <a href=\"https://doi.org/10.1073/pnas.0905130106\">https://doi.org/10.1073/pnas.0905130106</a>."
+              }
+            ],
+            "dataSource": [
+              {
+                "label": "Data source",
+                "content": "Smithsonian Libraries and Archives"
+              }
+            ],
+            "identifier": [
+              {
+                "label": "Identifier",
+                "content": "80574"
+              },
+              {
+                "label": "DOI",
+                "content": "https://doi.org/10.1073/pnas.0905130106"
+              },
+              {
+                "label": "ISSN",
+                "content": "0027-8424"
+              }
+            ],
+            "objectType": [
+              {
+                "label": "Object Type",
+                "content": "Smithsonian staff publication"
+              }
+            ]
+          },
+          "indexedStructured": {
+            "date": [
+              "2000s"
+            ],
+            "name": [
+              {
+                "type": "author",
+                "content": "Wing, Scott L."
+              },
+              {
+                "type": "author",
+                "content": "Herrera, Fabiany"
+              },
+              {
+                "type": "author",
+                "content": "Jaramillo, Carlos A."
+              },
+              {
+                "type": "author",
+                "content": "Gómez-Navarro, Carolina"
+              },
+              {
+                "type": "author",
+                "content": "Wilf, Peter"
+              },
+              {
+                "type": "author",
+                "content": "Labandeira, Conrad C."
+              }
+            ],
+            "object_type": [
+              "Journal Article",
+              "Smithsonian staff publications"
+            ]
+          },
+          "descriptiveNonRepeating": {
+            "title": {
+              "label": "Title",
+              "content": "Late Paleocene fossils from the Cerrejón Formation, Colombia, are the earliest record of Neotropical rainforest"
+            },
+            "record_ID": "slasro_80574",
+            "unit_code": "SLA_SRO",
+            "title_sort": "LATE PALEOCENE FOSSILS FROM THE CERREJÓN FORMATION, COLOMBIA, ARE THE EARLIEST RECORD OF NEOTROPICAL RAINFOREST",
+            "data_source": "Smithsonian Libraries and Archives",
+            "record_link": "https://repository.si.edu/handle/10088/8393",
+            "metadata_usage": {
+              "access": "CC0"
+            }
+          }
+        },
+        "hash": "ea0e62e3d9ea2acb319f8a35bbdf6f146a1c1127",
+        "docSignature": "7124073c374be2cc766a1071596b6d27",
+        "timestamp": "1663956100",
+        "lastTimeUpdated": "1788429621",
+        "version": "1788426416"
+      }
+    ],
+    "facets": {},
+    "rowCount": 1,
+    "message": "content found"
+  }
+}
