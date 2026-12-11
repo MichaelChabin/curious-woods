@@ -1,0 +1,364 @@
+<title>Early Earth, Cut Open</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<style>
+/* Layout: one dark stage for the planet, a quiet control row under it, then a legend and a short note. Single dark look, by choice: it is space. */
+:root {
+  --sky: #0e1116;
+  --panel: #161a21;
+  --line: #2a303a;
+  --ink: #ece6dc;
+  --muted: #a49d92;
+  --ochre: #d6a046;
+  --vermilion: #d65a3c;
+  --serif: Georgia, "Times New Roman", serif;
+  color-scheme: dark;
+}
+html, body { height: 100%; }
+body {
+  background: var(--sky); color: var(--ink); font-family: var(--serif); font-size: 17px; line-height: 1.5;
+  padding-left: max(16px, env(safe-area-inset-left, 0px));
+  padding-right: max(16px, env(safe-area-inset-right, 0px));
+  padding-block: 20px 40px;
+}
+.wrap { max-width: 980px; margin: 0 auto; display: flex; flex-direction: column; gap: 18px; }
+h1 { font-weight: normal; font-size: 1.7rem; margin: 0; text-wrap: balance; letter-spacing: 0.01em; }
+.sub { color: var(--muted); margin: 0; max-width: 62ch; }
+#stage {
+  position: relative; width: 100%; height: clamp(340px, 68vh, 680px);
+  border-radius: 6px; overflow: hidden;
+  background: radial-gradient(ellipse at 50% 45%, #1a2130 0%, var(--sky) 70%);
+  touch-action: none;
+}
+#stage canvas { display: block; width: 100%; height: 100%; }
+#hint { position: absolute; left: 14px; bottom: 10px; color: var(--muted); font-size: 0.85rem; pointer-events: none; }
+.controls { display: flex; flex-wrap: wrap; align-items: center; gap: 12px 22px; }
+.age { display: flex; align-items: center; gap: 12px; flex: 1 1 340px; min-width: 0; }
+.age input { flex: 1; min-width: 0; accent-color: var(--ochre); }
+#ageWords { min-width: 15ch; font-variant-numeric: tabular-nums; }
+.words { display: flex; gap: 18px; flex-wrap: wrap; }
+.word {
+  background: none; border: 0; padding: 4px 0; color: var(--muted); font: inherit; cursor: pointer;
+  border-bottom: 1px solid transparent;
+}
+.word[aria-pressed="true"] { color: var(--ink); border-bottom-color: var(--ochre); }
+.word:focus-visible, .age input:focus-visible { outline: 2px solid var(--ochre); outline-offset: 3px; }
+.legend { display: grid; grid-template-columns: repeat(auto-fill, minmax(220px, 1fr)); gap: 10px 24px; margin: 0; padding: 0; list-style: none; }
+.legend li { display: flex; gap: 10px; align-items: baseline; min-width: 0; }
+.sw { width: 14px; height: 14px; border-radius: 3px; flex: none; transform: translateY(2px); }
+.note { color: var(--muted); max-width: 66ch; margin: 0; font-size: 0.95rem; }
+.note b { color: var(--ink); font-weight: normal; }
+</style>
+
+<div class="wrap">
+  <h1>Early Earth, cut open</h1>
+  <p class="sub">A sketch to try the medium: a real 3D ball you can turn, with a slice taken out. Drag to turn it, pinch or scroll to come closer.</p>
+
+  <div id="stage"><div id="hint">Drag to turn</div></div>
+
+  <div class="controls">
+    <div class="age">
+      <input id="age" type="range" min="2.5" max="4.0" step="0.01" value="3.6" aria-label="How long ago">
+      <span id="ageWords">3.6 billion years ago</span>
+    </div>
+    <div class="words">
+      <button class="word" id="play" aria-pressed="false">Play</button>
+      <button class="word" id="sea" aria-pressed="true">Sea</button>
+      <button class="word" id="labels" aria-pressed="true">Labels</button>
+      <button class="word" id="spin" aria-pressed="true">Spin</button>
+    </div>
+  </div>
+
+  <ul class="legend">
+    <li><span class="sw" style="background:#1d1a1c;border:1px solid #3a3438"></span><span>Black basalt crust, the first skin</span></li>
+    <li><span class="sw" style="background:#ff7a26"></span><span>Glowing cracks, where crust pulls apart</span></li>
+    <li><span class="sw" style="background:#3a1a14"></span><span>Cold crust sinking back in</span></li>
+    <li><span class="sw" style="background:#f2e3cf"></span><span>Melt rising from the sinking crust</span></li>
+    <li><span class="sw" style="background:#cdb9a3"></span><span>Light rock that floats and gathers</span></li>
+    <li><span class="sw" style="background:#ffb04a"></span><span>Liquid iron core, no solid centre yet</span></li>
+  </ul>
+
+  <p class="note"><b>What it shows.</b> Roughly what most geologists think: a hotter Earth with thin, weak crust that sinks in drips, wet basalt melting as it goes down, and the light rock it makes floating up and piling into rafts. Move the slider later in time and the rafts grow. Core and mantle are at true scale; the crust is drawn several times thicker than it was, or you couldn't see it. Where the drips and rafts sit is invented.</p>
+</div>
+
+<script src="https://cdn.jsdelivr.net/npm/three@0.147.0/build/three.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/three@0.147.0/examples/js/controls/OrbitControls.js"></script>
+<script>
+(function () {
+  var reduce = window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches;
+  var $ = function (id) { return document.getElementById(id); };
+  var state = { age: 3.6, sea: true, labels: true, spin: !reduce, play: false };
+
+  // ---------- small tools ----------
+  function rng(seed) { return function () { seed |= 0; seed = seed + 0x6D2B79F5 | 0; var t = Math.imul(seed ^ seed >>> 15, 1 | seed); t = t + Math.imul(t ^ t >>> 7, 61 | t) ^ t; return ((t ^ t >>> 14) >>> 0) / 4294967296; }; }
+  function h3(x, y, z) { var h = Math.imul(x, 374761393) + Math.imul(y, 668265263) + Math.imul(z, 1440662683); h = Math.imul(h ^ (h >>> 13), 1274126177); return ((h ^ (h >>> 16)) >>> 0) / 4294967295; }
+  function vn(x, y, z) {
+    var xi = Math.floor(x), yi = Math.floor(y), zi = Math.floor(z), xf = x - xi, yf = y - yi, zf = z - zi;
+    var u = xf * xf * (3 - 2 * xf), v = yf * yf * (3 - 2 * yf), w = zf * zf * (3 - 2 * zf);
+    function L(a, b, t) { return a + (b - a) * t; }
+    return L(L(L(h3(xi, yi, zi), h3(xi + 1, yi, zi), u), L(h3(xi, yi + 1, zi), h3(xi + 1, yi + 1, zi), u), v),
+             L(L(h3(xi, yi, zi + 1), h3(xi + 1, yi, zi + 1), u), L(h3(xi, yi + 1, zi + 1), h3(xi + 1, yi + 1, zi + 1), u), v), w);
+  }
+  function fbm(x, y, z) { return vn(x, y, z) * 0.6 + vn(x * 2.1, y * 2.1, z * 2.1) * 0.3 + vn(x * 4.3, y * 4.3, z * 4.3) * 0.1; }
+  function clamp(x, a, b) { return Math.max(a, Math.min(b, x)); }
+  function smooth(a, b, x) { var t = clamp((x - a) / (b - a), 0, 1); return t * t * (3 - 2 * t); }
+  function growth() { return clamp((4.0 - state.age) / 1.5, 0, 1); }   // 0 at 4.0 billion years, 1 at 2.5
+
+  // ---------- scene ----------
+  var stage = $('stage');
+  var renderer = new THREE.WebGLRenderer({ antialias: true, alpha: true });
+  renderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, 2));
+  renderer.outputEncoding = THREE.sRGBEncoding;
+  stage.insertBefore(renderer.domElement, stage.firstChild);
+  var scene = new THREE.Scene();
+  var camera = new THREE.PerspectiveCamera(32, 1, 0.1, 100);
+  camera.position.set(-1.7, 1.6, -3.6);
+  var controls = new THREE.OrbitControls(camera, renderer.domElement);
+  controls.enablePan = false; controls.enableDamping = true; controls.dampingFactor = 0.08;
+  controls.minDistance = 1.9; controls.maxDistance = 8; controls.autoRotate = state.spin; controls.autoRotateSpeed = 0.6;
+  controls.addEventListener('start', function () { $('hint').hidden = true; });
+
+  scene.add(new THREE.AmbientLight(0xffffff, 0.35));
+  var sun = new THREE.DirectionalLight(0xfff1e0, 1.25); sun.position.set(-3, 2.5, -1.5); scene.add(sun);
+  var fill = new THREE.DirectionalLight(0x8fb0ff, 0.25); fill.position.set(3, -1, 2); scene.add(fill);
+
+  var earth = new THREE.Group(); scene.add(earth);
+
+  // ---------- the outside: painted per pixel, three-quarters of a sphere ----------
+  var SW = 512, SH = 256, PHI_LEN = Math.PI * 1.5;
+  var skinC = document.createElement('canvas'); skinC.width = SW; skinC.height = SH;
+  var glowC = document.createElement('canvas'); glowC.width = SW; glowC.height = SH;
+  var skinT = new THREE.CanvasTexture(skinC), glowT = new THREE.CanvasTexture(glowC);
+  skinT.encoding = THREE.sRGBEncoding; glowT.encoding = THREE.sRGBEncoding;
+  var shellMat = new THREE.MeshStandardMaterial({ map: skinT, emissiveMap: glowT, emissive: 0xffffff, emissiveIntensity: 1, roughness: 0.82, metalness: 0 });
+  var shell = new THREE.Mesh(new THREE.SphereGeometry(1, 192, 96, 0, PHI_LEN), shellMat);
+  earth.add(shell);
+
+  var R = rng(7), plates = [], rafts = [];
+  function randUnit() { var z = R() * 2 - 1, a = R() * Math.PI * 2, s = Math.sqrt(1 - z * z); return [s * Math.cos(a), z, s * Math.sin(a)]; }
+  for (var i = 0; i < 16; i++) plates.push(randUnit());
+  for (i = 0; i < 26; i++) rafts.push({ p: randUnit(), size: 0.6 + R() * 0.8 });
+
+  function paintSkin() {
+    var f = growth(), sk = skinC.getContext('2d'), gl = glowC.getContext('2d');
+    var a = sk.createImageData(SW, SH), b = gl.createImageData(SW, SH), A = a.data, B = b.data;
+    var nVis = Math.round(3 + f * 23), sea = state.sea;
+    for (var y = 0; y < SH; y++) {
+      var th = (y + 0.5) / SH * Math.PI, st = Math.sin(th), ct = Math.cos(th);
+      for (var x = 0; x < SW; x++) {
+        var ph = (x + 0.5) / SW * PHI_LEN;
+        var px = -Math.cos(ph) * st, py = ct, pz = Math.sin(ph) * st;
+        // wobble the point a little so cracks and coasts are not geometric
+        var wx = px + (vn(px * 3 + 9, py * 3, pz * 3) - 0.5) * 0.22, wy = py + (vn(px * 3, py * 3 + 9, pz * 3) - 0.5) * 0.22, wz = pz + (vn(px * 3, py * 3, pz * 3 + 9) - 0.5) * 0.22;
+        var d1 = 9, d2 = 9;
+        for (var k = 0; k < plates.length; k++) { var q = plates[k], d = 1 - (wx * q[0] + wy * q[1] + wz * q[2]); if (d < d1) { d2 = d1; d1 = d; } else if (d < d2) d2 = d; }
+        var crack = Math.max(0, 1 - (d2 - d1) / 0.035);
+        // rafts of light rock
+        var raft = 0, island = 0;
+        for (k = 0; k < nVis; k++) {
+          var r = rafts[k], rr = (0.06 + 0.15 * f) * r.size, dd = Math.acos(clamp(wx * r.p[0] + wy * r.p[1] + wz * r.p[2], -1, 1)) / Math.sqrt(wx * wx + wy * wy + wz * wz);
+          var e = 1 - dd / rr; if (e > raft) raft = e;
+        }
+        var n = fbm(px * 6, py * 6, pz * 6);
+        var cr = 24 + n * 26, cg = 22 + n * 22, cb = 26 + n * 22;   // basalt
+        if (raft > 0) {
+          var m = smooth(0, 0.12, raft), g2 = fbm(px * 14 + 3, py * 14, pz * 14);
+          cr = cr + (176 + g2 * 50 - cr) * m; cg = cg + (158 + g2 * 46 - cg) * m; cb = cb + (140 + g2 * 40 - cb) * m;
+          island = raft > 0.45 ? 1 : 0;
+          crack *= 1 - m;
+        }
+        if (sea && !island) {
+          var deep = raft > 0 ? 0.42 : 0.62, sr = raft > 0 ? 70 : 14, sg = raft > 0 ? 112 : 38, sb = raft > 0 ? 126 : 58;
+          cr += (sr - cr) * deep; cg += (sg - cg) * deep; cb += (sb - cb) * deep;
+        }
+        var o = (y * SW + x) * 4;
+        A[o] = cr; A[o + 1] = cg; A[o + 2] = cb; A[o + 3] = 255;
+        var gI = crack * crack * (sea ? 0.75 : 1);
+        B[o] = 255 * gI; B[o + 1] = 105 * gI; B[o + 2] = 28 * gI; B[o + 3] = 255;
+      }
+    }
+    sk.putImageData(a, 0, 0); gl.putImageData(b, 0, 0);
+    skinT.needsUpdate = true; glowT.needsUpdate = true;
+  }
+
+  // ---------- the inside: two half-discs, redrawn every frame ----------
+  var FS = 1024, FR = 1.03;              // face radius in scene units; the canvas disc is that radius
+  var CORE = 3480 / 6371, CRUST = 0.965; // core radius true; crust exaggerated
+  function makeFace(side, drips, extraRafts, labels) {
+    var c = document.createElement('canvas'); c.width = c.height = FS;
+    var t = new THREE.CanvasTexture(c); t.encoding = THREE.sRGBEncoding; t.anisotropy = 4;
+    var geo = new THREE.CircleGeometry(FR, 128, side > 0 ? -Math.PI / 2 : Math.PI / 2, Math.PI);
+    var mesh = new THREE.Mesh(geo, new THREE.MeshBasicMaterial({ map: t, transparent: true, side: THREE.DoubleSide }));
+    var phi = side > 0 ? 0 : PHI_LEN;
+    mesh.rotation.y = side > 0 ? phi + Math.PI : phi;
+    earth.add(mesh);
+    var pr = rng(side > 0 ? 11 : 23), parts = [];
+    for (var i = 0; i < 280; i++) parts.push({ r: pr(), s: pr(), life: pr() });
+    return { c: c, ctx: c.getContext('2d'), tex: t, side: side, drips: drips, extra: extraRafts, labels: labels, parts: parts };
+  }
+  var faceA = makeFace(1, [{ b: 0.55, dir: 1, off: 0 }, { b: -0.45, dir: -1, off: 0.5 }], [{ b: 1.15, s: 0.8 }, { b: -1.05, s: 1 }, { b: 0.05, s: 0.7 }], true);
+  var faceB = makeFace(-1, [{ b: 0.2, dir: -1, off: 0.25 }, { b: -0.8, dir: 1, off: 0.7 }], [{ b: 0.95, s: 1 }, { b: -0.3, s: 0.8 }, { b: 1.35, s: 0.6 }], false);
+
+  function drawFace(F, time, dt) {
+    var g = F.ctx, s = F.side, cx = FS / 2, cy = FS / 2, Rp = FS / 2 / FR, rc = Rp * CORE, rCi = Rp * CRUST, f = growth();
+    var hot = clamp((state.age - 2.5) / 1.5, 0, 1);
+    function P(r, b) { return [cx + s * r * Math.cos(b), cy - r * Math.sin(b)]; }
+    g.clearRect(0, 0, FS, FS);
+    g.save();
+    g.beginPath(); g.moveTo(cx, cy - Rp * FR); g.arc(cx, cy, Rp * FR, s > 0 ? -Math.PI / 2 : Math.PI / 2, s > 0 ? Math.PI / 2 : Math.PI * 1.5); g.closePath(); g.clip();
+
+    // mantle
+    var mg = g.createRadialGradient(cx, cy, rc, cx, cy, rCi);
+    mg.addColorStop(0, '#ffa543');
+    mg.addColorStop(0.45, hot > 0.5 ? '#e0602a' : '#cf5424');
+    mg.addColorStop(1, 'rgb(' + Math.round(100 + 40 * hot) + ',' + Math.round(28 + 14 * hot) + ',18)');
+    g.fillStyle = mg; g.beginPath(); g.arc(cx, cy, rCi, 0, Math.PI * 2); g.fill();
+
+    // slow stirring in the mantle: specks carried by four cells
+    var N = 4;
+    g.fillStyle = 'rgba(255,225,180,0.30)';
+    for (var i = 0; i < F.parts.length; i++) {
+      var p = F.parts[i];
+      var vr = N * Math.PI * Math.sin(Math.PI * p.r) * Math.cos(N * Math.PI * p.s), vs = -Math.PI * Math.cos(Math.PI * p.r) * Math.sin(N * Math.PI * p.s);
+      p.r += vr * dt * 0.012; p.s += vs * dt * 0.012 * 0.35; p.life -= dt * 0.04;
+      if (p.r < 0.02 || p.r > 0.98 || p.s < 0.01 || p.s > 0.99 || p.life < 0) { p.r = Math.random() * 0.9 + 0.05; p.s = Math.random() * 0.96 + 0.02; p.life = 1; }
+      var rr = rc + p.r * (rCi - rc), bb = -Math.PI / 2 + p.s * Math.PI, q = P(rr, bb);
+      g.globalAlpha = Math.min(1, p.life * 4) * Math.min(1, (1 - p.life) * 6);
+      g.beginPath(); g.arc(q[0], q[1], 2.2, 0, Math.PI * 2); g.fill();
+    }
+    g.globalAlpha = 1;
+
+    // core: liquid iron, no solid centre yet
+    var cg = g.createRadialGradient(cx, cy, 0, cx, cy, rc);
+    cg.addColorStop(0, '#fff3c4'); cg.addColorStop(0.6, '#ffc25a'); cg.addColorStop(1, '#ff9330');
+    g.fillStyle = cg; g.beginPath(); g.arc(cx, cy, rc, 0, Math.PI * 2); g.fill();
+    g.strokeStyle = 'rgba(120,40,10,0.55)'; g.lineWidth = 2; g.stroke();
+
+    // drips of cold crust, and the melt they give off
+    var meltPts = [];
+    F.drips.forEach(function (d, di) {
+      var T = 11, ph = ((time / T + d.off) % 1 + 1) % 1, Dt, Db, alpha = 1;
+      var full = CRUST - CORE;
+      if (ph < 0.4) { var gg = ph / 0.4; Dt = 0; Db = 0.2 * gg * gg * (3 - 2 * gg); }
+      else { var q2 = (ph - 0.4) / 0.6; Dt = Math.pow(q2, 1.15) * (full - 0.04); Db = 0.2 + q2 * (full - 0.2); alpha = 1 - smooth(0.72, 1, q2); }
+      var left = [], right = [], M = 18;
+      for (var k = 0; k <= M; k++) {
+        var dep = Dt + (Db - Dt) * k / M, r = Rp * (CRUST - dep), b = d.b + d.dir * 0.6 * dep * dep;
+        var w = (0.042 - 0.02 * k / M) * (Rp * 0.9 / r) * (ph < 0.4 ? 1 : 1 - 0.35 * (ph - 0.4) / 0.6);
+        left.push(P(r, b - w)); right.push(P(r, b + w));
+      }
+      var top = P(Rp * (CRUST - Dt), d.b), tip = P(Rp * (CRUST - Db), d.b + d.dir * 0.6 * Db * Db);
+      var lg = g.createLinearGradient(top[0], top[1], tip[0], tip[1]);
+      lg.addColorStop(0, '#17131a'); lg.addColorStop(1, '#5a2216');
+      g.globalAlpha = alpha; g.fillStyle = lg; g.beginPath();
+      left.forEach(function (q, j) { if (j) g.lineTo(q[0], q[1]); else g.moveTo(q[0], q[1]); });
+      for (var j = right.length - 1; j >= 0; j--) g.lineTo(right[j][0], right[j][1]);
+      g.closePath(); g.fill(); g.globalAlpha = 1;
+      d.mid = P(Rp * (CRUST - (Dt + Db) / 2), d.b + d.dir * 0.6 * Math.pow((Dt + Db) / 2, 2));
+      // melt: pale blobs that rise from the sinking crust to the raft beside it
+      var rb = d.b + d.dir * 0.17;
+      for (k = 0; k < 6; k++) {
+        var st = 0.12 + 0.1 * k, life = (ph - st) / 0.26;
+        if (life < 0 || life > 1) continue;
+        var e = life * life * (3 - 2 * life), r0 = Rp * (CRUST - 0.12), r1 = rCi - Rp * 0.03;
+        var q3 = P(r0 + (r1 - r0) * e, d.b + d.dir * 0.03 + (rb - d.b - d.dir * 0.03) * e);
+        var size = 9 * (1 - 0.5 * life);
+        var bg = g.createRadialGradient(q3[0], q3[1], 0, q3[0], q3[1], size * 2.2);
+        bg.addColorStop(0, 'rgba(255,246,228,0.95)'); bg.addColorStop(0.45, 'rgba(242,227,207,0.8)'); bg.addColorStop(1, 'rgba(242,227,207,0)');
+        g.fillStyle = bg; g.beginPath(); g.arc(q3[0], q3[1], size * 2.2, 0, Math.PI * 2); g.fill();
+        meltPts.push(q3);
+      }
+      d.melt = P(Rp * (CRUST - 0.07), d.b + d.dir * 0.09);
+      d.raftB = rb;
+      d.phase = ph;
+    });
+
+    // crust band
+    g.fillStyle = '#1d1a1c'; g.beginPath(); g.arc(cx, cy, Rp, 0, Math.PI * 2); g.arc(cx, cy, rCi, 0, Math.PI * 2, true); g.fill();
+    g.strokeStyle = 'rgba(255,255,255,0.08)'; g.lineWidth = 1.5; g.beginPath(); g.arc(cx, cy, Rp - 1, 0, Math.PI * 2); g.stroke();
+
+    // glowing trench where a drip is pulling crust down
+    F.drips.forEach(function (d) {
+      if (d.phase > 0.55) return;
+      var q = P(Rp * (CRUST + 0.012), d.b), a = d.phase < 0.4 ? 1 : 1 - (d.phase - 0.4) / 0.15;
+      var tg = g.createRadialGradient(q[0], q[1], 0, q[0], q[1], 26);
+      tg.addColorStop(0, 'rgba(255,140,50,' + (0.85 * a) + ')'); tg.addColorStop(1, 'rgba(255,90,30,0)');
+      g.fillStyle = tg; g.beginPath(); g.arc(q[0], q[1], 26, 0, Math.PI * 2); g.fill();
+    });
+
+    // sea
+    if (state.sea) { g.strokeStyle = 'rgba(46,96,128,0.95)'; g.lineWidth = Rp * 0.008; g.beginPath(); g.arc(cx, cy, Rp * 1.004, 0, Math.PI * 2); g.stroke(); }
+
+    // rafts of light rock: the ones fed by drips always there, growing; the others appear with time
+    var list = F.drips.map(function (d) { return { b: d.raftB, w: 0.05 + 0.1 * f, h: 0.6 + 0.6 * f }; });
+    F.extra.forEach(function (e, k) { if (f > 0.2 + k * 0.25) list.push({ b: e.b, w: (0.04 + 0.08 * (f - 0.2 - k * 0.25)) * e.s + 0.02, h: 0.5 + 0.6 * f }); });
+    list.forEach(function (rf) {
+      var pts = [], M = 40;
+      for (var k = 0; k <= M; k++) { var b = rf.b - rf.w + 2 * rf.w * k / M, bump = Math.pow(Math.cos(Math.PI * (b - rf.b) / (2 * rf.w)), 1.4); pts.push(P(Rp * (1 + 0.016 * bump * rf.h), b)); }
+      for (k = M; k >= 0; k--) { var b2 = rf.b - rf.w + 2 * rf.w * k / M, bump2 = Math.pow(Math.cos(Math.PI * (b2 - rf.b) / (2 * rf.w)), 1.2); pts.push(P(rCi - Rp * 0.055 * bump2 * rf.h, b2)); }
+      g.fillStyle = '#cdb9a3'; g.strokeStyle = '#8b786a'; g.lineWidth = 2; g.beginPath();
+      pts.forEach(function (q, j) { if (j) g.lineTo(q[0], q[1]); else g.moveTo(q[0], q[1]); });
+      g.closePath(); g.fill(); g.stroke();
+    });
+    F.rafts = list;
+    g.restore();
+
+    // labels
+    if (F.labels && state.labels) {
+      var d0 = F.drips[0], r0 = list[0];
+      var items = [
+        { t: 'light rock gathering', at: [cx + Rp * 0.1, cy - Rp * 0.86], to: P(Rp * 0.985, r0.b) },
+        { t: 'cold crust sinking', at: [cx + Rp * 0.1, cy - Rp * 0.76], to: d0.mid },
+        { t: 'melt rising', at: [cx + Rp * 0.1, cy - Rp * 0.66], to: d0.melt },
+        { t: 'liquid iron core', at: [cx + Rp * 0.08, cy + 6], to: null, dark: true },
+        { t: 'mantle, hotter than today', at: [cx + Rp * 0.1, cy + Rp * 0.68], to: null },
+        { t: 'black basalt crust', at: [cx + Rp * 0.1, cy + Rp * 0.82], to: P(Rp * 0.982, -1.2) }
+      ];
+      g.font = '26px Georgia, serif'; g.textBaseline = 'middle';
+      items.forEach(function (it) {
+        var w = g.measureText(it.t).width;
+        if (it.to) {
+          g.strokeStyle = 'rgba(255,240,220,0.7)'; g.lineWidth = 1.6; g.beginPath(); g.moveTo(it.at[0] + w + 12, it.at[1]); g.lineTo(it.to[0], it.to[1]); g.stroke();
+          g.fillStyle = 'rgba(255,240,220,0.9)'; g.beginPath(); g.arc(it.to[0], it.to[1], 3.5, 0, Math.PI * 2); g.fill();
+        }
+        if (!it.dark) { g.fillStyle = 'rgba(20,14,14,0.55)'; g.fillRect(it.at[0] - 8, it.at[1] - 18, w + 16, 36); }
+        g.fillStyle = it.dark ? '#4a2208' : '#fbf1e4'; g.fillText(it.t, it.at[0], it.at[1]);
+      });
+    }
+    F.tex.needsUpdate = true;
+  }
+
+  // ---------- controls ----------
+  var ageEl = $('age'), ageWords = $('ageWords'), pending = false, lastPaint = 0;
+  function sayAge() { ageWords.textContent = state.age.toFixed(1) + ' billion years ago'; }
+  function askPaint() { pending = true; }
+  ageEl.addEventListener('input', function () { state.age = +ageEl.value; sayAge(); askPaint(); });
+  function toggle(id, key, after) { var b = $(id); b.setAttribute('aria-pressed', String(state[key])); b.addEventListener('click', function () { state[key] = !state[key]; b.setAttribute('aria-pressed', String(state[key])); if (after) after(); }); }
+  toggle('sea', 'sea', askPaint);
+  toggle('labels', 'labels');
+  toggle('spin', 'spin', function () { controls.autoRotate = state.spin; });
+  toggle('play', 'play', function () { if (state.play && state.age <= 2.51) { state.age = 4.0; } });
+
+  // ---------- size and loop ----------
+  function resize() { var w = stage.clientWidth, h = stage.clientHeight; renderer.setSize(w, h, false); camera.aspect = w / h; camera.updateProjectionMatrix(); }
+  if (window.ResizeObserver) new ResizeObserver(resize).observe(stage); else window.addEventListener('resize', resize);
+  resize();
+  sayAge(); paintSkin();
+
+  var clock = new THREE.Clock(), time = 0;
+  function frame() {
+    var dt = Math.min(clock.getDelta(), 0.05), now = performance.now();
+    time += dt * (reduce ? 0.35 : 1);
+    if (state.play) {
+      state.age = Math.max(2.5, state.age - dt * 0.075); ageEl.value = state.age; sayAge(); askPaint();
+      if (state.age <= 2.5) { state.play = false; $('play').setAttribute('aria-pressed', 'false'); }
+    }
+    if (pending && now - lastPaint > (state.play ? 140 : 40)) { pending = false; lastPaint = now; paintSkin(); }
+    shellMat.emissiveIntensity = 0.75 + 0.35 * Math.sin(time * 1.3);
+    drawFace(faceA, time, dt); drawFace(faceB, time, dt);
+    controls.update();
+    renderer.render(scene, camera);
+    requestAnimationFrame(frame);
+  }
+  requestAnimationFrame(frame);
+})();
+</script>
