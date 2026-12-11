@@ -112,26 +112,26 @@ Note, 2026-12-04: Events-Daily-2026-12-03-02.md replaces Events-Daily-2026-12-03
 
 Note, 2026-12-07: Events-Daily-2026-12-06-02.md replaces Events-Daily-2026-12-06.md (the same five events, rechecked by the early-morning retry). Read the new file and leave the old one unread.
 
-2026-12-07 · Sultana's Dream · 1905 · recent · not · checked
-2026-12-07 · Smong · 2004 · recent · not · checked
-2026-12-07 · Cù Lao Chàm wreck · about 1480 · printing · shipwreck · checked
-2026-12-07 · Silver tree · 1254 · iron · not · checked
-2026-12-07 · Bangudae whales · about 5000 BCE · deep · not · checked
+2026-12-07 · Sultana's Dream · 1905 · recent · not · read 16
+2026-12-07 · Smong · 2004 · recent · not · read 16
+2026-12-07 · Cù Lao Chàm wreck · about 1480 · printing · shipwreck · read 16
+2026-12-07 · Silver tree · 1254 · iron · not · read 16
+2026-12-07 · Bangudae whales · about 5000 BCE · deep · not · read 16
 
 Note, 2026-12-08: Events-Daily-2026-12-07-02.md replaces Events-Daily-2026-12-07.md (the same five events, rechecked by the early-morning retry). Read the new file and leave the old one unread.
 
-2026-12-08 · Radiocarbon dating · 1949 · recent · not · checked
-2026-12-08 · Thonis-Heracleion · 2000 · recent · not (a find from the sea floor) · checked
-2026-12-08 · Solar storm · 1859 · printing · not · checked
-2026-12-08 · Moai · about 1400 · iron · not · checked
-2026-12-08 · Horses · about 2200 BCE · deep · not · checked
+2026-12-08 · Radiocarbon dating · 1949 · recent · not · read 16
+2026-12-08 · Thonis-Heracleion · 2000 · recent · not (a find from the sea floor) · read 16
+2026-12-08 · Solar storm · 1859 · printing · not · read 16
+2026-12-08 · Moai · about 1400 · iron · not · read 16
+2026-12-08 · Horses · about 2200 BCE · deep · not · read 16
 
 Note, 2026-12-09: Events-Daily-2026-12-08-02.md replaces Events-Daily-2026-12-08.md (the same five events, rechecked by the early-morning retry). Read the new file and leave the old one unread.
 
-2026-12-09 · Montagne Pelée · 1902 · recent · not · checked
-2026-12-09 · Space station · 2000 · recent · not · checked
-2026-12-09 · Sea Venture · 1609 · printing · shipwreck · checked
-2026-12-09 · Deer stones · about 1000 BCE · iron · not · checked
-2026-12-09 · Chinchorro mummies · about 5050 BCE · deep · not · checked
+2026-12-09 · Montagne Pelée · 1902 · recent · not · read 16
+2026-12-09 · Space station · 2000 · recent · not · read 16
+2026-12-09 · Sea Venture · 1609 · printing · shipwreck · read 16
+2026-12-09 · Deer stones · about 1000 BCE · iron · not · read 16
+2026-12-09 · Chinchorro mummies · about 5050 BCE · deep · not · read 16
 
 Note, 2026-12-10: Events-Daily-2026-12-09-02.md replaces Events-Daily-2026-12-09.md (the same five events, rechecked by the early-morning retry). Read the new file and leave the old one unread.

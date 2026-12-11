@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """events-from-vault.py — the timeline events, from the vault to the site.
 
-Reads the event batches written to Timeline-Stories.md (CWVault/claude/Events-Batch-01.md to -12.md
+Reads the event batches written to Timeline-Stories.md (CWVault/claude/Events-Batch-01.md to -13.md
 and the two worked samples in Timeline-Samples.md) and writes cw-deploys/stories/timeline-events.json
 for the Time Machine (active/time-machine.html). tools/deep-events-from-vault.py imports this file's
 parser and folds the same records into stories/deep-time-events.json, the one store of Deep Time
@@ -42,6 +42,7 @@ SOURCES = [
     ('CWVault/claude/Events-Batch-10.md', 'batch-10'),
     ('CWVault/claude/Events-Batch-11.md', 'batch-11'),
     ('CWVault/claude/Events-Batch-12.md', 'batch-12'),
+    ('CWVault/claude/Events-Batch-13.md', 'batch-13'),
     ('CWVault/claude/Timeline-Samples.md', 'samples'),
 ]
 OUT = 'cw-deploys/stories/timeline-events.json'
@@ -112,6 +113,10 @@ WEIGHTS = {
     # batch 12 (editor pass 15, 7 Dec 2026): all proposed at 2, as batch 11's were
     'burnt-city-eye': 2, 'poverty-point': 2, 'skuldelev-ships': 2, 'nanhai-one': 2, 'orphan-tsunami': 2,
     'rosetta-stone': 2, 'hachiko': 2, 'gombe-chimpanzees': 2, 'wollemi-pine': 2, 'titanoboa': 2,
+    # batch 13 (editor pass 16, 10 Dec 2026): all proposed at 2, as batch 12's were
+    'chinchorro-mummies': 2, 'bangudae-whales': 2, 'horses': 2, 'deer-stones': 2, 'silver-tree': 2,
+    'moai': 2, 'cu-lao-cham-wreck': 2, 'sea-venture': 2, 'solar-storm': 2, 'montagne-pelee': 2,
+    'sultanas-dream': 2, 'radiocarbon-dating': 2, 'thonis-heracleion': 2, 'space-station': 2, 'smong': 2,
 }
 
 

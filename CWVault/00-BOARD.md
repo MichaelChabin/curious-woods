@@ -55,11 +55,11 @@ committed and pushed 9 Dec (`a2d4df93`); report `Archive/Reports/Report-Time-Ban
 "time band" chat. Holder: Michael.
 
 **2. Events, five a day** (Labs/Time; the routine in `claude/Routine-02.md`). Daily
-files and the ledger in `claude/`; editor pass 16 written (`claude/Editor-Pass-16.md`,
-`-16-02`, `-16-Leftovers`). On 10 Dec its load sat uncommitted in the checkout
-(`tools/events-from-vault.py`, `tools/deep-events-from-vault.py`, the two event stores).
-**Next:** that session's report, then Michael's word to commit and push. Holder: Claude
-Code, then Michael.
+files and the ledger in `claude/`. Editor pass 16 (10 Dec, unattended) read fifteen
+events of 7, 8 and 9 Dec and loaded them as `claude/Events-Batch-13.md`: timeline store
+174 to 189, deep store 256 to 271; report `claude/Editor-Pass-16-02.md`; not yet committed.
+The events of 10 Dec wait for pass 17.
+**Next:** editor pass 17. Holder: the scheduled editor pass, then Michael.
 
 **3. Stories, the next set** (Stories/00-Stories.md). *Red Metal* has its words approved
 (23 Nov), not built. Michael's list of 10 Dec is on the Stories front page.
