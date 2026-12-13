@@ -88,6 +88,16 @@
    the centre of the window at the centre and the ball's turn as it is (the same ruling); a zoom in still heads for the
    pointer, or the point between two fingers, holding the ground there.
 
+   The turntable (gesture: 'turntable'; Leonardo's cart, 13 Dec 2026, from the bench experiments/leonardo-cart.html
+   that Michael has used): for a thing standing on a floor, which must never tip over. The one-finger turn is the
+   trackball's, held level: a drag to the side turns the stage about the floor's upright, a drag up or down tilts it
+   toward her or away, between two limits (o.tilt: { min, max }, the camera's height above the floor as an angle, in
+   radians; default 0.05 and 1.53, so she can look from nearly level to nearly straight down, never from under the
+   floor). Pinch zooms and two fingers move the view, as the trackball. view.lookFrom({ yaw, el, dist }, ms) eases to a
+   turn of the stage (yaw, radians), a height of view (el, radians above the floor) and a distance, any of them left out
+   staying as it is; view.turnOf() reads { yaw, el }. Reset view eases back to the opening view. Named for Michael per
+   the gestures ruling: it is the one-finger turn of every 3D page, with the tilt kept above the floor.
+
    Reduced motion (the system setting): the page opens still and the word "Let it move" starts it; "Hold still"
    stops it again. A phone (short side of the screen under 600 px) gets one frame at full tier and the words
    "This one needs a bigger screen"; it takes no gesture — unless the page passes phone: 'run' (the Earth, by
@@ -196,6 +206,7 @@ export async function cwScene(host, o = {}) {
   const phone = Math.min(screen.width, screen.height) < 600;
   const phoneStill = phone && o.phone !== 'run';   // a phone shows a still, unless the page runs on phones at the floor
   const globe = o.gesture === 'globe';
+  const turntable = o.gesture === 'turntable';   // a thing on a floor: turned about the upright, tilted between limits (13 Dec 2026)
   const DEG = Math.PI / 180;
   const key = 'cw3d-tier:' + (o.key || location.pathname);
   const cam = Object.assign({ fov: 32, position: [-1.7, 1.4, -3.7], near: 0.05, far: 100, min: 1.25, max: 9 }, o.camera || {});
@@ -221,6 +232,10 @@ export async function cwScene(host, o = {}) {
   const home = { pos: camera.position.clone(), target: target3.clone(), quat: ball.quaternion.clone(),
                  lon: o.home && o.home.lon != null ? o.home.lon : 0, lat: o.home && o.home.lat != null ? o.home.lat : 0 };
   let gLon = home.lon, gLat = home.lat;   // the desk-globe turn's view: the longitude and latitude at the centre
+  // the turntable's view: a turn about the floor's upright and a tilt, the tilt measured from the opening view's height
+  const tiltLim = Object.assign({ min: 0.05, max: 1.53 }, o.tilt || {});
+  const el0 = Math.asin(THREE.MathUtils.clamp((camera.position.y - target3.y) / Math.max(1e-9, camera.position.distanceTo(target3)), -1, 1));
+  let tYaw = 0, tTilt = 0;
 
   // ---------- the texture limit ----------
   let maxTexture = 4096;
@@ -326,7 +341,18 @@ export async function cwScene(host, o = {}) {
     needs = true;
     if (tell && o.onTurn) o.onTurn(view);
   }
+  function applyTurntable() {   // the turntable: the turn about the stage's own upright, then the tilt about the camera's right
+    tmpV.set(1, 0, 0).applyQuaternion(camera.quaternion);
+    tmpQ.setFromAxisAngle(tmpV, tTilt);
+    tmpQ2.setFromAxisAngle(UP, tYaw);
+    ball.quaternion.copy(tmpQ).multiply(tmpQ2);
+    needs = true;
+  }
   function turnBy(ax, ay) {   // ax, ay in radians: around the camera's up, then its right
+    if (turntable) {
+      tYaw += ax; tTilt = THREE.MathUtils.clamp(tTilt + ay, tiltLim.min - el0, tiltLim.max - el0);
+      applyTurntable(); return;
+    }
     if (globe) {
       // the globe on a stand, at every zoom (6c): the same radians as a change of the view's longitude and latitude, the
       // tilt stopping at the poles; close in the longitude is stretched by the latitude's cosine so the ground keeps up
@@ -452,10 +478,12 @@ export async function cwScene(host, o = {}) {
     const from = { pos: camera.position.clone(), target: target3.clone(), quat: ball.quaternion.clone() }, t0 = performance.now();
     vel.x = vel.y = 0;
     const fromLon = gLon, fromLat = gLat, dLon = wrapLon(home.lon - gLon);   // the globe eases home the short way round
+    const fromYaw = Math.atan2(Math.sin(tYaw), Math.cos(tYaw)), fromTilt = tTilt;   // the turntable too
     ease = now => {
       const u = Math.min(1, (now - t0) / 500), s = u * u * (3 - 2 * u);
       camera.position.lerpVectors(from.pos, home.pos, s); target3.lerpVectors(from.target, home.target, s);
       if (globe) { gLon = fromLon + dLon * s; gLat = fromLat + (home.lat - fromLat) * s; applyGlobe(true); }
+      else if (turntable) { tYaw = fromYaw * (1 - s); tTilt = fromTilt * (1 - s); applyTurntable(); }
       else ball.quaternion.slerpQuaternions(from.quat, home.quat, s);
       if (u >= 1) ease = null;
     };
@@ -473,6 +501,25 @@ export async function cwScene(host, o = {}) {
       const d = 1 + fromH * Math.pow(toH / fromH, s), dir = camera.position.clone().sub(target3).normalize();
       camera.position.copy(target3).addScaledVector(dir, d); camera.updateMatrixWorld();
       applyGlobe(true);
+      if (u >= 1) ease = null;
+    };
+    needs = true;
+  }
+
+  // the turntable eases to a turn, a height of view and a distance (view.lookFrom; see the header)
+  function lookFrom({ yaw = null, el = null, dist = null } = {}, ms = 700) {
+    if (!turntable) return;
+    const t0 = performance.now(), fromYaw = tYaw, fromTilt = tTilt, fromD = camera.position.distanceTo(target3);
+    const dYaw = yaw == null ? 0 : Math.atan2(Math.sin(yaw - tYaw), Math.cos(yaw - tYaw));
+    const toTilt = el == null ? tTilt : THREE.MathUtils.clamp(el, tiltLim.min, tiltLim.max) - el0;
+    const toD = dist == null ? fromD : THREE.MathUtils.clamp(dist, cam.min, cam.max);
+    vel.x = vel.y = 0;
+    ease = now => {
+      const u = Math.min(1, (now - t0) / Math.max(1, ms)), s = u * u * (3 - 2 * u);
+      tYaw = fromYaw + dYaw * s; tTilt = fromTilt + (toTilt - fromTilt) * s;
+      const dir = camera.position.clone().sub(target3).normalize();
+      camera.position.copy(target3).addScaledVector(dir, fromD + (toD - fromD) * s); camera.updateMatrixWorld();
+      applyTurntable();
       if (u >= 1) ease = null;
     };
     needs = true;
@@ -505,7 +552,8 @@ export async function cwScene(host, o = {}) {
     get timing() { return timer.phase; }, get sag() { return timer.sag; },
     reduce, phone, setTier, resetView, maxTexture, fitTexture, resetWord,
     turnTo: (lon, lat) => { if (!globe) return; if (lon != null) gLon = lon; if (lat != null) gLat = THREE.MathUtils.clamp(lat, -90, 90); applyGlobe(false); },
-    turnOf: () => globe ? { lon: wrapLon(gLon), lat: gLat } : null,
+    turnOf: () => globe ? { lon: wrapLon(gLon), lat: gLat } : turntable ? { yaw: tYaw, el: tTilt + el0 } : null,
+    lookFrom,
     setHome: h => { if (!h) return; if (h.lon != null) home.lon = h.lon; if (h.lat != null) home.lat = THREE.MathUtils.clamp(h.lat, -90, 90); if (h.distance != null) home.pos.copy(camera.position).sub(target3).normalize().multiplyScalar(THREE.MathUtils.clamp(h.distance, cam.min, cam.max)).add(target3); },   // where Reset view goes (the Earth's opening views, 30 Oct 2026)
     lonLatAt: (x, y) => { const r = canvas.getBoundingClientRect(); return lonLatAt(r.left + x, r.top + y); },   // stage pixels
     setZoomLimits: (min, max) => { if (min != null) cam.min = min; if (max != null) cam.max = max; zoomBy(1); },
@@ -525,6 +573,7 @@ export async function cwScene(host, o = {}) {
   };
   applyPixelRatio(); resize();
   if (globe) { applyGlobe(false); home.quat.copy(ball.quaternion); }
+  if (turntable) { applyTurntable(); home.quat.copy(ball.quaternion); }
   if (o.onTier) await o.onTier(tier, view);
   renderer.setAnimationLoop(frame);
   return view;

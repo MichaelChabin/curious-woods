@@ -1,7 +1,7 @@
 ---
 status: Live — the single place threads are parked
 role: The board. One entry per thread, a few lines each. Read first, written last.
-updated: 2026-12-10 (the experiments page: the Anomalocaris in, seven experiments retired to `outdated-files/experiments-retired-2026-12-10/`, the trilobite added from Michael's artifact; the "strange shrimp" intro on the Anomalocaris entry; the Geometry front page rebuilt, thread 6; the vault sorted into Stories, Labs, Foundations, Ideas, claude and Archive; the board cut from 2,900 lines to this page. Everything it said before 10 Dec is in `Archive/Board-History-to-2026-12-10.md`, word for word.)
+updated: 2026-12-13 (The Wrong Spring built, thread 3); 2026-12-10 (the experiments page: the Anomalocaris in, seven experiments retired to `outdated-files/experiments-retired-2026-12-10/`, the trilobite added from Michael's artifact; the "strange shrimp" intro on the Anomalocaris entry; the Geometry front page rebuilt, thread 6; the vault sorted into Stories, Labs, Foundations, Ideas, claude and Archive; the board cut from 2,900 lines to this page. Everything it said before 10 Dec is in `Archive/Board-History-to-2026-12-10.md`, word for word.)
 ---
 
 # The Board
@@ -65,6 +65,10 @@ The events of 10 Dec wait for pass 17.
 (23 Nov), not built. Michael's list of 10 Dec is on the Stories front page.
 **Next:** a build prompt for *Red Metal* on Michael's word; drafts from the list.
 Holder: Claude chats, then Michael.
+*The Wrong Spring* (Leonardo's cart, card 1 of Leonardo's machines) is built, 13 Dec, at
+`experiments/the-wrong-spring.html`, not committed, not hung; the cart is on the 3D shelf as
+`js/3d/cart.js`; report `Archive/Reports/Report-Build-Leonardo-Cart.md`. **Next:** Michael reads it
+on the iPad and the Mac, settles the frame colour and size, and says commit and push.
 
 **4. The Brain lab and the neurons** (Labs/Brain). Four views ruled 13 Nov; the brain
 bench and the two neuron benches (`two-eyes`, `pond`) are under Experiments.

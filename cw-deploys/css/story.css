@@ -192,3 +192,59 @@ figure.still figcaption { max-width: 760px; margin: 8px auto 0; text-align: cent
   .readout { grid-template-columns: 60px 1fr; gap: 0 12px; }
   .readout .swatch { width: 60px; height: 60px; }
 }
+
+/* ---------------------------------------------------------------------------------------------
+   A MODEL THAT STAYS WITH THE TEXT (13 Dec 2026; first on The Wrong Spring, Leonardo's cart).
+   A 3D tool the whole story keeps calling sits in the left column, beside the stretch of text
+   that calls it (.withmodel), and stays in view while she reads that stretch (sticky). The page
+   widens the left column for it by setting --rail-w on :root; everything else here.
+   Under the model: its words, each arriving when the text first calls it and staying.
+   Where the left column folds (under 1068 px) the model rides along the top of the window
+   instead, the text passing under it; a phone gets the still and the model stays in the flow.
+   --------------------------------------------------------------------------------------------- */
+.withmodel { position: relative; padding-bottom: 80px; }   /* room for the whole model beside the last lines */
+.withmodel > .model { position: absolute; top: 0; bottom: 0; left: calc(-1 * (var(--rail-w) + var(--rail-gap)));
+                      width: var(--rail-w); }
+.model-in { position: sticky; top: 14px; height: min(calc(100vh - 28px), 860px); display: flex; flex-direction: column; gap: 10px; }
+.model-view { flex: 1 1 auto; min-height: 0; display: flex; flex-direction: column; gap: 8px; }
+.model-stage { position: relative; flex: 1 1 auto; min-height: 0; border-radius: 4px; overflow: hidden;
+               background: var(--cw-parchment-deep); outline: .5px solid var(--cw-separator); }
+.model-sheet { flex: 0 0 auto; font-size: 13px; line-height: 1.35; color: var(--cw-ink-soft); }
+.model-sheet svg { display: block; width: 100%; height: auto; max-height: 42vh; border-radius: 3px; }
+.model-sheet ellipse { fill: rgba(160,68,44,0); stroke: rgba(160,68,44,.4); stroke-width: 5; cursor: pointer;
+                       transition: fill .3s, stroke .3s; }
+.model-sheet ellipse.on { fill: rgba(160,68,44,.16); stroke: rgba(160,68,44,.95); }
+.model-sheet p { margin: 6px 0 0; }
+.model-words { flex: 0 0 auto; display: flex; flex-wrap: wrap; gap: 8px 22px; align-items: baseline; }
+.model-words .word[aria-pressed="true"] { text-decoration: underline; text-underline-offset: 4px; text-decoration-thickness: 1px; }
+.model-words .word.arrive { animation: cw-arrive 900ms ease-out; }
+@keyframes cw-arrive { from { opacity: 0; } to { opacity: 1; } }
+@media (prefers-reduced-motion: reduce) { .model-words .word.arrive { animation: none; } }
+
+@media (max-width: 1067px) {
+  .withmodel { padding-bottom: 0; }
+  .withmodel > .model { position: sticky; top: 0; left: auto; bottom: auto; width: auto; z-index: 5;
+                        margin: 0 -20px 1.2em; padding: 8px 20px 10px; background: var(--cw-parchment);
+                        border-bottom: .5px solid var(--cw-separator); }
+  .model-in { position: static; height: min(54vh, 560px); }
+  .model-view { flex-direction: row; }
+  .model-sheet { width: 38%; overflow: auto; }
+  .model-sheet svg { max-height: none; }
+  .model-words { justify-content: center; }
+}
+@media (max-width: 760px) { .withmodel > .model { margin: 0 -14px 1.2em; padding: 6px 14px 8px; } }
+/* a phone: the still, in the flow, no words to tap */
+.withmodel > .model.still { position: static; }
+.withmodel > .model.still .model-in { position: static; height: 300px; }
+.withmodel > .model.still .model-words, .withmodel > .model.still .model-sheet { display: none; }
+
+/* the postcard: the picture, a box for her note, and two words (Glass's postcard; Share) */
+.cw-card { position: fixed; inset: 0; z-index: 900; background: rgba(42,38,32,.42); display: flex;
+           align-items: center; justify-content: center; padding: 16px; }
+.cw-card-box { background: var(--cw-parchment); border: .5px solid var(--cw-separator); border-radius: 6px; padding: 14px;
+               width: min(760px, 100%); max-height: 100%; overflow: auto; box-sizing: border-box; }
+.cw-card-box canvas { display: block; width: 100%; height: auto; box-shadow: 0 1px 6px rgba(42,38,32,.18); }
+.cw-card-box textarea { display: block; width: 100%; box-sizing: border-box; font: inherit; font-size: 16px; margin: 10px 0;
+                        padding: 8px; border: .5px solid var(--cw-separator); border-radius: 4px; background: #fff; min-height: 3em; }
+.cw-card-box p { font-size: 14px; color: var(--cw-ink-soft); margin: 4px 0 10px; }
+.cw-card-words { display: flex; gap: 26px; }

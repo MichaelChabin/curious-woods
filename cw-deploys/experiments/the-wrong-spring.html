@@ -1,0 +1,382 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<link rel="icon" type="image/png" href="../art/icons/leonardo-cart-icon-256.png">
+<link rel="apple-touch-icon" href="../art/icons/leonardo-cart-icon-256.png">
+<!--
+  the-wrong-spring.html — story: Leonardo's cart, which drives itself, about 1478 (Leonardo's machines, card 1).
+  Built 13 Dec 2026 from cw-deploys/template-story.html (Publishing-a-Story, stage 2; the prompt is
+  CWVault/claude/Prompt-Build-Leonardo-Cart.md). The words are Michael's, from
+  CWVault/Stories/Drafts/Story-Leonardo-Cart.md, and are not changed here.
+
+  The opening picture is Leonardo's sheet, with the magnifier and no colours (js/sampler.js, the Frankenstein page's
+  arrangement for a tall picture). The tool is the cart model, placement beside: it opens with the first paragraph and
+  stays with the text to the end of the page (the left column, widened by --rail-w; "A model that stays with the text" in
+  ../css/story.css). The model is the one new piece of machinery, js/3d/cart.js on the 3D shelf, standing on
+  js/3d/scene.js (whose new turntable turn it asks for). Its words arrive when the text first calls them:
+    Let it go (Wind it up after the first run)   the first paragraph
+    Leonardo's page                               "He drew it twice, small, on one page of his notebook"
+    Look inside                                   "Tap Look inside" in The squiggle
+    Take off the bowed springs / Put them back    What the bowed springs were for
+    Set the turns, How big?, Share                More
+  Notes open in the CW panel (js/cw-panel.js) and close on the next tap. Share makes the postcard of her path and pegs.
+  Remember follows the Maya flag: the story names nothing to remember, so with Maya absent it is not on the page.
+  Kept for later, from the bench: Let it turn left too, Keep it wound, How do we know?, From above.
+  Picture: Codex Atlanticus f. 812r, Wikimedia Commons, public domain.
+-->
+<title>The Wrong Spring — Curious Woods</title>
+<link rel="stylesheet" href="../css/story.css?v=2026-12-13">
+<style>
+  :root { --aspect: calc(2000 / 3237); --rail-w: clamp(300px, calc(100vw - 768px), 660px); --shell: calc(var(--rail-w) + var(--rail-gap) + var(--text-w)); }   /* the sheet's shape, and a wider left column for the model; everything else is ../css/story.css */
+</style>
+<script type="importmap">
+{ "imports": {
+  "three":        "../js/vendor/three-r186/three.webgpu.js",
+  "three/webgpu": "../js/vendor/three-r186/three.webgpu.js",
+  "three/tsl":    "../js/vendor/three-r186/three.tsl.js"
+} }
+</script>
+</head>
+<body>
+
+<main class="page">
+  <div class="shell">
+  <article>
+
+    <div class="titleblock">
+      <div class="eyebrow">Curious Woods</div>
+      <h1>The Wrong Spring</h1>
+      <p class="subtitle">Leonardo&rsquo;s cart drives itself, about 1478 <span data-cw-ago="1478" data-cw-round="10">(about 550 years ago)</span></p>
+    </div>
+
+    <div id="plateHome">
+      <figure id="plate" class="tall">
+        <div class="frame" id="frame">
+          <img id="plateImg" src="../art/stories/leonardo-cart/codex-atlanticus-812r.jpg"
+               alt="A page of brown ink drawings on pale paper. At the top, a wooden cart on wheels, drawn at an angle, with a long arm reaching out to the left to a small wheel. In the middle, a larger drawing of the same cart's works seen from above: two curved bows across the top, two big toothed wheels side by side, and small star-shaped wheels at the bottom corners. Smaller sketches of parts fill the left side and the bottom.">
+        </div>
+        <div class="toolwords" id="plateWords">
+          <button class="word" id="fit" type="button" hidden>The whole picture</button>
+        </div>
+        <figcaption class="tools" id="toolwords">
+          <p class="note">You can zoom this image to see it in detail. Once you've zoomed in, you can
+             drag it to see any part you are curious about. You can also tap it to see a magnifier,
+             which you can also drag.</p>
+          <p>Leonardo da Vinci, Codex Atlanticus, sheet 812, about 1478. Biblioteca Ambrosiana, Milan. Public domain, via Wikimedia Commons</p>
+          <button class="word say" id="loupeWord" type="button">Tap the page to see a magnifier</button>
+        </figcaption>
+      </figure>
+    </div>
+
+    <div class="withmodel" id="withModel">
+
+      <!-- THE MODEL: beside the text, from the first paragraph to the end of the page. Its words arrive as the text calls them. -->
+      <aside class="model" id="model" aria-label="A working model of Leonardo's cart">
+        <div class="model-in">
+          <div class="model-view">
+            <div class="model-sheet" id="sheet" hidden>
+              <svg viewBox="40 140 920 1140" role="img" aria-label="Leonardo's page, the two drawings of the cart. Tap a part to find it on the model.">
+                <image href="../art/stories/leonardo-cart/codex-atlanticus-812r.jpg" x="0" y="0" width="1000" height="1618"/>
+                <ellipse data-p="springs" cx="370" cy="850" rx="80" ry="95"/><ellipse data-p="springs" cx="730" cy="850" rx="80" ry="95"/>
+                <ellipse data-p="gears" cx="435" cy="1080" rx="135" ry="135"/><ellipse data-p="gears" cx="665" cy="1080" rx="135" ry="135"/>
+                <ellipse data-p="pinions" cx="300" cy="1170" rx="45" ry="45"/><ellipse data-p="pinions" cx="787" cy="1197" rx="45" ry="45"/>
+                <ellipse data-p="wheel" cx="732" cy="385" rx="90" ry="78"/>
+                <ellipse data-p="steer" cx="255" cy="312" rx="145" ry="165"/>
+              </svg>
+              <p id="sheetCap"></p>
+            </div>
+            <div class="model-stage" id="stage"></div>
+          </div>
+          <div class="model-words" id="modelWords">
+            <button class="word" id="wGo" type="button" hidden>Let it go</button>
+            <button class="word" id="wWind" type="button" hidden>Wind it up</button>
+            <button class="word" id="wPage" type="button" aria-pressed="false" hidden>Leonardo&rsquo;s page</button>
+            <button class="word" id="wInside" type="button" aria-pressed="false" hidden>Look inside</button>
+            <button class="word" id="wBare" type="button" hidden>Take off the bowed springs</button>
+            <button class="word" id="wTurns" type="button" aria-pressed="false" hidden>Set the turns</button>
+            <button class="word" id="wBig" type="button" aria-pressed="false" hidden>How big?</button>
+            <button class="word" id="wShare" type="button" hidden>Share</button>
+          </div>
+        </div>
+      </aside>
+
+      <p id="pGo">Press <i>Let it go</i> and watch what happens.</p>
+
+      <p>This cart rolls by itself. It goes along at a walking pace, ticking quietly, and steering itself. After a while it slows down and stops. It was designed in about 1478. That was more than 400 years before the first automobile, more than 300 years before the first locomotive, and 200 years before the first piano. In 1478, a self-driving car was amazing.</p>
+
+      <p id="pPage">Leonardo da Vinci drew this cart in Florence when he was about twenty-six, long before he painted the Mona Lisa. He drew it twice, small, on one page of his notebook, and he wrote nothing beside it to say how it worked.</p>
+
+      <h2>What everyone saw</h2>
+
+      <p>Look at the top of the cart. Two long strips of bent steel are attached to each side. They look like the kind of bow you might use to shoot arrows.</p>
+
+      <p>For hundreds of years, everyone who studied Leonardo&rsquo;s page thought the same thing: the two bowed pieces of metal were the motor. They all assumed that, to make the cart go, someone would have to bend those bows and let them go.</p>
+
+      <p>They even built models that way, but they didn&rsquo;t work very well. A bow lets go all at once. It could give the cart a shove, but it wouldn&rsquo;t go very far.</p>
+
+      <h2>The squiggle</h2>
+
+      <p>Carlo Pedretti spent most of his life reading Leonardo&rsquo;s notebooks and was considered the world&rsquo;s leading expert. One day, in the 1990s, he looked at the page again, this time with an engineer named Mark Rosheim. That is when Pedretti noticed a strange little squiggle nobody had paid attention to.</p>
+
+      <p>It was a coiled spring. Leonardo had drawn two of them, each wound up inside a drum under one of the big flat gear wheels.</p>
+
+      <p id="pInside">Those springs were the motor. Tap <i>Look inside</i> and you can see them. A long strip of steel rolled up tight wants to unroll, and as each spring unrolls it turns the big gear above it, and the big gears turn the wheels. To wind it up, you rolled the cart backwards.</p>
+
+      <h2>What the bowed springs were for</h2>
+
+      <p>So the question is, if the bows were not the motor, why are they there?</p>
+
+      <p id="pBare">To see one answer, tap <i>Take off the bowed springs</i>, and let the cart go.</p>
+
+      <p>It shoots away, much too fast, and it is finished almost at once. The coiled spring is long and wound round many times. In 1478 it was a pretty powerful motor, one that could push the cart a long way. But with nothing holding it back, it acts just like a bow launching an arrow. All its stored energy rushes out all at once.</p>
+
+      <p>Now put the bowed springs back and watch the little four-armed wheel at the top. Each time an arm of the little wheel comes round, the arm pushes a bow aside, and the bow springs back and shoves the arm away. The little wheel can only turn as fast as the bows let it, so the big spring underneath can only let its power out a little at a time, tick by tick.</p>
+
+      <p>Every mechanical clock has this problem. Inside is a spring or a weight that would run down in a moment, and a part that lets it out one tick at a time. That part is why mechanical clocks make their tick-tock sound. The bows on Leonardo&rsquo;s cart are not its motor. In this model, they are what keeps it from running away.</p>
+
+      <p>That is one way to read the drawing. Mark Rosheim, the engineer who has studied it most closely, reads it another way. He thinks the bows are there to press the steering arms against the pegs, and that a different part, more like the inside of a clock, does the slowing down. Leonardo didn&rsquo;t say, so people still argue about it.</p>
+
+      <h2>It works</h2>
+
+      <p>In 2004 a museum in Florence spent eight months building the cart in wood, a third of its full size, from Pedretti and Rosheim&rsquo;s reading of the page. That version ran. The museum&rsquo;s director, Paolo Galluzzi, said it could go about forty metres.</p>
+
+      <p>They built a full-size one too, about as long as a grown man is tall. They didn&rsquo;t run that one. Galluzzi said it could run into something and do serious damage.</p>
+
+      <p>For five hundred years, everyone who looked at Leonardo&rsquo;s cart looked at the wrong spring. The motor was on the page the whole time, in a squiggle nobody read.</p>
+
+      <section class="more">
+        <h2>More</h2>
+
+        <p id="pTurns">The cart could steer itself, too. Pegs on one of the big gears push an arm that turns the little back wheel, so you could choose where it would turn before you let it go. It could only turn right. Tap <i>Set the turns</i> to try it. What the pegs draw on the floor is another story.</p>
+
+        <p>Nobody knows what the cart was for. The best guess is that it was to be used in a festival or a play. In 1478, a wagon that moves without something to pull it would surprise anyone who saw it. On the other hand, a self-driving cart is just the sort of puzzle Leonardo would have found interesting all by itself. He might have designed it just for fun. We&rsquo;ll never know.</p>
+
+        <p>Leonardo spent his last three years in a house called Clos Lucé, in Amboise, in France, and a copy of the cart stands there today.</p>
+      </section>
+
+    <section class="refs">
+      <h2>References</h2>
+      <p>The page itself: Leonardo da Vinci, Codex Atlanticus, sheet 812 front, about 1478 to 1485. Biblioteca Ambrosiana, Milan.</p>
+      <p>Museo Galileo, Florence, <i>Motus</i> exhibition: &ldquo;Il carro automotore.&rdquo; The sheet, its date, and the leaf springs as regulators. mostre.museogalileo.it</p>
+      <p>&ldquo;Da Vinci sketched an early car,&rdquo; ABC Science, 26 April 2004. The 2004 one-third model, Pedretti&rsquo;s squiggle, Galluzzi&rsquo;s forty metres, the right-only steering, the hidden cord.</p>
+      <p>Slashdot summary of the Guardian, CNN and Wired reports, 24 April 2004. The full-size model and Galluzzi&rsquo;s warning.</p>
+      <p>Mark Rosheim, <i>Leonardo&rsquo;s Lost Robots</i> (Springer, 2006). The engineer&rsquo;s own account.</p>
+      <p>The picture of the page is from Wikimedia Commons, where it is in the public domain. The model is built from the bench <i>Leonardo&rsquo;s cart that drives itself</i>, after the readings above; where Leonardo&rsquo;s page does not say, the model guesses, and its notes say so.</p>
+    </section>
+
+    </div>
+
+  </article>
+  </div>
+</main>
+
+<!-- THE SHELVES -->
+<script src="../js/cw-flags.js?v=2026-09-21"></script>
+<script src="../js/cw-style.js?v=2026-10-19"></script>
+<script src="../js/cw-time.js?v=2026-11-17"></script>
+<script src="../js/sampler.js?v=2026-09-22"></script>
+<script src="../js/cw-panel.js?v=2026-10-01"></script>
+<script src="../js/remember.js?v=2026-09-25"></script>
+<script>
+(function () {
+  'use strict';
+  const CW_VERSION = '2026-12-13 f56669c';   // date + short commit hash; bump in the same commit as any change
+  console.log('the-wrong-spring', CW_VERSION);
+  window.CW = window.CW || {}; CW.flags = CW.flags || { maya: false };
+  const el = id => document.getElementById(id);
+
+  // ==========================================================================
+  // THE PAGE: magnifier and pinch, no colour reading (the Frankenstein page's arrangement for a tall picture).
+  // ==========================================================================
+  const wWord = el('loupeWord'), wFit = el('fit');
+  let loupeOut = false;
+  const tool = cwSampler(el('frame'), [], {
+    onState: s => {
+      loupeOut = s.loupe; wFit.hidden = !s.zoomed;
+      wWord.textContent = s.loupe ? 'Put the magnifier away' : 'Tap the page to see a magnifier';
+      wWord.classList.toggle('say', !s.loupe);
+    }
+  });
+  wWord.addEventListener('click', () => { if (loupeOut) tool.drop(); });
+  wFit.addEventListener('click', () => tool.fit());
+})();
+</script>
+<script type="module">
+  import { cwScene } from '../js/3d/scene.js?v=2026-12-13';
+  import { cwCart } from '../js/3d/cart.js?v=2026-12-13';
+  const el = id => document.getElementById(id);
+  const model = el('model'), host = el('stage'), words = el('modelWords');
+
+  // ==========================================================================
+  // THE WORDS ARRIVE WHEN THE TEXT FIRST CALLS THEM, and stay.
+  // A paragraph has called its words once its top has come a little way up the window.
+  // ==========================================================================
+  const CALLS = [['go', el('pGo')], ['page', el('pPage')], ['inside', el('pInside')], ['bare', el('pBare')], ['turns', el('pTurns')]];
+  const called = new Set();
+  let update = () => {};
+  function listen() {
+    let changed = false;
+    for (const [k, p] of CALLS) if (!called.has(k) && p.getBoundingClientRect().top < innerHeight * 0.85) { called.add(k); changed = true; }
+    if (changed) update(true);
+  }
+
+  // ==========================================================================
+  // THE MODEL
+  // ==========================================================================
+  const AZ = -2.4, EL = 0.55, D = 560;   // the opening view: from the cart's front left, a little above
+  let cart = null, view = null;
+  try {
+    view = await cwScene(host, {
+      ground: (window.CW && CW.STYLE && CW.STYLE.parchmentDeep) || '#ece6d6',
+      camera: { fov: 36, position: [Math.cos(AZ) * Math.cos(EL) * D, Math.sin(EL) * D, Math.sin(AZ) * Math.cos(EL) * D], near: 5, far: 8000, min: 120, max: 2400 },
+      key: 'the-wrong-spring',
+      gesture: 'turntable',
+      words,
+      onTier: t => { if (cart) cart.setTier(t); },
+      picks: () => cart ? cart.picks() : [],
+      onPick: hit => { if (cart) cart.pick(hit); }
+    });
+  } catch (err) {
+    console.warn('the-wrong-spring: this device cannot draw the model', err);
+    host.innerHTML = '<img src="../art/gallery/leonardo-cart-gallery.jpg" alt="Leonardo\'s drawing of the cart" style="display:block;width:100%;height:100%;object-fit:contain">';
+    words.hidden = true;
+  }
+
+  if (view) {
+    cart = cwCart(view, { onChange: () => update() });
+    cart.setHomeAz(AZ);
+    cart.setTier(view.tier);
+    // a tall window gets a little more room round the cart, as the bench widened its view on a tall screen
+    const fit = () => { const a = host.clientWidth / Math.max(1, host.clientHeight); return a < 1 ? Math.min(1100, D / Math.pow(a, 0.85)) : D; };
+    const d0 = fit(); view.setHome({ distance: d0 }); view.zoomTo(d0);
+    view.onFrame((dt, moving) => { const busy = cart.step(dt); if (busy && !moving) view.redraw(); });
+    view.redraw();
+    if (view.phone) { model.classList.add('still'); words.hidden = true; }
+    window.cwWrongSpring = { cart, view };   // for checking the page from the console   // a phone: the still and "This one needs a bigger screen"
+  }
+
+  if (cart && !view.phone) {
+    // ---------------------------------------------------------------- the notes, in the CW panel; the next tap closes them
+    const NOTES = {
+      inside: ['Under each big wheel is a drum, and inside each drum is a long strip of steel rolled up tight. Winding rolls it tighter. When the brake comes off, the strip unrolls, and that turns the big wheels, and they turn the cart’s wheels.',
+               'The two bowed springs on top don’t push the cart at all. In this model, watch the little four-armed wheel. Each time an arm comes round, it bends the tip of a bowed spring aside, and the spring bends back. That lets the power out a little at a time. That is one reading of Leonardo’s drawing; people still argue about what the bows are for.'],
+      bare:   ['The bowed springs are off. Now nothing holds the coiled springs back. Let it go and watch how fast it runs, and how soon it stops. The dots it leaves on the floor spread apart when it goes faster.'],
+      turns:  ['Look at the big wheel on the left. There are eight places on it for a peg. Tap a place to put a peg there, and tap it again to take the peg away.',
+               'As the wheel goes round, each peg pushes the arm, and the arm turns the little wheel at the back. No pegs, and the cart runs straight. Leonardo’s cart could only turn right.'],
+      big:    ['The pole is two metres tall, marked every ten centimetres. The squares on the floor are half a metre across.',
+               'Leonardo’s cart at full size would be about a metre and a half to two metres long, a little longer than a ten-year-old is tall. This model is about that size.']
+    };
+    const panel = CW.createInfoPanel({ width: 270, ariaLive: 'polite' });
+    function note(k) {
+      if (!k) { panel.hide(); return; }
+      panel.body.innerHTML = NOTES[k].map(t => '<p style="margin:0 0 .6em">' + t + '</p>').join('');
+      panel.show();
+      requestAnimationFrame(() => {
+        const r = host.getBoundingClientRect(), h = panel.el.offsetHeight, w = panel.el.offsetWidth;
+        const x = Math.max(8, Math.min(innerWidth - w - 8, r.left + 10)), y = Math.max(8, Math.min(innerHeight - h - 8, r.bottom - h - 10));
+        panel.setPosition(x, y);
+      });
+    }
+    document.addEventListener('pointerdown', e => { if (panel.visible() && !panel.el.contains(e.target)) panel.hide(); }, true);
+
+    // ---------------------------------------------------------------- Leonardo's page, beside the model
+    const sheet = el('sheet'), cap = el('sheetCap');
+    const PAGE_CAP = 'Leonardo drew the cart twice: at the top as it would look standing in a room, and in the middle as a plan of its works, seen from above. Tap a part of the drawing to find it on the model.';
+    function setSheet(v) {
+      sheet.hidden = !v; el('wPage').setAttribute('aria-pressed', String(!!v));
+      if (v) cap.textContent = PAGE_CAP; else { cart.light(null); markOn(null); }
+    }
+    function markOn(k) { sheet.querySelectorAll('ellipse').forEach(e => e.classList.toggle('on', e.dataset.p === k)); }
+    sheet.querySelectorAll('ellipse').forEach(e => e.addEventListener('click', () => {
+      const k = e.dataset.p;
+      if (cart.state().lit === k) { cart.light(null); markOn(null); cap.textContent = PAGE_CAP; }
+      else { cart.light(k); markOn(k); cap.textContent = cart.PARTS[k].t; update(); }
+    }));
+
+    // ---------------------------------------------------------------- the words
+    const w = { go: el('wGo'), wind: el('wWind'), page: el('wPage'), inside: el('wInside'), bare: el('wBare'), turns: el('wTurns'), big: el('wBig'), share: el('wShare') };
+    function present(b, yes) { if (yes && b.hidden) { b.hidden = false; b.classList.add('arrive'); } else if (!yes) { b.hidden = true; b.classList.remove('arrive'); } }
+    update = () => {
+      const s = cart.state();
+      // a word is here only when tapping it would do something (no greyed-out words)
+      present(w.go, called.has('go') && (s.running || (!s.winding && s.wound > 0)));
+      w.go.textContent = s.running ? 'Stop' : 'Let it go';
+      present(w.wind, called.has('go') && s.ran && !s.running && !s.winding && s.wound < 1);
+      present(w.page, called.has('page'));
+      present(w.inside, called.has('inside'));
+      present(w.bare, called.has('bare'));
+      w.bare.textContent = s.bare ? 'Put the bowed springs back' : 'Take off the bowed springs';
+      present(w.turns, called.has('turns'));
+      present(w.big, called.has('turns'));
+      present(w.share, called.has('turns') && s.path && !s.running);
+      w.inside.setAttribute('aria-pressed', String(s.inside));
+      w.turns.setAttribute('aria-pressed', String(s.turns));
+      w.big.setAttribute('aria-pressed', String(s.big));
+    };
+    w.go.addEventListener('click', () => { cart.go(); });
+    w.wind.addEventListener('click', () => { cart.wind(); });
+    w.page.addEventListener('click', () => setSheet(sheet.hidden));
+    w.inside.addEventListener('click', () => { const v = !cart.state().inside; cart.setInside(v); if (v) note('inside'); update(); });
+    w.bare.addEventListener('click', () => { const v = !cart.state().bare; cart.setBare(v); if (v) note('bare'); update(); });
+    w.turns.addEventListener('click', () => {
+      const v = !cart.state().turns;
+      if (v && cart.state().big) cart.setBig(false);
+      if (v) { markOn(null); if (!sheet.hidden) cap.textContent = PAGE_CAP; }
+      cart.setTurns(v); if (v) note('turns'); update();
+    });
+    w.big.addEventListener('click', () => {
+      const v = !cart.state().big;
+      cart.setBig(v); if (v) { markOn(null); if (!sheet.hidden) cap.textContent = PAGE_CAP; note('big'); } update();
+    });
+
+    // ---------------------------------------------------------------- Share: the postcard of her path and pegs
+    const card = document.createElement('div'); card.className = 'cw-card'; card.hidden = true;
+    card.innerHTML = '<div class="cw-card-box"><canvas aria-label="The postcard: the path the cart drew, and the pegs that drew it."></canvas>' +
+      '<textarea maxlength="140" placeholder="Write something on it, if you like."></textarea><p hidden></p>' +
+      '<div class="cw-card-words"><button class="word" type="button">Send</button><button class="word" type="button">Not now</button></div></div>';
+    document.body.appendChild(card);
+    const cardCv = card.querySelector('canvas'), cardNote = card.querySelector('textarea'), cardMsg = card.querySelector('p');
+    const [bSend, bNo] = card.querySelectorAll('button');
+    const today = () => new Date().toLocaleDateString('en-GB', { day: 'numeric', month: 'long', year: 'numeric' });
+    let big = null;
+    function drawCard() {
+      big = cart.postcard(cardNote.value, today());
+      cardCv.width = 1200; cardCv.height = 800;
+      cardCv.getContext('2d').drawImage(big, 0, 0, 1200, 800);
+    }
+    w.share.addEventListener('click', () => { if (!cart.state().path) return; cardMsg.hidden = true; drawCard(); card.hidden = false; });
+    cardNote.addEventListener('input', drawCard);
+    bNo.addEventListener('click', () => { card.hidden = true; });
+    bSend.addEventListener('click', () => {
+      drawCard();
+      big.toBlob(b => {
+        const f = new File([b], 'leonardo-cart.png', { type: 'image/png' });
+        const save = () => {   // no way to share pictures here: the postcard is saved as a file instead
+          const url = URL.createObjectURL(b), a = document.createElement('a'); a.href = url; a.download = 'leonardo-cart.png'; a.click();
+          setTimeout(() => URL.revokeObjectURL(url), 2000);
+          cardMsg.textContent = 'The postcard is saved as a picture on this computer.'; cardMsg.hidden = false;
+        };
+        try {
+          if (navigator.canShare && navigator.canShare({ files: [f] })) navigator.share({ title: 'Drawn by Leonardo’s cart', files: [f] }).then(() => { card.hidden = true; }).catch(err => { if (err && err.name !== 'AbortError') save(); });
+          else save();
+        } catch (e) { save(); }
+      }, 'image/png');
+    });
+
+    // ---------------------------------------------------------------- Remember follows the Maya flag
+    // With Maya absent it waits for the text to call it, and this story does not; with Maya present it is always here.
+    if (CW.flags && CW.flags.maya && typeof cwRemember === 'function') {
+      const r = document.createElement('button'); r.className = 'word'; r.type = 'button'; r.textContent = 'I want to Remember this';
+      words.appendChild(r);
+      cwRemember(r, { id: 'the-wrong-spring', title: 'The Wrong Spring', from: 'The Wrong Spring', href: 'experiments/the-wrong-spring.html' }, { list: '../practice.html' });
+    }
+
+    addEventListener('scroll', listen, { passive: true });
+    addEventListener('resize', listen);
+    listen(); update();
+  }
+</script>
+</body>
+</html>
