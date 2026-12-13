@@ -17,3 +17,4 @@ prototypes/pictures-batch-*/r2/**/*.png
 prototypes/pictures-batch-*/r2/**/*.tif
 prototypes/pictures-batch-*/r2/**/*.html
 __pycache__/
+/atlas-sources/
