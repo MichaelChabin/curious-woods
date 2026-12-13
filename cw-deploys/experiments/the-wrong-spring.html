@@ -182,7 +182,7 @@
 <script>
 (function () {
   'use strict';
-  const CW_VERSION = '2026-12-13 f56669c';   // date + short commit hash; bump in the same commit as any change
+  const CW_VERSION = '2026-12-13b 1f604311';   // date + short commit hash; bump in the same commit as any change
   console.log('the-wrong-spring', CW_VERSION);
   window.CW = window.CW || {}; CW.flags = CW.flags || { maya: false };
   const el = id => document.getElementById(id);
@@ -205,7 +205,7 @@
 </script>
 <script type="module">
   import { cwScene } from '../js/3d/scene.js?v=2026-12-13';
-  import { cwCart } from '../js/3d/cart.js?v=2026-12-13';
+  import { cwCart } from '../js/3d/cart.js?v=2026-12-13b';
   const el = id => document.getElementById(id);
   const model = el('model'), host = el('stage'), words = el('modelWords');
 

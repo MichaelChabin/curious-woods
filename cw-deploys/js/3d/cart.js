@@ -133,6 +133,12 @@ export function cwCart(view, { onChange = () => {} } = {}) {
   });
   // the brake: a bar that slides in between the two gears
   const brake = box(cart, IRON, 26, 3, 3, 0, GEAR_Y, 0);
+  // a cross beam behind the gears (13 Dec, Michael: the steering arm's post and the brake stood on nothing): it carries the
+  // arm's post, and a guide on it that the brake slides through
+  const BEAM_X = -30;
+  box(cart, OAK, 8, 8, 108, BEAM_X, FRAME_Y, 0);
+  box(cart, DARK, 8, 6, 7, BEAM_X, FRAME_Y + 7, 0);                                   // the guide's foot, up to just under the brake
+  [-1, 1].forEach(e => box(cart, DARK, 8, 10, 1.2, BEAM_X, GEAR_Y - 1, e * 2.4));    // its two cheeks, either side of the brake
   // front wheels on a divided axle, each with a small cage wheel under the gear's pegs
   const fw = [];
   [-1, 1].forEach(s => {
