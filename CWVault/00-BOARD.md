@@ -1,7 +1,7 @@
 ---
 status: Live — the single place threads are parked
 role: The board. One entry per thread, a few lines each. Read first, written last.
-updated: 2026-12-13 (The Wrong Spring built, thread 3); 2026-12-10 (the experiments page: the Anomalocaris in, seven experiments retired to `outdated-files/experiments-retired-2026-12-10/`, the trilobite added from Michael's artifact; the "strange shrimp" intro on the Anomalocaris entry; the Geometry front page rebuilt, thread 6; the vault sorted into Stories, Labs, Foundations, Ideas, claude and Archive; the board cut from 2,900 lines to this page. Everything it said before 10 Dec is in `Archive/Board-History-to-2026-12-10.md`, word for word.)
+updated: 2026-12-14 (editor pass 17, unattended: the five daily events of 10 Dec read, all five passed, four changed in her words, and loaded as `claude/Events-Batch-14.md` into `stories/timeline-events.json` (189 to 194) and `stories/deep-time-events.json` (271 to 276); reported in `claude/Editor-Pass-17.md`; loaded by the editor pass; not yet committed); 2026-12-13 (The Wrong Spring built, thread 3); 2026-12-10 (the experiments page: the Anomalocaris in, seven experiments retired to `outdated-files/experiments-retired-2026-12-10/`, the trilobite added from Michael's artifact; the "strange shrimp" intro on the Anomalocaris entry; the Geometry front page rebuilt, thread 6; the vault sorted into Stories, Labs, Foundations, Ideas, claude and Archive; the board cut from 2,900 lines to this page. Everything it said before 10 Dec is in `Archive/Board-History-to-2026-12-10.md`, word for word.)
 ---
 
 # The Board

@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """events-from-vault.py — the timeline events, from the vault to the site.
 
-Reads the event batches written to Timeline-Stories.md (CWVault/claude/Events-Batch-01.md to -13.md
+Reads the event batches written to Timeline-Stories.md (CWVault/claude/Events-Batch-01.md to -14.md
 and the two worked samples in Timeline-Samples.md) and writes cw-deploys/stories/timeline-events.json
 for the Time Machine (active/time-machine.html). tools/deep-events-from-vault.py imports this file's
 parser and folds the same records into stories/deep-time-events.json, the one store of Deep Time
@@ -43,6 +43,7 @@ SOURCES = [
     ('CWVault/claude/Events-Batch-11.md', 'batch-11'),
     ('CWVault/claude/Events-Batch-12.md', 'batch-12'),
     ('CWVault/claude/Events-Batch-13.md', 'batch-13'),
+    ('CWVault/claude/Events-Batch-14.md', 'batch-14'),
     ('CWVault/claude/Timeline-Samples.md', 'samples'),
 ]
 OUT = 'cw-deploys/stories/timeline-events.json'
@@ -117,6 +118,8 @@ WEIGHTS = {
     'chinchorro-mummies': 2, 'bangudae-whales': 2, 'horses': 2, 'deer-stones': 2, 'silver-tree': 2,
     'moai': 2, 'cu-lao-cham-wreck': 2, 'sea-venture': 2, 'solar-storm': 2, 'montagne-pelee': 2,
     'sultanas-dream': 2, 'radiocarbon-dating': 2, 'thonis-heracleion': 2, 'space-station': 2, 'smong': 2,
+    # batch 14 (editor pass 17, 14 Dec 2026): all proposed at 2, as batch 13's were
+    'lothagam-north': 2, 'pakals-tomb': 2, 'steamboat-arabia': 2, 'instant-ramen': 2, 'ios-volcanoes': 2,
 }
 
 
