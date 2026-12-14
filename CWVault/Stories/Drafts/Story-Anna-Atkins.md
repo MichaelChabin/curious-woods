@@ -117,6 +117,50 @@ Trinity College Dublin). So one species can be shown twice: Harvey's drawing and
 print. Candidate: *Dictyota dichotoma*, her best-known plate (NYPL, public domain). Harvey's
 plate of it is still to find on the Biodiversity Heritage Library and to look at beside hers.
 
+## Pictures, and whether we may use them (12 Dec 2026)
+
+Her work is long out of copyright everywhere: she died in 1871. What differs is what
+each holder says about its own scan. Checked on the holders' own pages unless noted.
+
+**Free to use**
+
+- **Her seaweed prints, New York Public Library.** *Photographs of British Algae*, Spencer
+  Collection; Herschel and his descendants are listed as former owners. NYPL says it
+  believes the items are public domain under U.S. law and asks for the credit "From The
+  New York Public Library" with a link back. The Public Domain Review labels them public
+  domain worldwide, no additional rights on the scans. This is the main source.
+  https://digitalcollections.nypl.org/collections/photographs-of-british-algae-cyanotype-impressions
+  Plates the Public Domain Review chose, all from NYPL: *Rhodomenia sobolifera*,
+  *Enteromorpha intestinalis*, *Ulva bullosa*, *Sargassum plumosum*, *Porphyra laciniata*,
+  *Asperococcus pusillus*, *Myriotrichia claviformis*. *Dictyota dichotoma* and
+  *Ectocarpus brachiatus* are there too.
+- **Her seaweed prints, the Metropolitan Museum.** Accession 2005.100.557; marked Public
+  Domain under the Met's Open Access policy, with a download button.
+  https://www.metmuseum.org/art/collection/search/291498
+- **Her shells, as engraved.** The plate from the *Quarterly Journal of Science*, vol. 16,
+  1823, at NYPL; same terms as the seaweeds. This is an engraver's copy of her drawing.
+  https://digitalcollections.nypl.org/items/e7d17fc0-006f-0136-d0d7-4b88c9f39bc7
+- **Harvey's drawings.** *Phycologia Britannica*, 1846–51, on the Biodiversity Heritage
+  Library. The book is out of copyright; BHL's page for it states no terms, so check the
+  item page before use. The plate of *Dictyota dichotoma* is still to find.
+  https://www.biodiversitylibrary.org/bibliography/64236
+
+**Need permission, or not yet clear**
+
+- **Her own shell drawings** (pencil and watercolour, e.g. the giant clam), Natural
+  History Museum, London. The museum licenses its pictures; we would have to ask.
+- ***The Waterloo Elm***, pencil and scraper, 1818, 37.5 × 27.5 cm, by Anna Children,
+  Royal Collection Trust, RCIN 990723. Drawn on a visit to the battlefield with her
+  father; he bought the wood of the tree and had a chair made from it, given to George IV
+  in 1821. The page carries a © mark; the Royal Collection licenses its images.
+  https://col.rct.uk/collection/990723/the-waterloo-elm
+- **The ferns, Getty** (*Cyanotypes of British and Foreign Ferns*, 1853, with Anne Dixon;
+  84.XO.227; a hundred plates). The essay page excludes its pictures from the open
+  licence. The Getty's Open Content programme may cover the object's own page; not checked.
+
+So the seaweeds and the engraved shells can go on the page today. The two drawings that
+show her hand best, the clam and the elm, both need a letter.
+
 ## Still to check
 
 - Schaaf, *Sun Gardens* (1985; new edition 2018): not read. Wanted for the early
@@ -144,4 +188,10 @@ plate of it is still to find on the Biodiversity Heritage Library and to look at
   https://jimclifford.ca/philosophical-transactions-ocr-1665-1869/articles/jstor-108152/
 - Royal Society of Chemistry, "The blueprint reaction":
   https://edu.rsc.org/exhibition-chemistry/the-blueprint-reaction/3010606.article
+- Paige Hirschey, "Rhapsodies in Blue: Anna Atkins' Cyanotypes", The Public Domain Review,
+  6 Dec 2023 (Michael's find). Mostly about how the prints came to be seen as art; used
+  for its choice of plates and its sources. Text CC BY-SA 4.0.
+  https://publicdomainreview.org/essay/anna-atkins-cyanotypes/
+- The Public Domain Review's collection of the plates, with rights labels:
+  https://publicdomainreview.org/collections/cyanotypes-of-british-algae-by-anna-atkins-1843/
 - Biography with the Waterloo Elm and Lang: https://www.pascal-theatre.com/biographies/anna-atkins/
