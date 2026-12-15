@@ -70,8 +70,9 @@ Holder: Claude chats, then Michael.
 `js/3d/cart.js`; report `Archive/Reports/Report-Build-Leonardo-Cart.md`. Live since 13 Dec at its own
 address, not hung. **15 Dec: Michael is rethinking it from scratch around the physics** (a wound wheel,
 force and friction by their real names, no length limit); the working note is
-`Stories/Project-Notes/Leonardo/Cart-Rethink-Physics.md`. **Next:** on Michael's word, a bench in
-`prototypes/` of the wound wheel and its two trails.
+`Stories/Project-Notes/Leonardo/Cart-Rethink-Physics.md`. The bench is built, 15 Dec: `prototypes/wound-wheel.html`
+(not served). The version before the rethink is tagged `the-wrong-spring-2026-12-13` in git. **Next:** Michael
+tries the bench; then the regulator (Leonardo's way) beside the bare spring.
 
 **4. The Brain lab and the neurons** (Labs/Brain). Four views ruled 13 Nov; the brain
 bench and the two neuron benches (`two-eyes`, `pond`) are under Experiments.

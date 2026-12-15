@@ -29,4 +29,6 @@ Started 15 Dec 2026, in Michael's thread. This is the working note for the rethi
 
 ## Next
 
-A bench in `prototypes/` of steps 1 and 2: the wheel, the winding, the gauge, the two trails, two floors. Waiting on Michael's word.
+Built 15 Dec on Michael's "Go ahead": `prototypes/wound-wheel.html`. Its numbers (one turn on stone runs 1.5 m): stone 1, 2, 3, 4 turns run 1.50, 5.89, 12.87, 22.02 m (the square would be 1.5, 6, 13.5, 24; air drag bends it); carpet 0.37, 1.99, 4.45, 7.82 m. On carpet one turn runs *shorter* than it was wound, and leaves energy in the spring, too weak to beat friction. On every run the spring empties exactly at the starting mark: it pushes the wheel back to where she began, and all the rest is coast.
+
+The version of the story before the rethink is kept: live at `experiments/the-wrong-spring.html`, and tagged `the-wrong-spring-2026-12-13` in git (Michael: "keep a version of this").

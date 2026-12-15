@@ -1,0 +1,376 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>A wound wheel — bench</title>
+<!-- Bench for the cart rethink (CWVault/Stories/Project-Notes/Leonardo/Cart-Rethink-Physics.md), steps 1 and 2.
+     Not served: prototypes/ is staging. 15 Dec 2026, on Michael's "Go ahead".
+     The physics: a spring between the frame and the drive wheel. Torque = stiffness x wound angle.
+     Energy = 1/2 x stiffness x angle^2. A ratchet lets the wheel run free once the spring is empty.
+     Friction is a steady backward force (rolling and axle together); a little air drag grows with speed. -->
+<style>
+  :root { --paper:#f1e8d4; --ink:#3a2b1c; --soft:#8a7458; --spring:#3f7d74; --motion:#c08a2a; --heat:#b4472e; }
+  html,body { margin:0; background:var(--paper); color:var(--ink); font:17px/1.45 Georgia, 'Iowan Old Style', serif; }
+  main { max-width:1200px; margin:0 auto; padding:14px 18px 30px; }
+  h1 { font-weight:normal; font-size:24px; margin:4px 0 2px; }
+  .say { color:var(--soft); margin:0 0 10px; min-height:1.45em; }
+  canvas { display:block; width:100%; touch-action:none; border-radius:6px; background:#f6efdf; cursor:grab; }
+  canvas.dragging { cursor:grabbing; }
+  .words { margin-top:10px; display:flex; gap:22px; flex-wrap:wrap; }
+  .words button { font:inherit; background:none; border:0; padding:2px 0; color:var(--soft); cursor:pointer; }
+  .words button.on { color:var(--ink); border-bottom:1.5px solid var(--ink); }
+  .words button:hover { color:var(--ink); }
+  .note { margin-top:16px; color:var(--soft); font-size:15px; max-width:760px; }
+</style>
+</head>
+<body>
+<main>
+  <h1>A wound wheel</h1>
+  <p class="say" id="say">Drag the wheel backwards to wind its spring. Let go, and it runs.</p>
+  <canvas id="c"></canvas>
+  <div class="words">
+    <button id="wStone" class="on">Stone floor</button>
+    <button id="wCarpet">Carpet</button>
+    <button id="wClear">Clear the runs</button>
+  </div>
+  <p class="note">Bench only. The thick line is where you wound it; the thin line is where it ran. The tick on the thin line is where the spring ran out and the wheel began to coast. The dots on the right: each run, how many turns you wound against how far it went.</p>
+</main>
+<script>
+const CW_VERSION = '2026-12-15 bench';
+console.log('CW_VERSION', CW_VERSION);
+
+// ---------- the physics (metres, kilograms, seconds, newtons, joules) ----------
+const R = 0.12;              // drive wheel radius
+const M_EFF = 1.15;          // cart mass plus the wheel's turning, as one number
+const K = 0.038;             // spring stiffness, newton-metres per radian
+const MAX_TURNS = 4;
+const TH_MAX = MAX_TURNS * 2 * Math.PI;
+const AIR = 0.005;           // air drag, newtons per (metre per second)^2
+const FLOORS = { stone: { friction: 0.5, name: 'stone' }, carpet: { friction: 1.5, name: 'carpet' } };
+const GROUND_SHARE = 0.7;    // how the friction arrow is split between the ground and the axle
+const E_MAX = 0.5 * K * TH_MAX * TH_MAX;
+
+let floor = 'stone';
+const S = {
+  mode: 'rest',              // rest | winding | running | done
+  x: 0, v: 0, th: 0,         // position (start = 0), speed, wound angle
+  windDist: 0, emptyAt: null,
+  E0: 0, heat: 0, heatRate: 0,
+  stalled: false,
+};
+const runs = [];             // {turns, dist, floor}
+
+const force = () => S.th > 0 ? K * S.th / R : 0;
+const fric = () => FLOORS[floor].friction;
+const eSpring = () => 0.5 * K * S.th * S.th;
+const eMotion = () => 0.5 * M_EFF * S.v * S.v;
+
+function setWound(x) {           // while winding: x <= 0, the wheel rolled back |x|
+  x = Math.min(0, Math.max(x, -TH_MAX * R));
+  const before = Math.floor(S.th / (2 * Math.PI) + 1e-9);
+  S.x = x; S.th = -x / R; S.windDist = -x;
+  const after = Math.floor(S.th / (2 * Math.PI) + 1e-9);
+  if (after > before) click(after);
+}
+
+function release() {
+  if (S.th < 0.05) { reset(); return; }
+  S.mode = 'running'; S.v = 0; S.E0 = eSpring(); S.heat = 0; S.emptyAt = null; S.stalled = false;
+  S.startX = S.x; S.turns = S.th / (2 * Math.PI);
+}
+
+function step(dt) {
+  if (S.mode !== 'running') return;
+  const F = force(), f = fric();
+  if (S.v <= 0) {
+    if (F <= f) { finish(S.th > 0); return; }      // not enough to beat friction: it stays where it is
+  }
+  const drag = f + AIR * S.v * S.v;
+  let a = (F - drag) / M_EFF;
+  let v = S.v + a * dt;
+  if (v <= 0) { v = 0; }
+  const dx = 0.5 * (S.v + v) * dt;
+  S.heat += drag * dx;
+  S.heatRate = drag * v;
+  S.v = v; S.x += dx;
+  if (S.th > 0) {
+    S.th = Math.max(0, S.th - dx / R);
+    if (S.th === 0 && S.emptyAt === null) S.emptyAt = S.x;
+  }
+  if (S.v === 0 && force() <= f) finish(S.th > 0);
+}
+
+function finish(stuck) {
+  S.mode = 'done'; S.v = 0; S.heatRate = 0; S.stalled = stuck;
+  const dist = S.x - S.startX;
+  runs.push({ turns: S.turns, dist, floor });
+  say(stuck && dist < 0.01
+    ? `Wound ${fmt(S.windDist)}, and it didn't move: the spring's force was smaller than friction.`
+    : `Wound ${fmt(S.windDist)} · ran ${fmt(dist)}` + (stuck ? ' · a little energy is left in the spring, too weak to beat friction' : ''));
+}
+
+function reset() {
+  Object.assign(S, { mode: 'rest', x: 0, v: 0, th: 0, windDist: 0, emptyAt: null, E0: 0, heat: 0, heatRate: 0, stalled: false });
+}
+
+// ---------- a click for each whole turn ----------
+let ac = null;
+function click(n) {
+  try {
+    ac = ac || new (window.AudioContext || window.webkitAudioContext)();
+    const o = ac.createOscillator(), g = ac.createGain();
+    o.frequency.value = 520 + n * 110; o.type = 'triangle';
+    g.gain.setValueAtTime(0.18, ac.currentTime); g.gain.exponentialRampToValueAtTime(0.001, ac.currentTime + 0.08);
+    o.connect(g).connect(ac.destination); o.start(); o.stop(ac.currentTime + 0.09);
+  } catch (e) {}
+  pulse = 1;
+}
+let pulse = 0;
+
+// ---------- drawing ----------
+const cv = document.getElementById('c'), cx = cv.getContext('2d');
+let W = 0, H = 0, DPR = 1;
+function size() {
+  DPR = Math.min(2, window.devicePixelRatio || 1);
+  W = cv.clientWidth; H = Math.round(Math.min(640, Math.max(420, W * 0.56)));
+  cv.style.height = H + 'px'; cv.width = W * DPR; cv.height = H * DPR;
+}
+window.addEventListener('resize', size); size();
+
+const fmt = d => d < 10 ? d.toFixed(2) + ' m' : d.toFixed(1) + ' m';
+const css = n => getComputedStyle(document.documentElement).getPropertyValue(n).trim();
+const C = { ink: css('--ink'), soft: css('--soft'), spring: css('--spring'), motion: css('--motion'), heat: css('--heat') };
+
+// close-up: the top band follows the cart; the track: the bottom band shows the whole floor
+let camX = 0, trackSpan = 6;
+function closeScale() { return W / 3.9; }
+function closeGroundY() { return H * 0.56; }
+
+function arrow(x1, y1, x2, y2, col, w, label) {
+  const len = Math.hypot(x2 - x1, y2 - y1); if (len < 2) return;
+  const ux = (x2 - x1) / len, uy = (y2 - y1) / len, hd = Math.min(12, len * 0.5);
+  cx.strokeStyle = cx.fillStyle = col; cx.lineWidth = w; cx.lineCap = 'round';
+  cx.beginPath(); cx.moveTo(x1, y1); cx.lineTo(x2 - ux * hd * 0.6, y2 - uy * hd * 0.6); cx.stroke();
+  cx.beginPath(); cx.moveTo(x2, y2); cx.lineTo(x2 - ux * hd - uy * hd * 0.55, y2 - uy * hd + ux * hd * 0.55);
+  cx.lineTo(x2 - ux * hd + uy * hd * 0.55, y2 - uy * hd - ux * hd * 0.55); cx.closePath(); cx.fill();
+  if (label) { cx.font = 'italic 15px Georgia, serif'; cx.textAlign = 'center'; cx.fillText(label, (x1 + x2) / 2, y1 - 10); }
+}
+
+function drawClose() {
+  const k = closeScale(), gy = closeGroundY();
+  const target = S.mode === 'running' || S.mode === 'done' ? S.x + 0.6 : -1.3;
+  if (S.mode === 'running') camX += (target - camX) * 0.12; else camX += (target - camX) * 0.08;
+  const X = x => W / 2 + (x - camX) * k;
+
+  // floor
+  cx.fillStyle = floor === 'stone' ? '#e6dcc5' : '#d9c6b3';
+  cx.fillRect(0, gy, W, H * 0.62 - gy + 30);
+  cx.strokeStyle = C.ink; cx.lineWidth = 1.5; cx.beginPath(); cx.moveTo(0, gy); cx.lineTo(W, gy); cx.stroke();
+  // metre marks on the floor
+  cx.fillStyle = C.soft; cx.strokeStyle = C.soft; cx.font = '13px Georgia, serif'; cx.textAlign = 'center';
+  const left = camX - W / 2 / k, right = camX + W / 2 / k;
+  for (let m = Math.floor(left * 4) / 4; m <= right; m += 0.25) {
+    const whole = Math.abs(m - Math.round(m)) < 1e-6;
+    cx.lineWidth = 1; cx.beginPath(); cx.moveTo(X(m), gy); cx.lineTo(X(m), gy + (whole ? 12 : 5)); cx.stroke();
+    if (whole) cx.fillText(Math.round(m) + ' m', X(m), gy + 27);
+  }
+  // the trails, close in
+  trails(X, gy + 38, 9, 2.5);
+
+  // the cart: a drive wheel at the front (right), a small wheel behind, a plank
+  const wx = X(S.x), wy = gy - R * k, rr = R * k;
+  const tailx = wx - 0.42 * k, tailr = 0.05 * k, taily = gy - tailr;
+  cx.fillStyle = '#b48a55'; cx.strokeStyle = C.ink; cx.lineWidth = 1.5;
+  cx.beginPath(); cx.rect(tailx - 6, wy - 16, wx - tailx + 6, 14); cx.fill(); cx.stroke();
+  cx.beginPath(); cx.moveTo(tailx, taily); cx.lineTo(tailx, wy - 2); cx.stroke();
+  cx.beginPath(); cx.arc(tailx, taily, tailr, 0, 7); cx.fillStyle = '#e8d8b6'; cx.fill(); cx.stroke();
+
+  // heat: a warm glow where friction works
+  const glow = Math.min(1, S.heatRate / 6);
+  if (glow > 0.01) {
+    [[wx, gy, rr * 0.7], [wx, wy, rr * 0.45]].forEach(([gx, gyy, gr]) => {
+      const g = cx.createRadialGradient(gx, gyy, 0, gx, gyy, gr);
+      g.addColorStop(0, `rgba(196,80,40,${0.55 * glow})`); g.addColorStop(1, 'rgba(196,80,40,0)');
+      cx.fillStyle = g; cx.beginPath(); cx.arc(gx, gyy, gr, 0, 7); cx.fill();
+    });
+  }
+
+  // drive wheel
+  const ang = S.x / R;
+  cx.fillStyle = '#efe2c4'; cx.strokeStyle = C.ink; cx.lineWidth = 3;
+  cx.beginPath(); cx.arc(wx, wy, rr, 0, 7); cx.fill(); cx.stroke();
+  cx.lineWidth = 1.2; cx.strokeStyle = '#9c7b50';
+  for (let i = 0; i < 6; i++) { const a = ang + i * Math.PI / 3; cx.beginPath(); cx.moveTo(wx + Math.cos(a) * rr * 0.9, wy + Math.sin(a) * rr * 0.9); cx.lineTo(wx + Math.cos(a) * rr * 0.97, wy + Math.sin(a) * rr * 0.97); cx.stroke(); }
+  // the spring: inner end on the hub (held by the frame), outer end on the rim
+  const coils = 2.2 + S.th / (2 * Math.PI) * 0.9;
+  const rin = rr * 0.16, rout = rr * 0.84, sweep = coils * 2 * Math.PI;
+  const outer = S.th > 0 ? ang : ang;   // the outer end rides the rim
+  cx.strokeStyle = C.spring; cx.lineWidth = 2; cx.beginPath();
+  for (let i = 0; i <= 260; i++) {
+    const s = i / 260, rad = rin + (rout - rin) * s, a = outer - sweep * (1 - s);
+    const px = wx + Math.cos(a) * rad, py = wy + Math.sin(a) * rad;
+    i ? cx.lineTo(px, py) : cx.moveTo(px, py);
+  }
+  cx.stroke();
+  cx.fillStyle = '#b48a55'; cx.beginPath(); cx.arc(wx, wy, rin, 0, 7); cx.fill(); cx.strokeStyle = C.ink; cx.lineWidth = 1.2; cx.stroke();
+  if (pulse > 0) { cx.strokeStyle = `rgba(63,125,116,${pulse})`; cx.lineWidth = 3; cx.beginPath(); cx.arc(wx, wy, rr + 6 + (1 - pulse) * 14, 0, 7); cx.stroke(); pulse = Math.max(0, pulse - 0.05); }
+
+  // arrows: the spring's force forward at the ground; friction backward at the ground and at the axle
+  const NPX = Math.min(26, W / 46);
+  const F = force();
+  if (F > 0 && S.mode !== 'done') { arrow(wx, gy - 3, wx + F * NPX + rr * 0.3, gy - 3, C.spring, 4); cx.fillStyle = C.spring; cx.font = 'italic 15px Georgia, serif'; cx.textAlign = 'left'; cx.fillText('force', wx + F * NPX + rr * 0.3 + 6, gy - 8); }
+  if (S.mode === 'running' && S.v > 0) {
+    const f = fric();
+    arrow(wx - 2, gy + 6, wx - 2 - f * GROUND_SHARE * NPX - 4, gy + 6, C.heat, 3);
+    arrow(wx - 2, wy, wx - 2 - f * (1 - GROUND_SHARE) * NPX - 4, wy, C.heat, 3);
+    cx.fillStyle = C.heat; cx.font = 'italic 15px Georgia, serif'; cx.textAlign = 'right';
+    cx.fillText('friction', wx - f * GROUND_SHARE * NPX - 14, gy + 20);
+  }
+  // turns, while winding
+  if (S.th > 0 && S.mode !== 'done') {
+    cx.fillStyle = C.ink; cx.font = '15px Georgia, serif'; cx.textAlign = 'center';
+    cx.fillText(`${(S.th / (2 * Math.PI)).toFixed(1)} turns`, wx, wy - rr - 14);
+  }
+  if (S.mode === 'rest') {
+    cx.fillStyle = C.soft; cx.font = 'italic 15px Georgia, serif'; cx.textAlign = 'center';
+    cx.fillText('drag me backwards', wx - 20, wy - rr - 14);
+  }
+}
+
+// the trails: thick where it was wound, thin where it ran, a tick where the spring ran out
+function trails(X, y, thick, thin) {
+  if (S.windDist > 0 || S.mode === 'running' || S.mode === 'done') {
+    const w0 = S.mode === 'winding' || S.mode === 'rest' ? S.x : S.startX;
+    cx.strokeStyle = 'rgba(58,43,28,0.75)'; cx.lineCap = 'butt';
+    cx.lineWidth = thick; cx.beginPath(); cx.moveTo(X(0), y); cx.lineTo(X(w0), y); cx.stroke();
+    if (S.mode === 'running' || S.mode === 'done') {
+      cx.strokeStyle = C.motion; cx.lineWidth = thin; cx.beginPath(); cx.moveTo(X(S.startX), y + thick); cx.lineTo(X(S.x), y + thick); cx.stroke();
+      if (S.emptyAt !== null) { cx.strokeStyle = C.spring; cx.lineWidth = 2; cx.beginPath(); cx.moveTo(X(S.emptyAt), y + thick - 7); cx.lineTo(X(S.emptyAt), y + thick + 7); cx.stroke(); }
+    }
+  }
+}
+
+function niceStep(span) { const raw = span / 8, p = Math.pow(10, Math.floor(Math.log10(raw))); for (const m of [1, 2, 5, 10]) if (m * p >= raw) return m * p; return 10 * p; }
+
+function drawTrack() {
+  const top = H * 0.70, h = H * 0.30, pad = 30;
+  cx.fillStyle = '#efe5cf'; cx.fillRect(0, top, W, h);
+  const lo = Math.min(-1, -S.windDist - 0.5), hiWant = Math.max(3, (S.mode === 'running' || S.mode === 'done' ? S.x : 0) + 1.5);
+  trackSpan += ((hiWant - lo) - trackSpan) * 0.08;
+  const k = (W - 2 * pad) / Math.max(trackSpan, hiWant - lo);
+  const X = x => pad + (x - lo) * k, gy = top + h * 0.42;
+  cx.strokeStyle = C.soft; cx.lineWidth = 1; cx.beginPath(); cx.moveTo(pad, gy); cx.lineTo(W - pad, gy); cx.stroke();
+  const st = niceStep((W - 2 * pad) / k);
+  cx.fillStyle = C.soft; cx.font = '13px Georgia, serif'; cx.textAlign = 'center';
+  for (let m = Math.ceil(lo / st) * st; X(m) <= W - pad; m += st) {
+    cx.beginPath(); cx.moveTo(X(m), gy - 4); cx.lineTo(X(m), gy + 4); cx.stroke();
+    cx.fillText((Math.round(m * 100) / 100) + ' m', X(m), gy + 20);
+  }
+  trails(X, gy + 32, 8, 3);
+  // the cart as a dot
+  cx.fillStyle = C.ink; cx.beginPath(); cx.arc(X(S.x), gy - 6, 5, 0, 7); cx.fill();
+  cx.fillStyle = C.soft; cx.textAlign = 'left'; cx.font = 'italic 14px Georgia, serif';
+  cx.fillText('the whole floor', pad, top + 18);
+  if (S.mode === 'running' || S.mode === 'done') {
+    cx.fillStyle = C.ink; cx.font = '14px Georgia, serif'; cx.textAlign = 'left';
+    cx.fillText(`wound ${fmt(S.windDist)}   ran ${fmt(S.x - S.startX)}` + (S.emptyAt !== null ? `   (spring pushed ${fmt(S.emptyAt - S.startX)}, then it coasted)` : ''), pad, top + h - 12);
+  }
+}
+
+// energy: where it is now. Spring, motion, heat; the turn marks show each turn storing more than the last
+function drawEnergy() {
+  const x0 = 18, y0 = 18, w = Math.min(380, W * 0.42), h = 16;
+  cx.fillStyle = C.ink; cx.font = '15px Georgia, serif'; cx.textAlign = 'left';
+  cx.fillText('energy', x0, y0 + 2);
+  const by = y0 + 10;
+  cx.fillStyle = '#e9dfc8'; cx.fillRect(x0, by, w, h);
+  const parts = S.mode === 'running' || S.mode === 'done'
+    ? [[eSpring(), C.spring], [eMotion(), C.motion], [S.heat, C.heat]]
+    : [[eSpring(), C.spring]];
+  let xx = x0;
+  for (const [e, col] of parts) { const pw = w * e / E_MAX; cx.fillStyle = col; cx.fillRect(xx, by, pw, h); xx += pw; }
+  // the turn marks: 1, 4, 9, 16 sixteenths of the full bar
+  cx.strokeStyle = C.ink; cx.lineWidth = 1;
+  for (let n = 1; n <= MAX_TURNS; n++) { const mx = x0 + w * (n * n) / (MAX_TURNS * MAX_TURNS); cx.beginPath(); cx.moveTo(mx, by - 3); cx.lineTo(mx, by + h + 3); cx.stroke(); }
+  cx.strokeRect(x0, by, w, h);
+  cx.font = '12px Georgia, serif'; cx.fillStyle = C.soft; cx.textAlign = 'center';
+  for (let n = 1; n <= MAX_TURNS; n++) cx.fillText(n === 1 ? '1 turn' : n + '', x0 + w * (n * n) / (MAX_TURNS * MAX_TURNS), by + h + 15);
+  // legend and joules
+  const total = eSpring() + (S.mode === 'running' || S.mode === 'done' ? eMotion() + S.heat : 0);
+  cx.textAlign = 'left'; cx.font = '13px Georgia, serif';
+  const leg = [['in the spring', C.spring, eSpring()]];
+  if (S.mode === 'running' || S.mode === 'done') leg.push(['in the motion', C.motion, eMotion()], ['gone to heat', C.heat, S.heat]);
+  let ly = by + h + 34;
+  for (const [t, col, e] of leg) { cx.fillStyle = col; cx.fillRect(x0, ly - 10, 10, 10); cx.fillStyle = C.ink; cx.fillText(`${t}  ${e.toFixed(1)} joules`, x0 + 16, ly); ly += 18; }
+}
+
+// the runs: turns wound against distance run, one dot each
+function drawRuns() {
+  const w = Math.min(260, W * 0.3), h = Math.min(170, H * 0.3), x0 = W - w - 20, y0 = 20;
+  cx.fillStyle = 'rgba(241,232,212,0.85)'; cx.fillRect(x0 - 8, y0 - 6, w + 16, h + 40);
+  const maxD = Math.max(5, ...runs.map(r => r.dist)) * 1.08;
+  const X = t => x0 + 30 + (w - 34) * t / MAX_TURNS, Y = d => y0 + h - (h - 18) * d / maxD;
+  cx.strokeStyle = C.soft; cx.lineWidth = 1; cx.beginPath(); cx.moveTo(X(0), Y(0)); cx.lineTo(X(MAX_TURNS), Y(0)); cx.moveTo(X(0), Y(0)); cx.lineTo(X(0), Y(maxD)); cx.stroke();
+  cx.fillStyle = C.soft; cx.font = '12px Georgia, serif'; cx.textAlign = 'center';
+  for (let n = 0; n <= MAX_TURNS; n++) cx.fillText(n, X(n), Y(0) + 14);
+  cx.fillText('turns wound', X(MAX_TURNS / 2), Y(0) + 28);
+  const st = niceStep(maxD * 1.6); cx.textAlign = 'right';
+  for (let d = st; d < maxD; d += st) cx.fillText(d + ' m', X(0) - 4, Y(d) + 4);
+  cx.textAlign = 'left'; cx.fillText('how far it ran', X(0) + 4, y0 + 6);
+  for (const r of runs) { cx.fillStyle = r.floor === 'stone' ? C.ink : C.heat; cx.beginPath(); cx.arc(X(r.turns), Y(r.dist), 4, 0, 7); cx.fill(); }
+}
+
+let last = performance.now();
+function frame(t) {
+  let dt = Math.min(0.05, (t - last) / 1000); last = t;
+  const n = Math.ceil(dt / 0.002); for (let i = 0; i < n; i++) step(dt / n);
+  cx.setTransform(DPR, 0, 0, DPR, 0, 0);
+  cx.fillStyle = '#f6efdf'; cx.fillRect(0, 0, W, H);
+  drawClose(); drawTrack(); drawEnergy(); drawRuns();
+  requestAnimationFrame(frame);
+}
+requestAnimationFrame(frame);
+
+// ---------- the hand ----------
+let grab = null;
+cv.addEventListener('pointerdown', e => {
+  if (S.mode === 'running') return;
+  if (S.mode === 'done') reset();
+  const r = cv.getBoundingClientRect();
+  if (e.clientY - r.top > H * 0.68) return;       // the track below is for looking
+  cv.setPointerCapture(e.pointerId); cv.classList.add('dragging');
+  grab = { px: e.clientX, x0: S.x };
+  S.mode = 'winding';
+  say('Feel it get harder? Each turn stores more than the one before. Let go when you like.');
+});
+cv.addEventListener('pointermove', e => {
+  if (!grab) return;
+  setWound(grab.x0 + (e.clientX - grab.px) / closeScale());
+});
+function up() {
+  if (!grab) return; grab = null; cv.classList.remove('dragging');
+  if (S.th > 0.05) { release(); say(''); } else { reset(); say('Drag the wheel backwards to wind its spring. Let go, and it runs.'); }
+}
+cv.addEventListener('pointerup', up); cv.addEventListener('pointercancel', up);
+
+function say(t) { document.getElementById('say').textContent = t || ' '; }
+function pickFloor(f) {
+  if (S.mode === 'running') return;
+  floor = f; reset();
+  document.getElementById('wStone').classList.toggle('on', f === 'stone');
+  document.getElementById('wCarpet').classList.toggle('on', f === 'carpet');
+  say(f === 'carpet' ? 'Carpet. The same spring, more friction.' : 'Stone. Smooth, and little friction.');
+}
+document.getElementById('wStone').onclick = () => pickFloor('stone');
+document.getElementById('wCarpet').onclick = () => pickFloor('carpet');
+document.getElementById('wClear').onclick = () => { runs.length = 0; };
+
+// for checks: wind n turns and run to the end without drawing
+window.bench = {
+  S, runs,
+  run(turns, fl) { if (fl) floor = fl; reset(); setWound(-turns * 2 * Math.PI * R); release(); let g = 0; while (S.mode === 'running' && g++ < 200000) step(0.002); return runs[runs.length - 1]; },
+};
+</script>
+</body>
+</html>
