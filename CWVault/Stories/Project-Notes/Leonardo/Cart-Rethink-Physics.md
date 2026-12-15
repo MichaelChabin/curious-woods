@@ -19,6 +19,10 @@ Started 15 Dec 2026, in Michael's thread. This is the working note for the rethi
 6. **Leonardo's answer.** The regulator lets the spring out a step at a time, so each turn of the spring moves the cart about the same distance: 1, 2, 3, 4, not 1, 4, 9, 16. The spare energy goes into the ticking. **To confirm in a model before the story leans on it.**
 7. **Now his page.** "Can you find the spring?" The drawing comes last, when she can judge whether it would work.
 
+## In parts (Michael, 15 Dec, evening)
+
+Some stories need to come in parts, and this may be one. Each part a story of its own, not a section of one long page; finishing one brings the next onto her wall. In principle as many parts as the idea needs, so friction can have a story of its own, then the timing device, and so on. It fits "one beat per story" (What-CW-Is) and the gallery's rule that a finished story comes down and another goes up (Rulings, The gallery, 19 Sept). Open: what "finished" means, kept on her device only; whether a later part can be reached before an earlier one; how a part says where it sits in the run.
+
 ## Open
 
 - Energy as a number beside the gauge: ½ × stiffness × turns². A reading, not a lesson. Michael is curious; not decided.
