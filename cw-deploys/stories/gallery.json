@@ -1,5 +1,14 @@
 [
   {
+    "slug": "every-way-to-write-your-name",
+    "title": "Every Way to Write Your Name",
+    "href": "active/every-way-to-write-your-name.html",
+    "picture": "art/gallery/every-way-to-write-your-name-gallery.svg",
+    "frame": "#b5652b",
+    "frameWidth": 8,
+    "size": "medium"
+  },
+  {
     "slug": "the-man-who-learned-without-knowing",
     "title": "The Man Who Learned Without Knowing",
     "href": "active/the-man-who-learned-without-knowing.html",

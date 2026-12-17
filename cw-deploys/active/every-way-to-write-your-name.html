@@ -1,0 +1,200 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<link rel="icon" type="image/png" href="../art/icons/every-way-to-write-your-name-icon-256.png">
+<link rel="apple-touch-icon" href="../art/icons/every-way-to-write-your-name-icon-256.png">
+<!--
+  every-way-to-write-your-name.html: a tool, not a story. She types a name, or picks one of ten
+  famous names drawn from 109 (scientists, artists, writers, musicians, travellers, characters;
+  no generals or rulers), and sees how many orders its letters have, then every order streams
+  down the page with the name lit in copper. With repeated letters she chooses the list: the
+  different orders, or all n! with a small number on each copy (E1, E2, E3). Past 40,320 orders
+  it shows the first 4,000, a blur, and the last 80. Built 17 Dec 2026 in the project thread
+  "Explore factorials for Kaleo" on Michael's word; it opens empty and names no child.
+  The names' lines were written from memory and are not yet checked against sources.
+  Not a story page: no template-story.html, no check-story.sh. Nothing stored, nothing sent.
+-->
+<title>Every Way to Write Your Name</title>
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#f6f1e6,#17140f);--ink:light-dark(#231d15,#efe7d8);--soft:light-dark(#76684f,#a89a84);--tile:light-dark(#fffaf0,#2a241b);--line:light-dark(#d9ccb4,#3d3427);--cu:#b5652b}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.55 Georgia,"Times New Roman",serif;overflow-x:clip}
+main{max-width:980px;margin:0 auto;padding:28px 18px 60px}
+h1{font-size:clamp(30px,5vw,46px);line-height:1.05;margin:0 0 18px;font-weight:normal}
+label{display:block;color:var(--soft);font-size:15px;margin-bottom:6px}
+input{font:inherit;font-size:28px;letter-spacing:.12em;text-transform:uppercase;width:min(100%,560px);padding:10px 14px;border:1px solid var(--line);border-radius:8px;background:var(--tile);color:var(--ink)}
+input::placeholder{text-transform:none;letter-spacing:normal;color:var(--soft)}
+input:focus{outline:3px solid var(--cu);outline-offset:2px}
+button{font:inherit;font-size:15px;min-height:38px;padding:4px 12px;border:1px solid var(--line);border-radius:19px;background:var(--tile);color:var(--ink);cursor:pointer}
+button:focus-visible{outline:3px solid var(--cu);outline-offset:2px}
+button[aria-pressed=true]{background:var(--cu);border-color:var(--cu);color:#fff}
+#try{margin-top:14px;color:var(--soft);font-size:15px;display:flex;flex-wrap:wrap;gap:6px;align-items:center}
+#presets{display:contents}
+#more{border-style:dashed;color:var(--soft)}
+#who{margin:16px 0 0;max-width:66ch;min-height:1.5em}
+#who b{font-weight:normal;font-style:italic}
+#who span{color:var(--soft)}
+#tiles{display:flex;flex-wrap:wrap;gap:8px;margin:18px 0 6px}
+.t{width:44px;height:52px;display:flex;align-items:center;justify-content:center;font-size:26px;background:var(--tile);border:1px solid var(--line);border-radius:6px;box-shadow:0 2px 0 var(--line)}
+.t sub{font-size:13px;color:var(--cu);align-self:flex-end;margin:0 0 9px 1px}
+#product{color:var(--soft);font-size:18px;margin:10px 0 0;overflow-wrap:anywhere}
+#note,#after,#rank,#time{margin:6px 0;max-width:66ch}
+#choice{display:none;flex-wrap:wrap;gap:8px;margin:12px 0}
+#count{font-size:clamp(36px,7vw,64px);line-height:1.05;margin:10px 0 4px;overflow-wrap:anywhere}
+#rank b,#after b{color:var(--cu);font-weight:normal}
+.list{display:grid;grid-template-columns:repeat(auto-fill,minmax(var(--w,7em),1fr));gap:2px 14px;font-size:16px;letter-spacing:.06em}
+.list span{white-space:nowrap;opacity:.85}
+.list span.me{color:var(--cu);opacity:1;font-weight:bold}
+#stream{margin-top:26px}
+#fog{height:140px;margin-top:-140px;position:relative;background:linear-gradient(transparent,var(--bg));pointer-events:none;display:none}
+#gap{display:none;text-align:center;padding:24px 10px;margin:12px 0;color:var(--soft);border-block:1px dashed var(--line)}
+#gap .blur{filter:blur(3px);letter-spacing:.06em;overflow:hidden;white-space:nowrap;opacity:.6;margin:8px 0}
+</style>
+</head>
+<body>
+<main>
+<h1>Every way to write your name</h1>
+<label for="name">Type a name</label>
+<input id="name" maxlength="30" autocomplete="off" spellcheck="false" placeholder="Your name">
+<div id="try">Or try <span id="presets"></span><button type="button" id="more">Ten others</button></div>
+<p id="who"></p>
+<div id="tiles"></div>
+<p id="product"></p>
+<p id="note"></p>
+<div id="choice"><button type="button" id="mDistinct" aria-pressed="true"></button><button type="button" id="mFull" aria-pressed="false"></button></div>
+<div id="count"></div>
+<p id="after"></p>
+<p id="rank"></p>
+<p id="time"></p>
+<div id="stream" class="list"></div>
+<div id="fog"></div>
+<div id="gap"></div>
+<div id="tail" class="list"></div>
+</main>
+<script>
+{
+const CW_VERSION = '2026-12-17 · every way to write your name';   // date + short commit hash; bump in the same commit as any change
+console.log('every-way-to-write-your-name', CW_VERSION);
+const NAMES=[["Galileo Galilei", "1564–1642", "An Italian astronomer who pointed a telescope at Jupiter and found four moons going around it."], ["Archimedes", "about 287–212 BC", "A Greek from Sicily who worked out why some things float and others sink."], ["Hypatia", "about 360–415", "Taught mathematics and astronomy in Alexandria, in Egypt."], ["Isaac Newton", "1643–1727", "An Englishman who worked out why the Moon goes around the Earth instead of flying off."], ["Marie Curie", "1867–1934", "Found two new elements, polonium and radium, and named the first after Poland, where she grew up."], ["Ada Lovelace", "1815–1852", "Wrote steps for a calculating machine that was never finished. Many call it the first computer program."], ["Charles Darwin", "1809–1882", "Sailed around the world, then spent years working out how living things change over many generations."], ["Albert Einstein", "1879–1955", "Showed that time runs at different speeds for things moving at different speeds."], ["Johannes Kepler", "1571–1630", "Found that the planets go around the Sun in ovals, not circles."], ["Nicolaus Copernicus", "1473–1543", "A Polish astronomer who put the Sun, not the Earth, in the middle of the planets' paths."], ["Leonhard Euler", "1707–1783", "A Swiss mathematician who kept working after he went blind, doing the sums in his head."], ["Emmy Noether", "1882–1935", "A German mathematician who found a deep link between symmetry and the laws of physics."], ["Srinivasa Ramanujan", "1887–1920", "Taught himself mathematics from one borrowed book in India, then astonished Cambridge."], ["Michael Faraday", "1791–1867", "A bookbinder's apprentice who made the first electric motor."], ["Rosalind Franklin", "1920–1958", "Took the X-ray photograph that showed DNA is a spiral."], ["Grace Hopper", "1906–1992", "Helped teach computers to read words, not just numbers."], ["Alan Turing", "1912–1954", "Imagined, on paper, a machine that could do any calculation at all."], ["Mary Anning", "1799–1847", "Dug sea dragons out of the cliffs at Lyme Regis, in England, starting as a girl."], ["Anna Atkins", "1799–1871", "Made pictures of seaweed with sunlight and blue paper, and put them in the first book of photographs."], ["Fibonacci", "about 1170–1250", "Brought the digits 0 to 9 from North Africa to Italy, and a famous puzzle about rabbits."], ["Euclid", "about 300 BC", "Wrote a book of geometry that people used for more than two thousand years."], ["Pythagoras", "about 570–495 BC", "A Greek who is said to have found that musical notes that sound good together come from simple numbers."], ["Eratosthenes", "about 276–194 BC", "Measured how big the Earth is from the shadows of sticks in two cities."], ["Hippocrates", "about 460–370 BC", "A Greek physician who said sickness has natural causes, not angry gods."], ["Carl Linnaeus", "1707–1778", "Gave every plant and animal he could find a two-part name, like Homo sapiens."], ["Gregor Mendel", "1822–1884", "A monk who grew thousands of pea plants to see how traits pass from parent to child."], ["Louis Pasteur", "1822–1895", "Showed that tiny living things make milk go sour, and how heating it stops them."], ["Jane Goodall", "1934–2025", "Lived among wild chimpanzees in Tanzania and saw them make and use tools."], ["Tycho Brahe", "1546–1601", "A Danish astronomer who measured the stars without a telescope. He wore a metal nose."], ["Benjamin Banneker", "1731–1806", "Carved a clock out of wood, and made almanacs that predicted eclipses."], ["Maria Mitchell", "1818–1889", "Found a comet with her telescope from a rooftop on Nantucket."], ["Sophie Germain", "1776–1831", "Taught herself mathematics at night, and wrote to famous mathematicians using a man's name."], ["Katherine Johnson", "1918–2020", "Checked by hand the numbers that carried John Glenn, the first American to circle the Earth."], ["Leonardo da Vinci", "1452–1519", "Painted the Mona Lisa, and filled notebooks with machines, birds and water."], ["Michelangelo", "1475–1564", "Painted the ceiling of the Sistine Chapel in Rome, mostly standing up."], ["Johannes Vermeer", "1632–1675", "A Dutch painter who caught the way light falls through a window."], ["Rembrandt", "1606–1669", "A Dutch painter who painted himself again and again as he grew older."], ["Vincent van Gogh", "1853–1890", "Painted The Starry Night, the view from his window at a hospital in France, partly from memory."], ["Hokusai", "1760–1849", "A Japanese artist who made The Great Wave, and changed his name about thirty times."], ["Frida Kahlo", "1907–1954", "A Mexican painter who painted herself, often with her monkeys and parrots."], ["Claude Monet", "1840–1926", "Painted the same pond of water lilies, in his own garden, for about thirty years."], ["Georgia O'Keeffe", "1887–1986", "Painted flowers so large you feel you could walk into them, and the desert of New Mexico."], ["Henri Matisse", "1869–1954", "When he could no longer stand to paint, he cut shapes out of coloured paper."], ["Mary Cassatt", "1844–1926", "An American painter in Paris who painted mothers and children."], ["Artemisia Gentileschi", "1593–about 1656", "An Italian painter who ran her own workshop when few women could."], ["Hiroshige", "1797–1858", "Made prints of the fifty-three stops on the road from Edo to Kyoto."], ["Wolfgang Amadeus Mozart", "1756–1791", "Wrote music from the age of five, and more than six hundred pieces before he died at thirty-five."], ["Ludwig van Beethoven", "1770–1827", "Kept writing music after he could no longer hear it."], ["Johann Sebastian Bach", "1685–1750", "Wrote music where several tunes run at once and fit together."], ["Antonio Vivaldi", "1678–1741", "Wrote The Four Seasons, music for spring, summer, autumn and winter."], ["Frederic Chopin", "1810–1849", "A Polish pianist who wrote almost all his music for the piano."], ["Louis Armstrong", "1901–1971", "A trumpeter from New Orleans who helped make jazz."], ["Ella Fitzgerald", "1917–1996", "A singer who could make up a song as she went, using sounds instead of words."], ["Duke Kahanamoku", "1890–1968", "A Hawaiian swimmer who won Olympic gold and carried surfing around the world."], ["Israel Kamakawiwoole", "1959–1997", "A Hawaiian singer whose ukulele \"Over the Rainbow\" is known everywhere."], ["William Shakespeare", "1564–1616", "Wrote plays in London that are still acted all over the world."], ["Jane Austen", "1775–1817", "Wrote novels about families in English villages, full of quiet jokes."], ["Mary Shelley", "1797–1851", "Began Frankenstein when she was eighteen, on a summer with no sun."], ["Charles Dickens", "1812–1870", "Wrote A Christmas Carol, and worked in a factory as a boy."], ["Lewis Carroll", "1832–1898", "A mathematician who wrote Alice's Adventures in Wonderland."], ["Mark Twain", "1835–1910", "Piloted riverboats on the Mississippi, then wrote Tom Sawyer and Huckleberry Finn."], ["Emily Dickinson", "1830–1886", "Wrote almost eighteen hundred poems, and only about ten were printed while she lived."], ["Hans Christian Andersen", "1805–1875", "A Danish writer of fairy tales, like The Ugly Duckling."], ["Homer", "about 700 BC", "The Greek poet said to have made the Iliad and the Odyssey. Nobody knows who he was."], ["Matsuo Basho", "1644–1694", "A Japanese poet who walked for months and wrote very short poems on the way."], ["Murasaki Shikibu", "about 973–1014", "A lady at the Japanese court who wrote The Tale of Genji, one of the first novels."], ["Miguel de Cervantes", "1547–1616", "A Spanish writer who made Don Quixote, a man who reads so many adventure books he becomes a knight."], ["Beatrix Potter", "1866–1943", "Wrote and drew Peter Rabbit, and studied mushrooms."], ["Rudyard Kipling", "1865–1936", "Wrote the Just So Stories and The Jungle Book."], ["Edgar Allan Poe", "1809–1849", "Wrote scary stories and the poem The Raven."], ["Jules Verne", "1828–1905", "Wrote Twenty Thousand Leagues Under the Sea, before there were real submarines like it."], ["Agatha Christie", "1890–1976", "Wrote more than sixty mysteries, and learned about poisons working in a hospital pharmacy."], ["Aesop", "about 620–564 BC", "Told fables, like the tortoise and the hare. He may have been enslaved."], ["Amelia Earhart", "1897–1937", "The first woman to fly alone across the Atlantic. She disappeared over the Pacific."], ["Harry Houdini", "1874–1926", "Escaped from handcuffs, jails, and a locked tank of water."], ["Marco Polo", "1254–1324", "A Venetian who travelled to China and came back with stories few believed."], ["Ibn Battuta", "1304–about 1369", "Travelled from Morocco to China and back, much farther than Marco Polo."], ["Helen Keller", "1880–1968", "Could not see or hear, and learned words spelled into her hand."], ["Thomas Edison", "1847–1931", "Invented the phonograph, the first machine that could record a voice and play it back."], ["Wilbur Wright", "1867–1912", "With his brother Orville, built the first aeroplane that flew with an engine."], ["Johannes Gutenberg", "about 1400–1468", "Made printing with movable metal letters work in Europe."], ["Florence Nightingale", "1820–1910", "A nurse who drew some of the first charts to show why soldiers were dying."], ["Jesse Owens", "1913–1980", "Won four gold medals in running and jumping at the 1936 Olympics."], ["Rumpelstiltskin", "Grimm, 1812", "A little man who spins straw into gold, as long as nobody guesses his name."], ["Cinderella", "told for centuries", "A girl, a lost slipper, and a prince who goes door to door."], ["Pinocchio", "Collodi, 1883", "A wooden puppet whose nose grows when he lies."], ["Sherlock Holmes", "Conan Doyle, 1887", "A detective who can tell where you have been from the mud on your boots."], ["Robin Hood", "told since the 1300s", "An outlaw in Sherwood Forest, with a bow and a band of merry men."], ["Odysseus", "Homer, about 700 BC", "Took ten years to sail home from Troy, and tricked a one-eyed giant."], ["Scheherazade", "The Thousand and One Nights", "Told a king a story every night, and stopped at the best part."], ["Don Quixote", "Cervantes, 1605", "Fought windmills because he thought they were giants."], ["Alice", "Carroll, 1865", "Fell down a rabbit hole and grew and shrank."], ["Peter Rabbit", "Potter, 1902", "Squeezed under Mr. McGregor's gate and lost his jacket."], ["Winnie the Pooh", "Milne, 1926", "A bear of very little brain, very fond of honey."], ["Huckleberry Finn", "Twain, 1884", "Ran away down the Mississippi on a raft."], ["Captain Nemo", "Verne, 1870", "Commands the submarine Nautilus under the sea."], ["Mowgli", "Kipling, 1894", "A boy raised by wolves in the jungle of India."], ["Aladdin", "added to The Thousand and One Nights, 1710", "Finds a lamp with a genie in it."], ["Pippi Longstocking", "Lindgren, 1945", "The strongest girl in the world. She can lift her horse."], ["Paul Bunyan", "American tall tale", "A giant lumberjack with a blue ox named Babe."], ["Maui", "Polynesian stories, ancient", "Pulled islands up from the sea with a fishhook and slowed the Sun with ropes."], ["Gulliver", "Swift, 1726", "Washed up in a land of people six inches tall."], ["Rapunzel", "Grimm, 1812", "Let down her very long hair from a tower."], ["Robinson Crusoe", "Defoe, 1719", "Lived alone on an island for years after a shipwreck."], ["Ebenezer Scrooge", "Dickens, 1843", "A miser visited by three ghosts on Christmas Eve."], ["Sun Wukong", "Journey to the West, 1500s", "The Monkey King, who can go farther than around the world in one somersault."], ["Anansi", "West African stories", "A spider who wins by being clever, not big."], ["Hiawatha", "Longfellow, 1855", "The hero of a long American poem, named after a real Haudenosaunee leader."], ["Humpty Dumpty", "nursery rhyme, 1700s", "Sat on a wall. You know the rest."]];
+const $=i=>document.getElementById(i);
+const SHOW_ALL=40320, HEAD=4000, TAIL=80;
+const SUB='₀₁₂₃₄₅₆₇₈₉';
+const fact=n=>{let r=1n;for(let i=2n;i<=BigInt(n);i++)r*=i;return r};
+const commas=b=>b.toString().replace(/\B(?=(\d{3})+(?!\d))/g,',');
+const words=['','one','two','three','four','five','six','seven','eight','nine','ten','eleven','twelve'];
+const say=n=>n<words.length?words[n]:String(n);
+const esc=t=>t.replace(/[&<>"']/g,c=>'&#'+c.charCodeAt(0)+';');
+const letters=s=>s.toUpperCase().replace(/[^A-Z]/g,'');
+const plain=w=>w.replace(/[₀-₉]/g,'');
+
+function next(a){let i=a.length-2;while(i>=0&&a[i]>=a[i+1])i--;if(i<0)return false;let j=a.length-1;while(a[j]<=a[i])j--;[a[i],a[j]]=[a[j],a[i]];let l=i+1,r=a.length-1;while(l<r){[a[l],a[r]]=[a[r],a[l]];l++;r--}return true}
+function prev(a){let i=a.length-2;while(i>=0&&a[i]<=a[i+1])i--;if(i<0)return false;let j=a.length-1;while(a[j]>=a[i])j--;[a[i],a[j]]=[a[j],a[i]];let l=i+1,r=a.length-1;while(l<r){[a[l],a[r]]=[a[r],a[l]];l++;r--}return true}
+function countOf(cnt){let n=0,d=1n;for(const k in cnt){n+=cnt[k];d*=fact(cnt[k])}return fact(n)/d}
+function rankOf(s){const cnt={};for(const c of s)cnt[c]=(cnt[c]||0)+1;let r=0n;for(const c of s){for(const k of Object.keys(cnt).sort()){if(k>=c)break;if(!cnt[k])continue;cnt[k]--;r+=countOf(cnt);cnt[k]++}cnt[c]--}return r+1n}
+function ratioOf(s){const cnt={};for(const c of s)cnt[c]=(cnt[c]||0)+1;return fact(s.length)/countOf(cnt)}
+
+function howLong(total){
+  const s=Number(total);
+  const units=[[1,'second'],[60,'minute'],[3600,'hour'],[86400,'day'],[31557600,'year']];
+  if(s<60)return say(s)+' second'+(s==1?'':'s');
+  if(s<31557600*1000){let u=units[0];for(const x of units)if(s>=x[0])u=x;const v=Math.round(s/u[0]);return 'about '+say(v)+' '+u[1]+(v==1?'':'s')}
+  const yrs=total/31557600n, uni=13800000000n;
+  if(yrs<uni)return 'about '+commas(yrs)+' years';
+  return 'about '+commas(yrs/uni)+' times as long as the universe has been here';
+}
+
+/* ten famous names, varied in length and in repeats */
+const pool=NAMES.map(([name,dates,line])=>{const s=letters(name);return{name,dates,line,n:s.length,r:ratioOf(s)}});
+function pickTen(){
+  for(let tries=0;tries<200;tries++){
+    const p=pool.slice().sort(()=>Math.random()-.5);
+    const want={s:3,m:4,l:3},out=[];
+    for(const e of p){const b=e.n<=7?'s':e.n<=12?'m':'l';if(want[b]>0){want[b]--;out.push(e)}if(out.length==10)break}
+    const none=out.filter(e=>e.r==1n).length, many=out.filter(e=>e.r>=8n).length;
+    if(none>=2&&many>=3)return out.sort((a,b)=>a.n-b.n);
+  }
+  return pool.slice(0,10);
+}
+function showTen(){$('presets').innerHTML=pickTen().map(e=>'<button type="button">'+esc(e.name)+'</button>').join(' ')}
+$('presets').addEventListener('click',e=>{if(e.target.tagName!=='BUTTON')return;$('name').value=e.target.textContent;mode='distinct';run()});
+$('more').addEventListener('click',showTen);
+
+let job=0,mode='distinct';
+$('mDistinct').addEventListener('click',()=>{mode='distinct';run()});
+$('mFull').addEventListener('click',()=>{mode='full';run()});
+
+function run(){
+  const id=++job;
+  const raw=letters($('name').value);
+  const typed=$('name').value.trim().toLowerCase();
+  const f=pool.find(e=>e.name.toLowerCase()===typed);
+  $('who').innerHTML=f?'<b>'+esc(f.name)+'</b> <span>('+esc(f.dates)+')</span>. '+esc(f.line):'';
+  ['stream','tail','gap'].forEach(k=>$(k).innerHTML='');
+  $('gap').style.display='none';$('fog').style.display='none';
+  if(!raw.length){['tiles','product','count','note','after','rank','time'].forEach(k=>$(k).innerHTML='');$('choice').style.display='none';return}
+  const n=raw.length,cnt={};for(const c of raw)cnt[c]=(cnt[c]||0)+1;
+  const distinct=countOf(cnt),full=fact(n),times=full/distinct;
+  const reps=Object.entries(cnt).filter(([,v])=>v>1);
+  if(!reps.length)mode='distinct';
+  const isFull=mode==='full';
+  /* tokens: in the full list, each copy of a repeated letter gets its own small number */
+  const seen={},tokens=[...raw].map(c=>cnt[c]>1&&isFull?c+SUB[seen[c]=(seen[c]||0)+1]:c);
+  $('tiles').innerHTML=tokens.map(t=>'<div class="t">'+t[0]+(t[1]?'<sub>'+t[1]+'</sub>':'')+'</div>').join('');
+  const prod=n>1?Array.from({length:n},(_,i)=>n-i).join(' × '):'';
+  $('product').textContent=prod+(n>1?' = '+commas(full):'');
+  const total=isFull?full:distinct;
+  if(reps.length){
+    const bits=reps.map(([c,v])=>(v==2?'the two ':'the '+say(v)+' ')+c+"'s");
+    const list=bits.length>1?bits.slice(0,-1).join(', ')+' and '+bits[bits.length-1]:bits[0];
+    const tw=times==2n?'twice':commas(times)+' times';
+    $('note').textContent='But '+list+' can trade places and nobody can tell. So each different order turns up '+tw+' in that count. Which list would you like to see?';
+    $('mDistinct').textContent=commas(distinct)+' different orders';
+    $('mFull').textContent='All '+commas(full)+', with every letter its own';
+    $('mDistinct').setAttribute('aria-pressed',!isFull);$('mFull').setAttribute('aria-pressed',isFull);
+    $('choice').style.display='flex';
+    $('count').textContent=commas(total);
+    $('after').innerHTML=isFull?'orders, with a small number on each repeated letter so you can tell them apart. '+esc(raw)+' is in here <b>'+tw+'</b>.':'different orders. '+esc(raw)+' is in here once.';
+  } else {
+    $('note').textContent='';$('choice').style.display='none';
+    $('count').textContent=commas(total);
+    $('after').textContent=n>1?'ways to put these '+say(n)+' letters in a row.':'One letter can only stand one way.';
+  }
+  $('rank').innerHTML=!isFull&&total>1n?'In alphabetical order, '+esc(raw)+' is number <b>'+commas(rankOf(raw))+'</b>.':'';
+  $('time').textContent=total>1n?'Writing one a second, day and night, you would finish in '+howLong(total)+'.':'';
+  const w=(n*(isFull&&reps.length?1.05:0.8)+1.5)+'em';
+  $('stream').style.setProperty('--w',w);$('tail').style.setProperty('--w',w);
+
+  const show=t=>{const w=t.join('');return '<span'+(plain(w)===raw?' class="me"':'')+'>'+w+'</span>'};
+  const a=tokens.slice().sort(), all=total<=BigInt(SHOW_ALL), limit=all?Number(total):HEAD;
+  let shown=0,frame=0,done=false;
+  const step=()=>{
+    if(id!==job)return;
+    const per=Math.min(1+Math.floor(frame*frame/40),400);frame++;
+    let html='';
+    for(let k=0;k<per&&shown<limit&&!done;k++){html+=show(a);shown++;if(!next(a))done=true}
+    $('stream').insertAdjacentHTML('beforeend',html);
+    if(shown<limit&&!done)requestAnimationFrame(step);else if(!all)finish();
+  };
+  const finish=()=>{
+    $('fog').style.display='block';
+    const left=total-BigInt(HEAD)-BigInt(TAIL);
+    const z=tokens.slice().sort().reverse(),tail=[show(z)];
+    while(tail.length<TAIL&&prev(z))tail.push(show(z));
+    tail.reverse();
+    const b1=[];for(let i=0;i<40&&next(a);i++)b1.push(a.join(''));
+    const b2=[];for(let i=0;i<40&&prev(z);i++)b2.unshift(z.join(''));
+    $('gap').innerHTML='<div class="blur">'+b1.join('  ')+'</div>'+commas(left)+' more, too many to show<div class="blur">'+b2.join('  ')+'</div>';
+    $('gap').style.display='block';
+    $('tail').innerHTML=tail.join('');
+  };
+  requestAnimationFrame(step);
+}
+let t;$('name').addEventListener('input',()=>{clearTimeout(t);mode='distinct';t=setTimeout(run,250)});
+showTen();run();
+}
+</script>
+</body>
+</html>
