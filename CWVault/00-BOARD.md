@@ -97,6 +97,7 @@ against the rule of three; one should drop to Parked on his word.*
 Each of these has its full history in `Archive/Board-History-to-2026-12-10.md`; search it
 by name.
 
+- *A Party with a Strange Rule* (`active/a-party-with-a-strange-rule.html`) — the clinking party, triangular numbers and the doubled rectangle, hung 17 Dec, committed. **Next:** his read of the voices on the iPad.
 - *Every Way to Write Your Name* (`active/every-way-to-write-your-name.html`) — the factorial name tool, hung 17 Dec, committed 8935c095. **Next:** a sourced pass on the 109 names' lines. Then the bells story and the calculator story from the same thread.
 - *Glass 900 years ago* — hung; Michael's own words on the page since 4 Nov; his read on the iPad is next.
 - The Time lab bench (`experiments/time-lab.html`) — step 13, Places, pushed 25 Nov.

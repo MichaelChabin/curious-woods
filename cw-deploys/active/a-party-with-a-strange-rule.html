@@ -1,0 +1,272 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<link rel="icon" type="image/png" href="../art/icons/a-party-with-a-strange-rule-icon-256.png">
+<link rel="apple-touch-icon" href="../art/icons/a-party-with-a-strange-rule-icon-256.png">
+<!--
+  a-party-with-a-strange-rule.html: a tool. She is the first guest; each guest who arrives clinks with
+  everyone already there. Next guest adds one: a point on a circle, a line per clink in the newcomer's
+  colour, a tile per clink in a staircase, the sum 1 + 2 + 3 under the picture. Make a triangle rolls
+  the tiles into dots (triangular numbers; bowling pins, a pool rack). Double the party drops a second,
+  upside-down staircase to fill a rectangle k wide and n tall, measured, k x n, half of it the clinks;
+  left on, it grows guest by guest. Glasses: two synthesized bell-like rings per clink, never alike.
+  Voices: the device's speech, each guest's own language for "cheers"; both start off.
+  Built 17 Dec 2026 in the project thread "Explore factorials for Kaleo" from Michael's words, after
+  experiments/clinks-triangular.html (13 Aug), whose guests were real people; these 19 are invented.
+  Not a story page: no template-story.html, no check-story.sh. Nothing stored, nothing sent.
+-->
+<title>A Party with a Strange Rule</title>
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#f4f1e8,#16140f);--ink:light-dark(#2f2c26,#ece5d6);--soft:light-dark(#6f6656,#a39886);--line:light-dark(#d9cfba,#3a3329);--cu:#b5652b;--tile:light-dark(#fffaf0,#262119)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.6 Georgia,"Times New Roman",serif;overflow-x:clip}
+main{max-width:980px;margin:0 auto;padding:28px 18px 60px}
+h1{font-size:clamp(30px,5vw,44px);line-height:1.05;margin:0 0 16px;font-weight:normal}
+p{max-width:62ch;margin:0 0 12px}
+.stage{display:grid;grid-template-columns:minmax(0,1.35fr) minmax(0,1fr);gap:18px;align-items:end;margin-top:6px}
+@media(max-width:700px){.stage{grid-template-columns:minmax(0,1fr)}}
+svg{display:block;width:100%;height:auto;overflow:visible}
+.name{font-size:13px;fill:var(--soft)}
+.name.you{fill:var(--cu)}
+.said{font-size:15px;font-style:italic;fill:var(--cu)}
+#sum{font-size:clamp(20px,3vw,26px);margin:8px 0 2px;font-variant-numeric:tabular-nums;overflow-wrap:anywhere;min-height:1.3em}
+#gloss{color:var(--soft);min-height:1.6em}
+#extra{margin-top:8px;min-height:1.6em}
+.controls{display:flex;flex-wrap:wrap;gap:10px;margin-top:14px;align-items:center}
+.controls{gap:4px 22px;margin:4px 0 0}
+.word{font:inherit;font-style:italic;font-size:17px;min-height:44px;padding:0;border:0;background:none;color:var(--cu);cursor:pointer;text-decoration:underline;text-decoration-color:color-mix(in srgb,var(--cu) 35%,transparent);text-underline-offset:4px}
+.word:focus-visible{outline:3px solid var(--cu);outline-offset:3px;border-radius:3px}
+.word:disabled{opacity:.35;cursor:default}
+#voices,#glass{color:var(--soft);text-decoration-color:var(--line)}
+@media(prefers-reduced-motion:reduce){*{transition:none!important}}
+</style>
+</head>
+<body>
+<main>
+<h1>A party with a strange rule</h1>
+<p>You are the first guest at a party with a very strange rule. Each guest, on arriving, is handed a glass of juice, and must clink glasses and say "cheers" with every guest who is already in the room.</p>
+<p>We are going to count the clinks.</p>
+<div class="controls">
+  <button type="button" class="word" id="next">Next guest</button>
+  <button type="button" class="word" id="tri" style="display:none">Make a triangle</button>
+  <button type="button" class="word" id="pair" style="display:none">Double the party</button>
+  <button type="button" class="word" id="again">Start the party again</button>
+  <button type="button" class="word" id="voices" aria-pressed="false">Voices off</button>
+  <button type="button" class="word" id="glass" aria-pressed="false">Glasses off</button>
+</div>
+<div class="stage">
+  <svg id="graph" viewBox="0 0 460 420" aria-label="the guests, and a line for every clink"></svg>
+  <svg id="tiles" viewBox="0 0 380 322" aria-label="the clinks stacked as tiles"></svg>
+</div>
+<div id="sum"></div>
+<div id="gloss"></div>
+<p id="extra"></p>
+</main>
+<script>
+{
+const CW_VERSION = '2026-12-17 · a party with a strange rule';   // date + short commit hash; bump in the same commit as any change
+console.log('a-party-with-a-strange-rule', CW_VERSION);
+const GUESTS=[
+ {name:'You',  c:'#b5652b',lang:'en-US',say:'Cheers!'},
+ {name:'Léa',  c:'#3f6f9a',lang:'fr-FR',say:'Santé !'},
+ {name:'Mateo',c:'#5d7f3c',lang:'es-ES',say:'¡Salud!'},
+ {name:'Haruto',c:'#8a3d5c',lang:'ja-JP',say:'乾杯！',show:'Kanpai!'},
+ {name:'Keoni',c:'#2f7d78',lang:'en-US',say:'Okole maluna!'},
+ {name:'Jonas',c:'#7a6a2a',lang:'de-DE',say:'Prost!'},
+ {name:'Mei',  c:'#a8443a',lang:'zh-CN',say:'干杯！',show:'Gānbēi!'},
+ {name:'Astrid',c:'#4c5a9e',lang:'sv-SE',say:'Skål!'},
+ {name:'Giulia',c:'#9a6a2e',lang:'it-IT',say:'Salute!'},
+ {name:'Jiwoo',c:'#5a4a8a',lang:'ko-KR',say:'건배!',show:'Geonbae!'},
+ {name:'Inês', c:'#2e6a4c',lang:'pt-PT',say:'Saúde!'},
+ {name:'Nikos',c:'#3a5f7f',lang:'el-GR',say:'Γεια μας!',show:'Yamas!'},
+ {name:'Elif', c:'#9b3f2f',lang:'tr-TR',say:'Şerefe!'},
+ {name:'Zofia',c:'#6d4f7d',lang:'pl-PL',say:'Na zdrowie!'},
+ {name:'Daan', c:'#c07a1e',lang:'nl-NL',say:'Proost!'},
+ {name:'Aino', c:'#3d7a9a',lang:'fi-FI',say:'Kippis!'},
+ {name:'Noa',  c:'#7a5a3a',lang:'he-IL',say:'לחיים!',show:"L'chaim!"},
+ {name:'Tereza',c:'#5f7a4a',lang:'cs-CZ',say:'Na zdraví!'},
+ {name:'Siobhán',c:'#3f7f5a',lang:'en-IE',say:'Sláinte!'},
+ {name:'Ilona',c:'#8f4f6a',lang:'hu-HU',say:'Egészségedre!'}
+];
+const MAX=GUESTS.length;
+const $=i=>document.getElementById(i);
+const G=$('graph'),T=$('tiles');
+const CX=230,CY=210,R=165;
+let mode='stair',dim=0,ghosts={},n=0,nodes=[],edges=[],tiles=[],said=[],busy=false,voices=false,glass=false,ac=null,timers=[];
+
+const pos=(i,count)=>{if(count===1)return{x:CX,y:CY};const a=-Math.PI/2+i*2*Math.PI/count;return{x:CX+R*Math.cos(a),y:CY+R*Math.sin(a)}};
+const retarget=()=>{for(let i=0;i<n;i++){const t=pos(i,n);nodes[i].tx=t.x;nodes[i].ty=t.y}};
+
+/* a glass: a few bell-like partials that don't sit on a scale, so no two clinks ring alike */
+function clink(){
+  if(!glass)return;
+  try{
+    ac=ac||new (window.AudioContext||window.webkitAudioContext)();
+    const t0=ac.currentTime+0.01;
+    for(let g=0;g<2;g++){                       // two glasses touch, each rings
+      const base=1500+Math.random()*1700, len=0.5+Math.random()*0.9, vol=0.05+Math.random()*0.05;
+      [1,2.32+Math.random()*.2,4.25+Math.random()*.3,6.6+Math.random()*.4].forEach((m,k)=>{
+        const o=ac.createOscillator(),v=ac.createGain();
+        o.type='sine';o.frequency.value=base*m;
+        const pk=vol/(1+k*1.6),d=len/(1+k*0.7);
+        v.gain.setValueAtTime(0.0001,t0+g*0.004);
+        v.gain.exponentialRampToValueAtTime(pk,t0+g*0.004+0.003);
+        v.gain.exponentialRampToValueAtTime(0.0001,t0+g*0.004+d);
+        o.connect(v);v.connect(ac.destination);o.start(t0);o.stop(t0+d+0.05);
+      });
+    }
+    const b=ac.createBuffer(1,ac.sampleRate*0.02,ac.sampleRate),d=b.getChannelData(0);
+    for(let i=0;i<d.length;i++)d[i]=(Math.random()*2-1)*Math.pow(1-i/d.length,3)*0.25;
+    const s=ac.createBufferSource(),f=ac.createBiquadFilter();f.type='highpass';f.frequency.value=3000;
+    s.buffer=b;s.connect(f);f.connect(ac.destination);s.start(t0);
+  }catch(e){}
+}
+
+/* a voice: the guest's own language if the device has it, at a pitch of its own */
+let voiceList=[];
+const loadVoices=()=>{try{voiceList=speechSynthesis.getVoices()}catch(e){}};
+try{loadVoices();speechSynthesis.onvoiceschanged=loadVoices}catch(e){}
+function cheer(i){
+  if(!voices)return;
+  try{
+    if(speechSynthesis.pending)return;         // never let the voices fall far behind the glasses
+    const g=GUESTS[i],u=new SpeechSynthesisUtterance(g.say);
+    const exact=voiceList.find(v=>v.lang.replace('_','-')===g.lang), near=voiceList.find(v=>v.lang.slice(0,2)===g.lang.slice(0,2));
+    if(exact||near)u.voice=exact||near;
+    u.lang=g.lang;u.pitch=(g.pitch??(g.pitch=0.7+Math.random()*0.9));u.rate=1.1;u.volume=0.9;
+    speechSynthesis.speak(u);
+  }catch(e){}
+}
+
+function later(fn,ms){timers.push(setTimeout(fn,ms))}
+
+function nextGuest(){
+  if(busy||n>=MAX)return;
+  const k=n;n++;
+  const start=k===0?{x:CX,y:CY}:{x:CX,y:-30};
+  nodes.push({x:start.x,y:start.y,tx:0,ty:0});
+  retarget();
+  if(k===0){write();paint();sayAt(0,'');return}
+  busy=true;paint();
+  const gap=Math.max(160,520-k*30);            // a crowded room clinks faster
+  later(()=>cheer(k),300);
+  for(let j=0;j<k;j++){
+    later(()=>{
+      edges.push({a:j,b:k,p:0});
+      tiles.push({col:k-1,row:j,owner:k,p:0});
+      clink();cheer(j);sayAt(j,GUESTS[j].show||GUESTS[j].say);
+      write();
+      if(j===k-1){busy=false;paint()}
+    },600+j*gap);
+  }
+  write();
+}
+
+function sayAt(i,text){said=said.filter(s=>s.i!==i);if(text)said.push({i,text,t:performance.now()})}
+
+function again(){
+  timers.forEach(clearTimeout);timers=[];
+  try{speechSynthesis.cancel()}catch(e){}
+  n=0;nodes=[];edges=[];tiles=[];said=[];ghosts={};mode='stair';busy=false;nextGuest();draw();
+}
+
+function el(tag,a){const e=document.createElementNS('http://www.w3.org/2000/svg',tag);for(const k in a)e.setAttribute(k,a[k]);return e}
+
+function draw(){
+  G.textContent='';
+  const now=performance.now();
+  for(const e of edges){
+    const A=nodes[e.a],B=nodes[e.b],q=1-Math.pow(1-e.p,3);
+    G.appendChild(el('line',{x1:B.x,y1:B.y,x2:B.x+(A.x-B.x)*q,y2:B.y+(A.y-B.y)*q,stroke:GUESTS[e.b].c,'stroke-width':n>12?1.6:2.6,'stroke-linecap':'round','stroke-opacity':.85}));
+  }
+  for(let i=0;i<n;i++){
+    const d=nodes[i],g=GUESTS[i],r=i===0?10:8;
+    G.appendChild(el('circle',{cx:d.x,cy:d.y,r,fill:g.c,stroke:'rgba(0,0,0,.25)','stroke-width':1.2}));
+    const right=d.x>CX+2,below=d.y>CY+2,solo=n===1;
+    const t=el('text',{x:solo?d.x:d.x+(right?14:-14),y:d.y+(solo?-18:(below?18:-12)),'text-anchor':solo?'middle':(right?'start':'end'),class:'name'+(i===0?' you':'')});
+    t.textContent=g.name;G.appendChild(t);
+  }
+  said=said.filter(s=>now-s.t<1400);
+  for(const s of said){
+    const d=nodes[s.i];if(!d)continue;
+    const o=1-Math.max(0,(now-s.t-700)/700);
+    const out=Math.hypot(d.x-CX,d.y-CY)||1;
+    const x=d.x+(d.x-CX)/out*38,y=d.y+(d.y-CY)/out*30+(n===1?-40:0);
+    const t=el('text',{x,y,'text-anchor':x>CX+5?'start':x<CX-5?'end':'middle',class:'said',opacity:o});
+    t.textContent=s.text;G.appendChild(t);
+  }
+  /* the clinks as tiles: a staircase (each guest's clinks in a column of their own), the same tiles
+     rolled into a triangle of dots, or the staircase with a second party's, upside down, making a rectangle */
+  T.textContent='';
+  const k=n-1,size=mode==='rect'?Math.min(30,288/Math.max(5,n),220/Math.max(1,k)):Math.min(30,288/Math.max(5,n)),gap=size>12?2:1,h=size*0.88,sq=Math.min(3,size/8),full=(size-gap)/2;
+  const ease=(a,b)=>a+(b-a)*0.12;
+  for(const t of tiles){
+    let tx,ty,tr;
+    if(mode==='tri'){const j=t.row,i=t.col-j;tx=6+i*size+j*size/2;ty=294-size-j*h;tr=1}
+    else{tx=6+t.col*size;ty=294-(t.row+1)*size;tr=0}
+    if(t.x===undefined){t.x=tx;t.y=ty;t.r=tr}
+    t.x=ease(t.x,tx);t.y=ease(t.y,ty);t.r=ease(t.r,tr);
+    const s=0.5+0.5*t.p,w=(size-gap)*s,off=(size-w)/2;
+    T.appendChild(el('rect',{x:t.x+off,y:t.y+off,width:w,height:w,rx:sq+(w/2-sq)*t.r,fill:GUESTS[t.owner].c,opacity:t.p}));
+  }
+  for(let c=0;c<k;c++)for(let r=c+1;r<=k;r++){
+    const key=c+','+r,g=ghosts[key]||(ghosts[key]={y:-60-(k-r)*size,a:0});
+    const on=mode==='rect';
+    g.y=ease(g.y,on?294-(r+1)*size:-60-(k-r)*size);g.a=ease(g.a,on?0.6:0);
+    if(g.a>0.01)T.appendChild(el('rect',{x:6+c*size+gap/2,y:g.y+gap/2,width:size-gap,height:size-gap,rx:sq,fill:'#8ea2b6',opacity:g.a}));
+  }
+  /* the rectangle's measurements: its width under the base, its height up the right side, then the product */
+  dim=ease(dim,mode==='rect'&&k>0?1:0);
+  if(dim>0.01&&k>0){
+    const L=6,Rx=6+k*size,B=294,Tp=294-n*size,ink=getComputedStyle(document.body).color,o={stroke:ink,'stroke-width':1.2,opacity:dim};
+    const line=(x1,y1,x2,y2)=>T.appendChild(el('line',Object.assign({x1,y1,x2,y2},o)));
+    const txt=(x,y,a,str,cls)=>{const t=el('text',{x,y,'text-anchor':a,fill:ink,opacity:dim,'font-size':cls?19:16});t.textContent=str;T.appendChild(t)};
+    line(L,B+8,Rx,B+8);line(L,B+4,L,B+12);line(Rx,B+4,Rx,B+12);
+    txt((L+Rx)/2,B+24,'middle',String(k));
+    line(Rx+8,Tp,Rx+8,B);line(Rx+4,Tp,Rx+12,Tp);line(Rx+4,B,Rx+12,B);
+    txt(Rx+16,(Tp+B)/2+5,'start',String(n));
+    txt(Rx+16+(String(n).length*9)+14,(Tp+B)/2+6,'start',k+' × '+n+' = '+(k*n),1);
+  }
+}
+function frame(){
+  for(const d of nodes){d.x+=(d.tx-d.x)*0.14;d.y+=(d.ty-d.y)*0.14}
+  for(const e of edges)if(e.p<1)e.p=Math.min(1,e.p+0.07);
+  for(const t of tiles)if(t.p<1)t.p=Math.min(1,t.p+0.1);
+  draw();requestAnimationFrame(frame);
+}
+
+function write(){
+  const total=tiles.length;
+  if(n===0){$('sum').textContent='';$('gloss').textContent='';return}
+  if(n===1){$('sum').textContent='0';$('gloss').textContent='You are alone. Nobody to clink with.';return}
+  const parts=[];for(let c=0;c<n-1;c++){const k=tiles.filter(t=>t.col===c).length;if(k)parts.push(k)}
+  $('sum').textContent=parts.join(' + ')+' = '+total;
+  $('gloss').textContent=n+' guests, '+total+(total===1?' clink.':' clinks.');
+  const k=n-1;
+  $('extra').textContent=mode==='tri'?'Numbers that stack into triangles like this are called triangular numbers. Bowling pins stand in a triangle of 10, and the balls in a pool rack make one of 15.'
+    :mode==='rect'?'Doubling the party fills a rectangle '+k+' wide and '+n+' tall. '+k+' × '+n+' = '+(k*n)+', and half of '+(k*n)+' is '+total+'. So if you know how many guests there are and forgot to count the clinks, multiply the number of guests by one less than that, and divide by 2.':'';
+}
+function paint(){
+  $('next').disabled=busy||n>=MAX;
+  $('next').textContent=n>=MAX?'The room is full':'Next guest';
+  const show=n>=3?'':'none';
+  $('tri').style.display=show;$('pair').style.display=show;
+  $('tri').textContent=mode==='tri'?'Back to the staircase':'Make a triangle';
+  $('pair').textContent=mode==='rect'?'Back to the first party':'Double the party';
+}
+function setMode(m){mode=mode===m?'stair':m;write();paint()}
+$('tri').addEventListener('click',()=>setMode('tri'));
+$('pair').addEventListener('click',()=>setMode('rect'));
+
+$('next').addEventListener('click',nextGuest);
+$('again').addEventListener('click',again);
+$('voices').addEventListener('click',e=>{voices=!voices;e.target.textContent=voices?'Voices on':'Voices off';e.target.setAttribute('aria-pressed',voices);if(!voices)try{speechSynthesis.cancel()}catch(x){}});
+$('glass').addEventListener('click',e=>{glass=!glass;e.target.textContent=glass?'Glasses on':'Glasses off';e.target.setAttribute('aria-pressed',glass);if(glass)clink()});
+again();requestAnimationFrame(frame);
+}
+</script>
+</body>
+</html>

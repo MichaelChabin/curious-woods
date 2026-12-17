@@ -1,5 +1,14 @@
 [
   {
+    "slug": "a-party-with-a-strange-rule",
+    "title": "A Party with a Strange Rule",
+    "href": "active/a-party-with-a-strange-rule.html",
+    "picture": "art/gallery/a-party-with-a-strange-rule-gallery.svg",
+    "frame": "#2f7d78",
+    "frameWidth": 8,
+    "size": "medium"
+  },
+  {
     "slug": "every-way-to-write-your-name",
     "title": "Every Way to Write Your Name",
     "href": "active/every-way-to-write-your-name.html",
