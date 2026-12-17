@@ -143,3 +143,25 @@ Note, 2026-12-10: Events-Daily-2026-12-09-02.md replaces Events-Daily-2026-12-09
 2026-12-10 · Lothagam North · about 2900 BCE · deep · not · read 17
 
 Note, 2026-12-11: Events-Daily-2026-12-10-02.md replaces Events-Daily-2026-12-10.md (the same five events, rechecked by the early-morning retry). Read the new file and leave the old one unread.
+
+2026-12-14 · Surtsey · 1963 · recent · not · read 18
+2026-12-14 · Chipko · 1974 · recent · not · read 18
+2026-12-14 · Vanilla by hand · about 1841 · printing · not · read 18
+2026-12-14 · Bremen cog · about 1380 · iron · shipwreck (a river wreck) · read 18
+2026-12-14 · Sannai-Maruyama · about 2600 BCE · deep · not · read 18
+
+Note, 2026-12-15: Events-Daily-2026-12-14-02.md replaces Events-Daily-2026-12-14.md (the same five events, rechecked by the early-morning retry). Read the new file and leave the old one unread.
+
+2026-12-15 · Nesting dinosaur · 1993 · recent · not · read 18
+2026-12-15 · Hōkūleʻa · 1976 · recent · not · read 18
+2026-12-15 · Götheborg · 1745 · printing · shipwreck · read 18
+2026-12-15 · Mapungubwe rhino · about 1270 · iron · not · read 18
+2026-12-15 · Varna gold · about 4500 BCE · deep · not · read 18
+
+Note, 2026-12-16: Events-Daily-2026-12-15-02.md replaces Events-Daily-2026-12-15.md (the same five events, rechecked by the early-morning retry). Read the new file and leave the old one unread.
+2026-12-16 · Lucy · 1974 · recent · not · dropped 18
+2026-12-16 · Aral Sea · about 1988 · recent · not · read 18
+2026-12-16 · Coffee in Mecca · 1511 · printing · not · read 18
+2026-12-16 · Black Sea ship · about 400 BCE · iron · shipwreck · read 18
+2026-12-16 · Shigir Idol · about 10,000 BCE · deep · not · read 18
+Note, 2026-12-17: Events-Daily-2026-12-16-02.md replaces Events-Daily-2026-12-16.md (the same five events, rechecked by the early-morning retry). Read the new file and leave the old one unread.
