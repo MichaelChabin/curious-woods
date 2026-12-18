@@ -73,6 +73,9 @@ force and friction by their real names, no length limit); the working note is
 `Stories/Project-Notes/Leonardo/Cart-Rethink-Physics.md`. The bench is built, 15 Dec: `prototypes/wound-wheel.html`
 (not served). The version before the rethink is tagged `the-wrong-spring-2026-12-13` in git. **Next:** Michael
 tries the bench; then the regulator (Leonardo's way) beside the bare spring.
+*Vermeer* and *Starry Night*, 18 Dec: the colour sampler now stands in the text as a second,
+full-width copy of the painting with no magnifier; a tap anywhere samples (the *Sample colours* word
+was never seen). Committed and pushed on Michael's word.
 
 **4. The Brain lab and the neurons** (Labs/Brain). Four views ruled 13 Nov; the brain
 bench and the two neuron benches (`two-eyes`, `pond`) are under Experiments.

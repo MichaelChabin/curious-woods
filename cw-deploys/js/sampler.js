@@ -25,6 +25,9 @@
                show or hide its words
      hedge     the page's own words for the doubts, any of { tie, far, fair, close };
                a faded print says "faded", a painting does not
+     loupe     false for a picture that only samples (18 Dec 2026, Michael: the sampling copy
+               of a painting has no magnifier, since she can already zoom). A tap still reads
+               the colour there; a small ring marks the spot, and nothing slides.
 
    Gestures, per Glass Geometry (Rulings, "Gestures across tools"): tap puts the magnifier
    down there, or moves it there; drag the magnifier to slide it; pinch zooms the picture
@@ -55,7 +58,13 @@
     '.cw-sampler .cw-loupe::after{content:"";position:absolute;left:50%;top:50%;width:11px;height:11px;',
     '  margin:-5.5px 0 0 -5.5px;border-radius:50%;border:1px solid rgba(255,255,255,.95);',
     '  box-shadow:0 0 0 1px rgba(42,38,32,.6);}',
-    '@media (max-width:760px){.cw-sampler .cw-loupe{width:116px;height:116px;margin:-58px 0 0 -58px;}}'
+    '@media (max-width:760px){.cw-sampler .cw-loupe{width:116px;height:116px;margin:-58px 0 0 -58px;}}',
+    /* no magnifier: only a ring where she tapped; it does not take the finger */
+    '.cw-sampler.nolens{cursor:crosshair;}',
+    '.cw-sampler .cw-ring{position:absolute;width:14px;height:14px;margin:-7px 0 0 -7px;border-radius:50%;',
+    '  pointer-events:none;display:none;border:1.5px solid rgba(255,255,255,.95);',
+    '  box-shadow:0 0 0 1px rgba(42,38,32,.7),inset 0 0 0 1px rgba(42,38,32,.5);}',
+    '.cw-sampler .cw-ring.on{display:block;}'
   ].join('\n');
   var style = document.createElement('style'); style.textContent = CSS; document.head.appendChild(style);
 
@@ -79,7 +88,9 @@
     var img = frame.querySelector('img');
     img.draggable = false;
     frame.classList.add('cw-sampler');
-    var loupe = document.createElement('div'); loupe.className = 'cw-loupe'; frame.appendChild(loupe);
+    var LENS = opts.loupe !== false;
+    var loupe = document.createElement('div'); loupe.className = LENS ? 'cw-loupe' : 'cw-ring'; frame.appendChild(loupe);
+    if (!LENS) frame.classList.add('nolens');
     var anchorLab = anchors.map(function (a) { return lab(a.rgb); });
 
     var zoom = 1, ox = 0, oy = 0, armed = false, spot = null;
@@ -135,6 +146,7 @@
       var r = frame.getBoundingClientRect();
       loupe.style.left = (spot.u * r.width * zoom + ox) + 'px';
       loupe.style.top = (spot.v * r.height * zoom + oy) + 'px';
+      if (!LENS) { loupe.classList.add('on'); return; }
       var bw = r.width * zoom * POWER, bh = r.height * zoom * POWER, size = loupe.offsetWidth || 148;
       loupe.style.backgroundImage = 'url("' + img.currentSrc + '")';
       loupe.style.backgroundSize = bw + 'px ' + bh + 'px';
@@ -171,7 +183,7 @@
     // a drag elsewhere pans once zoomed, two fingers pinch
     var pts = new Map(), startDist = 0, startZoom = 1, startMid = null, moved = 0, mode = null, last = null;
     function onLoupe(cx, cy) {
-      if (!spot) return false;
+      if (!spot || !LENS) return false;
       var r = frame.getBoundingClientRect(), half = (loupe.offsetWidth || 148) / 2;
       var lx = r.left + spot.u * r.width * zoom + ox, ly = r.top + spot.v * r.height * zoom + oy;
       return Math.hypot(cx - lx, cy - ly) < half;

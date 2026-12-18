@@ -134,6 +134,9 @@ figure.poem figcaption { width: 0; min-width: 100%; }
 .pic .frame { aspect-ratio: var(--pic); width: min(100%, calc(86vh * var(--pic))); margin: 0 auto;
               background: var(--cw-parchment-deep); }
 .pic figcaption { max-width: 760px; margin: 8px auto 0; }
+/* a copy of the painting that only samples colours (18 Dec 2026, Vermeer and Van Gogh): short
+   enough that the picture and what the sampler says fit in one window, so a tap shows its answer */
+.pic.sampling .frame { width: min(100%, calc((100vh - 210px) * var(--pic))); }
 .toolwords { margin: 10px auto 0; display: flex; gap: 26px; flex-wrap: wrap; justify-content: center; }
 
 /* a picture in the text that is only to be looked at — no frame, no magnifier. It fills the

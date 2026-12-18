@@ -19,7 +19,7 @@
   Written straight into active/, so it never had an experiments address and needs no redirect.
 -->
 <title>Van Gogh: Starry Night — Curious Woods</title>
-<link rel="stylesheet" href="../css/story.css?v=2026-09-27b">
+<link rel="stylesheet" href="../css/story.css?v=2026-12-18">
 <style>
   :root { --aspect: calc(1800 / 1425); }   /* the painting's own shape; everything else is ../css/story.css */
 </style>
@@ -44,26 +44,15 @@
           <img id="plateImg" src="../art/stories/van-gogh/van-gogh-starry-night.jpg"
                alt="A night sky rolling in great curls of blue over a sleeping village, with eleven blazing stars and a crescent moon, and a dark cypress tree standing up the left-hand side.">
         </div>
-        <div class="toolwords" id="plateWords"></div>
         <div class="tools" id="toolwords">
           <p class="note">You can zoom this image to see it in detail. Once you've zoomed in, you can
              drag it to see any part you are curious about. You can also tap it to see a magnifier,
              which you can also drag.</p>
           <button class="word" id="dropLoupe" type="button" hidden>Magnifier off</button>
           <button class="word" id="fit" type="button" hidden>Reset</button>
-          <button class="word" id="putBack" type="button" hidden>Put it back</button>
         </div>
         <figcaption>Vincent van Gogh, <i>The Starry Night</i>, June 1889. Oil on canvas, 73.7 &times; 92.1 cm. The Museum of Modern Art, New York.</figcaption>
       </figure>
-      <div class="readout idle" id="readout" hidden>
-        <div class="swatch" id="swatch"></div>
-        <div>
-          <p class="nums" id="nums">&nbsp;</p>
-          <p class="what" id="what">Tap anywhere on the picture.</p>
-          <p class="chem" id="chem"></p>
-          <p class="hedge" id="hedge"></p>
-        </div>
-      </div>
     </div>
 
     <p>If you tap the bright star, to the right of the tallest tree, a magnifier will appear and you can see it in detail.</p>
@@ -104,13 +93,26 @@
 
     <h2>What the sky is made of</h2>
 
-    <div class="tools" id="toolSlot">
-      <button class="word" id="summon" type="button">Sample colours</button>
-    </div>
+    <p>In this version of the painting, you tap anywhere on the canvas, to see a sample of the color, the numbers your computer uses to represent it, and a description of the pigments used to create it.</p>
 
-    <p>Tap <i>Sample colours</i>, then tap anywhere in the picture.</p>
-
-    <div id="plateStage"></div>
+    <figure class="breakout pic sampling" id="samplePic" style="--pic: var(--aspect)">
+      <div class="frame" id="sampleFrame">
+        <img src="../art/stories/van-gogh/van-gogh-starry-night.jpg"
+             alt="The Starry Night again, for sampling its colours.">
+      </div>
+      <div class="toolwords">
+        <button class="word" id="sampleFit" type="button" hidden>Reset</button>
+      </div>
+      <div class="readout idle" id="readout">
+        <div class="swatch" id="swatch"></div>
+        <div>
+          <p class="nums" id="nums">&nbsp;</p>
+          <p class="what" id="what">Tap anywhere on the picture.</p>
+          <p class="chem" id="chem"></p>
+          <p class="hedge" id="hedge"></p>
+        </div>
+      </div>
+    </figure>
 
     <p>The deep blue between the stars is ultramarine. If you have read about the girl with the pearl earring, that is the same blue &mdash; and Vermeer's came out of a mountain in Afghanistan, travelled for a year on the backs of animals, and was worth more than its weight in gold.</p>
 
@@ -186,13 +188,13 @@
 <script src="../js/cw-style.js?v=2026-10-19"></script>
 <script src="../js/cw-time.js?v=2026-11-17"></script>
 <script src="../js/map.js?v=2026-10-24-pinch"></script>
-<script src="../js/sampler.js?v=2026-09-22"></script>
+<script src="../js/sampler.js?v=2026-12-18"></script>
 <script src="../js/timeline.js?v=2026-10-19"></script>
 <script src="../js/stack.js?v=2026-09-22"></script>
 <script>
 (function () {
   'use strict';
-  const CW_VERSION = '2026-11-17 dd1bd3d · dates';   // date + short commit hash; bump in the same commit as any change
+  const CW_VERSION = '2026-12-18 5f60006 · sampling copy';   // date + short commit hash; bump in the same commit as any change
   console.log('van-gogh-starry-night', CW_VERSION);
   window.CW = window.CW || {}; CW.flags = CW.flags || { maya: false };
 
@@ -364,26 +366,27 @@
   }
 
   // ==========================================================================
-  // THE PAINTING: magnifier, zoom, colours
+  // THE PAINTING: magnifier and zoom at the top; a second copy, lower down, samples colours
+  // (18 Dec 2026, Michael: the Sample colours word was never seen, so the sampling copy now
+  // stands in the text at full width, with no magnifier, and a tap anywhere samples)
   // ==========================================================================
-  const plate = document.getElementById('plate');
-  const frame = document.getElementById('frame');
-  const home = document.getElementById('plateHome');
-  const stage = document.getElementById('plateStage');
-  const readout = document.getElementById('readout');
-  const toolwords = document.getElementById('toolwords');
   const el = id => document.getElementById(id);
-  const wDrop = el('dropLoupe'), wFit = el('fit'), wBack = el('putBack'), wSummon = el('summon');
-  const toolSlot = el('toolSlot');
-  const plateWords = el('plateWords');
+  const wDrop = el('dropLoupe'), wFit = el('fit');
+  const tool = cwSampler(el('frame'), ANCHORS, {
+    onState: s => { wDrop.hidden = !s.loupe; wFit.hidden = !s.zoomed; }
+  });
+  wDrop.addEventListener('click', () => tool.drop());
+  wFit.addEventListener('click', () => tool.fit());
 
-  const tool = cwSampler(frame, ANCHORS, {
+  const readout = el('readout'), sFit = el('sampleFit');
+  const sampler = cwSampler(el('sampleFrame'), ANCHORS, {
+    loupe: false,
     hedge: {
       tie: 'Those two come out the same colour here, near enough, so the colour on its own cannot tell them apart. Where they sit in the picture can.',
       far: 'This is some way off any single colour in the painting &mdash; probably two paints laid over each other, or the edge of a brushstroke.',
       fair: 'A fair match. The paint stands half a centimetre off the canvas in places, and casts its own shadows, so nothing here is exact.'
     },
-    onState: s => { wDrop.hidden = !s.loupe; wFit.hidden = !s.zoomed; },
+    onState: s => { sFit.hidden = !s.zoomed; },
     onSample: s => {
       if (s.error) { el('what').textContent = 'The browser will not let the page read this picture.';
                      el('chem').textContent = 'Open the page from the site rather than from a file on disk.';
@@ -394,28 +397,8 @@
       el('what').textContent = s.what; el('chem').innerHTML = s.chem; el('hedge').innerHTML = s.hedge;
     }
   });
-  wDrop.addEventListener('click', () => tool.drop());
-  wFit.addEventListener('click', () => tool.fit());
-
-  wSummon.addEventListener('click', () => {
-    plateWords.appendChild(wFit); plateWords.appendChild(wDrop); plateWords.appendChild(wBack);   // the tool's words go under the painting, where she is already looking
-    stage.appendChild(plate); stage.appendChild(readout);
-    stage.classList.add('open'); home.classList.add('folded');
-    readout.hidden = false; wBack.hidden = false; wSummon.hidden = true;
-    readout.classList.add('idle');
-    el('what').textContent = 'Tap anywhere on the picture.';
-    el('chem').textContent = ''; el('hedge').textContent = ''; el('nums').innerHTML = '&nbsp;';
-    el('swatch').style.background = 'transparent';
-    tool.arm(true); tool.repaint();
-  });
-  wBack.addEventListener('click', () => {
-    stage.classList.remove('open'); home.classList.remove('folded');
-    toolwords.appendChild(wDrop); toolwords.appendChild(wFit); toolwords.appendChild(wBack);
-    home.appendChild(plate); home.appendChild(readout);
-    readout.hidden = true; wBack.hidden = true; wSummon.hidden = false;
-    tool.arm(false); tool.repaint();
-    requestAnimationFrame(() => plate.scrollIntoView({ block: 'center', behavior: 'smooth' }));
-  });
+  sampler.arm(true);
+  sFit.addEventListener('click', () => sampler.fit());
 })();
 </script>
 </body>
