@@ -99,8 +99,11 @@
 
 <footer>curious woods</footer>
 
+<!-- Today's picture: the one work whose picture changes each morning (23 Dec 2026). -->
+<script src="js/picture-days.js?v=2026-12-23"></script>
+<script src="js/picture-today.js?v=2026-12-23"></script>
 <script>
-var CW_VERSION = '2026-09-29 ecb6348'; try { console.log('Curious Woods · ' + document.title + ' · ' + CW_VERSION); } catch (e) {}
+var CW_VERSION = '2026-12-23 e4038121'; try { console.log('Curious Woods · ' + document.title + ' · ' + CW_VERSION); } catch (e) {}
 
 // The wall reads stories/gallery.json — one line per work: slug, title, href, picture, frame,
 // frameWidth, size (`icon` is read as the older name for `picture`). A picture hangs whole, at
@@ -128,7 +131,9 @@ var CW_VERSION = '2026-09-29 ecb6348'; try { console.log('Curious Woods · ' + d
   function choose(works) {
     var finished = readList(FINISHED), kept = readList(KEPT);
     var pool = works.filter(function (w) { return kept.indexOf(w.slug) >= 0 || finished.indexOf(w.slug) < 0; });
-    return shuffle(pool).slice(0, WALL_SIZE);
+    // A work marked `top` hangs first, in the top row, and is not shuffled (Today's picture, 23 Dec 2026).
+    var top = pool.filter(function (w) { return w.top; }), rest = pool.filter(function (w) { return !w.top; });
+    return top.concat(shuffle(rest)).slice(0, WALL_SIZE);
   }
 
   function columnCount(n) {
@@ -153,6 +158,8 @@ var CW_VERSION = '2026-09-29 ecb6348'; try { console.log('Curious Woods · ' + d
       frame.style.setProperty('--f', w.frame || '#6b5a45');
       if (w.frameWidth) frame.style.setProperty('--fw', w.frameWidth + 'px');
       var picture = w.picture || w.icon || '';
+      // A work marked `daily` shows today's picture, whole; its `picture` line is the fallback.
+      if (w.daily && window.cwPictureToday) { try { picture = window.cwPictureToday.tile().picture; } catch (e) {} }
       if (/\.svg$/i.test(picture)) frame.style.setProperty('--mat', '#f4f1e8');   // a drawn mark sits on the wall colour
       var img = document.createElement('img');
       img.src = picture; img.alt = '';

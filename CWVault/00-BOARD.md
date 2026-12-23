@@ -97,6 +97,8 @@ against the rule of three; one should drop to Parked on his word.*
 
 ## Parked — warm
 
+- **Today's Picture** (`active/todays-picture.html`, built 23 Dec 2026 from the project thread *Plan a picture of the day*; see `cw-deploys/MANIFEST.md`). A picture a day for the whole site, hung first on the gallery wall; thirty days banked and approved by Michael. Hung and committed 23 Dec. **Next:** hang the colours and map doors when the palette tool and the Time Lab's globe have addresses, and add seven days a week to `js/picture-days.js`.
+
 Each of these has its full history in `Archive/Board-History-to-2026-12-10.md`; search it
 by name.
 

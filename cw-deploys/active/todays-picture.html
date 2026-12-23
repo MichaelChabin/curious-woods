@@ -1,0 +1,273 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<link rel="icon" type="image/png" href="../art/icons/todays-picture-icon-256.png">
+<link rel="apple-touch-icon" href="../art/icons/todays-picture-icon-256.png">
+<title>Today's picture</title>
+<meta name="apple-mobile-web-app-title" content="Today's picture">
+<meta name="theme-color" content="#f3ecdc">
+<style>
+:root{--ink:#2a241b;--dim:rgba(42,36,27,.7);--paper:#f3ecdc;--panel:#ebe2cc;--word:#546A80;--copper:#b87333;--rule:#c8b89a;color-scheme:light}
+*{box-sizing:border-box}
+html,body{margin:0}
+body{background:var(--paper);color:var(--ink);font-family:Georgia,"Times New Roman",serif;font-size:18px;line-height:1.5;-webkit-text-size-adjust:100%}
+[hidden]{display:none!important}
+.w{font:italic 18px Georgia,serif;color:var(--word);background:none;border:0;padding:8px 0;cursor:pointer;text-align:left;min-height:40px;text-decoration:none;display:inline-block}
+.w:hover{color:#3C5C83}
+.w.on{color:var(--ink);border-bottom:2px solid var(--copper)}
+.w:focus-visible,button:focus-visible,a:focus-visible{outline:2px solid #6b4a1d;outline-offset:2px}
+#top{display:flex;flex-wrap:wrap;gap:2px 22px;align-items:baseline;max-width:700px;margin:0 auto;padding:10px 18px 0}
+main{max-width:700px;margin:0 auto;padding:6px 18px 40px}
+#date{font-size:15px;color:var(--dim);margin:8px 0 10px}
+#date b{font-weight:normal;color:var(--copper);font-style:italic}
+#picbtn{display:block;width:100%;background:none;border:0;padding:0;margin:0;cursor:zoom-in;line-height:0;text-align:center}
+#pic{max-width:100%;max-height:78vh;width:auto;height:auto;box-shadow:0 2px 14px rgba(60,40,20,.28);background:var(--panel)}
+h1{font-size:27px;font-weight:normal;line-height:1.2;margin:20px 0 4px;text-wrap:balance}
+#when{font-size:16px;color:var(--dim);margin:0 0 14px}
+#text p{margin:0 0 14px;max-width:34em}
+#door{margin:2px 0 0}
+#credit{font-size:14px;color:var(--dim);margin:14px 0 6px;max-width:40em}
+#keeprow{border-top:.5px solid var(--rule);margin-top:14px;padding-top:6px;display:flex;flex-wrap:wrap;gap:0 26px;justify-content:space-between}
+#grid,#kgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:18px 14px;margin-top:10px}
+.tile{display:block;text-decoration:none;color:var(--ink);font-size:15px;line-height:1.3}
+.tile img{display:block;width:100%;aspect-ratio:1;object-fit:cover;border-radius:2px;outline:.5px solid rgba(42,36,27,.35);margin-bottom:6px;background:var(--panel)}
+.tile .d{display:block;font-size:13px;color:var(--dim)}
+.tile.today .d{color:var(--copper);font-style:italic}
+.tile.later{opacity:.72}
+h2{font-size:22px;font-weight:normal;margin:14px 0 2px}
+.say{font-size:16px;color:var(--dim);max-width:34em;margin:4px 0 8px}
+#home{max-width:700px;margin:0 auto;padding:0 18px 30px;text-align:center}
+#home .w{font-size:15px;font-style:normal;letter-spacing:.06em;color:#a89878}
+#close{position:fixed;inset:0;background:#1d1913;z-index:10;display:flex;flex-direction:column}
+#closebar{display:flex;gap:26px;padding:4px 18px;background:var(--paper);flex:0 0 auto;flex-wrap:wrap}
+#closescroll{flex:1 1 auto;overflow:auto;-webkit-overflow-scrolling:touch;touch-action:pan-x pan-y pinch-zoom;display:grid;place-items:center}
+#closepic{display:block;max-width:none;user-select:none;-webkit-user-select:none;-webkit-user-drag:none}
+@media (max-width:520px){body{font-size:17px}h1{font-size:24px}#grid,#kgrid{grid-template-columns:repeat(auto-fill,minmax(104px,1fr));gap:14px 10px}}
+</style>
+</head>
+<body>
+<nav id="top" aria-label="Pictures">
+  <a class="w" id="navToday" href="#today">Today's picture</a>
+  <a class="w" id="navSoFar" href="#so-far">Every picture so far</a>
+  <a class="w" id="navKept" href="#kept">Pictures I kept</a>
+</nav>
+
+<main>
+  <section id="dayView">
+    <p id="date"></p>
+    <button id="picbtn" type="button" aria-label="Come closer to the picture"><img id="pic" alt=""></button>
+    <h1 id="title"></h1>
+    <p id="when"></p>
+    <div id="text"></div>
+    <button class="w" id="door" type="button" hidden></button>
+    <p id="credit"></p>
+    <div id="keeprow">
+      <button class="w" id="keep" type="button"></button>
+      <span>
+        <a class="w" id="before" href="#">The day before</a>
+        &nbsp;&nbsp;
+        <a class="w" id="after" href="#">The day after</a>
+      </span>
+    </div>
+  </section>
+
+  <section id="soFarView" hidden>
+    <h2>Every picture so far</h2>
+    <p class="say" id="soFarSay"></p>
+    <div id="grid"></div>
+  </section>
+
+  <section id="keptView" hidden>
+    <h2>Pictures I kept</h2>
+    <p class="say" id="keptSay"></p>
+    <div id="kgrid"></div>
+  </section>
+</main>
+
+<div id="close" hidden>
+  <div id="closebar">
+    <button class="w" id="zin" type="button">Closer</button>
+    <button class="w" id="zout" type="button">Farther</button>
+    <button class="w" id="zback" type="button">Back to the page</button>
+  </div>
+  <div id="closescroll"><img id="closepic" alt=""></div>
+</div>
+
+<footer id="home"><a class="w" href="../index.html">curious woods</a></footer>
+
+<script src="../js/picture-days.js?v=2026-12-23"></script>
+<script src="../js/picture-today.js?v=2026-12-23"></script>
+<script>
+var CW_VERSION = '2026-12-23 e4038121'; try { console.log('Curious Woods · ' + document.title + ' · ' + CW_VERSION); } catch (e) {}
+(function(){
+"use strict";
+var DAYS = window.CW_DAYS;
+var ART = "../art/todays-picture/";
+var KEY = "cw-potd-kept-v1";
+var $ = function(id){ return document.getElementById(id); };
+
+var todayIndex = window.cwPictureToday.index;
+function dateOf(i){
+  return window.cwPictureToday.dateOf(i).toLocaleDateString("en-GB", {weekday:"long", day:"numeric", month:"long"});
+}
+function indexOf(id){ for (var i=0;i<DAYS.length;i++) if (DAYS[i].id===id) return i; return -1; }
+
+// What she kept. Storage may be missing; the page still works without it.
+var kept = [];
+try { kept = JSON.parse(localStorage.getItem(KEY) || "[]") || []; } catch(e){ kept = []; }
+if (!Array.isArray(kept)) kept = [];
+function saveKept(){ try { localStorage.setItem(KEY, JSON.stringify(kept)); } catch(e){} }
+
+function lastOpen(){ return todayIndex(); }
+
+// The doors. "closer" is built in. The other three are hooks: each shows only
+// once its tool has an address. Give href a function of the day, for example
+//   colours:{say:"Pick its colours.", href:function(d){ return "../palette/#" + d.id; }}
+// and the line appears on every day that names that door. Nothing else changes.
+var TIME_LAB = "time-lab.html";   // the Time Lab, beside this page in active/
+var DOORS = {
+  closer:{say:"Come closer."},
+  colours:{say:"Pick its colours.", href:null},
+  map:{say:"See where it is on the map.", href:null},
+  // The lab opens at a year from its link: ?year=1889, minus for BCE.
+  time:{say:"Find it in time.", href:function(d){ return TIME_LAB && d.year != null ? TIME_LAB + "?year=" + d.year : null; }}
+};
+function doorLink(d){ var door = DOORS[d.door]; return door && door.href ? door.href(d) : null; }
+
+var shown = 0;
+function showDay(i){
+  shown = i;
+  var d = DAYS[i], t = todayIndex();
+  $("date").innerHTML = "";
+  $("date").textContent = dateOf(i);
+  if (i === t){ var b=document.createElement("b"); b.textContent="  today"; $("date").appendChild(b); }
+  $("pic").src = ART + "img/" + d.id + ".jpg"; $("pic").alt = d.alt;
+  $("title").textContent = d.title;
+  $("when").textContent = d.when;
+  var tx = $("text"); tx.innerHTML = "";
+  d.text.forEach(function(p){ var e=document.createElement("p"); e.textContent=p; tx.appendChild(e); });
+  var door = DOORS[d.door];
+  if (door && d.door !== "closer" && !doorLink(d)) door = null;   // not hung yet
+  $("door").hidden = !door;
+  if (door){ $("door").textContent = d.id==="temple-that-moved" ? "See where it was on the map." : door.say; }
+  $("credit").textContent = d.credit;
+  $("keep").textContent = kept.indexOf(d.id) >= 0 ? "Kept. Let this picture go" : "Keep this picture";
+  var b4=$("before"), af=$("after");
+  b4.hidden = i === 0; if (i>0) b4.href = "#day-" + DAYS[i-1].id;
+  af.hidden = i >= lastOpen(); if (i<lastOpen()) af.href = (i+1===t) ? "#today" : "#day-" + DAYS[i+1].id;
+  document.title = (i===t ? "Today's picture: " : "") + d.title;
+}
+
+function tile(i, withDate){
+  var d = DAYS[i], t = todayIndex();
+  var a = document.createElement("a");
+  a.className = "tile" + (i===t ? " today" : "") + (i>t ? " later" : "");
+  a.href = i===t ? "#today" : "#day-" + d.id;
+  var im = document.createElement("img"); im.src = ART + "th/" + d.id + ".jpg"; im.alt = d.alt; im.loading = "lazy";
+  var s = document.createElement("span"); s.className = "d";
+  s.textContent = i===t ? "Today" : (i>t ? "Still to come" : dateOf(i));
+  a.appendChild(im); if (withDate) a.appendChild(s); a.appendChild(document.createTextNode(d.title));
+  return a;
+}
+function showSoFar(){
+  var g = $("grid"); g.innerHTML = "";
+  for (var i = lastOpen(); i >= 0; i--) g.appendChild(tile(i, true));
+  var n = todayIndex() + 1;
+  $("soFarSay").textContent = n === 1 ? "Only one so far. There will be another tomorrow." : n + " so far. There will be another tomorrow.";
+}
+function showKept(){
+  var g = $("kgrid"); g.innerHTML = "";
+  var mine = kept.filter(function(id){ return indexOf(id) >= 0; });
+  mine.forEach(function(id){ g.appendChild(tile(indexOf(id), false)); });
+  $("keptSay").textContent = mine.length ? "" : "Nothing here yet. When a picture is one you'd like to see again, keep it.";
+  $("keptSay").hidden = !!mine.length;
+}
+
+function route(){
+  var h = (location.hash || "#today").slice(1), view = "day", i = todayIndex();
+  if (h === "so-far") view = "soFar";
+  else if (h === "kept") view = "kept";
+  else if (h.indexOf("day-") === 0){
+    var k = indexOf(h.slice(4));
+    if (k >= 0 && (k <= lastOpen() || kept.indexOf(DAYS[k].id) >= 0)) i = k;
+  }
+  $("dayView").hidden = view !== "day";
+  $("soFarView").hidden = view !== "soFar";
+  $("keptView").hidden = view !== "kept";
+  $("navToday").classList.toggle("on", view === "day" && i === todayIndex());
+  $("navSoFar").classList.toggle("on", view === "soFar");
+  $("navKept").classList.toggle("on", view === "kept");
+  if (view === "day") showDay(i); else document.title = "Today's picture";
+  if (view === "soFar") showSoFar();
+  if (view === "kept") showKept();
+  window.scrollTo(0, 0);
+}
+
+$("keep").addEventListener("click", function(){
+  var id = DAYS[shown].id, k = kept.indexOf(id);
+  if (k >= 0) kept.splice(k, 1); else kept.unshift(id);
+  saveKept(); showDay(shown);
+});
+$("door").addEventListener("click", function(){
+  var d = DAYS[shown], door = DOORS[d.door];
+  if (d.door === "closer") return openClose();
+  if (doorLink(d)) location.href = doorLink(d);
+});
+
+// Coming closer: the picture at its full size in a pane she can slide about.
+var z = 1, fitW = 0;
+function setZoom(nz){
+  var sc = $("closescroll"), im = $("closepic");
+  var cx = (sc.scrollLeft + sc.clientWidth/2) / (sc.scrollWidth || 1), cy = (sc.scrollTop + sc.clientHeight/2) / (sc.scrollHeight || 1);
+  z = Math.max(1, Math.min(6, nz));
+  im.style.width = Math.round(fitW * z) + "px";
+  sc.scrollLeft = cx * sc.scrollWidth - sc.clientWidth/2;
+  sc.scrollTop = cy * sc.scrollHeight - sc.clientHeight/2;
+  $("zout").disabled = z <= 1; $("zout").style.opacity = z <= 1 ? .4 : 1;
+  $("zin").style.opacity = z >= 6 ? .4 : 1;
+}
+function openClose(){
+  var d = DAYS[shown], im = $("closepic"), sc = $("closescroll");
+  im.src = ART + "img/" + d.id + ".jpg"; im.alt = d.alt;
+  $("close").hidden = false; document.body.style.overflow = "hidden";
+  var p = $("pic"), r = (p.naturalWidth || 4) / (p.naturalHeight || 3);
+  fitW = Math.min(sc.clientWidth, sc.clientHeight * r);
+  z = 1; im.style.width = fitW + "px"; sc.scrollLeft = 0; sc.scrollTop = 0;
+  setZoom(2);
+  $("zback").focus();
+}
+function shutClose(){ $("close").hidden = true; document.body.style.overflow = ""; $("picbtn").focus(); }
+$("picbtn").addEventListener("click", openClose);
+$("zin").addEventListener("click", function(){ setZoom(z * 1.5); });
+$("zout").addEventListener("click", function(){ setZoom(z / 1.5); });
+$("zback").addEventListener("click", shutClose);
+$("closescroll").addEventListener("wheel", function(e){
+  if (!e.ctrlKey) return; e.preventDefault(); setZoom(z * (e.deltaY < 0 ? 1.15 : 1/1.15));
+}, {passive:false});
+// Dragging with a mouse slides the picture, as a finger does.
+(function(){
+  var sc = $("closescroll"), on = false, x=0, y=0;
+  sc.addEventListener("pointerdown", function(e){ if (e.pointerType !== "mouse") return; on = true; x=e.clientX; y=e.clientY; sc.style.cursor="grabbing"; });
+  window.addEventListener("pointermove", function(e){ if (!on) return; sc.scrollLeft -= e.clientX-x; sc.scrollTop -= e.clientY-y; x=e.clientX; y=e.clientY; });
+  window.addEventListener("pointerup", function(){ on = false; sc.style.cursor=""; });
+})();
+document.addEventListener("keydown", function(e){
+  if ($("close").hidden){
+    if ($("dayView").hidden) return;
+    if (e.key === "ArrowLeft" && !$("before").hidden) location.hash = $("before").getAttribute("href");
+    if (e.key === "ArrowRight" && !$("after").hidden) location.hash = $("after").getAttribute("href");
+    return;
+  }
+  if (e.key === "Escape") shutClose();
+  if (e.key === "+" || e.key === "=") setZoom(z * 1.5);
+  if (e.key === "-") setZoom(z / 1.5);
+});
+
+window.addEventListener("hashchange", route);
+route();
+})();
+</script>
+</body>
+</html>

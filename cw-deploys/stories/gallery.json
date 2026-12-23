@@ -115,5 +115,16 @@
     "frame": "#2f4a8a",
     "frameWidth": 8,
     "size": "medium"
+  },
+  {
+    "slug": "todays-picture",
+    "title": "Today's Picture",
+    "href": "active/todays-picture.html",
+    "picture": "art/todays-picture/g/moon-slice.jpg",
+    "frame": "#4a3b2a",
+    "frameWidth": 10,
+    "size": "medium",
+    "top": true,
+    "daily": true
   }
 ]
