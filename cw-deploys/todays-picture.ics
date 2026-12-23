@@ -1,0 +1,446 @@
+BEGIN:VCALENDAR
+VERSION:2.0
+PRODID:-//Curious Woods//Today's Picture//EN
+CALSCALE:GREGORIAN
+METHOD:PUBLISH
+X-WR-CALNAME:Today's Picture
+X-WR-CALDESC:One real picture a day from The Curious Woods.
+REFRESH-INTERVAL;VALUE=DURATION:P1D
+X-PUBLISHED-TTL:P1D
+BEGIN:VEVENT
+UID:moon-slice@curiouswoods.org
+DTSTAMP:20261223T000000Z
+DTSTART;VALUE=DATE:20261223
+DTEND;VALUE=DATE:20261224
+SUMMARY:A slice of the Moon
+DESCRIPTION:Brought to Earth in 1969 (57 years ago)\n\nThis is a piece of t
+ he Moon\, cut so thin that light shines through it. The slice is thinner t
+ han a hair. An astronaut on Apollo 12 picked up the rock and carried it ho
+ me.\n\nhttps://curiouswoods.org/active/todays-picture.html#day-moon-slice
+URL:https://curiouswoods.org/active/todays-picture.html#day-moon-slice
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:blue-hippo@curiouswoods.org
+DTSTAMP:20261224T000000Z
+DTSTART;VALUE=DATE:20261224
+DTEND;VALUE=DATE:20261225
+SUMMARY:A blue hippo
+DESCRIPTION:Made in Egypt about 1900 BCE (about 3\,900 years ago)\n\nThis h
+ ippo is about as long as a pencil. It is made of ground-up sand\, shaped a
+ nd baked until the surface turned to blue glass. The plants painted on its
+  sides are the river plants a real hippo would stand among.\n\nhttps://cur
+ iouswoods.org/active/todays-picture.html#day-blue-hippo
+URL:https://curiouswoods.org/active/todays-picture.html#day-blue-hippo
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:earth-going-down@curiouswoods.org
+DTSTAMP:20261225T000000Z
+DTSTART;VALUE=DATE:20261225
+DTEND;VALUE=DATE:20261226
+SUMMARY:Earth going down
+DESCRIPTION:Photographed on 6 April 2026 (eight months ago)\n\nThe grey gro
+ und is the Moon. The blue curve behind it is Earth. Four astronauts took t
+ his picture as their spacecraft passed around the far side of the Moon. Th
+ ey were the first people to travel there in more than fifty years.\n\nhttp
+ s://curiouswoods.org/active/todays-picture.html#day-earth-going-down
+URL:https://curiouswoods.org/active/todays-picture.html#day-earth-going-dow
+ n
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:durer-rhinoceros@curiouswoods.org
+DTSTAMP:20261226T000000Z
+DTSTART;VALUE=DATE:20261226
+DTEND;VALUE=DATE:20261227
+SUMMARY:A rhinoceros drawn by a man who never saw one
+DESCRIPTION:Printed by Albrecht Dürer in 1515 (511 years ago)\n\nIn 1515 a
+  rhinoceros arrived in Portugal by ship from India. Nobody in Europe had s
+ een one for more than a thousand years. Albrecht Dürer lived far away in 
+ Germany. All he had was a letter describing the animal and a rough sketch.
+ \n\nhttps://curiouswoods.org/active/todays-picture.html#day-durer-rhinocer
+ os
+URL:https://curiouswoods.org/active/todays-picture.html#day-durer-rhinocero
+ s
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:eye-in-the-desert@curiouswoods.org
+DTSTAMP:20261227T000000Z
+DTSTART;VALUE=DATE:20261227
+DTEND;VALUE=DATE:20261228
+SUMMARY:An eye in the desert
+DESCRIPTION:Photographed on 11 January 2001 (25 years ago)\n\nThese rings a
+ re in the Sahara desert\, in a country called Mauritania. They are about 4
+ 0 kilometres across. From the ground you can't tell they are there. People
+  noticed the shape only when they began to fly high above it.\n\nhttps://c
+ uriouswoods.org/active/todays-picture.html#day-eye-in-the-desert
+URL:https://curiouswoods.org/active/todays-picture.html#day-eye-in-the-dese
+ rt
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:painted-bedroom@curiouswoods.org
+DTSTAMP:20261228T000000Z
+DTSTART;VALUE=DATE:20261228
+DTEND;VALUE=DATE:20261229
+SUMMARY:A bedroom with painted walls
+DESCRIPTION:Painted about 50 to 40 BCE (about 2\,070 years ago)\n\nThis is 
+ a bedroom from a house near Pompeii\, in Italy. The walls are flat. The co
+ lumns\, the balconies and the town climbing the hill are all paint. The pa
+ inter wanted the owner to wake up and feel that the walls had gone.\n\nhtt
+ ps://curiouswoods.org/active/todays-picture.html#day-painted-bedroom
+URL:https://curiouswoods.org/active/todays-picture.html#day-painted-bedroom
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:room-you-could-hold@curiouswoods.org
+DTSTAMP:20261229T000000Z
+DTSTART;VALUE=DATE:20261229
+DTEND;VALUE=DATE:20261230
+SUMMARY:A room you could hold
+DESCRIPTION:Built about 1937 (about 90 years ago)\n\nThis looks like the gr
+ eat hall of an English house from the time of Queen Elizabeth I. It is a m
+ odel. Everything in it is one twelfth of its real size. The suits of armou
+ r by the wall are about as tall as your hand.\n\nhttps://curiouswoods.org/
+ active/todays-picture.html#day-room-you-could-hold
+URL:https://curiouswoods.org/active/todays-picture.html#day-room-you-could-
+ hold
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:wheat-field-cypresses@curiouswoods.org
+DTSTAMP:20261230T000000Z
+DTSTART;VALUE=DATE:20261230
+DTEND;VALUE=DATE:20261231
+SUMMARY:Wheat Field with Cypresses
+DESCRIPTION:Painted by Vincent van Gogh in 1889 (137 years ago)\n\nVan Gogh
+  painted this in summer\, in the south of France. Nothing in it holds stil
+ l. The wheat leans\, the clouds roll\, and the tall dark trees\, called cy
+ presses\, twist like flames.\n\nhttps://curiouswoods.org/active/todays-pic
+ ture.html#day-wheat-field-cypresses
+URL:https://curiouswoods.org/active/todays-picture.html#day-wheat-field-cyp
+ resses
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:sea-from-space@curiouswoods.org
+DTSTAMP:20261231T000000Z
+DTSTART;VALUE=DATE:20261231
+DTEND;VALUE=DATE:20270101
+SUMMARY:The sea\, from space
+DESCRIPTION:Photographed on 13 July 2005 (21 years ago)\n\nThe brown shape 
+ is Gotland\, an island in the Baltic Sea. It is more than 100 kilometres l
+ ong. A satellite called Landsat 7 took the picture from about 700 kilometr
+ es up.\n\nhttps://curiouswoods.org/active/todays-picture.html#day-sea-from
+ -space
+URL:https://curiouswoods.org/active/todays-picture.html#day-sea-from-space
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:astrolabe@curiouswoods.org
+DTSTAMP:20270101T000000Z
+DTSTART;VALUE=DATE:20270101
+DTEND;VALUE=DATE:20270102
+SUMMARY:A map of the sky that fits in your hand
+DESCRIPTION:Made by Muhammad Zaman in 1654 or 1655 (about 370 years ago)\n\
+ nThis brass disc is called an astrolabe. It was made in the city of Mashha
+ d\, in Iran. The curly plate on the front is a map of the sky. Each small 
+ point on it stands for one bright star\, and the plate turns the way the s
+ ky turns.\n\nhttps://curiouswoods.org/active/todays-picture.html#day-astro
+ labe
+URL:https://curiouswoods.org/active/todays-picture.html#day-astrolabe
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:leonardo-bear@curiouswoods.org
+DTSTAMP:20270102T000000Z
+DTSTART;VALUE=DATE:20270102
+DTEND;VALUE=DATE:20270103
+SUMMARY:Leonardo's bear
+DESCRIPTION:Drawn by Leonardo da Vinci about 1483 (about 540 years ago)\n\n
+ The whole sheet is about the size of a postcard. Leonardo drew on it with 
+ a point of silver\, not a pencil. Silver leaves a thin grey line\, and the
+  line can't be rubbed out.\n\nhttps://curiouswoods.org/active/todays-pictu
+ re.html#day-leonardo-bear
+URL:https://curiouswoods.org/active/todays-picture.html#day-leonardo-bear
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:saturn-sun-behind@curiouswoods.org
+DTSTAMP:20270103T000000Z
+DTSTART;VALUE=DATE:20270103
+DTEND;VALUE=DATE:20270104
+SUMMARY:Saturn\, with the Sun behind it
+DESCRIPTION:Photographed on 19 July 2013 (13 years ago)\n\nA spacecraft cal
+ led Cassini flew into Saturn's shadow and looked back. The planet is dark 
+ because the Sun is hidden right behind it. The rings glow because sunlight
+  is shining through them\, the way it shines through dust in a room.\n\nht
+ tps://curiouswoods.org/active/todays-picture.html#day-saturn-sun-behind
+URL:https://curiouswoods.org/active/todays-picture.html#day-saturn-sun-behi
+ nd
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:unicorn-garden@curiouswoods.org
+DTSTAMP:20270104T000000Z
+DTSTART;VALUE=DATE:20270104
+DTEND;VALUE=DATE:20270105
+SUMMARY:The unicorn in the garden
+DESCRIPTION:Woven about 1500 (about 525 years ago)\n\nThis is not a paintin
+ g. It is cloth\, taller than a door\, woven one thread at a time from wool
+ \, silk and threads wrapped in silver. The weavers worked from the back an
+ d could see only a small part at once.\n\nhttps://curiouswoods.org/active/
+ todays-picture.html#day-unicorn-garden
+URL:https://curiouswoods.org/active/todays-picture.html#day-unicorn-garden
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:merian-beetle@curiouswoods.org
+DTSTAMP:20270105T000000Z
+DTSTART;VALUE=DATE:20270105
+DTEND;VALUE=DATE:20270106
+SUMMARY:A beetle on a flower
+DESCRIPTION:Painted by Maria Sibylla Merian in 1693 (333 years ago)\n\nMari
+ a Sibylla Merian began keeping caterpillars when she was thirteen. She fed
+  them\, watched them\, and painted what they turned into. In her day many 
+ people believed that insects simply grew out of mud. She knew better\, bec
+ ause she had watched.\n\nhttps://curiouswoods.org/active/todays-picture.ht
+ ml#day-merian-beetle
+URL:https://curiouswoods.org/active/todays-picture.html#day-merian-beetle
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:moon-footprint@curiouswoods.org
+DTSTAMP:20270106T000000Z
+DTSTART;VALUE=DATE:20270106
+DTEND;VALUE=DATE:20270107
+SUMMARY:A footprint on the Moon
+DESCRIPTION:Photographed on 20 July 1969 (57 years ago)\n\nBuzz Aldrin was 
+ one of the first two people to walk on the Moon. He pressed his boot into 
+ the ground and took this picture of the mark. He did it on purpose. Scient
+ ists back on Earth wanted to know how firm the Moon's dust was.\n\nhttps:/
+ /curiouswoods.org/active/todays-picture.html#day-moon-footprint
+URL:https://curiouswoods.org/active/todays-picture.html#day-moon-footprint
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:harp-player@curiouswoods.org
+DTSTAMP:20270107T000000Z
+DTSTART;VALUE=DATE:20270107
+DTEND;VALUE=DATE:20270108
+SUMMARY:The harp player
+DESCRIPTION:Carved about 2750 BCE (about 4\,800 years ago)\n\nA man sits on
+  a chair and plays a harp. He is carved from one piece of white marble\, a
+ nd he is about as tall as a ruler. He comes from a group of small islands 
+ in the sea near Greece.\n\nhttps://curiouswoods.org/active/todays-picture.
+ html#day-harp-player
+URL:https://curiouswoods.org/active/todays-picture.html#day-harp-player
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:stradivari-violin@curiouswoods.org
+DTSTAMP:20270108T000000Z
+DTSTART;VALUE=DATE:20270108
+DTEND;VALUE=DATE:20270109
+SUMMARY:A violin by Stradivari
+DESCRIPTION:Made by Antonio Stradivari in 1711 (315 years ago)\n\nAntonio S
+ tradivari made violins in the town of Cremona\, in Italy\, for about seven
+ ty years. The front of this one is spruce and the back is maple. There is 
+ no metal in the body at all. It is held together with glue.\n\nhttps://cur
+ iouswoods.org/active/todays-picture.html#day-stradivari-violin
+URL:https://curiouswoods.org/active/todays-picture.html#day-stradivari-viol
+ in
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:lena-delta@curiouswoods.org
+DTSTAMP:20270109T000000Z
+DTSTART;VALUE=DATE:20270109
+DTEND;VALUE=DATE:20270110
+SUMMARY:A river reaches the sea
+DESCRIPTION:Photographed on 27 July 2000 (26 years ago)\n\nThe Lena is a ri
+ ver in Siberia\, 4\,400 kilometres long. Here it reaches the Arctic Ocean.
+  The land is so flat that the river can't keep to one path. It splits into
+  hundreds of smaller streams\, and they split again.\n\nhttps://curiouswoo
+ ds.org/active/todays-picture.html#day-lena-delta
+URL:https://curiouswoods.org/active/todays-picture.html#day-lena-delta
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:kings-mother@curiouswoods.org
+DTSTAMP:20270110T000000Z
+DTSTART;VALUE=DATE:20270110
+DTEND;VALUE=DATE:20270111
+SUMMARY:The king's mother
+DESCRIPTION:Carved about 1520 (about 500 years ago)\n\nThis face is carved 
+ from the tusk of an elephant. It is a portrait of Idia\, the mother of a k
+ ing of Benin\, a kingdom in West Africa. Her son wore it at his side on im
+ portant days\, so that she was with him.\n\nhttps://curiouswoods.org/activ
+ e/todays-picture.html#day-kings-mother
+URL:https://curiouswoods.org/active/todays-picture.html#day-kings-mother
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:muybridge-horse@curiouswoods.org
+DTSTAMP:20270111T000000Z
+DTSTART;VALUE=DATE:20270111
+DTEND;VALUE=DATE:20270112
+SUMMARY:A horse\, one moment at a time
+DESCRIPTION:Photographed by Eadweard Muybridge about 1885 (about 140 years 
+ ago)\n\nA galloping horse moves too fast for your eyes to follow. For hund
+ reds of years painters guessed where its legs went\, and they guessed wron
+ g. Eadweard Muybridge set up a row of cameras beside a track. Each one too
+ k its picture a moment after the one before.\n\nhttps://curiouswoods.org/a
+ ctive/todays-picture.html#day-muybridge-horse
+URL:https://curiouswoods.org/active/todays-picture.html#day-muybridge-horse
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:night-shining-white@curiouswoods.org
+DTSTAMP:20270112T000000Z
+DTSTART;VALUE=DATE:20270112
+DTEND;VALUE=DATE:20270113
+SUMMARY:Night-Shining White
+DESCRIPTION:Painted by Han Gan about 750 (about 1\,280 years ago)\n\nNight-
+ Shining White was the favourite horse of an emperor of China. Han Gan pain
+ ted him tied to a post and not liking it. His eye is wide\, his nostrils a
+ re open and his hooves are dancing. The whole horse is made with black ink
+  and a brush.\n\nhttps://curiouswoods.org/active/todays-picture.html#day-n
+ ight-shining-white
+URL:https://curiouswoods.org/active/todays-picture.html#day-night-shining-w
+ hite
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:frost-on-mars@curiouswoods.org
+DTSTAMP:20270113T000000Z
+DTSTART;VALUE=DATE:20270113
+DTEND;VALUE=DATE:20270114
+SUMMARY:Frost on Mars
+DESCRIPTION:Photographed on 8 September 2022 (4 years ago)\n\nThese are san
+ d dunes on Mars\, seen from a spacecraft circling the planet. Wind pushes 
+ them slowly across the ground\, the way it pushes dunes on Earth. The pale
+  crust between them\, and the bright streaks\, are winter frost.\n\nhttps:
+ //curiouswoods.org/active/todays-picture.html#day-frost-on-mars
+URL:https://curiouswoods.org/active/todays-picture.html#day-frost-on-mars
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:harvesters@curiouswoods.org
+DTSTAMP:20270114T000000Z
+DTSTART;VALUE=DATE:20270114
+DTEND;VALUE=DATE:20270115
+SUMMARY:The Harvesters
+DESCRIPTION:Painted by Pieter Bruegel in 1565 (461 years ago)\n\nIt is late
+  summer and the wheat is being cut. Some people are still working. Some ar
+ e eating under a tree\, and one man has fallen fast asleep. In Bruegel's t
+ ime\, painters were mostly paid to paint kings\, saints and rich families.
+  He painted farm workers having lunch.\n\nhttps://curiouswoods.org/active/
+ todays-picture.html#day-harvesters
+URL:https://curiouswoods.org/active/todays-picture.html#day-harvesters
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:tile-wall@curiouswoods.org
+DTSTAMP:20270115T000000Z
+DTSTART;VALUE=DATE:20270115
+DTEND;VALUE=DATE:20270116
+SUMMARY:A wall made of cut tiles
+DESCRIPTION:Made in Isfahan\, Iran\, in 1354 or 1355 (about 670 years ago)\
+ n\nThis stood in the wall of a school in the city of Isfahan. It is taller
+  than a room\, and nothing on it is painted. Every bit of colour is its ow
+ n small piece of baked tile\, cut to shape by hand and fitted against the 
+ next\, like a jigsaw puzzle with thousands of pieces.\n\nhttps://curiouswo
+ ods.org/active/todays-picture.html#day-tile-wall
+URL:https://curiouswoods.org/active/todays-picture.html#day-tile-wall
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:floating-free@curiouswoods.org
+DTSTAMP:20270116T000000Z
+DTSTART;VALUE=DATE:20270116
+DTEND;VALUE=DATE:20270117
+SUMMARY:Floating free
+DESCRIPTION:Photographed on 7 February 1984 (42 years ago)\n\nThe small whi
+ te figure is a man. His name was Bruce McCandless\, and nothing is holding
+  him. No rope ties him to his spacecraft. He is about 100 metres from it\,
+  farther than anyone had ever gone alone.\n\nhttps://curiouswoods.org/acti
+ ve/todays-picture.html#day-floating-free
+URL:https://curiouswoods.org/active/todays-picture.html#day-floating-free
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:steel-and-gold@curiouswoods.org
+DTSTAMP:20270117T000000Z
+DTSTART;VALUE=DATE:20270117
+DTEND;VALUE=DATE:20270118
+SUMMARY:A suit of steel and gold
+DESCRIPTION:Made in Greenwich\, England\, in 1586 (440 years ago)\n\nThis a
+ rmour was made for George Clifford\, who fought in tournaments as the cham
+ pion of Queen Elizabeth I. It is steel\, heated until it turned deep blue\
+ , with patterns in gold. It weighs about 27 kilograms\, as much as a big d
+ og.\n\nhttps://curiouswoods.org/active/todays-picture.html#day-steel-and-g
+ old
+URL:https://curiouswoods.org/active/todays-picture.html#day-steel-and-gold
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:sky-on-a-horse@curiouswoods.org
+DTSTAMP:20270118T000000Z
+DTSTART;VALUE=DATE:20270118
+DTEND;VALUE=DATE:20270119
+SUMMARY:The sky on a horse's back
+DESCRIPTION:Made by Gerhard Emmoser in 1579 (447 years ago)\n\nThe silver b
+ all is a map of the stars\, with the star pictures cut into its surface: a
+  bear\, a swan\, a hunter. A winged horse carries it. The whole thing was 
+ made in Vienna for an emperor who loved clocks and stars.\n\nhttps://curio
+ uswoods.org/active/todays-picture.html#day-sky-on-a-horse
+URL:https://curiouswoods.org/active/todays-picture.html#day-sky-on-a-horse
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:southern-lights@curiouswoods.org
+DTSTAMP:20270119T000000Z
+DTSTART;VALUE=DATE:20270119
+DTEND;VALUE=DATE:20270120
+SUMMARY:The southern lights\, from above
+DESCRIPTION:Photographed on 13 April 2020 (6 years ago)\n\nAn astronaut too
+ k this from the International Space Station\, about 400 kilometres up\, wh
+ ile it was over the Indian Ocean. The thin blue line is the air we breathe
+ \, seen from the side. The green glow above it is called an aurora.\n\nhtt
+ ps://curiouswoods.org/active/todays-picture.html#day-southern-lights
+URL:https://curiouswoods.org/active/todays-picture.html#day-southern-lights
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:childs-bath@curiouswoods.org
+DTSTAMP:20270120T000000Z
+DTSTART;VALUE=DATE:20270120
+DTEND;VALUE=DATE:20270121
+SUMMARY:The Child's Bath
+DESCRIPTION:Painted by Mary Cassatt in 1893 (133 years ago)\n\nNothing much
+  is happening here. A child's feet are being washed. Both of them are look
+ ing down at the water\, and so are you\, because the painter has put you h
+ igh up\, looking down on the scene.\n\nhttps://curiouswoods.org/active/tod
+ ays-picture.html#day-childs-bath
+URL:https://curiouswoods.org/active/todays-picture.html#day-childs-bath
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:temple-that-moved@curiouswoods.org
+DTSTAMP:20270121T000000Z
+DTSTART;VALUE=DATE:20270121
+DTEND;VALUE=DATE:20270122
+SUMMARY:A temple that moved
+DESCRIPTION:Built about 2\,000 years ago\n\nThis temple stood beside the Ri
+ ver Nile in Egypt for about 2\,000 years. In the 1960s Egypt built a great
+  dam across the river\, and the water behind it began to rise. The temple 
+ was going to be drowned.\n\nhttps://curiouswoods.org/active/todays-picture
+ .html#day-temple-that-moved
+URL:https://curiouswoods.org/active/todays-picture.html#day-temple-that-mov
+ ed
+TRANSP:TRANSPARENT
+END:VEVENT
+END:VCALENDAR
