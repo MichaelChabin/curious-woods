@@ -256,7 +256,7 @@
   // World's ground is near-black; until now the page was parchment until its script had run. This runs before
   // anything is drawn: the ground is set, nothing of the page shows until the script below has put it in place
   // (html.arriving), and the Earth does not show until it is ready and stands where the arrival starts (html.earthwait).
-  (function () { var w = new URLSearchParams(location.search).get('w'); if (w != null && w !== '' && !isNaN(+w)) return; var r = document.documentElement; r.style.setProperty('--ground', '#0c0a08'); r.classList.add('arriving', 'earthwait'); })();
+  (function () { var q = new URLSearchParams(location.search), w = q.get('w'); if (w != null && w !== '' && !isNaN(+w)) return; if (q.get('in') === 'time' && (q.get('event') || q.get('year') || q.get('ma'))) return;   /* step 14: a link that names a moment arrives in The World, dark, as the lab opens; &in=time opens it in Time, on parchment */ var r = document.documentElement; r.style.setProperty('--ground', '#0c0a08'); r.classList.add('arriving', 'earthwait'); })();
 </script>
 <script src="../js/cw-style.js?v=2026-10-27b"></script>
 <script src="../js/cw-time.js?v=2026-11-17"></script>
@@ -316,6 +316,15 @@
   .items .head { display: block; color: var(--cw-ink, #2a241c); }
   .items .subs { display: flex; flex-direction: column; gap: 1px; align-items: flex-start; padding-left: 12px; margin-top: 3px; }
   .items .word { font-size: 15px; border-bottom: 0; }
+  #scales .word { white-space: nowrap; }
+  /* step 14: a newcomer's page. The tools wait behind More tools; the bench's notes show only with ?bench=1 */
+  html:not(.tools-open) #liInfo, html:not(.tools-open) #wPick, html:not(.tools-open) #wFull { display: none !important; }
+  html.public #pixelLine, html.public #benchWords { display: none !important; }
+  #wTools { font-size: 15px; font-style: italic; margin-top: 6px; }
+  .story-back { font-size: 14px; font-style: italic; display: block; margin: 0 0 8px; padding: 0; }
+  .world-words .welcome { margin: 0; font-size: 16px; line-height: 20px; color: #ece6d6; background: rgba(12,10,8,0.5); border-radius: 4px; padding: 2px 8px; max-width: 22em; }
+  .welcome.absent, .story-back.absent { display: none; }
+  .items .word .start-date { font-style: normal; font-size: 12px; opacity: 0.7; margin-left: 3px; white-space: nowrap; }   /* step 14: where the line begins */
   .cmd { font-style: italic; }
   .cmd[aria-pressed="true"] { color: var(--cw-copper, #b5652b); border-bottom-color: transparent; }   /* the scale in use, the Earth in use: copper */
   /* the credit at the column's foot (step 3), small, as a story page's references are set */
@@ -543,14 +552,16 @@
   <div class="bench">
     <div class="left" id="words">
       <h1 id="title">Time Lab</h1>
+      <button class="word story-back absent" id="wStory" type="button">back to the story</button>
       <button class="word" id="wHtw" type="button" aria-pressed="false">How this works</button>
       <ul class="items">
         <li><span class="head" id="hFocus">Focus</span><div class="subs" id="cmds"><button class="word cmd" id="wView" type="button">The World</button><button class="word cmd" id="wMap" type="button" style="display:none">Map</button><button class="word cmd" id="wFull" type="button" style="display:none">Full screen</button></div></li>
-        <li><span class="head" id="hInfo">Information</span><div class="subs"><button class="word cmd" id="wPlaces" type="button">Places</button><button class="word cmd" id="wSeas" type="button" style="display:none">Hide shallow seas</button><button class="word cmd" id="wMeasure" type="button">Measure</button><button class="word cmd" id="wSound" type="button">Sound on</button><button class="word cmd" id="wCount" type="button">from the start</button></div></li>
+        <li id="liInfo"><span class="head" id="hInfo">Information</span><div class="subs"><button class="word cmd" id="wPlaces" type="button">Places</button><button class="word cmd" id="wSeas" type="button" style="display:none">Hide shallow seas</button><button class="word cmd" id="wMeasure" type="button">Measure</button><button class="word cmd" id="wSound" type="button">Sound on</button><button class="word cmd" id="wCount" type="button">from the start</button></div></li>
       </ul>
       <button class="word cmd pick" id="wPick" type="button">Pick a time</button>
+      <button class="word" id="wTools" type="button" aria-pressed="false">More tools</button>
     </div>
-    <div class="lower" id="lower"><ul class="items select-years" id="selectYears"><li><span class="head" id="hSelect">Select years</span><div class="subs" id="scales"></div></li></ul><p class="sound-ask" id="soundAsk"><span id="soundAskQ"></span> <button class="word" id="wSoundYes" type="button"></button> · <button class="word" id="wSoundNo" type="button"></button></p><p class="credit" id="credit"></p></div>
+    <div class="lower" id="lower"><ul class="items select-years" id="selectYears"><li><span class="head" id="hSelect">Select start</span><div class="subs" id="scales"></div></li></ul><p class="sound-ask" id="soundAsk"><span id="soundAskQ"></span> <button class="word" id="wSoundYes" type="button"></button> · <button class="word" id="wSoundNo" type="button"></button></p><p class="credit" id="credit"></p></div>
     <div class="main" id="main">
       <div class="earth" id="earthBlock">
         <div id="stage3d" class="stage"></div>
@@ -568,7 +579,7 @@
   <p id="fail"></p>
 </div>
 <!-- The World's own words and ground (steps 9, 10 and 10b): at the upper left How this works, while its panel is closed, and under it Time, back beside it after Pick a time; the dark ground under the timeline -->
-<div class="world-words" id="worldWords"><button class="word absent" id="wHtw2" type="button">How this works</button><div class="row"><button class="word" id="wTime" type="button">Time</button><button class="word absent" id="wPickBack" type="button">back</button></div></div>
+<div class="world-words" id="worldWords"><button class="word absent" id="wHtw2" type="button">How this works</button><div class="row"><button class="word" id="wTime" type="button">Time</button><button class="word absent" id="wPickBack" type="button">back</button><button class="word absent" id="wStory2" type="button">back to the story</button></div><p class="welcome absent" id="welcome"></p></div>
 <div class="world-ground" id="worldGround"></div>
 
 <!-- step 13: the words of the Places panel (moved into it by the script) -->
@@ -588,12 +599,15 @@
 </div>
 
 <script>
-  const CW_VERSION = '2026-12-03 eeedadf · Before dates';   // date + short commit hash; bump in the same commit as any change
+  const CW_VERSION = '2026-12-23 d9bd6182 · hung, a door for stories';   // date + short commit hash; bump in the same commit as any change
   console.log('time-lab', CW_VERSION);
   const $ = id => document.getElementById(id);
   const S = window.CW && window.CW.STYLE;
   if (!S) { $('fail').style.display = 'block'; $('fail').textContent = 'cw-style.js did not load: this page has no colours.'; throw new Error('cw-style.js missing'); }
   const Q = new URLSearchParams(location.search);
+  // Step 14: she came by a link that names a moment (a story, the picture of the day); ?bench=1 shows the bench's own words and notes
+  const BY_LINK = !!(Q.get('event') || Q.get('year') || Q.get('ma')), BENCH = Q.get('bench') === '1';
+  if (!BENCH) document.documentElement.classList.add('public');
   const THIS_YEAR = CW.THIS_YEAR, ICE_YEAR = -10000;   // the ice let go: year 0 after the ice is the store's −10000; this year is 12,026 after the ice
   const LINE_END = 4600;   // million years: the line's far end and the left flag's wall, the mosaic's first tile (the Sun lights at 4,567, where the Earth's own age stops)
   const EARTH_AGE = 4567;  // million years: the Earth's birth, as far back as the Earth can be set (the first 33 tiles show the Earth at its birth)
@@ -629,7 +643,7 @@
     earthMost: 0.66, earthSide: 8,   // and never more than this share of the screen's height, nor wider than its box less this many px on each side (the haze round the ball needs four)
     earthLeast: 160,          // px: on the 4.6 billion the Earth shrinks as far as it must for the same to be in sight, and no further than this (an iPad upright, where something still falls under the fold)
     sizeMs: 400,              // the change from one size to the other
-    evLine: 12, evRow: 13, evRows: 4, evTick: 7, evThin: 3,   // the events under the line, as the deep timeline draws them: the line to the first label row, a row's height, rows at most, a short line's length, marks closer than this thinned
+    evLine: 12, evRow: 13, evRows: 4, evTick: 7, evThin: 3, evNames: 12,   // the events under the line, as the deep timeline draws them: the line to the first label row, a row's height, rows at most, a short line's length, marks closer than this thinned
     handleReach: 14,          // px from the handle a press still takes hold of it
     // step 11: the arrows at the ends of the line, Measure's markers, the shallow seas
     arrow: { gap: 12, w: 30, edge: 28, double: 1000, tiles: 10 },   // gap: px between an end of the line and its arrow; w: the arrow's length; edge: px from the window's edge within which a finger dragging outward is holding there, and the span keeps growing; double: ms held there for the span to double; tiles: the least span an arrow can make, in tiles of the mosaic she is on
@@ -697,7 +711,9 @@
     soundVol: 0.22            // the move's sound, at most
   };
   const WORDS = {
-    scales: ['4.6 billion', 'Complex life', 'Humans', 'Civilization', 'Writing', 'Paper', 'Machines', 'Computing'],   // step 6: eight spans, every one to now
+    scales: ['4.6 billion', 'Complex life', 'Humans', 'Civilization', 'Writing', 'Paper', 'Machines', 'Computing'],
+    // step 14 (Michael, 23 Dec 2026): the list is headed Select start, and each word says where its line begins: a name, then the date
+    starts: [['Formation', '4.6 Ga'], ['Complex life', '720 Ma'], ['Humans', '1 Ma'], ['Civilization', '10,000 BCE'], ['Writing', '3300 BCE'], ['Paper', '200 BCE'], ['Machines', '1720'], ['Computing', '1950']],   // step 6: eight spans, every one to now
     explain: [
       'Each tile is a million years. Each large square is 100 million. Each row is a billion.',
       'Each tile is a million years. Each block is 200 million.',
@@ -731,7 +747,7 @@
     htwTiles: ['million', 'million', 'thousand', 'ten', 'ten', 'ten', 'year', 'year'],
     htwTime: [
       'The tiles are grouped by colour. Each colour is a period, named for something that marked it, like dinosaurs or thick ice. Tap a period to read about it. Then tap *select*, and its tiles gather into a line above the timeline. *unselect* puts them back.',
-      'You can also drag across the tiles to mark any span of years you like. Under *Select years* there are other mosaics, every one running to now: the whole 4.6 billion, Complex life, Humans, Civilization, Writing, Paper, Machines and Computing.',
+      'You can also drag across the tiles to mark any span of years you like. Under *Select start* there are other mosaics, every one running to now: the whole 4.6 billion, Complex life, Humans, Civilization, Writing, Paper, Machines and Computing.',
       'Below the mosaic is a timeline. It shows the span you chose and the events in it. Tap an event to find out more. Drag the round marker along the line and the Earth goes to that year.',
       'There is an arrow at each end of the timeline. Drag one inward to look at fewer years, or outward to take in more. When you let go, the line stretches to fit.',
       'Tap *The World* to fill the entire window with the Earth.'
@@ -1693,7 +1709,7 @@
 
   // ---------- Select years: the eight spans, the one in use in copper ----------
   const scaleEls = WINDOWS.map((w, k) => {
-    const b = document.createElement('button'); b.type = 'button'; b.className = 'word cmd'; b.textContent = WORDS.scales[k]; b.setAttribute('aria-pressed', k === 0 ? 'true' : 'false');
+    const b = document.createElement('button'); b.type = 'button'; b.className = 'word cmd'; b.textContent = WORDS.starts[k][0] + ' '; { const d = document.createElement('span'); d.className = 'start-date'; d.textContent = WORDS.starts[k][1]; b.appendChild(d); } b.setAttribute('aria-pressed', k === 0 ? 'true' : 'false');
     b.addEventListener('click', () => setWindow(k, true)); $('scales').appendChild(b); return b;
   });
   // a span chosen under Select years: its mosaic, the line its whole span (step 4). It moves where the new span lies
@@ -2291,14 +2307,36 @@
   const PREC = { decade: 10, century: 100, millennium: 1000 };
   const esc = s => String(s == null ? '' : s).replace(/&/g, '&amp;').replace(/</g, '&lt;');
   function eventsOnLine() { const first = e => e === know.event ? 1 : 0; return events.filter(e => e.ma <= STR.b + EPS && e.ma >= STR.a - EPS).sort((p, q) => first(q) - first(p) || (q.weight || 1) - (p.weight || 1) || q.ma - p.ma); }   // step 12: the selected event first, so it always has its name
+  // Step 14 (Michael, 23 Dec 2026): a calmer line. However many events the span holds, about LOOK.evNames of them
+  // are named (?names= on the bench; 0: every name that fits, as before). First the selected event and the ones the
+  // address names (?event=, and a story's own list, ?with=id,id); then the line is cut into that many equal stretches
+  // and the heaviest event in each is named (of equals, the one nearest the stretch's middle), so a crowded decade
+  // cannot take every name and a quiet century still has one. Every other event is a short line: she sees that more
+  // happened there, and bringing an arrow in names more of them.
+  const NAMES = { n: Q.get('names') != null && Q.get('names') !== '' && !isNaN(+Q.get('names')) ? Math.max(0, Math.round(+Q.get('names'))) : LOOK.evNames,
+    story: new Set(((Q.get('with') || '') + ',' + (Q.get('event') || '')).split(/[,?&]/).map(x => x.trim()).filter(Boolean)) };
+  function namedOnLine(on) {   // the events that may carry a name, in the order they are given room; null: all of them
+    if (!NAMES.n) return null;
+    const pinned = on.filter(e => e === know.event || NAMES.story.has(e.id));
+    const x0 = xOf(STR.b), x1 = xOf(STR.a), bw = (x1 - x0) / NAMES.n || 1, bOf = e => Math.max(0, Math.min(NAMES.n - 1, Math.floor((xOf(e.ma) - x0) / bw)));
+    const taken = new Set(pinned.map(bOf)), best = [];
+    on.forEach(e => {
+      if (pinned.includes(e)) return;
+      const k = bOf(e); if (taken.has(k)) return;
+      const d = Math.abs(xOf(e.ma) - (x0 + (k + 0.5) * bw)), cur = best[k];
+      if (!cur || (e.weight || 1) > (cur.e.weight || 1) || ((e.weight || 1) === (cur.e.weight || 1) && d < cur.d)) best[k] = { e, d };
+    });
+    return pinned.concat(best.filter(Boolean).map(x => x.e).sort((p, q) => (q.weight || 1) - (p.weight || 1) || q.ma - p.ma));
+  }
   function placeEvents() {   // which marks get a label, and in which row; the rest are short lines
     const rows = [], drawn = [], labels = [], ticks = [];
-    eventsOnLine().forEach(e => {
+    const on = eventsOnLine(), named = namedOnLine(on), order = named ? named.concat(on.filter(e => !named.includes(e))) : on;
+    order.forEach(e => {
       const mx = xOf(e.ma);
       if (drawn.some(dx => Math.abs(dx - mx) < LOOK.evThin)) return;
       drawn.push(mx);
       const lw = e.label.length * 5.6 + 8, lx0 = mx - lw / 2, lx1 = mx + lw / 2; let placed = false;
-      for (let r = 0; r < LOOK.evRows && !placed; r++) {
+      for (let r = 0; (!named || named.includes(e)) && r < LOOK.evRows && !placed; r++) {
         if (!rows[r]) rows[r] = [];
         if (!rows[r].some(sp => !(lx1 < sp[0] || lx0 > sp[1]))) { rows[r].push([lx0, lx1]); labels.push({ e, mx, row: r }); placed = true; }
       }
@@ -2360,7 +2398,11 @@
     stopFace();
     const E = lab.earth, pl = placeOfEvent(e), n = ++FACE.n, t0 = performance.now();
     if (!pl || !E || !E.placeThen || !E.aim) { setYear(e.ma, false, true); return; }
-    if (reduced()) { setYear(e.ma, false, true); E.placeThen(pl.lon, pl.lat, Math.min(EARTH_AGE, e.ma)).then(p => { if (n === FACE.n && !E.held()) E.aim(p.lon, 0, 0); }); return; }
+    // Step 14 (Michael, 23 Dec 2026): upright only while the whole Earth is in sight. Once she has come closer, a place far
+    // north or south of the middle would be off the screen, so the globe tips to the place's own latitude as well
+    // (the Earth caps the tilt, as it does under her finger).
+    const latFor = p => { const t = E.turn && E.turn(), h = E.home && E.home(); return t && h && p && p.lat != null && t.dist < h.dist * 0.92 ? p.lat : 0; };
+    if (reduced()) { setYear(e.ma, false, true); E.placeThen(pl.lon, pl.lat, Math.min(EARTH_AGE, e.ma)).then(p => { if (n === FACE.n && !E.held()) E.aim(p.lon, latFor(p), 0); }); return; }
     const travel = LOOK.face.travel && Math.abs(lab.ma - e.ma) > EPS;
     if (!travel) setYear(e.ma, false, true);
     else {   // the handle sets off at once; the globe as soon as the place is known (the pieces are in hand after the first ring)
@@ -2378,7 +2420,7 @@
     }
     E.placeThen(pl.lon, pl.lat, Math.min(EARTH_AGE, e.ma)).then(p => {
       if (n !== FACE.n || E.held()) return;   // another event since, or her finger is on the globe: hers
-      E.aim(p.lon, 0, Math.max(200, LOOK.face.ms - (performance.now() - t0)));   // to land with the handle
+      E.aim(p.lon, latFor(p), Math.max(200, LOOK.face.ms - (performance.now() - t0)));   // to land with the handle
     });
   }
   function tapEvent(e) { leaveArrive(); faceEvent(e); showEvent(e); }
@@ -2891,6 +2933,26 @@
   }
   $('wPick').textContent = WORDS.pick; $('wPickBack').textContent = WORDS.back;
   $('wPick').addEventListener('click', () => pickTime());
+  // ---------- Step 14: a newcomer's page ----------
+  // More tools: Information and Pick a time wait behind one word in Time (in The World they are in How This Works already).
+  $('wTools').addEventListener('click', () => { const on = root.classList.toggle('tools-open'); $('wTools').textContent = on ? 'Fewer tools' : 'More tools'; $('wTools').setAttribute('aria-pressed', on ? 'true' : 'false'); FIT.key = ''; layout(); draw(); });
+  // The way back: when she came by a link from another page of this site, a word takes her back there.
+  (function () {
+    let from = null; try { const r = document.referrer && new URL(document.referrer); if (r && r.origin === location.origin && r.pathname !== location.pathname) from = r; } catch (e) {}
+    if (!BY_LINK || !from || history.length < 2) return;
+    const word = /\/active\//.test(from.pathname) ? 'back to the story' : 'go back';
+    ['wStory', 'wStory2'].forEach(id => { const b = $(id); b.textContent = word; b.classList.remove('absent'); b.addEventListener('click', () => history.back()); });
+  })();
+  // The welcome: one line in The World saying where she is, until she moves the year herself.
+  function welcome(ma) {
+    const yrs = ma * 1e6, y = Math.round(THIS_YEAR - yrs); let w;
+    if (yrs < THIS_YEAR - ICE_YEAR + 0.5) w = y > 0 ? 'in ' + y : 'in ' + (-y >= 10000 ? fmt(-y) : String(-y)) + ' BCE';
+    else if (yrs < 1e6) w = fmt(Math.round(yrs / 1000) * 1000) + ' years ago';
+    else if (ma < 1000) w = (ma < 10 ? +ma.toFixed(1) : Math.round(ma)) + ' million years ago';
+    else w = +(ma / 1000).toFixed(2) + ' billion years ago';
+    const el = $('welcome'); el.textContent = 'This is the Earth ' + w + '.'; el.classList.remove('absent');
+    const gone = () => el.classList.add('absent'); $('trackCol').addEventListener('pointerdown', gone, true);
+  }
   $('wPickBack').addEventListener('click', pickBack);
 
   // ---------- the fade (step 9's bench switch; on by default since step 10) ----------
@@ -2949,7 +3011,7 @@
   const keepIn = (el, x, y) => { const pad = LOOK.panelPad; return { x: Math.round(Math.max(pad, Math.min(window.innerWidth - el.offsetWidth - pad, x))), y: Math.round(Math.max(pad, Math.min(window.innerHeight - el.offsetHeight - pad, y))) }; };
   const putUp = (el, cut) => { el.style.display = ''; if (!cut) void el.offsetWidth; el.style.opacity = '1'; };   // on the screen (cw-panel's own show waits for a frame)
   const putAway = el => { el.style.opacity = '0'; el.style.display = 'none'; };
-  const HTW2 = { open: true, at: null, up: false, anim: null, timer: null, flights: 0 };   // open: as she left it (open when the page opens); at: where she left it; up: on the screen
+  const HTW2 = { open: !BY_LINK, at: null, up: false, anim: null, timer: null, flights: 0 };   // open: as she left it (open when the page opens); at: where she left it; up: on the screen
   const TOOLP = [];   // the tool panels: { id, pn, open, up, both, ats: where she left it, by view }
   function standingPanels() { const out = []; if (htw2 && HTW2.up && lab.view === 'world') out.push(restBox(htw2.el)); TOOLP.forEach(t => { if (t.up) out.push(restBox(t.pn.el)); }); return out; }
   const htw2 = window.CW.createInfoPanel ? (() => {
@@ -3163,7 +3225,7 @@
   //   ringed on the globe. A tap on the event opens its panel, as always.
   //   Under reduced motion: a cut to the event, no flash. If she takes hold of the line or the globe on the way in,
   //   everything stays where it is at that moment, and is hers (leaveArrive).
-  const ARRIVE = { on: !(Q.get('w') != null && Q.get('w') !== '' && !isNaN(+Q.get('w'))), state: 'wait', id: null, e: null, from: null, lon0: null, lon1: null, raf: null, timer: null, t0: 0, noEarth: false, flash: Q.get('flash') !== '0', shownAt: null };   // state: wait (for the store and the Earth), ready (placed, the Earth coming), run (the ease), done
+  const ARRIVE = { on: !(Q.get('w') != null && Q.get('w') !== '' && !isNaN(+Q.get('w'))) && !(Q.get('in') === 'time' && (Q.get('event') || Q.get('year') || Q.get('ma'))), state: 'wait', id: null, e: null, from: null, lon0: null, lon1: null, raf: null, timer: null, t0: 0, noEarth: false, flash: Q.get('flash') !== '0', shownAt: null };   // state: wait (for the store and the Earth), ready (placed, the Earth coming), run (the ease), done
   function showEarth() {   // the dark has waited long enough
     if (!root.classList.contains('earthwait')) return;
     if (reduced()) $('stage3d').style.transition = 'none';
@@ -3173,7 +3235,7 @@
   function arrive() {   // called when the store has loaded, when the Earth has stood up, and if it could not; it acts once it has the store and the Earth (or knows there is none)
     const A = ARRIVE, AL = LOOK.arrival;
     if (!A.on || A.state !== 'wait' || !events.length || (!lab.earth && !A.noEarth)) return;
-    const e = events.find(x => (x.rec.label || x.label) === LOOK.arriveLabel) || events.find(x => x.id === LOOK.arrive);
+    const e = (LINK.on && LINK.e) || events.find(x => (x.rec.label || x.label) === LOOK.arriveLabel) || events.find(x => x.id === LOOK.arrive);   // step 14: a link's event, or the first trilobites
     if (!e) { A.state = 'done'; showEarth(); return; }
     A.id = e.id; A.e = e; A.state = 'ready';
     const calm = reduced() || !lab.earth, pl = placeOfEvent(e);
@@ -3216,6 +3278,7 @@
     setYear(A.e.ma, false, true);
     if (A.lon1 != null && lab.earth && lab.earth.spin) lab.earth.spin(A.lon1, true);
     setSelected(A.e);
+    if (LINK.on && LINK.e === A.e) showEvent(A.e);   // step 14: she came for this event, so its panel is open
   }
   function leaveArrive() {   // she took hold of the line or the globe, or tapped an event, on the way in
     const A = ARRIVE; if (A.state !== 'ready' && A.state !== 'run') return;
@@ -3258,11 +3321,45 @@
   // Step 10: the lab opens on Complex life, on every screen (Michael: showing all 4.6 billion years is neat, but not the
   // point). The 4.6 billion is first under Select years, one tap away. ?w= opens on another (0 the 4.6 billion … 7 Computing).
   // Step 10b: and in The World, at the first trilobites (ARRIVE), unless the address names a span, which opens in Time.
-  setWindow(!ARRIVE.on ? Math.max(0, Math.min(WINDOWS.length - 1, Math.round(+Q.get('w')))) : 1, true, true);
+  setWindow(!ARRIVE.on && Q.get('w') != null && Q.get('w') !== '' && !isNaN(+Q.get('w')) ? Math.max(0, Math.min(WINDOWS.length - 1, Math.round(+Q.get('w')))) : 1, true, true);
   if (ARRIVE.on) setView('world', true);
   root.classList.remove('arriving');   // step 12: the page as it opens, in place; until here nothing was drawn but the dark
   setTimeout(() => { if (!reduced()) root.classList.add('eased'); }, 900);   // from here on a change of the Earth's size is eased (never the first sizing, never under reduced motion)
-  loadAll().then(() => { WINDOWS.forEach(w => build(w)); lendMores(); FIT.key = ''; layout(); renderPanel(); renderStretch(); arrive(); }).catch(e => { console.error(e); $('fail').style.display = 'block'; $('fail').textContent = 'The events or the sea curve did not load: ' + e.message; });
+  // ---------- Step 14 (23 Dec 2026): a link names a moment ----------
+  // A story or the picture of the day sends her here with the moment in the address:
+  //   ?event=<id>   an event of the store: the line on the smallest span under Select years that holds it, the handle
+  //                 on it, its panel open, the Earth turned to its place as that ground stood then
+  //   ?year=1889    a calendar year (BCE as a minus: ?year=-3300): the same, with no event chosen
+  //   ?ma=252       millions of years ago, for deep time
+  // She arrives in The World (Michael, 23 Dec 2026), dark from the first paint: for an event, by the lab's own arrival
+  // (the handle eases onto it, the Earth turns to its place), and then its panel opens; for a bare year, a cut to that
+  // year. &in=time opens in Time instead, on parchment, the tiles over the line. An id the store does not hold, or a
+  // year that is no number, opens the lab as it always opens.
+  const LINK = { on: false, e: null, ma: null, faced: false };
+  function openLink() {   // called once the store has loaded, before arrive()
+    const LQ = new URLSearchParams(location.search.replace(/\?/g, '&'));   // forgiving: a second ? typed where an & belongs still reads
+    const num = k => { const v = LQ.get(k); return v != null && v !== '' && !isNaN(+v) ? +v : null; };
+    const id = LQ.get('event'), e = id ? events.find(x => x.id === id) : null;
+    const ma = e ? e.ma : num('ma') != null ? num('ma') : num('year') != null ? CW.yearToMa(num('year')) : null;
+    if (ma == null || isNaN(ma)) return;
+    LINK.on = true; LINK.e = e; LINK.ma = Math.max(0, Math.min(LINE_END, ma));
+    welcome(LINK.ma);
+    let k = 0; WINDOWS.forEach((w, j) => { if (w.spanMa >= LINK.ma - 1e-12 && w.spanMa < WINDOWS[k].spanMa) k = j; });   // the smallest span that holds it, as Pick a time chooses
+    setWindow(k, true, true);
+    if (ARRIVE.on) {   // The World
+      if (!e) { ARRIVE.state = 'done'; setYear(LINK.ma, false, false); showEarth(); }   // a bare year: nothing to ease onto
+      return;   // an event: arrive() carries her there
+    }
+    setYear(LINK.ma, false, !!e);
+    if (e) showEvent(e);
+    linkFace();
+  }
+  function linkFace() {   // once the Earth has stood up: turned to the event's place, upright, as Pick a time arrives
+    if (ARRIVE.on || !LINK.on || LINK.faced || !LINK.e || !lab.earth || !lab.earth.faceUpright) return;
+    const place = LINK.e.rec.place, where = place && place.lon != null ? place : LINK.e.rec.placeNow;
+    if (where && where.lon != null) { LINK.faced = true; lab.earth.faceUpright(where.lon, where.lat, Math.min(EARTH_AGE, LINK.ma)); }
+  }
+  loadAll().then(() => { WINDOWS.forEach(w => build(w)); lendMores(); FIT.key = ''; layout(); renderPanel(); renderStretch(); openLink(); arrive(); }).catch(e => { console.error(e); $('fail').style.display = 'block'; $('fail').textContent = 'The events or the sea curve did not load: ' + e.message; });
   window.addEventListener('resize', relayout);
   if (window.ResizeObserver) { new ResizeObserver(() => { layout(); renderStretch(); }).observe($('glassBox')); const ro = new ResizeObserver(placeSelect); ro.observe($('main')); ro.observe($('words')); }
 
@@ -3296,7 +3393,7 @@
     year: () => lab.ma, setYear, handleX, xOf, maOf, events: () => events, onLine: eventsOnLine, placed: placeEvents, tapEvent: id => { const e = events.find(x => x.id === id); if (e) tapEvent(e); return !!e; }, rec: () => know.event && know.event.rec, openMore: () => { if (know.event) openMore(know.event.rec); },
     fit: () => Object.assign({}, FIT), eventDate, agoParen, periodOf, count: { set: setCount, fromStart: () => COUNT.fromStart, yearWord, yearSpan, yearPhrase }, mapWord: () => $('wMap').textContent, full: { kind: FULL, on: isFull, page: setFullPage, touch: TOUCH }, nesting: k => nesting(WINDOWS[k]), handleWord: () => labelH.textContent, labels: () => [labelEls[1], labelH, labelEls[0], spanWord].map(el => el.textContent + ' @ ' + el.style.left + (el.style.visibility === 'hidden' ? ' (not drawn)' : '') + (el.classList.contains('up') ? ' (up)' : '')),
     setFlat, flat: () => lab.flat, flatWord, knowing, tellYear, reduced, detent: DETENT, turnBench: TURN, tilt: TILT, tree: { list: k => { const l = treeList(WINDOWS[k]); return l && l.map(t => ({ n: t.rec.name, from: t.rec.from, to: t.rec.to, c: t.c })); } }, htwSpan, ground: () => GROUND.u, build: { on: () => BUILD.on, set: on => { BUILD.on = !!on; BUILD.done = false; }, done: () => BUILD.done, running: () => !!BUILD.run, hold: holdBuild, finish: endBuild, last: () => BUILD.last, phase: () => BUILD.run && BUILD.run.phase, count: () => $('buildCount').style.display === 'none' ? null : $('buildCount').textContent }, fullscreen: { on: isFull, enter: enterFull, exit: exitFull, available: FS },
-    attachEarth: api => { lab.earth = api; api.setPlaces(state.cities); if (api.ground) api.ground(rgbStr(mix(PARCH, DARK, GROUND.u))); lab.canFlat = !!api.setFlat; if (lab.canFlat) $('wMap').style.display = ''; flatWord(false); if (api.setCoasts) { $('wCoasts').style.display = ''; api.setCoasts(state.coasts); } if (api.setMarkers) { $('wMarkers').style.display = ''; api.setMarkers(state.markers); } if (api.setGrid) api.setGrid(state.grid); if (api.setShelf) { $('wShelf').style.display = ''; setShelf(SHELF.on); } if (api.setSeas) { $('wSeas').style.display = ''; api.setSeas(SEAS.on); if (api.setSeasStrength) api.setSeasStrength(LOOK.seas.strengths[SEAS.name]); } setYear(lab.ma, lab.rough, lab.ofEvent); renderPanel(); tellPlace(); arrive(); },
+    attachEarth: api => { lab.earth = api; api.setPlaces(state.cities); if (api.ground) api.ground(rgbStr(mix(PARCH, DARK, GROUND.u))); lab.canFlat = !!api.setFlat; if (lab.canFlat) $('wMap').style.display = ''; flatWord(false); if (api.setCoasts) { $('wCoasts').style.display = ''; api.setCoasts(state.coasts); } if (api.setMarkers) { $('wMarkers').style.display = ''; api.setMarkers(state.markers); } if (api.setGrid) api.setGrid(state.grid); if (api.setShelf) { $('wShelf').style.display = ''; setShelf(SHELF.on); } if (api.setSeas) { $('wSeas').style.display = ''; api.setSeas(SEAS.on); if (api.setSeasStrength) api.setSeasStrength(LOOK.seas.strengths[SEAS.name]); } setYear(lab.ma, lab.rough, lab.ofEvent); renderPanel(); tellPlace(); arrive(); linkFace(); },
     noEarth: () => { ARRIVE.noEarth = true; if (ARRIVE.state === 'wait' && !events.length) showEarth(); arrive(); },   // step 12: the 3D view could not start: nothing to wait for
     arrival: { state: () => ARRIVE.state, of: () => Object.assign({}, ARRIVE, { e: ARRIVE.e && ARRIVE.e.id, raf: !!ARRIVE.raf, timer: !!ARRIVE.timer }), land: landArrive, hold: u => { if (ARRIVE.state === 'ready') { stopArrive(); showEarth(); ARRIVE.state = 'run'; } if (ARRIVE.state !== 'run') return false; stopArrive(); arriveAt(u); return true; }, flash: () => { handleEl.classList.remove('flash'); void handleEl.offsetWidth; handleEl.classList.add('flash'); }, waiting: () => root.classList.contains('earthwait') },
     warmSpells: () => { const w = W_HUM; if (!w.built) build(w); const runs = []; let cur = null; for (let i = 0; i < w.real; i++) { const warm = w.warmOf[i]; if (warm && !cur) cur = [i, i]; else if (warm) cur[1] = i; else if (cur) { runs.push(cur); cur = null; } } if (cur) runs.push(cur); return runs.map(([a, b]) => [(1000 - a) * 1000, (999 - b) * 1000]); },
