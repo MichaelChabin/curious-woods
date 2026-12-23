@@ -19,6 +19,11 @@ DESCRIPTION:Brought to Earth in 1969 (57 years ago)\n\nThis is a piece of t
  me.\n\nhttps://curiouswoods.org/active/todays-picture.html#day-moon-slice
 URL:https://curiouswoods.org/active/todays-picture.html#day-moon-slice
 TRANSP:TRANSPARENT
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:A slice of the Moon
+TRIGGER:PT9H
+END:VALARM
 END:VEVENT
 BEGIN:VEVENT
 UID:blue-hippo@curiouswoods.org
@@ -33,6 +38,11 @@ DESCRIPTION:Made in Egypt about 1900 BCE (about 3\,900 years ago)\n\nThis h
  iouswoods.org/active/todays-picture.html#day-blue-hippo
 URL:https://curiouswoods.org/active/todays-picture.html#day-blue-hippo
 TRANSP:TRANSPARENT
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:A blue hippo
+TRIGGER:PT9H
+END:VALARM
 END:VEVENT
 BEGIN:VEVENT
 UID:earth-going-down@curiouswoods.org
@@ -48,6 +58,11 @@ DESCRIPTION:Photographed on 6 April 2026 (eight months ago)\n\nThe grey gro
 URL:https://curiouswoods.org/active/todays-picture.html#day-earth-going-dow
  n
 TRANSP:TRANSPARENT
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:Earth going down
+TRIGGER:PT9H
+END:VALARM
 END:VEVENT
 BEGIN:VEVENT
 UID:durer-rhinoceros@curiouswoods.org
@@ -64,6 +79,11 @@ DESCRIPTION:Printed by Albrecht Dürer in 1515 (511 years ago)\n\nIn 1515 a
 URL:https://curiouswoods.org/active/todays-picture.html#day-durer-rhinocero
  s
 TRANSP:TRANSPARENT
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:A rhinoceros drawn by a man who never saw one
+TRIGGER:PT9H
+END:VALARM
 END:VEVENT
 BEGIN:VEVENT
 UID:eye-in-the-desert@curiouswoods.org
@@ -79,6 +99,11 @@ DESCRIPTION:Photographed on 11 January 2001 (25 years ago)\n\nThese rings a
 URL:https://curiouswoods.org/active/todays-picture.html#day-eye-in-the-dese
  rt
 TRANSP:TRANSPARENT
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:An eye in the desert
+TRIGGER:PT9H
+END:VALARM
 END:VEVENT
 BEGIN:VEVENT
 UID:painted-bedroom@curiouswoods.org
@@ -93,6 +118,11 @@ DESCRIPTION:Painted about 50 to 40 BCE (about 2\,070 years ago)\n\nThis is
  ps://curiouswoods.org/active/todays-picture.html#day-painted-bedroom
 URL:https://curiouswoods.org/active/todays-picture.html#day-painted-bedroom
 TRANSP:TRANSPARENT
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:A bedroom with painted walls
+TRIGGER:PT9H
+END:VALARM
 END:VEVENT
 BEGIN:VEVENT
 UID:room-you-could-hold@curiouswoods.org
@@ -108,6 +138,11 @@ DESCRIPTION:Built about 1937 (about 90 years ago)\n\nThis looks like the gr
 URL:https://curiouswoods.org/active/todays-picture.html#day-room-you-could-
  hold
 TRANSP:TRANSPARENT
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:A room you could hold
+TRIGGER:PT9H
+END:VALARM
 END:VEVENT
 BEGIN:VEVENT
 UID:wheat-field-cypresses@curiouswoods.org
@@ -123,6 +158,11 @@ DESCRIPTION:Painted by Vincent van Gogh in 1889 (137 years ago)\n\nVan Gogh
 URL:https://curiouswoods.org/active/todays-picture.html#day-wheat-field-cyp
  resses
 TRANSP:TRANSPARENT
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:Wheat Field with Cypresses
+TRIGGER:PT9H
+END:VALARM
 END:VEVENT
 BEGIN:VEVENT
 UID:sea-from-space@curiouswoods.org
@@ -137,6 +177,11 @@ DESCRIPTION:Photographed on 13 July 2005 (21 years ago)\n\nThe brown shape
  -space
 URL:https://curiouswoods.org/active/todays-picture.html#day-sea-from-space
 TRANSP:TRANSPARENT
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:The sea\, from space
+TRIGGER:PT9H
+END:VALARM
 END:VEVENT
 BEGIN:VEVENT
 UID:astrolabe@curiouswoods.org
@@ -152,6 +197,11 @@ DESCRIPTION:Made by Muhammad Zaman in 1654 or 1655 (about 370 years ago)\n\
  labe
 URL:https://curiouswoods.org/active/todays-picture.html#day-astrolabe
 TRANSP:TRANSPARENT
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:A map of the sky that fits in your hand
+TRIGGER:PT9H
+END:VALARM
 END:VEVENT
 BEGIN:VEVENT
 UID:leonardo-bear@curiouswoods.org
@@ -166,6 +216,11 @@ DESCRIPTION:Drawn by Leonardo da Vinci about 1483 (about 540 years ago)\n\n
  re.html#day-leonardo-bear
 URL:https://curiouswoods.org/active/todays-picture.html#day-leonardo-bear
 TRANSP:TRANSPARENT
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:Leonardo's bear
+TRIGGER:PT9H
+END:VALARM
 END:VEVENT
 BEGIN:VEVENT
 UID:saturn-sun-behind@curiouswoods.org
@@ -181,6 +236,11 @@ DESCRIPTION:Photographed on 19 July 2013 (13 years ago)\n\nA spacecraft cal
 URL:https://curiouswoods.org/active/todays-picture.html#day-saturn-sun-behi
  nd
 TRANSP:TRANSPARENT
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:Saturn\, with the Sun behind it
+TRIGGER:PT9H
+END:VALARM
 END:VEVENT
 BEGIN:VEVENT
 UID:unicorn-garden@curiouswoods.org
@@ -195,6 +255,11 @@ DESCRIPTION:Woven about 1500 (about 525 years ago)\n\nThis is not a paintin
  todays-picture.html#day-unicorn-garden
 URL:https://curiouswoods.org/active/todays-picture.html#day-unicorn-garden
 TRANSP:TRANSPARENT
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:The unicorn in the garden
+TRIGGER:PT9H
+END:VALARM
 END:VEVENT
 BEGIN:VEVENT
 UID:merian-beetle@curiouswoods.org
@@ -210,6 +275,11 @@ DESCRIPTION:Painted by Maria Sibylla Merian in 1693 (333 years ago)\n\nMari
  ml#day-merian-beetle
 URL:https://curiouswoods.org/active/todays-picture.html#day-merian-beetle
 TRANSP:TRANSPARENT
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:A beetle on a flower
+TRIGGER:PT9H
+END:VALARM
 END:VEVENT
 BEGIN:VEVENT
 UID:moon-footprint@curiouswoods.org
@@ -224,6 +294,11 @@ DESCRIPTION:Photographed on 20 July 1969 (57 years ago)\n\nBuzz Aldrin was
  /curiouswoods.org/active/todays-picture.html#day-moon-footprint
 URL:https://curiouswoods.org/active/todays-picture.html#day-moon-footprint
 TRANSP:TRANSPARENT
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:A footprint on the Moon
+TRIGGER:PT9H
+END:VALARM
 END:VEVENT
 BEGIN:VEVENT
 UID:harp-player@curiouswoods.org
@@ -238,6 +313,11 @@ DESCRIPTION:Carved about 2750 BCE (about 4\,800 years ago)\n\nA man sits on
  html#day-harp-player
 URL:https://curiouswoods.org/active/todays-picture.html#day-harp-player
 TRANSP:TRANSPARENT
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:The harp player
+TRIGGER:PT9H
+END:VALARM
 END:VEVENT
 BEGIN:VEVENT
 UID:stradivari-violin@curiouswoods.org
@@ -253,6 +333,11 @@ DESCRIPTION:Made by Antonio Stradivari in 1711 (315 years ago)\n\nAntonio S
 URL:https://curiouswoods.org/active/todays-picture.html#day-stradivari-viol
  in
 TRANSP:TRANSPARENT
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:A violin by Stradivari
+TRIGGER:PT9H
+END:VALARM
 END:VEVENT
 BEGIN:VEVENT
 UID:lena-delta@curiouswoods.org
@@ -267,6 +352,11 @@ DESCRIPTION:Photographed on 27 July 2000 (26 years ago)\n\nThe Lena is a ri
  ds.org/active/todays-picture.html#day-lena-delta
 URL:https://curiouswoods.org/active/todays-picture.html#day-lena-delta
 TRANSP:TRANSPARENT
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:A river reaches the sea
+TRIGGER:PT9H
+END:VALARM
 END:VEVENT
 BEGIN:VEVENT
 UID:kings-mother@curiouswoods.org
@@ -281,6 +371,11 @@ DESCRIPTION:Carved about 1520 (about 500 years ago)\n\nThis face is carved
  e/todays-picture.html#day-kings-mother
 URL:https://curiouswoods.org/active/todays-picture.html#day-kings-mother
 TRANSP:TRANSPARENT
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:The king's mother
+TRIGGER:PT9H
+END:VALARM
 END:VEVENT
 BEGIN:VEVENT
 UID:muybridge-horse@curiouswoods.org
@@ -296,6 +391,11 @@ DESCRIPTION:Photographed by Eadweard Muybridge about 1885 (about 140 years
  ctive/todays-picture.html#day-muybridge-horse
 URL:https://curiouswoods.org/active/todays-picture.html#day-muybridge-horse
 TRANSP:TRANSPARENT
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:A horse\, one moment at a time
+TRIGGER:PT9H
+END:VALARM
 END:VEVENT
 BEGIN:VEVENT
 UID:night-shining-white@curiouswoods.org
@@ -312,6 +412,11 @@ DESCRIPTION:Painted by Han Gan about 750 (about 1\,280 years ago)\n\nNight-
 URL:https://curiouswoods.org/active/todays-picture.html#day-night-shining-w
  hite
 TRANSP:TRANSPARENT
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:Night-Shining White
+TRIGGER:PT9H
+END:VALARM
 END:VEVENT
 BEGIN:VEVENT
 UID:frost-on-mars@curiouswoods.org
@@ -326,6 +431,11 @@ DESCRIPTION:Photographed on 8 September 2022 (4 years ago)\n\nThese are san
  //curiouswoods.org/active/todays-picture.html#day-frost-on-mars
 URL:https://curiouswoods.org/active/todays-picture.html#day-frost-on-mars
 TRANSP:TRANSPARENT
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:Frost on Mars
+TRIGGER:PT9H
+END:VALARM
 END:VEVENT
 BEGIN:VEVENT
 UID:harvesters@curiouswoods.org
@@ -341,6 +451,11 @@ DESCRIPTION:Painted by Pieter Bruegel in 1565 (461 years ago)\n\nIt is late
  todays-picture.html#day-harvesters
 URL:https://curiouswoods.org/active/todays-picture.html#day-harvesters
 TRANSP:TRANSPARENT
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:The Harvesters
+TRIGGER:PT9H
+END:VALARM
 END:VEVENT
 BEGIN:VEVENT
 UID:tile-wall@curiouswoods.org
@@ -356,6 +471,11 @@ DESCRIPTION:Made in Isfahan\, Iran\, in 1354 or 1355 (about 670 years ago)\
  ods.org/active/todays-picture.html#day-tile-wall
 URL:https://curiouswoods.org/active/todays-picture.html#day-tile-wall
 TRANSP:TRANSPARENT
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:A wall made of cut tiles
+TRIGGER:PT9H
+END:VALARM
 END:VEVENT
 BEGIN:VEVENT
 UID:floating-free@curiouswoods.org
@@ -370,6 +490,11 @@ DESCRIPTION:Photographed on 7 February 1984 (42 years ago)\n\nThe small whi
  ve/todays-picture.html#day-floating-free
 URL:https://curiouswoods.org/active/todays-picture.html#day-floating-free
 TRANSP:TRANSPARENT
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:Floating free
+TRIGGER:PT9H
+END:VALARM
 END:VEVENT
 BEGIN:VEVENT
 UID:steel-and-gold@curiouswoods.org
@@ -385,6 +510,11 @@ DESCRIPTION:Made in Greenwich\, England\, in 1586 (440 years ago)\n\nThis a
  old
 URL:https://curiouswoods.org/active/todays-picture.html#day-steel-and-gold
 TRANSP:TRANSPARENT
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:A suit of steel and gold
+TRIGGER:PT9H
+END:VALARM
 END:VEVENT
 BEGIN:VEVENT
 UID:sky-on-a-horse@curiouswoods.org
@@ -399,6 +529,11 @@ DESCRIPTION:Made by Gerhard Emmoser in 1579 (447 years ago)\n\nThe silver b
  uswoods.org/active/todays-picture.html#day-sky-on-a-horse
 URL:https://curiouswoods.org/active/todays-picture.html#day-sky-on-a-horse
 TRANSP:TRANSPARENT
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:The sky on a horse's back
+TRIGGER:PT9H
+END:VALARM
 END:VEVENT
 BEGIN:VEVENT
 UID:southern-lights@curiouswoods.org
@@ -413,6 +548,11 @@ DESCRIPTION:Photographed on 13 April 2020 (6 years ago)\n\nAn astronaut too
  ps://curiouswoods.org/active/todays-picture.html#day-southern-lights
 URL:https://curiouswoods.org/active/todays-picture.html#day-southern-lights
 TRANSP:TRANSPARENT
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:The southern lights\, from above
+TRIGGER:PT9H
+END:VALARM
 END:VEVENT
 BEGIN:VEVENT
 UID:childs-bath@curiouswoods.org
@@ -427,6 +567,11 @@ DESCRIPTION:Painted by Mary Cassatt in 1893 (133 years ago)\n\nNothing much
  ays-picture.html#day-childs-bath
 URL:https://curiouswoods.org/active/todays-picture.html#day-childs-bath
 TRANSP:TRANSPARENT
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:The Child's Bath
+TRIGGER:PT9H
+END:VALARM
 END:VEVENT
 BEGIN:VEVENT
 UID:temple-that-moved@curiouswoods.org
@@ -442,5 +587,10 @@ DESCRIPTION:Built about 2\,000 years ago\n\nThis temple stood beside the Ri
 URL:https://curiouswoods.org/active/todays-picture.html#day-temple-that-mov
  ed
 TRANSP:TRANSPARENT
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:A temple that moved
+TRIGGER:PT9H
+END:VALARM
 END:VEVENT
 END:VCALENDAR

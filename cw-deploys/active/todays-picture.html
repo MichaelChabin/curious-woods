@@ -64,7 +64,11 @@ h2{font-size:22px;font-weight:normal;margin:14px 0 2px}
     <button class="w" id="door" type="button" hidden></button>
     <p id="credit"></p>
     <div id="keeprow">
-      <button class="w" id="keep" type="button"></button>
+      <span>
+        <button class="w" id="keep" type="button"></button>
+        &nbsp;&nbsp;
+        <button class="w" id="share" type="button" hidden>Send it to a friend</button>
+      </span>
       <span>
         <a class="w" id="before" href="#">The day before</a>
         &nbsp;&nbsp;
@@ -100,7 +104,7 @@ h2{font-size:22px;font-weight:normal;margin:14px 0 2px}
 <script src="../js/picture-days.js?v=2026-12-23"></script>
 <script src="../js/picture-today.js?v=2026-12-23"></script>
 <script>
-var CW_VERSION = '2026-12-23 2f110130'; try { console.log('Curious Woods · ' + document.title + ' · ' + CW_VERSION); } catch (e) {}
+var CW_VERSION = '2026-12-23 8de991d7'; try { console.log('Curious Woods · ' + document.title + ' · ' + CW_VERSION); } catch (e) {}
 (function(){
 "use strict";
 var DAYS = window.CW_DAYS;
@@ -154,6 +158,7 @@ function showDay(i){
   if (door){ $("door").textContent = d.id==="temple-that-moved" ? "See where it was on the map." : door.say; }
   $("credit").textContent = d.credit;
   $("keep").textContent = kept.indexOf(d.id) >= 0 ? "Kept. Let this picture go" : "Keep this picture";
+  $("share").hidden = !canShare; $("share").textContent = SHARE_SAY;
   var b4=$("before"), af=$("after");
   b4.hidden = i === 0; if (i>0) b4.href = "#day-" + DAYS[i-1].id;
   af.hidden = i >= lastOpen(); if (i<lastOpen()) af.href = (i+1===t) ? "#today" : "#day-" + DAYS[i+1].id;
@@ -209,6 +214,23 @@ $("keep").addEventListener("click", function(){
   var id = DAYS[shown].id, k = kept.indexOf(id);
   if (k >= 0) kept.splice(k, 1); else kept.unshift(id);
   saveKept(); showDay(shown);
+});
+// Send it to a friend. Her own device's share sheet carries a link to this day's
+// picture. Where there is no share sheet the link is copied instead. Nothing is sent
+// to us either way, and we never learn who she sent it to.
+var SHARE_SAY = "Send it to a friend";
+var canShare = !!(navigator.share || (navigator.clipboard && navigator.clipboard.writeText));
+function shareLink(d){ return "https://curiouswoods.org/active/todays-picture.html#day-" + d.id; }
+$("share").addEventListener("click", function(){
+  var d = DAYS[shown], url = shareLink(d);
+  if (navigator.share){
+    navigator.share({title: d.title, text: d.title + ", from The Curious Woods", url: url}).catch(function(){});
+    return;
+  }
+  navigator.clipboard.writeText(url).then(function(){
+    $("share").textContent = "The link is copied. Paste it in a message.";
+    setTimeout(function(){ $("share").textContent = SHARE_SAY; }, 4000);
+  }, function(){});
 });
 $("door").addEventListener("click", function(){
   var d = DAYS[shown], door = DOORS[d.door];

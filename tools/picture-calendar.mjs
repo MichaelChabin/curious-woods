@@ -43,7 +43,11 @@ days.forEach((d, i) => {
   L.push('BEGIN:VEVENT', 'UID:' + d.id + '@curiouswoods.org', 'DTSTAMP:' + ymd(i) + 'T000000Z',
     'DTSTART;VALUE=DATE:' + ymd(i), 'DTEND;VALUE=DATE:' + ymd(i + 1),
     'SUMMARY:' + esc(d.title), 'DESCRIPTION:' + esc(d.when + '\n\n' + d.text[0] + '\n\n' + link),
-    'URL:' + link, 'TRANSP:TRANSPARENT', 'END:VEVENT');
+    'URL:' + link, 'TRANSP:TRANSPARENT',
+    // The file says when to tell her: nine in the morning on the day itself. Without
+    // this, a calendar app adds its own alert, and Apple's comes the day before.
+    'BEGIN:VALARM', 'ACTION:DISPLAY', 'DESCRIPTION:' + esc(d.title), 'TRIGGER:PT9H', 'END:VALARM',
+    'END:VEVENT');
 });
 L.push('END:VCALENDAR');
 const out = path.join(root, 'todays-picture.ics');
