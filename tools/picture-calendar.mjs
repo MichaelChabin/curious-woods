@@ -1,5 +1,5 @@
 // Writes cw-deploys/todays-picture.ics from cw-deploys/js/picture-days.js.
-// One all-day entry per day of Today's Picture: its name, its date line, its first
+// One short entry at nine in the morning per day of Today's Picture: its name, its date line, its first
 // paragraph and a link to the page. A family's calendar app fetches the file; the site
 // learns nothing about who reads it.
 // Run from the repository root after days are added:  node tools/picture-calendar.mjs
@@ -41,12 +41,15 @@ const L = ['BEGIN:VCALENDAR', 'VERSION:2.0', 'PRODID:-//Curious Woods//Today\'s 
 days.forEach((d, i) => {
   const link = SITE + 'active/todays-picture.html#day-' + d.id;
   L.push('BEGIN:VEVENT', 'UID:' + d.id + '@curiouswoods.org', 'DTSTAMP:' + ymd(i) + 'T000000Z',
-    'DTSTART;VALUE=DATE:' + ymd(i), 'DTEND;VALUE=DATE:' + ymd(i + 1),
+    // A short entry at nine in the morning, wherever she is (no time zone is named, so
+    // nine means nine on her own clock). Not an all-day entry: Apple's Calendar strips
+    // our alert from a calendar she subscribes to unless she unticks a box, and then gives
+    // an all-day entry its own alert, the day before.
+    'DTSTART:' + ymd(i) + 'T090000', 'DTEND:' + ymd(i) + 'T091500',
     'SUMMARY:' + esc(d.title), 'DESCRIPTION:' + esc(d.when + '\n\n' + d.text[0] + '\n\n' + link),
     'URL:' + link, 'TRANSP:TRANSPARENT',
-    // The file says when to tell her: nine in the morning on the day itself. Without
-    // this, a calendar app adds its own alert, and Apple's comes the day before.
-    'BEGIN:VALARM', 'ACTION:DISPLAY', 'DESCRIPTION:' + esc(d.title), 'TRIGGER:PT9H', 'END:VALARM',
+    // Our alert, for calendars that keep it: at nine, as the entry begins.
+    'BEGIN:VALARM', 'ACTION:DISPLAY', 'DESCRIPTION:' + esc(d.title), 'TRIGGER:PT0S', 'END:VALARM',
     'END:VEVENT');
 });
 L.push('END:VCALENDAR');

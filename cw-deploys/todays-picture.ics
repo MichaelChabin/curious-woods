@@ -10,8 +10,8 @@ X-PUBLISHED-TTL:P1D
 BEGIN:VEVENT
 UID:moon-slice@curiouswoods.org
 DTSTAMP:20261223T000000Z
-DTSTART;VALUE=DATE:20261223
-DTEND;VALUE=DATE:20261224
+DTSTART:20261223T090000
+DTEND:20261223T091500
 SUMMARY:A slice of the Moon
 DESCRIPTION:Brought to Earth in 1969 (57 years ago)\n\nThis is a piece of t
  he Moon\, cut so thin that light shines through it. The slice is thinner t
@@ -22,14 +22,14 @@ TRANSP:TRANSPARENT
 BEGIN:VALARM
 ACTION:DISPLAY
 DESCRIPTION:A slice of the Moon
-TRIGGER:PT9H
+TRIGGER:PT0S
 END:VALARM
 END:VEVENT
 BEGIN:VEVENT
 UID:blue-hippo@curiouswoods.org
 DTSTAMP:20261224T000000Z
-DTSTART;VALUE=DATE:20261224
-DTEND;VALUE=DATE:20261225
+DTSTART:20261224T090000
+DTEND:20261224T091500
 SUMMARY:A blue hippo
 DESCRIPTION:Made in Egypt about 1900 BCE (about 3\,900 years ago)\n\nThis h
  ippo is about as long as a pencil. It is made of ground-up sand\, shaped a
@@ -41,14 +41,14 @@ TRANSP:TRANSPARENT
 BEGIN:VALARM
 ACTION:DISPLAY
 DESCRIPTION:A blue hippo
-TRIGGER:PT9H
+TRIGGER:PT0S
 END:VALARM
 END:VEVENT
 BEGIN:VEVENT
 UID:earth-going-down@curiouswoods.org
 DTSTAMP:20261225T000000Z
-DTSTART;VALUE=DATE:20261225
-DTEND;VALUE=DATE:20261226
+DTSTART:20261225T090000
+DTEND:20261225T091500
 SUMMARY:Earth going down
 DESCRIPTION:Photographed on 6 April 2026 (eight months ago)\n\nThe grey gro
  und is the Moon. The blue curve behind it is Earth. Four astronauts took t
@@ -61,14 +61,14 @@ TRANSP:TRANSPARENT
 BEGIN:VALARM
 ACTION:DISPLAY
 DESCRIPTION:Earth going down
-TRIGGER:PT9H
+TRIGGER:PT0S
 END:VALARM
 END:VEVENT
 BEGIN:VEVENT
 UID:durer-rhinoceros@curiouswoods.org
 DTSTAMP:20261226T000000Z
-DTSTART;VALUE=DATE:20261226
-DTEND;VALUE=DATE:20261227
+DTSTART:20261226T090000
+DTEND:20261226T091500
 SUMMARY:A rhinoceros drawn by a man who never saw one
 DESCRIPTION:Printed by Albrecht Dürer in 1515 (511 years ago)\n\nIn 1515 a
   rhinoceros arrived in Portugal by ship from India. Nobody in Europe had s
@@ -82,14 +82,14 @@ TRANSP:TRANSPARENT
 BEGIN:VALARM
 ACTION:DISPLAY
 DESCRIPTION:A rhinoceros drawn by a man who never saw one
-TRIGGER:PT9H
+TRIGGER:PT0S
 END:VALARM
 END:VEVENT
 BEGIN:VEVENT
 UID:eye-in-the-desert@curiouswoods.org
 DTSTAMP:20261227T000000Z
-DTSTART;VALUE=DATE:20261227
-DTEND;VALUE=DATE:20261228
+DTSTART:20261227T090000
+DTEND:20261227T091500
 SUMMARY:An eye in the desert
 DESCRIPTION:Photographed on 11 January 2001 (25 years ago)\n\nThese rings a
  re in the Sahara desert\, in a country called Mauritania. They are about 4
@@ -102,14 +102,14 @@ TRANSP:TRANSPARENT
 BEGIN:VALARM
 ACTION:DISPLAY
 DESCRIPTION:An eye in the desert
-TRIGGER:PT9H
+TRIGGER:PT0S
 END:VALARM
 END:VEVENT
 BEGIN:VEVENT
 UID:painted-bedroom@curiouswoods.org
 DTSTAMP:20261228T000000Z
-DTSTART;VALUE=DATE:20261228
-DTEND;VALUE=DATE:20261229
+DTSTART:20261228T090000
+DTEND:20261228T091500
 SUMMARY:A bedroom with painted walls
 DESCRIPTION:Painted about 50 to 40 BCE (about 2\,070 years ago)\n\nThis is 
  a bedroom from a house near Pompeii\, in Italy. The walls are flat. The co
@@ -121,14 +121,14 @@ TRANSP:TRANSPARENT
 BEGIN:VALARM
 ACTION:DISPLAY
 DESCRIPTION:A bedroom with painted walls
-TRIGGER:PT9H
+TRIGGER:PT0S
 END:VALARM
 END:VEVENT
 BEGIN:VEVENT
 UID:room-you-could-hold@curiouswoods.org
 DTSTAMP:20261229T000000Z
-DTSTART;VALUE=DATE:20261229
-DTEND;VALUE=DATE:20261230
+DTSTART:20261229T090000
+DTEND:20261229T091500
 SUMMARY:A room you could hold
 DESCRIPTION:Built about 1937 (about 90 years ago)\n\nThis looks like the gr
  eat hall of an English house from the time of Queen Elizabeth I. It is a m
@@ -141,14 +141,14 @@ TRANSP:TRANSPARENT
 BEGIN:VALARM
 ACTION:DISPLAY
 DESCRIPTION:A room you could hold
-TRIGGER:PT9H
+TRIGGER:PT0S
 END:VALARM
 END:VEVENT
 BEGIN:VEVENT
 UID:wheat-field-cypresses@curiouswoods.org
 DTSTAMP:20261230T000000Z
-DTSTART;VALUE=DATE:20261230
-DTEND;VALUE=DATE:20261231
+DTSTART:20261230T090000
+DTEND:20261230T091500
 SUMMARY:Wheat Field with Cypresses
 DESCRIPTION:Painted by Vincent van Gogh in 1889 (137 years ago)\n\nVan Gogh
   painted this in summer\, in the south of France. Nothing in it holds stil
@@ -161,14 +161,14 @@ TRANSP:TRANSPARENT
 BEGIN:VALARM
 ACTION:DISPLAY
 DESCRIPTION:Wheat Field with Cypresses
-TRIGGER:PT9H
+TRIGGER:PT0S
 END:VALARM
 END:VEVENT
 BEGIN:VEVENT
 UID:sea-from-space@curiouswoods.org
 DTSTAMP:20261231T000000Z
-DTSTART;VALUE=DATE:20261231
-DTEND;VALUE=DATE:20270101
+DTSTART:20261231T090000
+DTEND:20261231T091500
 SUMMARY:The sea\, from space
 DESCRIPTION:Photographed on 13 July 2005 (21 years ago)\n\nThe brown shape 
  is Gotland\, an island in the Baltic Sea. It is more than 100 kilometres l
@@ -180,14 +180,14 @@ TRANSP:TRANSPARENT
 BEGIN:VALARM
 ACTION:DISPLAY
 DESCRIPTION:The sea\, from space
-TRIGGER:PT9H
+TRIGGER:PT0S
 END:VALARM
 END:VEVENT
 BEGIN:VEVENT
 UID:astrolabe@curiouswoods.org
 DTSTAMP:20270101T000000Z
-DTSTART;VALUE=DATE:20270101
-DTEND;VALUE=DATE:20270102
+DTSTART:20270101T090000
+DTEND:20270101T091500
 SUMMARY:A map of the sky that fits in your hand
 DESCRIPTION:Made by Muhammad Zaman in 1654 or 1655 (about 370 years ago)\n\
  nThis brass disc is called an astrolabe. It was made in the city of Mashha
@@ -200,14 +200,14 @@ TRANSP:TRANSPARENT
 BEGIN:VALARM
 ACTION:DISPLAY
 DESCRIPTION:A map of the sky that fits in your hand
-TRIGGER:PT9H
+TRIGGER:PT0S
 END:VALARM
 END:VEVENT
 BEGIN:VEVENT
 UID:leonardo-bear@curiouswoods.org
 DTSTAMP:20270102T000000Z
-DTSTART;VALUE=DATE:20270102
-DTEND;VALUE=DATE:20270103
+DTSTART:20270102T090000
+DTEND:20270102T091500
 SUMMARY:Leonardo's bear
 DESCRIPTION:Drawn by Leonardo da Vinci about 1483 (about 540 years ago)\n\n
  The whole sheet is about the size of a postcard. Leonardo drew on it with 
@@ -219,14 +219,14 @@ TRANSP:TRANSPARENT
 BEGIN:VALARM
 ACTION:DISPLAY
 DESCRIPTION:Leonardo's bear
-TRIGGER:PT9H
+TRIGGER:PT0S
 END:VALARM
 END:VEVENT
 BEGIN:VEVENT
 UID:saturn-sun-behind@curiouswoods.org
 DTSTAMP:20270103T000000Z
-DTSTART;VALUE=DATE:20270103
-DTEND;VALUE=DATE:20270104
+DTSTART:20270103T090000
+DTEND:20270103T091500
 SUMMARY:Saturn\, with the Sun behind it
 DESCRIPTION:Photographed on 19 July 2013 (13 years ago)\n\nA spacecraft cal
  led Cassini flew into Saturn's shadow and looked back. The planet is dark 
@@ -239,14 +239,14 @@ TRANSP:TRANSPARENT
 BEGIN:VALARM
 ACTION:DISPLAY
 DESCRIPTION:Saturn\, with the Sun behind it
-TRIGGER:PT9H
+TRIGGER:PT0S
 END:VALARM
 END:VEVENT
 BEGIN:VEVENT
 UID:unicorn-garden@curiouswoods.org
 DTSTAMP:20270104T000000Z
-DTSTART;VALUE=DATE:20270104
-DTEND;VALUE=DATE:20270105
+DTSTART:20270104T090000
+DTEND:20270104T091500
 SUMMARY:The unicorn in the garden
 DESCRIPTION:Woven about 1500 (about 525 years ago)\n\nThis is not a paintin
  g. It is cloth\, taller than a door\, woven one thread at a time from wool
@@ -258,14 +258,14 @@ TRANSP:TRANSPARENT
 BEGIN:VALARM
 ACTION:DISPLAY
 DESCRIPTION:The unicorn in the garden
-TRIGGER:PT9H
+TRIGGER:PT0S
 END:VALARM
 END:VEVENT
 BEGIN:VEVENT
 UID:merian-beetle@curiouswoods.org
 DTSTAMP:20270105T000000Z
-DTSTART;VALUE=DATE:20270105
-DTEND;VALUE=DATE:20270106
+DTSTART:20270105T090000
+DTEND:20270105T091500
 SUMMARY:A beetle on a flower
 DESCRIPTION:Painted by Maria Sibylla Merian in 1693 (333 years ago)\n\nMari
  a Sibylla Merian began keeping caterpillars when she was thirteen. She fed
@@ -278,14 +278,14 @@ TRANSP:TRANSPARENT
 BEGIN:VALARM
 ACTION:DISPLAY
 DESCRIPTION:A beetle on a flower
-TRIGGER:PT9H
+TRIGGER:PT0S
 END:VALARM
 END:VEVENT
 BEGIN:VEVENT
 UID:moon-footprint@curiouswoods.org
 DTSTAMP:20270106T000000Z
-DTSTART;VALUE=DATE:20270106
-DTEND;VALUE=DATE:20270107
+DTSTART:20270106T090000
+DTEND:20270106T091500
 SUMMARY:A footprint on the Moon
 DESCRIPTION:Photographed on 20 July 1969 (57 years ago)\n\nBuzz Aldrin was 
  one of the first two people to walk on the Moon. He pressed his boot into 
@@ -297,14 +297,14 @@ TRANSP:TRANSPARENT
 BEGIN:VALARM
 ACTION:DISPLAY
 DESCRIPTION:A footprint on the Moon
-TRIGGER:PT9H
+TRIGGER:PT0S
 END:VALARM
 END:VEVENT
 BEGIN:VEVENT
 UID:harp-player@curiouswoods.org
 DTSTAMP:20270107T000000Z
-DTSTART;VALUE=DATE:20270107
-DTEND;VALUE=DATE:20270108
+DTSTART:20270107T090000
+DTEND:20270107T091500
 SUMMARY:The harp player
 DESCRIPTION:Carved about 2750 BCE (about 4\,800 years ago)\n\nA man sits on
   a chair and plays a harp. He is carved from one piece of white marble\, a
@@ -316,14 +316,14 @@ TRANSP:TRANSPARENT
 BEGIN:VALARM
 ACTION:DISPLAY
 DESCRIPTION:The harp player
-TRIGGER:PT9H
+TRIGGER:PT0S
 END:VALARM
 END:VEVENT
 BEGIN:VEVENT
 UID:stradivari-violin@curiouswoods.org
 DTSTAMP:20270108T000000Z
-DTSTART;VALUE=DATE:20270108
-DTEND;VALUE=DATE:20270109
+DTSTART:20270108T090000
+DTEND:20270108T091500
 SUMMARY:A violin by Stradivari
 DESCRIPTION:Made by Antonio Stradivari in 1711 (315 years ago)\n\nAntonio S
  tradivari made violins in the town of Cremona\, in Italy\, for about seven
@@ -336,14 +336,14 @@ TRANSP:TRANSPARENT
 BEGIN:VALARM
 ACTION:DISPLAY
 DESCRIPTION:A violin by Stradivari
-TRIGGER:PT9H
+TRIGGER:PT0S
 END:VALARM
 END:VEVENT
 BEGIN:VEVENT
 UID:lena-delta@curiouswoods.org
 DTSTAMP:20270109T000000Z
-DTSTART;VALUE=DATE:20270109
-DTEND;VALUE=DATE:20270110
+DTSTART:20270109T090000
+DTEND:20270109T091500
 SUMMARY:A river reaches the sea
 DESCRIPTION:Photographed on 27 July 2000 (26 years ago)\n\nThe Lena is a ri
  ver in Siberia\, 4\,400 kilometres long. Here it reaches the Arctic Ocean.
@@ -355,14 +355,14 @@ TRANSP:TRANSPARENT
 BEGIN:VALARM
 ACTION:DISPLAY
 DESCRIPTION:A river reaches the sea
-TRIGGER:PT9H
+TRIGGER:PT0S
 END:VALARM
 END:VEVENT
 BEGIN:VEVENT
 UID:kings-mother@curiouswoods.org
 DTSTAMP:20270110T000000Z
-DTSTART;VALUE=DATE:20270110
-DTEND;VALUE=DATE:20270111
+DTSTART:20270110T090000
+DTEND:20270110T091500
 SUMMARY:The king's mother
 DESCRIPTION:Carved about 1520 (about 500 years ago)\n\nThis face is carved 
  from the tusk of an elephant. It is a portrait of Idia\, the mother of a k
@@ -374,14 +374,14 @@ TRANSP:TRANSPARENT
 BEGIN:VALARM
 ACTION:DISPLAY
 DESCRIPTION:The king's mother
-TRIGGER:PT9H
+TRIGGER:PT0S
 END:VALARM
 END:VEVENT
 BEGIN:VEVENT
 UID:muybridge-horse@curiouswoods.org
 DTSTAMP:20270111T000000Z
-DTSTART;VALUE=DATE:20270111
-DTEND;VALUE=DATE:20270112
+DTSTART:20270111T090000
+DTEND:20270111T091500
 SUMMARY:A horse\, one moment at a time
 DESCRIPTION:Photographed by Eadweard Muybridge about 1885 (about 140 years 
  ago)\n\nA galloping horse moves too fast for your eyes to follow. For hund
@@ -394,14 +394,14 @@ TRANSP:TRANSPARENT
 BEGIN:VALARM
 ACTION:DISPLAY
 DESCRIPTION:A horse\, one moment at a time
-TRIGGER:PT9H
+TRIGGER:PT0S
 END:VALARM
 END:VEVENT
 BEGIN:VEVENT
 UID:night-shining-white@curiouswoods.org
 DTSTAMP:20270112T000000Z
-DTSTART;VALUE=DATE:20270112
-DTEND;VALUE=DATE:20270113
+DTSTART:20270112T090000
+DTEND:20270112T091500
 SUMMARY:Night-Shining White
 DESCRIPTION:Painted by Han Gan about 750 (about 1\,280 years ago)\n\nNight-
  Shining White was the favourite horse of an emperor of China. Han Gan pain
@@ -415,14 +415,14 @@ TRANSP:TRANSPARENT
 BEGIN:VALARM
 ACTION:DISPLAY
 DESCRIPTION:Night-Shining White
-TRIGGER:PT9H
+TRIGGER:PT0S
 END:VALARM
 END:VEVENT
 BEGIN:VEVENT
 UID:frost-on-mars@curiouswoods.org
 DTSTAMP:20270113T000000Z
-DTSTART;VALUE=DATE:20270113
-DTEND;VALUE=DATE:20270114
+DTSTART:20270113T090000
+DTEND:20270113T091500
 SUMMARY:Frost on Mars
 DESCRIPTION:Photographed on 8 September 2022 (4 years ago)\n\nThese are san
  d dunes on Mars\, seen from a spacecraft circling the planet. Wind pushes 
@@ -434,14 +434,14 @@ TRANSP:TRANSPARENT
 BEGIN:VALARM
 ACTION:DISPLAY
 DESCRIPTION:Frost on Mars
-TRIGGER:PT9H
+TRIGGER:PT0S
 END:VALARM
 END:VEVENT
 BEGIN:VEVENT
 UID:harvesters@curiouswoods.org
 DTSTAMP:20270114T000000Z
-DTSTART;VALUE=DATE:20270114
-DTEND;VALUE=DATE:20270115
+DTSTART:20270114T090000
+DTEND:20270114T091500
 SUMMARY:The Harvesters
 DESCRIPTION:Painted by Pieter Bruegel in 1565 (461 years ago)\n\nIt is late
   summer and the wheat is being cut. Some people are still working. Some ar
@@ -454,14 +454,14 @@ TRANSP:TRANSPARENT
 BEGIN:VALARM
 ACTION:DISPLAY
 DESCRIPTION:The Harvesters
-TRIGGER:PT9H
+TRIGGER:PT0S
 END:VALARM
 END:VEVENT
 BEGIN:VEVENT
 UID:tile-wall@curiouswoods.org
 DTSTAMP:20270115T000000Z
-DTSTART;VALUE=DATE:20270115
-DTEND;VALUE=DATE:20270116
+DTSTART:20270115T090000
+DTEND:20270115T091500
 SUMMARY:A wall made of cut tiles
 DESCRIPTION:Made in Isfahan\, Iran\, in 1354 or 1355 (about 670 years ago)\
  n\nThis stood in the wall of a school in the city of Isfahan. It is taller
@@ -474,14 +474,14 @@ TRANSP:TRANSPARENT
 BEGIN:VALARM
 ACTION:DISPLAY
 DESCRIPTION:A wall made of cut tiles
-TRIGGER:PT9H
+TRIGGER:PT0S
 END:VALARM
 END:VEVENT
 BEGIN:VEVENT
 UID:floating-free@curiouswoods.org
 DTSTAMP:20270116T000000Z
-DTSTART;VALUE=DATE:20270116
-DTEND;VALUE=DATE:20270117
+DTSTART:20270116T090000
+DTEND:20270116T091500
 SUMMARY:Floating free
 DESCRIPTION:Photographed on 7 February 1984 (42 years ago)\n\nThe small whi
  te figure is a man. His name was Bruce McCandless\, and nothing is holding
@@ -493,14 +493,14 @@ TRANSP:TRANSPARENT
 BEGIN:VALARM
 ACTION:DISPLAY
 DESCRIPTION:Floating free
-TRIGGER:PT9H
+TRIGGER:PT0S
 END:VALARM
 END:VEVENT
 BEGIN:VEVENT
 UID:steel-and-gold@curiouswoods.org
 DTSTAMP:20270117T000000Z
-DTSTART;VALUE=DATE:20270117
-DTEND;VALUE=DATE:20270118
+DTSTART:20270117T090000
+DTEND:20270117T091500
 SUMMARY:A suit of steel and gold
 DESCRIPTION:Made in Greenwich\, England\, in 1586 (440 years ago)\n\nThis a
  rmour was made for George Clifford\, who fought in tournaments as the cham
@@ -513,14 +513,14 @@ TRANSP:TRANSPARENT
 BEGIN:VALARM
 ACTION:DISPLAY
 DESCRIPTION:A suit of steel and gold
-TRIGGER:PT9H
+TRIGGER:PT0S
 END:VALARM
 END:VEVENT
 BEGIN:VEVENT
 UID:sky-on-a-horse@curiouswoods.org
 DTSTAMP:20270118T000000Z
-DTSTART;VALUE=DATE:20270118
-DTEND;VALUE=DATE:20270119
+DTSTART:20270118T090000
+DTEND:20270118T091500
 SUMMARY:The sky on a horse's back
 DESCRIPTION:Made by Gerhard Emmoser in 1579 (447 years ago)\n\nThe silver b
  all is a map of the stars\, with the star pictures cut into its surface: a
@@ -532,14 +532,14 @@ TRANSP:TRANSPARENT
 BEGIN:VALARM
 ACTION:DISPLAY
 DESCRIPTION:The sky on a horse's back
-TRIGGER:PT9H
+TRIGGER:PT0S
 END:VALARM
 END:VEVENT
 BEGIN:VEVENT
 UID:southern-lights@curiouswoods.org
 DTSTAMP:20270119T000000Z
-DTSTART;VALUE=DATE:20270119
-DTEND;VALUE=DATE:20270120
+DTSTART:20270119T090000
+DTEND:20270119T091500
 SUMMARY:The southern lights\, from above
 DESCRIPTION:Photographed on 13 April 2020 (6 years ago)\n\nAn astronaut too
  k this from the International Space Station\, about 400 kilometres up\, wh
@@ -551,14 +551,14 @@ TRANSP:TRANSPARENT
 BEGIN:VALARM
 ACTION:DISPLAY
 DESCRIPTION:The southern lights\, from above
-TRIGGER:PT9H
+TRIGGER:PT0S
 END:VALARM
 END:VEVENT
 BEGIN:VEVENT
 UID:childs-bath@curiouswoods.org
 DTSTAMP:20270120T000000Z
-DTSTART;VALUE=DATE:20270120
-DTEND;VALUE=DATE:20270121
+DTSTART:20270120T090000
+DTEND:20270120T091500
 SUMMARY:The Child's Bath
 DESCRIPTION:Painted by Mary Cassatt in 1893 (133 years ago)\n\nNothing much
   is happening here. A child's feet are being washed. Both of them are look
@@ -570,14 +570,14 @@ TRANSP:TRANSPARENT
 BEGIN:VALARM
 ACTION:DISPLAY
 DESCRIPTION:The Child's Bath
-TRIGGER:PT9H
+TRIGGER:PT0S
 END:VALARM
 END:VEVENT
 BEGIN:VEVENT
 UID:temple-that-moved@curiouswoods.org
 DTSTAMP:20270121T000000Z
-DTSTART;VALUE=DATE:20270121
-DTEND;VALUE=DATE:20270122
+DTSTART:20270121T090000
+DTEND:20270121T091500
 SUMMARY:A temple that moved
 DESCRIPTION:Built about 2\,000 years ago\n\nThis temple stood beside the Ri
  ver Nile in Egypt for about 2\,000 years. In the 1960s Egypt built a great
@@ -590,7 +590,7 @@ TRANSP:TRANSPARENT
 BEGIN:VALARM
 ACTION:DISPLAY
 DESCRIPTION:A temple that moved
-TRIGGER:PT9H
+TRIGGER:PT0S
 END:VALARM
 END:VEVENT
 END:VCALENDAR
