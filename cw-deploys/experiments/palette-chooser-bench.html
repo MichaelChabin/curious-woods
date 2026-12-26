@@ -1,0 +1,81 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Palette chooser bench</title>
+<link rel="icon" type="image/png" href="../art/icons/palette-icon-256.png">
+<link rel="apple-touch-icon" href="../art/icons/palette-icon-256.png">
+<meta name="theme-color" content="#f3ecdc">
+<style>
+:root{--ink:#2a241b;--dim:rgba(42,36,27,.7);--paper:#f3ecdc;--panel:#ebe2cc;--word:#546A80;--copper:#b87333;color-scheme:light}
+*{box-sizing:border-box}
+html,body{margin:0}
+body{background:var(--paper);color:var(--ink);font-family:Georgia,"Times New Roman",serif;font-size:16px;line-height:1.45}
+#panel{position:fixed;left:0;top:0;bottom:0;width:236px;background:var(--panel);border-right:.5px solid #c8b89a;padding:18px 8px 18px 8px;overflow-y:auto}
+h1{font-size:21px;font-weight:normal;margin:0 8px 8px;line-height:1.25}
+.hd{font-size:14px;color:var(--dim);margin:16px 8px 4px}
+#note{font-size:15px;color:var(--dim);margin:0 8px 6px}
+main{margin-left:236px;padding:22px;display:flex;flex-direction:column;align-items:center;gap:10px}
+canvas{width:min(78vh,100%);max-width:640px;height:auto;cursor:pointer;touch-action:manipulation}
+#say{font-size:15px;color:var(--dim);text-align:center}
+@media (max-width:720px){#panel{position:static;width:auto;border-right:0;border-bottom:.5px solid #c8b89a}main{margin-left:0;padding:14px}}
+</style>
+</head>
+<body>
+<aside id="panel">
+  <h1>Palette chooser bench</h1>
+  <p id="note">A bench, not a story. It tries the chooser that any story or tool can show. The two palettes at the top stand in for a story's own.</p>
+  <div class="hd">Colours</div>
+  <div id="choose"></div>
+</aside>
+<main>
+  <canvas id="win" width="1032" height="1032" aria-label="A glass window in the chosen colours"></canvas>
+  <div id="say"></div>
+</main>
+<script src="../js/cw-palette.js?v=2026-12-23b"></script>
+<script>
+var CW_VERSION = '2026-12-23 bench-1'; try { console.log('Curious Woods · ' + document.title + ' · ' + CW_VERSION); } catch (e) {}
+const P = window.cwPalettes, $ = id => document.getElementById(id);
+/* Her work on this page: each tap on the window steps the colours round by one pane. It stands in
+   for a half-made drawing, and must still be there after a trip to the palette maker. */
+let turn = 0; try { turn = +sessionStorage.getItem('cw-chooser-bench-turn') || 0; } catch (e) {}
+let pal = null;
+function draw() {
+  const c = $('win'), g = c.getContext('2d'), W = c.width; if (!pal) return;
+  const cs = pal.hex, S = 18, RINGS = 5, R0 = W * 0.085, R1 = W * 0.47, TAU = Math.PI * 2;
+  g.fillStyle = P.hex(pal.white); g.fillRect(0, 0, W, W);
+  const rad = j => R0 + (R1 - R0) * Math.pow(j / RINGS, 0.85);
+  const pt = (r, a) => [W / 2 + r * Math.cos(a), W / 2 + r * Math.sin(a)];
+  g.lineJoin = 'round'; g.strokeStyle = P.hex(pal.black); g.lineWidth = W * 0.008;   // the lead is her black, so a pale pane still reads
+  for (let j = 0; j < RINGS; j++) for (let i = 0; i < S; i++) {
+    const a0 = (i + j * 0.5) * TAU / S - Math.PI / 2, a1 = a0 + TAU / S, am = (a0 + a1) / 2, ri = rad(j), ro = rad(j + 1), rm = (ri + ro) / 2;
+    const A = pt(ri, am), B = pt(rm, a1), C = pt(ro, am), D = pt(rm, a0);
+    g.beginPath(); g.moveTo(A[0], A[1]);
+    let k = pt(ri + (rm - ri) * 0.35, a1 - (a1 - am) * 0.12); g.quadraticCurveTo(k[0], k[1], B[0], B[1]);
+    k = pt(ro - (ro - rm) * 0.35, a1 - (a1 - am) * 0.12); g.quadraticCurveTo(k[0], k[1], C[0], C[1]);
+    k = pt(ro - (ro - rm) * 0.35, a0 + (am - a0) * 0.12); g.quadraticCurveTo(k[0], k[1], D[0], D[1]);
+    k = pt(ri + (rm - ri) * 0.35, a0 + (am - a0) * 0.12); g.quadraticCurveTo(k[0], k[1], A[0], A[1]);
+    g.closePath();
+    g.fillStyle = cs.length ? cs[(i + j * 2 + turn) % cs.length] : P.hex(pal.white);   // any number of colours
+    g.fill(); g.stroke();
+  }
+  g.beginPath(); g.arc(W / 2, W / 2, R1 + W * 0.012, 0, TAU); g.lineWidth = W * 0.014; g.stroke();
+  $('say').textContent = (pal.name || 'No name yet') + ' · ' + cs.length + ' colours · tapped ' + turn + ' times';
+}
+function keepWork() { try { sessionStorage.setItem('cw-chooser-bench-turn', String(turn)); } catch (e) {} }
+$('win').onclick = () => { turn++; keepWork(); draw(); };
+P.chooser($('choose'), {
+  key: 'chooser-bench',
+  own: [
+    { name: 'Chartres', colors: ['#1b3f94', '#9c1f2b', '#d9a521', '#2f7a4f', '#6f2c7a', '#e9dcc0'] },
+    { name: 'Autumn', colors: ['#8a3b12', '#c8780a', '#e3b23c', '#5b6b2a', '#3e2a1c'] }
+  ],
+  maker: '../active/palette.html',
+  label: 'the bench',
+  onChoose: p => { pal = p; draw(); },
+  leaving: keepWork
+});
+</script>
+</body>
+</html>

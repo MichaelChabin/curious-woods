@@ -62,6 +62,7 @@ h2{font-size:22px;font-weight:normal;margin:14px 0 2px}
     <p id="when"></p>
     <div id="text"></div>
     <button class="w" id="door" type="button" hidden></button>
+    <div><button class="w" id="world" type="button" hidden>See it in the world.</button></div>
     <p id="credit"></p>
     <div id="keeprow">
       <span>
@@ -104,7 +105,7 @@ h2{font-size:22px;font-weight:normal;margin:14px 0 2px}
 <script src="../js/picture-days.js?v=2026-12-23"></script>
 <script src="../js/picture-today.js?v=2026-12-23"></script>
 <script>
-var CW_VERSION = '2026-12-23 8de991d7'; try { console.log('Curious Woods · ' + document.title + ' · ' + CW_VERSION); } catch (e) {}
+var CW_VERSION = '2026-12-25 1e0f865e'; try { console.log('Curious Woods · ' + document.title + ' · ' + CW_VERSION); } catch (e) {}
 (function(){
 "use strict";
 var DAYS = window.CW_DAYS;
@@ -133,12 +134,15 @@ function lastOpen(){ return todayIndex(); }
 var TIME_LAB = "time-lab.html";   // the Time Lab, beside this page in active/
 var DOORS = {
   closer:{say:"Come closer."},
-  colours:{say:"Pick its colours.", href:null},
+  colours:{say:"Pick its colours.", href:function(d){ return "palette.html#" + d.id; }},   // the palette maker, beside this page in active/ (23 Dec 2026)
   map:{say:"See where it is on the map.", href:null},
   // The lab opens at a year from its link: ?year=1889, minus for BCE.
   time:{say:"Find it in time.", href:function(d){ return TIME_LAB && d.year != null ? TIME_LAB + "?year=" + d.year : null; }}
 };
 function doorLink(d){ var door = DOORS[d.door]; return door && door.href ? door.href(d) : null; }
+// A picture with a place on Earth and a date is also an event in the Time Lab's store, named by the
+// day's `event`. The lab opens in The World with that event open (Michael, 25 Dec 2026).
+function worldLink(d){ return TIME_LAB && d.event ? TIME_LAB + "?event=" + d.event : null; }
 
 var shown = 0;
 function showDay(i){
@@ -154,6 +158,8 @@ function showDay(i){
   d.text.forEach(function(p){ var e=document.createElement("p"); e.textContent=p; tx.appendChild(e); });
   var door = DOORS[d.door];
   if (door && d.door !== "closer" && !doorLink(d)) door = null;   // not hung yet
+  if (d.door === "time" && worldLink(d)) door = null;             // the world line below leads to the same lab, at its event
+  $("world").hidden = !worldLink(d);
   $("door").hidden = !door;
   if (door){ $("door").textContent = d.id==="temple-that-moved" ? "See where it was on the map." : door.say; }
   $("credit").textContent = d.credit;
@@ -232,6 +238,7 @@ $("share").addEventListener("click", function(){
     setTimeout(function(){ $("share").textContent = SHARE_SAY; }, 4000);
   }, function(){});
 });
+$("world").addEventListener("click", function(){ var u = worldLink(DAYS[shown]); if (u) location.href = u; });
 $("door").addEventListener("click", function(){
   var d = DAYS[shown], door = DOORS[d.door];
   if (d.door === "closer") return openClose();

@@ -106,6 +106,13 @@ The entries below are from the chats of 3 to 6 Oct 2026 and are real. The 4 and 
 **Costs.** A sketch, not designed.
 **Source.** iPad chat, 14 Oct; Michael's goal, Claude's sketch. *(Merged from the holding pen, 12 Nov.)*
 
+### Dots one unit apart (working name)   · 21 Dec 2026 · loose
+**Idea.** Erdős's question of 1946 as something she does: put dots on the plane and count the pairs exactly one unit apart. Which arrangement gives the most pairs? For eighty years people thought a square grid was about the best; in May 2026 an AI found arrangements that beat it.
+**Where it sits.** Grid, on the plane; a cousin of the rectangle practice (drag things, watch a number change).
+**Opens.** A puzzle she can try by hand whose real answer was a surprise to experts this year. Her own arrangement is a shareable picture. A "happened this year" event for the timeline.
+**Costs.** The winning arrangements come from number theory and cannot be shown; the story must stop at "a grid is not the best" without pretending to say why. Needs a tool that lights up unit-length pairs.
+**Source.** Claude, 21 Dec, from the Math and AI watch doc (kept apart from CW's files).
+
 ## Rectangles
 
 ### Triangles end to end as a bridge to vectors   · 3 Oct 2026 · loose
@@ -852,6 +859,55 @@ The entries below are from the chats of 3 to 6 Oct 2026 and are real. The 4 and 
 **Source.** Chat of 28 Nov 2026. Michael's wish to become fluent in the time change takes, and his summary; the list, the opening, the two speeds and the pairs were Claude's. Michael said it felt like useful information for anyone using the Time lab, and that pairing is useful.
 *Merged 28 Nov 2026 from the holding pen.*
 
+### Black and white tuned to her colours   · 22 Dec 2026 · candidate
+**Idea.** A palette is six colours she picks, plus a black and a white she does not pick. They are worked out from her six, so a sea palette gets a blue-black and a cool white. Six settles the count; a "+" takes her to twelve.
+**Where it sits.** Colour lab, the palette maker (*Make your own palette*, 4 Oct). First bench: "Colours from a picture".
+**Opens.** Paper and lead that belong to her colours in every tool: the gear bench already takes her white as its paper.
+**Costs.** The tuning is arithmetic in Lab space, capped so black still reads as black. Untested on children; the lean may be too faint to notice.
+**Source.** Michael, project chat of 22 Dec; built the same day in the thread "Build a shared palette maker".
+
+### Our shelf, her list   · 22 Dec 2026 · candidate
+**Idea.** We keep a shelf of pictures. Her row starts with six of them. She can swap any of ours for another of ours, and add her own beside them. Hers stay on her device.
+**Where it sits.** Colour lab, palette maker. Each picture on the shelf can have a story.
+**Opens.** Great art and real choice at once: everything she can swap in is ours, and the choosing is hers. Michael was torn between the two.
+**Costs.** The shelf must be gathered and each photograph's licence checked (27 so far; sources in project memory). Her own pictures need storage on her device.
+**Source.** Michael, 22 Dec, same thread.
+
+### Pictures nobody painted   · 22 Dec 2026 · loose
+**Idea.** The shelf also holds pictures with no artist: red rock, a planet, a nebula, a mineral, a butterfly wing. Nobody chose those colours to please, and they get along anyway. The Webb picture's colours were chosen by people, which is its own story.
+**Where it sits.** Colour lab; touches the Elements lab (the red is iron) and the pigment stories (the rock the paint came from).
+**Opens.** A way from colour into why a thing has its colour, without announcing it.
+**Costs.** Nothing known. Michael asked for a list "that isn't limited by me" and has not ruled on it.
+**Source.** Claude, 22 Dec, same thread.
+
+### Every colour beside every other   · 22 Dec 2026 · loose
+**Idea.** While she picks, a small glass window of spiralling panes recolours beside the picture. The spiral puts each of her colours next to each of the others, so she sees how they get along without being told.
+**Where it sits.** Colour lab, palette maker; a relative of the gear drawings and the rose.
+**Opens.** A judge of a palette that is not a rule. Could stand wherever a palette is shown.
+**Costs.** Nothing known. The property to keep is the one Michael named: every colour next to every other.
+**Source.** Claude's design; Michael's observation, 22 Dec.
+
+### A picture of the day   · 22 Dec 2026 · candidate
+**Idea.** One picture from the shelf is offered each day, the same for everyone. She can keep it on her list or let it go by.
+**Where it sits.** Colour lab now (first tile of the palette maker's row). Could be a place on the site of its own, beside the five events a day.
+**Opens.** A reason to come back, and a slow introduction to the whole shelf. Each day's picture could carry a few sentences, or lead to its story.
+**Costs.** 27 pictures last under a month. A real daily picture needs a routine like the events one, with licences checked each time.
+**Source.** Michael, 22 Dec, same thread.
+
+### The hiding circle   · 22 Dec 2026 · candidate
+**Idea.** A circle the same colour as its rectangle bounces inside it, unseen, and slowly changes colour. She clicks the moment she can see it; the colour is recorded, and it starts again. It measures how far a colour must move before her eye notices.
+**Where it sits.** Colour lab and Brain lab at once: Michael calls colour perception "definitely a brain-related thing". A door to RGB, which he wants introduced as "simple and visible math".
+**Opens.** Her own measurements of her own eye, differing from colour to colour, and comparable with someone else's.
+**Costs.** Screens differ, so two children's numbers are not strictly comparable. Not built in CW; an earlier version existed about a year ago.
+**Source.** Michael, project chat of 22 Dec. Agreed order: palette maker, the gears, then this.
+
+### A story's own palette   · 23 Dec 2026 · candidate
+**Idea.** A story or tool can bring palettes of its own, for when particular colours matter. They sit beside hers under the story's name. Where colour carries meaning, the story may show only its own.
+**Where it sits.** Colour lab, the palette chooser any tool mounts (not built). Chartres and Gaudí in Glass are already this.
+**Opens.** One chooser for every tool, with the 18 Sept colour ruling built in: a page's own job first, her colours where colour is her choice.
+**Costs.** The chooser must be built, and `palettes.json` read through it so Glass keeps its recipes.
+**Source.** Michael, 23 Dec, thread "Build a shared palette maker".
+
 ## Stories
 
 ### The edge of knowing (working name)   · 5 Oct 2026 · candidate
@@ -1173,3 +1229,10 @@ The entries below are from the chats of 3 to 6 Oct 2026 and are real. The 4 and 
 **Costs.** Every new 3D piece pulls on the same small amount of Michael's time as the Earth does. Phones stay low priority.
 **Source.** Michael, 2 Nov, Cowork chat after The Woods This Week.
 *Merged 25 Nov 2026 from Ideas-Pending-2026-11-02.md.*
+
+### Knowing it is true, and knowing why (working name)   · 21 Dec 2026 · loose
+**Idea.** 2026 split two things that always travelled together. Machines now supply proofs that are checked and correct and that nobody understands (the Riemann proof). Understanding still happens in one head at a time, which is what CW is for. Michael sees the two projects as deeply related.
+**Where it sits.** Across the whole; What-CW-Is.md, and beside "inescapable, not oh cool" in the kid-wording ruling.
+**Opens.** A plain way to say why CW is not teaching: it is after the part a machine cannot hand her. Links the Riemann timeline event (Stories, Nov 2026) to the project's purpose.
+**Costs.** Easy to turn into a slogan or a lecture about AI; kids should never hear it said. Michael has not ruled on it.
+**Source.** Michael's question of 20 Dec (is math's shift related to CW?); wording Claude's, 21 Dec, in the Math and AI watch doc.

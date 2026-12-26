@@ -1,0 +1,551 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Colours from a picture</title>
+<link rel="icon" type="image/png" href="../art/icons/palette-icon-256.png">
+<link rel="apple-touch-icon" href="../art/icons/palette-icon-256.png">
+<meta name="theme-color" content="#f3ecdc">
+<style>
+:root{--ink:#2a241b;--dim:rgba(42,36,27,.7);--paper:#f3ecdc;--panel:#ebe2cc;--word:#546A80;--copper:#b87333;color-scheme:light}
+*{box-sizing:border-box}
+html,body{margin:0}
+body{background:var(--paper);color:var(--ink);font-family:Georgia,"Times New Roman",serif;font-size:16px;line-height:1.45}
+[hidden]{display:none!important}
+.w{font:italic 17px Georgia,serif;color:var(--word);background:none;border:0;padding:7px 0;cursor:pointer;text-align:left;min-height:36px;display:block}
+a.w{text-decoration:none}
+.w:hover{color:#3C5C83}
+.w:focus-visible,button:focus-visible,input:focus-visible,textarea:focus-visible{outline:2px solid #6b4a1d;outline-offset:2px}
+#home{font-size:15px;margin-top:22px}
+#home a{color:var(--word);font-style:italic;text-decoration:none}
+#panel{position:fixed;left:0;top:0;bottom:0;width:236px;background:var(--panel);border-right:.5px solid #c8b89a;padding:18px 16px;overflow-y:auto}
+h1{font-size:21px;font-weight:normal;margin:0 0 8px;line-height:1.25}
+.hd{font-size:14px;color:var(--dim);margin:16px 0 4px}
+#how p{font-size:15px;margin:0 0 9px}
+.shelf{display:block;width:100%;background:none;border:0;border-top:.5px solid #c8b89a;padding:9px 4px 9px 6px;cursor:pointer;text-align:left;font:16px Georgia,serif;color:var(--ink);border-left:3px solid transparent}
+.shelf.on{border-left-color:var(--copper);background:rgba(243,236,220,.7)}
+.shelf .nm{display:block;margin-bottom:5px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.shelf .nm.none{color:var(--dim);font-style:italic}
+.dots{display:flex;flex-wrap:wrap;gap:3px}
+.dots i{width:17px;height:17px;border-radius:50%;border:.5px solid rgba(42,36,27,.4);display:block}
+#empty{font-size:14px;color:var(--dim);margin:4px 0}
+#code{width:100%;height:74px;font:14px Georgia,serif;background:var(--paper);color:var(--ink);border:.5px solid #a89878;border-radius:3px;padding:6px;resize:vertical}
+#codeSay{font-size:14px;color:var(--dim)}
+main{margin-left:236px;padding:16px 20px 30px}
+#pics{display:flex;gap:10px;overflow-x:auto;padding:2px 2px 10px}
+.pk{flex:0 0 auto;background:none;border:0;padding:0;cursor:pointer;width:104px;text-align:left;font:13px/1.3 Georgia,serif;color:var(--dim)}
+.pk img{display:block;width:104px;height:78px;object-fit:cover;border-radius:2px;outline:.5px solid rgba(42,36,27,.35);margin-bottom:4px}
+.pk.on img{outline:2.5px solid var(--copper);outline-offset:1px}
+.pk.on{color:var(--ink)}
+.pk .today{display:block;color:var(--copper);font-style:italic}
+#work{display:grid;grid-template-columns:minmax(0,1fr) 316px;gap:22px;align-items:start}
+#stage{margin:0}
+#frame{position:relative;line-height:0;cursor:crosshair;touch-action:pan-y;overflow:hidden;display:inline-block;max-width:100%;box-shadow:0 2px 12px rgba(60,40,20,.25)}
+#frame.zoomed{touch-action:none}
+#pic{transform-origin:0 0;will-change:transform;display:block;max-width:100%;max-height:calc(100vh - 190px);min-height:200px;user-select:none;-webkit-user-select:none;-webkit-touch-callout:none;-webkit-user-drag:none}
+.mk{position:absolute;width:16px;height:16px;margin:-8px 0 0 -8px;border-radius:50%;pointer-events:none;border:1.5px solid rgba(255,255,255,.95);box-shadow:0 0 0 1px rgba(42,38,32,.75),inset 0 0 0 1px rgba(42,38,32,.5)}
+.mk.on{width:26px;height:26px;margin:-13px 0 0 -13px;border-width:2.5px}
+#cap{font-size:14px;color:var(--dim);line-height:1.4;margin-top:8px}
+figcaption .w{display:inline-block;margin-right:16px;font-size:16px}
+#tray{font-size:15px;color:var(--dim);display:flex;flex-wrap:wrap;gap:10px;max-height:60vh;overflow-y:auto;background:var(--panel);border-radius:3px;padding:10px;margin-top:4px}
+.pk .add{display:flex;align-items:center;justify-content:center;width:104px;height:78px;border-radius:2px;border:1px dashed rgba(42,36,27,.5);font:italic 15px/1.25 Georgia,serif;color:var(--word);text-align:center;padding:6px;margin-bottom:4px}
+#pname{display:block;width:min(100%,320px);font:17px Georgia,serif;color:var(--ink);background:none;border:0;border-bottom:1px solid rgba(42,36,27,.45);padding:4px 0;margin-top:8px;border-radius:0}
+#pname::placeholder{color:var(--dim);font-style:italic}
+#name{width:100%;font:19px Georgia,serif;color:var(--ink);background:none;border:0;border-bottom:1px solid rgba(42,36,27,.45);padding:4px 0 5px;margin-bottom:12px;border-radius:0}
+#name::placeholder{color:var(--dim);font-style:italic}
+#slots{display:grid;grid-template-columns:repeat(3,1fr);gap:10px 9px}
+.sl{background:none;border:0;padding:0;cursor:pointer;font:12px Georgia,serif;color:var(--dim);text-align:center}
+.sl b{display:block;height:46px;border-radius:3px;border:1px solid rgba(42,36,27,.45);margin-bottom:2px}
+.sl.empty b{border-style:dashed;background:transparent}
+.sl.plus b{border-style:dashed;display:flex;align-items:center;justify-content:center;font:24px Georgia,serif;color:var(--word)}
+.sl.on b{outline:2.5px solid var(--ink);outline-offset:2px}
+.sl span{display:block;min-height:15px}
+#row{display:grid;grid-template-columns:172px 1fr;gap:12px;margin-top:12px;align-items:start}
+#bw{display:grid;gap:7px}
+#bw b{display:block;height:34px;border-radius:3px;border:1px solid rgba(42,36,27,.45)}
+#bw div{font-size:12px;color:var(--dim);text-align:center}
+#bw p{font-size:13px;color:var(--dim);line-height:1.3;margin:0}
+#say{font-size:15px;min-height:44px;margin:10px 0 2px}
+#words .w{display:inline-block;margin-right:16px}
+#shareBox{background:var(--panel);border-radius:3px;padding:10px;margin:6px 0;font-size:14px}
+#shareText{font:14px Georgia,serif;background:var(--paper);padding:7px;border-radius:3px;margin:6px 0;word-break:break-word;user-select:all;-webkit-user-select:all}
+#win{display:block;width:172px;height:172px}
+@media(max-width:900px){
+  #panel{position:static;width:auto;border-right:0;border-bottom:.5px solid #c8b89a}
+  main{margin-left:0;padding:12px}
+  #work{grid-template-columns:1fr}
+  #pic{max-height:70vh}
+}
+#guest{border-left:3px solid var(--copper);padding:2px 0 2px 12px;margin-bottom:12px}
+#linkSay{font-size:15px;color:var(--dim);word-break:break-all}
+</style>
+</head>
+<body>
+<aside id="panel">
+  <h1>Colours from a picture</h1>
+  <a class="w" id="backP" href="todays-picture.html" hidden>Back to the picture</a>
+  <button class="w" id="howW" type="button">How this works</button>
+  <div id="how" hidden>
+    <p>A palette is a small set of colours you keep and use together. Painters lay theirs out before they start.</p>
+    <p>Pick a picture. Tap any place in it, and the colour there drops into your palette. Six colours fill it.</p>
+    <p>Tap one of your colours to choose it. Then a tap on the picture changes that one.</p>
+    <p>To pick from a small place, choose <i>Closer</i>, or pinch the picture. Then slide it with one finger.</p>
+    <p>The row of pictures is your list. Swap one, take one off, or add more from the shelf. You can add pictures of your own too. Yours stay on this device.</p>
+    <p>The black and the white are mixed for you, to go with the colours you chose.</p>
+    <p>The little glass window shows your colours side by side.</p>
+  </div>
+  <div class="hd">My palettes</div>
+  <div id="shelf"></div>
+  <div id="empty">None yet. Tap a picture to begin one.</div>
+  <button class="w" id="newW" type="button">Start a new palette</button>
+  <button class="w" id="friendW" type="button">Add a friend's palette</button>
+  <div id="friend" hidden>
+    <textarea id="code" aria-label="The words your friend gave you" placeholder="Put your friend's words here"></textarea>
+    <button class="w" id="addCode" type="button">Add it</button>
+    <div id="codeSay"></div>
+  </div>
+  <div id="home"><a href="../index.html">curious woods</a></div>
+</aside>
+<main>
+  <div id="pics"></div>
+  <div id="work">
+    <figure id="stage">
+      <div id="frame"><img id="pic" alt="" draggable="false"><div id="marks"></div></div>
+      <figcaption>
+        <input id="pname" type="text" maxlength="40" placeholder="Name this picture" aria-label="The name of this picture" autocomplete="off" hidden>
+        <div id="cap"></div>
+        <button class="w" id="closerW" type="button">Closer</button>
+        <button class="w" id="wholeW" type="button" hidden>The whole picture</button>
+        <button class="w" id="swapW" type="button" aria-expanded="false">Swap this picture for another</button>
+        <button class="w" id="keepW" type="button" hidden>Keep this picture on my list</button>
+        <button class="w" id="offW" type="button" hidden>Take this picture off my list</button>
+        <div id="tray" hidden></div>
+      </figcaption>
+    </figure>
+    <section id="side">
+      <div id="guest" hidden>
+        <span id="guestSay">A friend sent you these colours.</span>
+        <button class="w" id="guestYes" type="button">Keep it</button>
+        <button class="w" id="guestNo" type="button">No thanks</button>
+      </div>
+      <input id="name" type="text" maxlength="40" placeholder="Name your palette" aria-label="The name of this palette" autocomplete="off">
+      <div id="slots"></div>
+      <div id="row"><canvas id="win" width="516" height="516" aria-label="A small glass window in your colours"></canvas><div id="bw"></div></div>
+      <div id="say"></div>
+      <div id="words">
+        <button class="w" id="outW" type="button" hidden>Take this colour out</button>
+        <button class="w" id="goW" type="button" hidden>Go to that picture</button>
+        <button class="w" id="shareW" type="button" hidden>Give it to a friend</button>
+        <button class="w" id="binW" type="button" hidden>Throw this palette away</button>
+        <span id="sure" hidden>Really? <button class="w" id="yesW" type="button">Yes, throw it away</button><button class="w" id="noW" type="button">No, keep it</button></span>
+      </div>
+      <div id="shareBox" hidden>
+        <button class="w" id="linkW" type="button">Send a link to a friend</button>
+        <div id="linkSay"></div>
+        Or give these words to a friend. They go in <i>Add a friend's palette</i>.
+        <div id="shareText"></div>
+        <button class="w" id="copyW" type="button">Copy the words</button>
+      </div>
+    </section>
+  </div>
+</main>
+<input id="file" type="file" accept="image/*" hidden>
+<script src="../js/cw-palette.js?v=2026-12-23b"></script>
+<script src="../js/picture-days.js"></script>
+<script src="../js/picture-today.js"></script>
+<script>
+'use strict';
+var CW_VERSION = '2026-12-23 1e0f865e'; try { console.log('Curious Woods · ' + document.title + ' · ' + CW_VERSION); } catch (e) {}
+const P = window.cwPalettes, $ = id => document.getElementById(id);
+const PICS = [
+  { id: 'vermeer', src: '../art/palette-shelf/vermeer.jpg', title: 'Girl with a Pearl Earring', by: 'Johannes Vermeer painted her about 1665 (about 360 years ago).' },
+  { id: 'vangogh', src: '../art/palette-shelf/vangogh.jpg', title: 'The Starry Night', by: 'Vincent van Gogh painted it in 1889 (137 years ago).' },
+  { id: 'hokusai', src: '../art/palette-shelf/hokusai.jpg', title: 'The Great Wave', by: 'Katsushika Hokusai made this print about 1831 (about 200 years ago).' },
+  { id: 'rose', src: '../art/palette-shelf/rose.jpg', title: 'The north rose window', by: 'Glass in Notre-Dame, in Paris, made about 1250 (about 780 years ago). The sun is behind it.', credit: 'Photograph by Krzysztof Mizera, CC BY-SA 4.0, from Wikimedia Commons.' },
+  { id: 'gorge', src: '../art/palette-shelf/gorge.jpg', title: 'Joffre Gorge', by: 'Red rock in Australia. The red is iron.' },
+  { id: 'redwood', src: '../art/palette-shelf/redwood.jpg', title: 'Dawn redwoods', by: 'Trees that drop their needles every autumn.' },
+  { id: 'delft', src: '../art/palette-shelf/delft.jpg', title: 'View of Delft', by: 'Johannes Vermeer painted his own town about 1660 (about 370 years ago).' },
+  { id: 'nightwatch', src: '../art/palette-shelf/nightwatch.jpg', title: 'The Night Watch', by: 'Rembrandt van Rijn painted it in 1642 (384 years ago).' },
+  { id: 'plumpark', src: '../art/palette-shelf/plumpark.jpg', title: 'Plum Park in Kameido', by: 'Utagawa Hiroshige made this print in 1857 (169 years ago).' },
+  { id: 'plumtree', src: '../art/palette-shelf/plumtree.jpg', title: 'Flowering Plum Orchard', by: 'Vincent van Gogh copied Hiroshige\'s print in oil paint in 1887 (139 years ago).' },
+  { id: 'shower', src: '../art/palette-shelf/shower.jpg', title: 'Sudden Shower over a Bridge', by: 'Utagawa Hiroshige made this print in 1857 (169 years ago).' },
+  { id: 'rainbridge', src: '../art/palette-shelf/rainbridge.jpg', title: 'Bridge in the Rain', by: 'Vincent van Gogh copied Hiroshige\'s print in oil paint in 1887 (139 years ago).' },
+  { id: "stacks-summer", src: "../art/palette-shelf/stacks-summer.jpg", title: "Stacks of Wheat, End of Summer", by: "Claude Monet painted the same stacks again and again in 1890 and 1891 (about 135 years ago), as the light changed.", credit: "Art Institute of Chicago, public domain." },
+  { id: "stacks-snow", src: "../art/palette-shelf/stacks-snow.jpg", title: "Stacks of Wheat, Sunset in Snow", by: "Claude Monet, the same field months later, in 1890 or 1891 (about 135 years ago).", credit: "Art Institute of Chicago, public domain." },
+  { id: "waterlilies", src: "../art/palette-shelf/waterlilies.jpg", title: "Water Lilies", by: "Claude Monet painted the pond in his own garden in 1906 (120 years ago).", credit: "Art Institute of Chicago, public domain." },
+  { id: "grandejatte", src: "../art/palette-shelf/grandejatte.jpg", title: "A Sunday on La Grande Jatte", by: "Georges Seurat built it out of small dots, from 1884 to 1886 (about 140 years ago). Come closer and look.", credit: "Art Institute of Chicago, public domain." },
+  { id: "rainyday", src: "../art/palette-shelf/rainyday.jpg", title: "Paris Street; Rainy Day", by: "Gustave Caillebotte painted it in 1877 (149 years ago).", credit: "Art Institute of Chicago, public domain." },
+  { id: "kandinsky", src: "../art/palette-shelf/kandinsky.jpg", title: "Improvisation No. 30", by: "Vasily Kandinsky painted it in 1913 (113 years ago).", credit: "Art Institute of Chicago, public domain." },
+  { id: "irises", src: "../art/palette-shelf/irises.jpg", title: "Irises at Yatsuhashi", by: "Ogata Kōrin painted these on gold leaf in Japan, soon after 1709 (about 315 years ago).", credit: "The Metropolitan Museum of Art, public domain." },
+  { id: "shahnama", src: "../art/palette-shelf/shahnama.jpg", title: "A page from the Book of Kings", by: "Painted in Iran about 1525 (about 500 years ago), with gold and silver in the paint.", credit: "The Metropolitan Museum of Art, public domain." },
+  { id: "nebamun", src: "../art/palette-shelf/nebamun.jpg", title: "Nebamun Receiving Wine", by: "A tomb wall painted in Egypt about 1350 BCE (about 3,380 years ago). Nina de Garis Davies copied it on paper in 1916.", credit: "The Metropolitan Museum of Art, public domain." },
+  { id: "ceiling", src: "../art/palette-shelf/ceiling.jpg", title: "Eight ceiling patterns", by: "From a tomb in Egypt, about 1350 BCE (about 3,380 years ago). Nina de Garis Davies copied them on paper.", credit: "The Metropolitan Museum of Art, public domain." },
+  { id: "eutyches", src: "../art/palette-shelf/eutyches.jpg", title: "The Boy Eutyches", by: "Painted in coloured wax on wood, in Egypt, between 100 and 150 CE (about 1,900 years ago).", credit: "The Metropolitan Museum of Art, public domain." },
+  { id: "blanket", src: "../art/palette-shelf/blanket.jpg", title: "A chief’s blanket", by: "Woven of wool by a Diné (Navajo) weaver about 1857 (about 170 years ago).", credit: "The Metropolitan Museum of Art, public domain." },
+  { id: "atkins", src: "../art/palette-shelf/atkins.jpg", title: "Spiraea, a blue print", by: "Anna Atkins laid the plant on treated paper and let sunlight make the picture, about 1852 (about 175 years ago).", credit: "The Metropolitan Museum of Art, public domain." },
+  { id: "jupiter", src: "../art/palette-shelf/jupiter.jpg", title: "The south pole of Jupiter", by: "Seen from the Juno spacecraft on 2 February 2017.", credit: "NASA/JPL-Caltech/SwRI/MSSS/John Landino." },
+  { id: "carina", src: "../art/palette-shelf/carina.jpg", title: "The Cosmic Cliffs", by: "A cloud where stars are being born, seen by the Webb telescope in 2022. The telescope sees light our eyes cannot, so people chose these colours.", credit: "NASA, ESA, CSA, STScI." }
+];
+// PICS is our shelf of pictures. The row on the page is her list: six of ours to begin with. She can swap
+// any of ours for another of ours, and add pictures of her own. Hers are kept in this browser only
+// (IndexedDB), shrunk; they never travel. Her list is remembered here too.
+const ROWKEY = 'cw-palette-row-v1';
+let row = PICS.slice(0, 6).map(p => p.id);
+try { const a = JSON.parse(localStorage.getItem(ROWKEY)); if (Array.isArray(a) && a.length) row = a; } catch (err) {}
+const owns = {};
+/* Today's Picture (active/todays-picture.html) and this page share one daily picture. Every day's
+   picture so far joins the shelf, since its licence was checked when it was chosen; days still to come
+   are not shown, so nothing is given away. A link names a picture: palette.html#moon-slice. */
+const DAYS = window.CW_DAYS || [], PT = window.cwPictureToday;
+const dayPic = d => ({ id: d.id, src: '../art/todays-picture/img/' + d.id + '.jpg', title: d.title, by: d.when + '.', credit: d.credit, day: true });
+const NOW = new Date(), SOFAR = DAYS.filter((d, i) => PT && PT.dateOf(i) <= NOW);
+const ASKED = DAYS.find(d => d.id === decodeURIComponent(location.hash.slice(1)));
+SOFAR.concat(ASKED && !SOFAR.includes(ASKED) ? [ASKED] : []).forEach(d => { if (!PICS.some(p => p.id === d.id)) PICS.push(dayPic(d)); });
+const DAY = (() => { const d = new Date(); return Math.round(Date.UTC(d.getFullYear(), d.getMonth(), d.getDate()) / 864e5); })();
+const TODAY = DAYS.length && PT ? DAYS[PT.index()].id : PICS[((DAY * 5) % PICS.length + PICS.length) % PICS.length].id;
+function keepRow() { try { localStorage.setItem(ROWKEY, JSON.stringify(row)); } catch (err) {} }
+let pal = null;          // the palette on the bench; null until its first colour
+let sel = 0;             // the slot a tap on the picture fills
+let picId = 'vermeer';
+let cvs = null, ctx = null;
+
+function picOf(id) { return PICS.find(p => p.id === id) || owns[id] || null; }
+function colors() { return pal ? pal.colors : []; }
+
+// ---- the row of pictures
+function drawPics() {
+  const box = $('pics'); box.textContent = '';
+  (row.includes(TODAY) ? row : [TODAY].concat(row)).map(picOf).filter(Boolean).forEach(p => {
+    const b = document.createElement('button'); b.type = 'button'; b.className = 'pk' + (p.id === picId ? ' on' : '');
+    const im = document.createElement('img'); im.src = p.src; im.alt = ''; im.draggable = false;
+    b.append(im);
+    if (p.id === TODAY) { const t = document.createElement('span'); t.className = 'today'; t.textContent = 'Today\u2019s picture'; b.append(t); }
+    b.append(p.title || 'Your own picture'); b.onclick = () => showPic(p.id); box.append(b);
+  });
+  const b = document.createElement('button'); b.type = 'button'; b.className = 'pk';
+  const d = document.createElement('span'); d.className = 'add'; d.textContent = 'Add a picture of your own';
+  b.append(d); b.onclick = () => $('file').click(); box.append(b);
+  const b2 = document.createElement('button'); b2.type = 'button'; b2.className = 'pk';
+  const d2 = document.createElement('span'); d2.className = 'add'; d2.textContent = 'Add one from the shelf';
+  b2.append(d2); b2.onclick = () => tray('add'); box.append(b2);
+}
+function showPic(id) {
+  const p = picOf(id) || picOf(row[0]) || picOf(TODAY) || PICS[0]; picId = p.id; cvs = null; zoom = 1; ox = oy = 0; place();
+  $('pic').src = p.src;
+  $('cap').textContent = p.own ? 'Your picture stays on this device. Only the colours are kept.' : p.title + '. ' + p.by + (p.credit ? ' ' + p.credit : '');
+  $('pname').hidden = !p.own; $('pname').value = p.own ? p.title : '';
+  $('offW').hidden = !row.includes(p.id); $('swapW').hidden = !!p.own || !row.includes(p.id);
+  $('keepW').hidden = !!p.own || row.includes(p.id);
+  $('tray').hidden = true; $('tray').dataset.mode = ''; $('swapW').setAttribute('aria-expanded', false);
+  drawPics(); drawMarks();
+}
+$('keepW').onclick = () => { if (!row.includes(picId)) { row.push(picId); keepRow(); } showPic(picId); };
+// the tray: the pictures of ours that are not on her list; one tap puts it where this picture was
+function tray(mode) {
+  const box = $('tray'), open = box.hidden || box.dataset.mode !== mode;
+  box.hidden = !open; box.dataset.mode = mode; $('swapW').setAttribute('aria-expanded', open && mode === 'swap');
+  if (!open) return;
+  box.textContent = '';
+  const rest = PICS.filter(p => !row.includes(p.id) && (mode === 'add' || p.id !== TODAY));
+  if (!rest.length) { box.textContent = 'Every picture on the shelf is on your list.'; return; }
+  rest.forEach(p => {
+    const b = document.createElement('button'); b.type = 'button'; b.className = 'pk';
+    const im = document.createElement('img'); im.src = p.src; im.alt = ''; im.draggable = false;
+    b.append(im, p.title);
+    b.onclick = () => { const i = row.indexOf(picId); if (mode === 'swap' && i >= 0) row[i] = p.id; else row.push(p.id); keepRow(); showPic(p.id); draw(); };
+    box.append(b);
+  });
+  if (mode === 'add') box.scrollIntoView({ block: 'nearest', behavior: 'smooth' });
+}
+$('swapW').onclick = () => tray('swap');
+function idb() {
+  return new Promise((res, rej) => { try {
+    const r = indexedDB.open('cw-palette-pictures', 1);
+    r.onupgradeneeded = () => r.result.createObjectStore('slots');
+    r.onsuccess = () => res(r.result); r.onerror = () => rej(r.error);
+  } catch (err) { rej(err); } });
+}
+function idbPut(k, v) {
+  return idb().then(d => new Promise((res, rej) => {
+    const t = d.transaction('slots', 'readwrite'), st = t.objectStore('slots');
+    if (v === null) st.delete(k); else st.put(v, k);
+    t.oncomplete = res; t.onerror = () => rej(t.error);
+  })).catch(() => {});   // kept for this visit only
+}
+function idbAll() {
+  return idb().then(d => new Promise((res, rej) => {
+    const out = {}, c = d.transaction('slots').objectStore('slots').openCursor();
+    c.onsuccess = () => { const k = c.result; if (k) { out[k.key] = k.value; k.continue(); } else res(out); };
+    c.onerror = () => rej(c.error);
+  })).catch(() => ({}));
+}
+$('file').onchange = e => {
+  const f = e.target.files && e.target.files[0]; e.target.value = ''; if (!f) return;
+  const url = URL.createObjectURL(f), im = new Image();
+  im.onload = () => {
+    const k = Math.min(1, 1400 / Math.max(im.naturalWidth, im.naturalHeight)), c = document.createElement('canvas');
+    c.width = Math.round(im.naturalWidth * k); c.height = Math.round(im.naturalHeight * k);
+    c.getContext('2d').drawImage(im, 0, 0, c.width, c.height); URL.revokeObjectURL(url);
+    const rec = { id: 'own-' + Date.now().toString(36), title: '', src: c.toDataURL('image/jpeg', 0.86) };
+    owns[rec.id] = Object.assign({ own: true }, rec); row.push(rec.id); keepRow(); idbPut(rec.id, rec);
+    showPic(rec.id); draw();
+  };
+  im.onerror = () => { URL.revokeObjectURL(url); $('cap').textContent = 'That one would not open as a picture. Try another.'; };
+  im.src = url;
+};
+$('offW').onclick = () => {
+  const id = picId; row = row.filter(x => x !== id); keepRow();
+  if (owns[id]) { delete owns[id]; idbPut(id, null); }   // hers is gone; one of ours goes back to the shelf
+  showPic(row[0] || TODAY); draw();
+};
+$('pname').addEventListener('input', () => {
+  const p = picOf(picId); if (!p || !p.own) return;
+  p.title = $('pname').value.trim(); idbPut(p.id, { id: p.id, title: p.title, src: p.src }); drawPics(); draw();
+});
+$('pic').onload = () => place();
+addEventListener('resize', () => place());
+
+// ---- reading the colour: a small round patch, averaged as light, not one dot
+function sheet() {
+  if (cvs) return true;
+  const im = $('pic'); if (!im.naturalWidth) return false;
+  const k = Math.min(1, 1400 / Math.max(im.naturalWidth, im.naturalHeight));
+  cvs = document.createElement('canvas'); cvs.width = Math.round(im.naturalWidth * k); cvs.height = Math.round(im.naturalHeight * k);
+  ctx = cvs.getContext('2d', { willReadFrequently: true });
+  try { ctx.drawImage(im, 0, 0, cvs.width, cvs.height); ctx.getImageData(0, 0, 1, 1); } catch (err) { cvs = null; return false; }
+  return true;
+}
+function patch(u, v) {
+  if (!sheet()) return null;
+  const r = Math.max(1, Math.round(cvs.width * 0.006 / zoom)), cx = Math.round(u * (cvs.width - 1)), cy = Math.round(v * (cvs.height - 1));
+  const x0 = Math.max(0, cx - r), y0 = Math.max(0, cy - r), x1 = Math.min(cvs.width - 1, cx + r), y1 = Math.min(cvs.height - 1, cy + r);
+  const d = ctx.getImageData(x0, y0, x1 - x0 + 1, y1 - y0 + 1).data, w = x1 - x0 + 1;
+  let R = 0, G = 0, B = 0, n = 0;
+  for (let y = y0; y <= y1; y++) for (let x = x0; x <= x1; x++) {
+    if ((x - cx) * (x - cx) + (y - cy) * (y - cy) > r * r) continue;
+    const i = ((y - y0) * w + (x - x0)) * 4;
+    R += P.lin(d[i]); G += P.lin(d[i + 1]); B += P.lin(d[i + 2]); n++;
+  }
+  return n ? [P.unlin(R / n), P.unlin(G / n), P.unlin(B / n)] : null;
+}
+/* ---- closer: pinch, or ctrl-wheel on a trackpad, or the word. Zoomed in, one finger slides the
+   picture and a tap still picks. The patch she reads shrinks as she comes closer. (The gestures of
+   js/sampler.js in the painting stories.) */
+let zoom = 1, ox = 0, oy = 0;
+const MAXZ = 8, touches = new Map();
+let gest = null;
+function place() {
+  const fr = $('frame').getBoundingClientRect();
+  if (zoom < 1.001) { zoom = 1; ox = oy = 0; }
+  ox = Math.min(0, Math.max(-(zoom - 1) * fr.width, ox)); oy = Math.min(0, Math.max(-(zoom - 1) * fr.height, oy));
+  $('pic').style.transform = 'translate(' + ox + 'px,' + oy + 'px) scale(' + zoom + ')';
+  $('frame').classList.toggle('zoomed', zoom > 1); $('wholeW').hidden = zoom <= 1; $('closerW').hidden = zoom >= MAXZ;
+  drawMarks();
+}
+function zoomAt(z, cx, cy) {   // cx, cy in the frame; the place under them stays put
+  z = Math.min(MAXZ, Math.max(1, z));
+  ox = cx - (cx - ox) * z / zoom; oy = cy - (cy - oy) * z / zoom; zoom = z; place();
+}
+$('closerW').onclick = () => { const fr = $('frame').getBoundingClientRect(); zoomAt(zoom * 1.6, fr.width / 2, fr.height / 2); };
+$('wholeW').onclick = () => { zoom = 1; place(); };
+$('frame').addEventListener('wheel', e => {
+  if (!e.ctrlKey) return; e.preventDefault();
+  const fr = $('frame').getBoundingClientRect(), d = Math.max(-30, Math.min(30, e.deltaY));
+  zoomAt(zoom * Math.exp(-d * 0.012), e.clientX - fr.left, e.clientY - fr.top);
+}, { passive: false });
+$('frame').addEventListener('pointerdown', e => {
+  touches.set(e.pointerId, { x: e.clientX, y: e.clientY });
+  if (touches.size === 1) gest = { kind: 'tap', x: e.clientX, y: e.clientY, ox: ox, oy: oy };
+  else if (touches.size === 2) { const t = [...touches.values()]; gest = { kind: 'pinch', d: Math.hypot(t[0].x - t[1].x, t[0].y - t[1].y), zoom: zoom }; }
+  try { $('frame').setPointerCapture(e.pointerId); } catch (err) {}
+});
+$('frame').addEventListener('pointermove', e => {
+  if (!touches.has(e.pointerId) || !gest) return;
+  touches.set(e.pointerId, { x: e.clientX, y: e.clientY });
+  const fr = $('frame').getBoundingClientRect();
+  if (gest.kind === 'pinch' && touches.size >= 2) {
+    const t = [...touches.values()], d = Math.hypot(t[0].x - t[1].x, t[0].y - t[1].y);
+    zoomAt(gest.zoom * d / (gest.d || 1), (t[0].x + t[1].x) / 2 - fr.left, (t[0].y + t[1].y) / 2 - fr.top);
+  } else if (gest.kind !== 'pinch' && zoom > 1 && (gest.kind === 'pan' || Math.hypot(e.clientX - gest.x, e.clientY - gest.y) > 6)) {
+    gest.kind = 'pan'; ox = gest.ox + e.clientX - gest.x; oy = gest.oy + e.clientY - gest.y; place();
+  }
+});
+function lift(e) {
+  if (!touches.has(e.pointerId)) return;
+  touches.delete(e.pointerId);
+  const g = gest; if (!touches.size) gest = null; else if (g) g.kind = 'done';   // a finger left a pinch: no pick
+  if (e.type === 'pointerup' && g && g.kind === 'tap' && Math.hypot(e.clientX - g.x, e.clientY - g.y) <= 6) pick(e.clientX, e.clientY);
+}
+$('frame').addEventListener('pointerup', lift); $('frame').addEventListener('pointercancel', lift);
+function pick(x, y) {
+  const fr = $('frame').getBoundingClientRect(); if (!fr.width) return;
+  const u = Math.min(1, Math.max(0, (x - fr.left - ox) / (fr.width * zoom))), v = Math.min(1, Math.max(0, (y - fr.top - oy) / (fr.height * zoom)));
+  const rgb = patch(u, v); if (!rgb) return;
+  if (!pal) pal = { name: $('name').value.trim(), colors: [] };
+  const c = { rgb: rgb, from: { pic: picId, u: +u.toFixed(4), v: +v.toFixed(4) } };
+  if (sel >= pal.colors.length) { pal.colors.push(c); sel = pal.colors.length - 1; } else pal.colors[sel] = c;
+  const justPut = sel;
+  keep();
+  // while the first six are filling, move on to the next empty place; after that, stay on this one
+  if (pal.colors.length < 6 && justPut === pal.colors.length - 1) sel = pal.colors.length;
+  draw();
+}
+
+// ---- the palette on the bench
+function keep() { pal = P.save(pal); if (!$('guest').hidden) { $('guest').hidden = true; plain(); } }
+// a palette that came in the address: shown, not kept until she says so
+const GUEST = P.fromLink(location.search);
+function plain() { try { history.replaceState(null, '', location.pathname + location.hash); } catch (err) {} }
+$('guestYes').onclick = () => { keep(); draw(); };
+$('guestNo').onclick = () => { $('guest').hidden = true; plain(); fresh(); };
+$('linkW').onclick = () => {
+  const url = new URL(P.link(pal, location.pathname.split('/').pop() || 'palette.html'), location.href).href, say = $('linkSay');
+  const copyIt = () => { try { navigator.clipboard.writeText(url).then(() => { say.textContent = 'The link is copied. Put it in a message to your friend.'; }, () => { say.textContent = url; }); } catch (err) { say.textContent = url; } };
+  if (navigator.share) navigator.share({ title: pal.name || 'A palette', url: url }).catch(err => { if (!err || err.name !== 'AbortError') copyIt(); });
+  else copyIt();
+};
+// sent here by a story or a tool: the way back
+const Q = new URLSearchParams(location.search), BACK = Q.get('back');
+if (BACK && /^\/(?!\/)[^\\:]*$/.test(BACK)) {
+  const b = $('backP'); b.href = BACK; b.hidden = false;
+  b.textContent = 'Back to ' + ((Q.get('from') || '').replace(/[<>]/g, '').slice(0, 40) || 'where you were');
+}
+function draw() {
+  const cs = colors(), n = cs.length, box = $('slots'); box.textContent = '';
+  const shown = Math.max(6, n);
+  for (let i = 0; i < shown; i++) {
+    const b = document.createElement('button'); b.type = 'button';
+    b.className = 'sl' + (i < n ? '' : ' empty') + (i === sel ? ' on' : '');
+    const sw = document.createElement('b'), nums = document.createElement('span');
+    if (i < n) { sw.style.background = P.hex(cs[i].rgb); nums.textContent = cs[i].rgb.join('  '); b.setAttribute('aria-label', 'Colour ' + (i + 1) + ': red ' + cs[i].rgb[0] + ', green ' + cs[i].rgb[1] + ', blue ' + cs[i].rgb[2]); }
+    else b.setAttribute('aria-label', 'An empty place');
+    b.append(sw, nums);
+    b.onclick = () => { sel = Math.min(i, n); draw(); };
+    box.append(b);
+  }
+  if (n >= 6 && n < P.MAX) {
+    const b = document.createElement('button'); b.type = 'button'; b.className = 'sl plus' + (sel === n ? ' on' : '');
+    const sw = document.createElement('b'); sw.textContent = '+'; b.append(sw, document.createElement('span'));
+    b.setAttribute('aria-label', 'Add another colour');
+    b.onclick = () => { sel = n; draw(); }; box.append(b);
+  }
+  const t = pal ? pal : P.tune([]), bw = $('bw'); bw.textContent = '';
+  [['black', t.black], ['white', t.white]].forEach(([nm, rgb]) => {
+    const d = document.createElement('div'), sw = document.createElement('b'); sw.style.background = P.hex(rgb);
+    d.append(sw, rgb.join('  ')); d.title = nm; bw.append(d);
+  });
+  const p = document.createElement('p'); p.textContent = n ? 'Black and white, mixed to go with your colours. The window shows them all together.' : 'Black and white. They change to go with your colours.'; bw.append(p);
+
+  // what is said about the chosen colour
+  const c = cs[sel], say = $('say');
+  let far = false;
+  if (c) {
+    let where = '';
+    const fp = c.from && picOf(c.from.pic);
+    if (fp) { where = ' From ' + (fp.title || 'a picture of your own') + '.'; far = fp.id !== picId; }
+    else where = c.from ? ' From a picture of your own.' : c.of ? ' From ' + c.of + '.' : ' From a friend.';
+    say.textContent = 'Red ' + c.rgb[0] + ', green ' + c.rgb[1] + ', blue ' + c.rgb[2] + '.' + where;
+  } else say.textContent = n === 0 ? 'Tap the picture where you see a colour you like.' : n < 6 ? 'Tap the picture for your next colour.' : 'Tap the picture to add this colour.';
+  $('outW').hidden = !c; $('goW').hidden = !far;
+  $('shareW').hidden = $('binW').hidden = !(pal && pal.id && n);
+  $('sure').hidden = true; if (!(pal && n)) $('shareBox').hidden = true;
+  if (!$('shareBox').hidden) $('shareText').textContent = P.words(pal);
+  if (document.activeElement !== $('name')) $('name').value = pal ? pal.name || '' : $('name').value;
+  drawMarks(); drawShelf(); drawWindow();
+}
+function drawMarks() {
+  const m = $('marks'), r = $('frame').getBoundingClientRect(); m.textContent = '';
+  colors().forEach((c, i) => {
+    if (!c.from || c.from.pic !== picId) return;
+    const d = document.createElement('div'); d.className = 'mk' + (i === sel ? ' on' : '');
+    d.style.left = c.from.u * r.width * zoom + ox + 'px'; d.style.top = c.from.v * r.height * zoom + oy + 'px'; d.style.background = P.hex(c.rgb);
+    m.append(d);
+  });
+}
+$('name').addEventListener('input', () => { if (pal) { pal.name = $('name').value.trim(); keep(); drawShelf(); if (!$('shareBox').hidden) $('shareText').textContent = P.words(pal); } });
+$('outW').onclick = () => { pal.colors.splice(sel, 1); if (pal.colors.length) keep(); else { P.remove(pal.id); pal = null; $('name').value = ''; } sel = Math.min(sel, colors().length); draw(); };
+$('goW').onclick = () => { const c = colors()[sel]; if (c && c.from) showPic(c.from.pic); };
+$('shareW').onclick = () => { $('shareBox').hidden = !$('shareBox').hidden; $('shareText').textContent = P.words(pal); $('copyW').textContent = 'Copy the words'; $('linkSay').textContent = ''; };
+$('copyW').onclick = () => {
+  const done = ok => { $('copyW').textContent = ok ? 'Copied' : 'Press and hold the words to copy them'; };
+  try { navigator.clipboard.writeText(P.words(pal)).then(() => done(true), () => done(false)); } catch (err) { done(false); }
+};
+$('binW').onclick = () => { $('sure').hidden = false; $('binW').hidden = true; };
+$('noW').onclick = draw;
+$('yesW').onclick = () => { P.remove(pal.id); fresh(); };
+function fresh() { pal = null; sel = 0; $('name').value = ''; $('shareBox').hidden = true; draw(); }
+$('newW').onclick = fresh;
+$('howW').onclick = () => { $('how').hidden = !$('how').hidden; };
+$('friendW').onclick = () => { $('friend').hidden = !$('friend').hidden; $('codeSay').textContent = ''; };
+$('addCode').onclick = () => {
+  const got = P.read($('code').value);
+  if (!got) { $('codeSay').textContent = 'There are no colours in those words. A colour looks like #1a3a8c.'; return; }
+  pal = P.save({ name: got.name, colors: got.colors }); sel = 0;
+  $('code').value = ''; $('friend').hidden = true; draw();
+};
+
+// ---- the shelf
+function drawShelf() {
+  const box = $('shelf'), list = P.all(); box.textContent = '';
+  $('empty').hidden = list.length > 0;
+  list.sort((a, b) => a.id < b.id ? -1 : 1).forEach(p => {
+    const b = document.createElement('button'); b.type = 'button'; b.className = 'shelf' + (pal && pal.id === p.id ? ' on' : '');
+    const nm = document.createElement('span'); nm.className = 'nm' + (p.name ? '' : ' none'); nm.textContent = p.name || 'No name yet';
+    const dots = document.createElement('span'); dots.className = 'dots';
+    p.colors.map(c => c.rgb).concat([p.black, p.white]).forEach(rgb => { const i = document.createElement('i'); i.style.background = P.hex(rgb); dots.append(i); });
+    b.append(nm, dots);
+    b.onclick = () => { pal = P.get(p.id); sel = pal.colors.length < 6 ? pal.colors.length : 0; $('name').value = pal.name || ''; $('shareBox').hidden = true; draw(); };
+    box.append(b);
+  });
+}
+
+/* ---- the little window: rings of glass panes on spirals, each pane one of her colours, the
+   lead her black, the middle and the ground her white. Solid colours only: nothing is blended. */
+function drawWindow() {
+  const c = $('win'), g = c.getContext('2d'), W = c.width, cs = colors(), t = pal ? pal : P.tune([]);
+  const S = 18, RINGS = 5, R0 = W * 0.085, R1 = W * 0.47, TAU = Math.PI * 2;
+  g.fillStyle = P.hex(t.white); g.fillRect(0, 0, W, W);
+  const rad = j => R0 + (R1 - R0) * Math.pow(j / RINGS, 0.85);
+  const pt = (r, a) => [W / 2 + r * Math.cos(a), W / 2 + r * Math.sin(a)];
+  g.lineJoin = 'round'; g.strokeStyle = P.hex(t.black); g.lineWidth = W * 0.008;
+  for (let j = 0; j < RINGS; j++) for (let i = 0; i < S; i++) {
+    const a0 = (i + j * 0.5) * TAU / S - Math.PI / 2, a1 = a0 + TAU / S, am = (a0 + a1) / 2, ri = rad(j), ro = rad(j + 1), rm = (ri + ro) / 2;
+    // a pane shaped like a scale: pointed toward the middle and toward the edge
+    const A = pt(ri, am), B = pt(rm, a1), C = pt(ro, am), D = pt(rm, a0);
+    const q = (r, a) => pt(r, a);
+    g.beginPath(); g.moveTo(A[0], A[1]);
+    let k = q(ri + (rm - ri) * 0.35, a1 - (a1 - am) * 0.12); g.quadraticCurveTo(k[0], k[1], B[0], B[1]);
+    k = q(ro - (ro - rm) * 0.35, a1 - (a1 - am) * 0.12); g.quadraticCurveTo(k[0], k[1], C[0], C[1]);
+    k = q(ro - (ro - rm) * 0.35, a0 + (am - a0) * 0.12); g.quadraticCurveTo(k[0], k[1], D[0], D[1]);
+    k = q(ri + (rm - ri) * 0.35, a0 + (am - a0) * 0.12); g.quadraticCurveTo(k[0], k[1], A[0], A[1]);
+    g.closePath();
+    g.fillStyle = cs.length ? P.hex(cs[(i + j * 2) % cs.length].rgb) : P.hex(t.white);
+    g.fill(); g.stroke();
+  }
+  g.beginPath(); g.arc(W / 2, W / 2, R1 + W * 0.012, 0, TAU); g.lineWidth = W * 0.014; g.stroke();
+  g.beginPath(); g.arc(W / 2, W / 2, R0 * 0.72, 0, TAU); g.fillStyle = P.hex(cs.length ? cs[0].rgb : t.white); g.fill(); g.lineWidth = W * 0.008; g.stroke();
+}
+
+// ---- begin: the palette she changed last, if there is one
+idbAll().then(kept => {
+  Object.keys(kept).forEach(k => {
+    const r = kept[k]; if (!r || !r.src || !r.id) return;
+    owns[r.id] = { own: true, id: r.id, title: r.title || '', src: r.src };
+    if (k !== r.id) { idbPut(r.id, r); idbPut(isNaN(+k) ? k : +k, null); }   // an earlier version kept hers under the place it had swapped into
+    if (!row.includes(r.id)) row.push(r.id);
+  });
+  row = row.filter(picOf); if (!row.length) row = PICS.slice(0, 6).map(p => p.id); keepRow();
+  if (!picOf(picId) || !row.includes(picId)) picId = row[0];
+  let newDay = false; try { newDay = localStorage.getItem('cw-palette-day') !== String(DAY); localStorage.setItem('cw-palette-day', String(DAY)); } catch (err) {}
+  const list = P.all();
+  if (list.length) { pal = list[0]; sel = pal.colors.length < 6 ? pal.colors.length : 0; const c = pal.colors.find(c => c.from && picOf(c.from.pic)); if (c) picId = c.from.pic; }
+  if (newDay) { picId = TODAY; pal = null; sel = 0; }
+  if (ASKED) { picId = ASKED.id; if (!pal || pal.colors.some(c => !c.from || c.from.pic !== ASKED.id)) { pal = null; sel = 0; } $('backP').hidden = false; }
+  if (Q.get('new')) { pal = null; sel = 0; }
+  if (GUEST) { const t = P.tune(GUEST.colors); pal = { name: GUEST.name, colors: GUEST.colors, black: t.black, white: t.white }; sel = 0; $('guest').hidden = false; }
+  showPic(picId); draw();
+});
+</script>
+</body>
+</html>

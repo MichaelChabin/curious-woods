@@ -165,3 +165,39 @@ Note, 2026-12-16: Events-Daily-2026-12-15-02.md replaces Events-Daily-2026-12-15
 2026-12-16 · Black Sea ship · about 400 BCE · iron · shipwreck · read 18
 2026-12-16 · Shigir Idol · about 10,000 BCE · deep · not · read 18
 Note, 2026-12-17: Events-Daily-2026-12-16-02.md replaces Events-Daily-2026-12-16.md (the same five events, rechecked by the early-morning retry). Read the new file and leave the old one unread.
+2026-12-17 · Insulin · 1922 · recent · not · read 19
+2026-12-17 · Terracotta Army · 1974 · recent · not · read 19
+2026-12-17 · Sun Stone · 1790 · printing · not · read 19
+2026-12-17 · Campana wreck · about 600 BCE · iron · shipwreck · read 19
+2026-12-17 · ʿAin Ghazal · about 7700 BCE · deep · not · read 19
+Note, 2026-12-18: Events-Daily-2026-12-17-02.md replaces Events-Daily-2026-12-17.md (the same five events, rechecked by the early-morning retry). Read the new file and leave the old one unread.
+2026-12-20 · Chagas disease · 1909 · recent · not · read 19
+2026-12-20 · Ventnor wreck · 1902 · recent · shipwreck · read 19
+2026-12-20 · Rafflesia · 1818 · printing · not · read 19
+2026-12-20 · Hangul · 1446 · iron · not · read 19
+2026-12-20 · Khok Phanom Di · about 1700 BCE · deep · not · read 19
+Note, 2026-12-21: Events-Daily-2026-12-20-02.md replaces Events-Daily-2026-12-20.md (the same five events, rechecked by the early-morning retry). Read the new file and leave the old one unread.
+2026-12-21 · Oklo reactor · 1972 · recent · not · read 20
+2026-12-21 · Steelpan · 1951 · recent · not · read 20
+2026-12-21 · Tromelin castaways · 1776 · printing · shipwreck · read 20
+2026-12-21 · Norse in Newfoundland · 1021 · iron · not · read 20
+2026-12-21 · Newgrange · about 3200 BCE · deep · not · read 20
+Note, 2026-12-22: Events-Daily-2026-12-21-02.md replaces Events-Daily-2026-12-21.md (the same five events, rechecked by the early-morning retry). Read the new file and leave the old one unread.
+2026-12-22 · First pulsar · 1967 · recent · not · read 20
+2026-12-22 · Nicaraguan signs · 1977 · recent · not · read 20
+2026-12-22 · Onesimus · 1721 · printing · not · read 20
+2026-12-22 · Madrague wreck · about 70 BCE · iron · shipwreck · read 20
+2026-12-22 · Areni shoe · about 3500 BCE · deep · not · read 20
+Note, 2026-12-23: Events-Daily-2026-12-22-02.md replaces Events-Daily-2026-12-22.md (the same five events, rechecked by the early-morning retry). Read the new file and leave the old one unread.
+2026-12-23 · Saruhashi's powder · 1962 · recent · not · read 20
+2026-12-23 · Cassava wasp · 1981 · recent · not · read 20
+2026-12-23 · Maria Kirch's comet · 1702 · printing · not · read 20
+2026-12-23 · Glass wreck · about 1025 · iron · shipwreck · read 20
+2026-12-23 · Blue cotton · about 4200 BCE · deep · not · read 20
+Note, 2026-12-24: Events-Daily-2026-12-23-02.md replaces Events-Daily-2026-12-23.md (the same five events, rechecked by the early-morning retry). Read the new file and leave the old one unread.
+2026-12-24 · Payne-Scott's Sun · 1946 · recent · not · checked
+2026-12-24 · QR code · 1994 · recent · not · checked
+2026-12-24 · Xu Xiake's cave · 1637 · printing · not · checked
+2026-12-24 · Column wreck · about 75 BCE · iron · shipwreck · checked
+2026-12-24 · Lola · about 3700 BCE · deep · not · checked
+Note, 2026-12-25: Events-Daily-2026-12-24-02.md replaces Events-Daily-2026-12-24.md (the same five events, rechecked by the early-morning retry). Read the new file and leave the old one unread.

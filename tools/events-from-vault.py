@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """events-from-vault.py — the timeline events, from the vault to the site.
 
-Reads the event batches written to Timeline-Stories.md (CWVault/claude/Events-Batch-01.md to -15.md
+Reads the event batches written to Timeline-Stories.md (CWVault/claude/Events-Batch-01.md to -17.md
 and the two worked samples in Timeline-Samples.md) and writes cw-deploys/stories/timeline-events.json
 for the Time Machine (active/time-machine.html). tools/deep-events-from-vault.py imports this file's
 parser and folds the same records into stories/deep-time-events.json, the one store of Deep Time
@@ -45,6 +45,10 @@ SOURCES = [
     ('CWVault/claude/Events-Batch-13.md', 'batch-13'),
     ('CWVault/claude/Events-Batch-14.md', 'batch-14'),
     ('CWVault/claude/Events-Batch-15.md', 'batch-15'),
+    ('CWVault/claude/Events-Batch-16.md', 'batch-16'),
+    ('CWVault/claude/Events-Batch-17.md', 'batch-17'),
+    # the picture events: one short record for each of Today's Pictures that has a place and a date (Michael, 25 Dec 2026)
+    ('CWVault/claude/Events-Pictures-01.md', 'pictures-01'),
     ('CWVault/claude/Timeline-Samples.md', 'samples'),
 ]
 OUT = 'cw-deploys/stories/timeline-events.json'
@@ -125,6 +129,19 @@ WEIGHTS = {
     'shigir-idol': 2, 'varna-gold': 2, 'sannai-maruyama': 2, 'black-sea-ship': 2, 'mapungubwe-rhino': 2,
     'bremen-cog': 2, 'coffee-in-mecca': 2, 'gotheborg': 2, 'vanilla-by-hand': 2, 'surtsey': 2,
     'chipko': 2, 'hokulea': 2, 'aral-sea': 2, 'nesting-dinosaur': 2,
+    # batch 16 (editor pass 19, 21 Dec 2026): all proposed at 2, as batch 15's were
+    'ain-ghazal': 2, 'khok-phanom-di': 2, 'campana-wreck': 2, 'hangul': 2, 'sun-stone': 2,
+    'rafflesia': 2, 'ventnor-wreck': 2, 'chagas-disease': 2, 'insulin': 2, 'terracotta-army': 2,
+    # batch 17 (editor pass 20, 24 Dec 2026): all proposed at 2, as batch 16's were
+    'blue-cotton': 2, 'areni-shoe': 2, 'newgrange': 2, 'madrague-wreck': 2, 'norse-in-newfoundland': 2,
+    'glass-wreck': 2, 'maria-kirchs-comet': 2, 'onesimus': 2, 'tromelin-castaways': 2, 'steelpan': 2,
+    'saruhashis-powder': 2, 'first-pulsar': 2, 'oklo-reactor': 2, 'nicaraguan-signs': 2, 'cassava-wasp': 2,
+    # picture events (Events-Pictures-01.md): all proposed at 1, so the line stays calm
+    'blue-hippo': 1, 'durers-rhinoceros': 1, 'eye-of-the-sahara': 1, 'painted-bedroom': 1, 'thorne-room': 1,
+    'wheat-and-cypresses': 1, 'gotland-bloom': 1, 'mashhad-astrolabe': 1, 'leonardos-bear': 1, 'unicorn-tapestry': 1,
+    'harp-player': 1, 'stradivari-violin': 1, 'lena-delta': 1, 'queen-idia': 1, 'night-shining-white': 1,
+    'the-harvesters': 1, 'isfahan-tile-wall': 1, 'greenwich-armour': 1, 'clockwork-sky': 1, 'the-childs-bath': 1,
+    'temple-of-dendur': 1,
 }
 
 
