@@ -1,0 +1,469 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Stopping a train</title>
+<meta name="claude:search" content="A physics bench with one 1895 steam train on a long straight track. Choose a speed, start the train, shut off the steam and see how far it rolls. Take away the oil, the rails or the air, put the brakes on, and load a pretend sled with iron weights. A graph under the train shows its energy of motion turning into heat, metre by metre. Drawn in ink on cream paper, with forces in newtons and energy in joules.">
+<style>
+:root{--ink:#2a241b;--soft:#6a5f4e;--paper:#f3ecdc;--card:#fffaf0;--line:#d9cfba;--move:#3f6f9a;--heat:#b5552b;color-scheme:light}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--paper);color:var(--ink);font:17px/1.55 Georgia,"Times New Roman",serif;overflow-x:clip}
+main{max-width:1180px;margin:0 auto;padding:26px 20px 60px}
+h1{font-size:clamp(32px,5vw,46px);line-height:1.05;margin:0 0 10px;font-weight:normal}
+h2{font-size:27px;line-height:1.15;margin:0 0 10px;font-weight:normal;text-wrap:balance}
+p{margin:0 0 12px;max-width:66ch}
+canvas{display:block;width:100%}
+#scene{height:252px}
+#graph{height:270px;touch-action:pan-y}
+.stage{background:var(--card);border:1px solid var(--line);border-radius:8px;overflow:hidden;margin-top:16px}
+.reads{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));border-top:1px solid var(--line);font-variant-numeric:tabular-nums}
+.reads div{padding:10px 16px}
+.reads b{display:block;font-weight:normal;font-size:22px;line-height:1.25}
+.reads span{font-size:14px;color:var(--soft)}
+.controls{display:grid;grid-template-columns:auto minmax(170px,1fr) auto minmax(200px,1.3fr);gap:12px 22px;align-items:center;padding:14px 16px;border-bottom:1px solid var(--line)}
+label{display:block;font-size:15px}
+input[type=range]{width:100%;height:30px;accent-color:var(--ink);margin:0;display:block}
+button{font:inherit;font-size:16px;color:var(--ink);background:var(--card);border:1px solid #a3967c;border-radius:999px;padding:8px 18px;min-height:44px;cursor:pointer}
+#brake{min-width:178px}
+button:hover{border-color:var(--ink)}
+#go{background:var(--ink);color:var(--card);border-color:var(--ink);font-size:18px;min-width:128px}
+button[aria-pressed=true]{background:#7d351c;border-color:#7d351c;color:#fffaf0}
+button:focus-visible,input:focus-visible,summary:focus-visible,canvas:focus-visible{outline:3px solid var(--move);outline-offset:2px}
+.row{display:flex;flex-wrap:wrap;gap:10px;align-items:center}
+#say{min-height:3.2em;margin:14px 0 8px;font-size:19px;line-height:1.45;max-width:none}
+section{margin-top:52px}
+.two{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:22px}
+.three{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:22px}
+.panel canvas{background:var(--card);border:1px solid var(--line);border-radius:8px;height:230px;margin-bottom:12px}
+.panel p{font-size:16px}
+.panel h3{font-weight:normal;font-size:20px;line-height:1.2;margin:0 0 6px}
+.num{font-variant-numeric:tabular-nums;color:var(--soft)}
+.panel.off canvas{opacity:.35}
+#lift{height:290px;background:var(--card);border:1px solid var(--line);border-radius:8px;margin:14px 0;cursor:pointer}
+table{border-collapse:collapse;width:100%;font-variant-numeric:tabular-nums}
+th,td{text-align:left;font-weight:normal;padding:8px 12px 8px 0;border-bottom:1px solid var(--line);vertical-align:top}
+th{color:var(--soft);font-size:15px}
+summary{cursor:pointer;font-size:20px;min-height:44px}
+details li{margin-bottom:9px;max-width:74ch}
+details ul{padding-left:20px}
+a{color:#2f5a82}
+@media(max-width:900px){.controls{grid-template-columns:auto minmax(0,1fr)}.three{grid-template-columns:minmax(0,1fr)}}
+@media(max-width:620px){main{padding:18px 16px 40px}.two{grid-template-columns:minmax(0,1fr)}.reads{grid-template-columns:repeat(2,minmax(0,1fr))}#scene{height:222px}#graph{height:240px}table{font-size:14px}th,td{padding-right:8px}#go,#brake{min-width:128px;padding-inline:14px}}
+</style>
+</head>
+<body>
+<main>
+<h1>Stopping a train</h1>
+<p>This is a train like the one that ran from Granville to Paris in 1895. The engine and its twelve carriages weigh about 160 tonnes. The track is straight and level. Pick a speed and start it. When the train reaches that speed, the steam shuts off, and nothing pushes it any more.</p>
+
+<div class="stage" id="stage">
+  <div class="controls">
+    <button id="go">Start</button>
+    <label for="speed"><span id="speedL"></span><input type="range" id="speed" min="10" max="70" step="10" value="60"></label>
+    <button id="brake" aria-pressed="false">Put the brakes on</button>
+    <label for="load"><span id="loadL"></span><input type="range" id="load" min="10" max="90" step="10" value="90"></label>
+  </div>
+  <canvas id="scene" role="img" aria-label="A steam engine, its tender and its carriages on a straight track, with arrows showing the forces on the train. A pretend sled is hooked on behind."></canvas>
+  <canvas id="graph" tabindex="0" role="img" aria-label="A graph of the train's energy along the track. Drag the red flag, or use the left and right arrow keys, to choose a place to stop."></canvas>
+  <div class="reads">
+    <div><span>Speed</span><b id="rSpeed"></b></div>
+    <div><span>Energy in the moving train</span><b id="rMove"></b></div>
+    <div><span>Turned into heat so far</span><b id="rHeat"></b></div>
+    <div><span>Rolled since the steam shut off</span><b id="rRoll"></b></div>
+  </div>
+</div>
+<p id="say" aria-live="polite"></p>
+<div class="row"><button id="zoom" aria-pressed="false">Look closer</button><button id="real" aria-pressed="false">Real time</button><button id="clear">Clear old runs</button></div>
+
+<section>
+<h2>Your runs</h2>
+<table><thead><tr><th>Speed</th><th>Energy</th><th>What slowed it</th><th>Rolled</th></tr></thead><tbody id="runs"></tbody></table>
+</section>
+
+<section>
+<h2>Getting up to speed</h2>
+<p>It takes one joule to lift an apple one metre. A moving train carries millions of joules, and the engine had to put in every one of them. To picture that much energy, imagine it lifting the whole train straight up instead. This is how high the train would go. Touch a speed to choose it.</p>
+<canvas id="lift" role="img" aria-label="Seven columns, one for each speed from 10 to 70 kilometres an hour, with the engine lifted to the top of each. The heights are 0.4, 1.6, 3.5, 6.3, 9.8, 14.2 and 19.3 metres."></canvas>
+<p id="coal"></p>
+</section>
+
+<section id="fr">
+<h2>What slows it when nobody brakes</h2>
+<p>With the steam shut off and the brakes off, the train rolls for a long way, but it does stop. Three things rub at it. You can take any of them away and start the train again. Try taking away all three.</p>
+<div class="three">
+  <div class="panel" data-k="axle"><canvas></canvas><h3>Axles in their boxes</h3><p>The whole weight of a carriage sits on the ends of its axles. Each end turns inside a brass bearing, with oil between. The oil is slippery, but the axle still drags on it. The engine’s own rods and pistons rub too, and they are counted here.</p><p class="num"></p><button aria-pressed="false">Take it away</button></div>
+  <div class="panel" data-k="rail"><canvas></canvas><h3>Wheels on rails</h3><p>Steel is hard, but the wheel still flattens a little where it touches the rail, and the rail dips a little under the wheel. As the wheel rolls, a new bit of steel is squeezed and let go, all the way along. The place where they touch is about the size of your fingernail.</p><p class="num"></p><button aria-pressed="false">Take it away</button></div>
+  <div class="panel" data-k="air"><canvas></canvas><h3>Air</h3><p>The train has to push the air out of its way. At walking speed you would hardly notice. The faster the train goes, the more air it meets each second, and the harder it has to shove each bit aside.</p><p class="num"></p><button aria-pressed="false">Take it away</button></div>
+</div>
+</section>
+
+<section>
+<h2>What a brake does</h2>
+<p>Rub your hands together, fast and hard. They get warm. A train’s brake does the same thing with iron. It presses a block against each wheel, the wheel rubs along the block, and the train’s motion turns into heat.</p>
+<div class="two">
+  <div class="panel"><canvas id="wheel" role="img" aria-label="A carriage wheel with an iron block pressed against each side"></canvas><h3>The real brake</h3><p>A pipe of squeezed air runs the length of the train. When the driver lets air out of the pipe, the brakes on every carriage press on together. <span class="num" id="wheelN"></span></p></div>
+  <div class="panel"><canvas id="sled" role="img" aria-label="A sled with iron runners, loaded with iron weights, dragged along the rails"></canvas><h3>A sled that does the same</h3><p>Now imagine the wheels roll freely and the train drags an iron sled instead. Pile iron on the sled and its runners press harder on the rails. The sled is pretend. It presses and it rubs, but we don’t let it make the train any heavier. <span class="num" id="sledN"></span></p></div>
+</div>
+<p id="boil"></p>
+<div style="max-width:460px;margin:8px 0 14px"><label for="load2"><span id="load2L"></span><input type="range" id="load2" min="10" max="90" step="10" value="90"></label></div>
+<div class="row"><button id="tryBrake">Start the train and brake it</button></div>
+<p style="margin-top:14px">The arrow for the brakes changes as the train slows down, even though the blocks press just as hard the whole time. Two engineers measured this in 1878, on a real train in England.</p>
+</section>
+
+<section>
+<h2>The Granville express</h2>
+<p>On 22 October 1895 the express from Granville came into the Montparnasse station in Paris much too fast. It ran through the end of the track, crossed the station, and broke through the wall. The engine fell to the street below. A woman who sold newspapers there was killed by falling stone.</p>
+<p>The driver said the air brake had failed. An engineer tested the brakes afterwards and found that they worked. By one careful account the train was going about 40 kilometres an hour when it reached the station. You can run it both ways from that speed. We put the red flag 100 metres on.</p>
+<div class="row"><button id="hand">Hand brakes only</button><button id="airb">Air brakes, on every carriage</button></div>
+</section>
+
+<section>
+<details><summary>Where the numbers come from</summary>
+<ul>
+<li><b>The train: 160 tonnes.</b> A French railway history site says the train weighed “a little more than 160 tonnes,” with three vans, a mail carriage and eight passenger carriages (<a href="https://argentanwebferro.fr/accident-de-la-gare-de-paris-montparnasse/">Argentan Web Ferroviaire</a>). It does not say whether that includes the engine. We guess that it does. The engine weighed 36 tonnes and its tender 20 (<a href="https://fr.wikipedia.org/wiki/120_Ouest_707_%C3%A0_743">French Wikipedia</a>), which leaves about 9 tonnes for each carriage. If the engine is extra, the train weighed about 217 tonnes.</li>
+<li><b>Its speed: about 40 km/h in the station.</b> The same site says so. Other accounts say anything from 40 to 60, and <a href="https://www.scientificamerican.com/article/a-french-railway-accident/">Scientific American</a> said 30 to 35 miles an hour, which is about 50 to 55 km/h.</li>
+<li><b>Ordinary friction: 8,800 newtons at 64 km/h.</b> The 1911 Encyclopædia Britannica gives a worked example of 20 pounds for each ton of engine and 8.5 pounds for each ton of carriage at 40 miles an hour. We used those. How it divides into axles, rails and air is our guess, and so is how it changes at other speeds.</li>
+<li><b>How brakes grip.</b> In 1878 Douglas Galton and George Westinghouse measured iron blocks on steel wheels. Just before stopping, the drag was 33 hundredths of the press. At 55 miles an hour it was 11 hundredths. The Britannica gives those two. We drew a smooth curve between them.</li>
+<li><b>How hard the brakes press.</b> This is a guess. Full air brakes here press like 90 tonnes, about three quarters of the weight of everything except the engine. Hand brakes press like 20 tonnes.</li>
+<li><b>The engine’s pull</b> is worked out from the size of its cylinders and the pressure of its steam: about 35,000 newtons at first. Its power, 400,000 watts, is a guess.</li>
+<li><b>Coal.</b> We guess that one twentieth of the coal’s heat reached the wheels, which was usual for engines then.</li>
+<li><b>What we left out.</b> Real brakes take a few seconds to press on. Wheels can lock and slide. The turning wheels carry a little extra energy. Wind, curves and hills are not here at all.</li>
+</ul></details>
+</section>
+</main>
+<script>
+{
+const CW_VERSION = '2026-12-27 · montparnasse-2';
+try{console.log('Curious Woods · '+document.title+' · '+CW_VERSION);}catch(e){}
+const $=id=>document.getElementById(id),TAU=Math.PI*2,clamp=(v,a,b)=>Math.max(a,Math.min(b,v));
+const INK='#2a241b',SOFT='#6a5f4e',MOVE='#3f6f9a',HEAT='#b5552b',CARD='#fffaf0',LINE='#d9cfba',RED='#b3261e';
+const commas=n=>Math.round(n).toLocaleString('en-US');
+const round=(n,k)=>Math.round(n/k)*k;
+
+// ---------- the physics: metres, kilograms, seconds, newtons, joules ----------
+const M=160000,G=9.8;
+const PULL=35000,POWER=400000;                  // the engine: its strongest pull, and its power
+const AXLE=4600,RAIL=1300,AIR=9;                // ordinary friction: newtons, newtons, newtons per (m/s)^2
+const grip=v=>0.33/(1+0.08*v);                  // iron block on steel wheel: 0.33 nearly stopped, 0.111 at 24.6 m/s
+const energy=v=>0.5*M*v*v;
+const gone={axle:false,rail:false,air:false};
+const parts=v=>({axle:gone.axle?0:AXLE,rail:gone.rail?0:RAIL,air:gone.air?0:AIR*v*v});
+const pull=v=>Math.min(PULL,POWER/Math.max(v,0.1));
+const press=()=>load*1000*G;                    // newtons, the same for the blocks and for the sled
+
+// where the run must begin so that the steam shuts off exactly at 0 metres
+function runUp(target){let v=0,x=0;const h=.02;while(v<target){const p=parts(v),a=(pull(v)-p.axle-p.rail-p.air)/M,n=Math.min(target,v+a*h),t=(n-v)/a;x+=(v+n)/2*t;v=n;}return x;}
+
+let speed=60,load=90,brakes=false,real=false,zoom=false,flag=1000;
+let S=null,old=[],rows=[];
+function fresh(){const target=speed/3.6;
+  return{phase:'ready',target,x:-runUp(target),v:0,t:0,rolled:0,work:0,heat:{axle:0,rail:0,air:0,brake:0},path:[],shutT:0,brakeX:null,braked:false,kmh:speed,force:{pull:0,axle:0,rail:0,air:0,brake:0},gone:{...gone},loads:[],spin:0};}
+const heatOf=s=>s.heat.axle+s.heat.rail+s.heat.air+s.heat.brake;
+
+function advance(s,dt){                         // one small step of time
+  const p=parts(s.v),steam=s.phase==='steam';
+  const b=!steam&&brakes?grip(s.v)*press():0,f=steam?pull(s.v):0;
+  s.force={pull:f,...p,brake:b};
+  const a=(f-p.axle-p.rail-p.air-b)/M;
+  let v2=s.v+a*dt,t=dt,end='';
+  if(steam&&v2>=s.target){t=(s.target-s.v)/a;v2=s.target;end='shut';}
+  if(!steam&&v2<=0){t=s.v/-a;v2=0;end='stop';}
+  const dx=(s.v+v2)/2*t;
+  s.x+=dx;s.spin+=dx;s.v=v2;s.t+=t;s.work+=f*dx;
+  for(const k of['axle','rail','air'])s.heat[k]+=p[k]*dx;s.heat.brake+=b*dx;
+  if(b&&s.brakeX===null)s.brakeX=s.x-dx;
+  if(b&&s.loads[s.loads.length-1]!==load)s.loads.push(load);
+  if(end==='shut'){s.phase='roll';s.x=0;s.shutT=s.t;note(s,true);}
+  if(end==='stop'){s.phase='stopped';s.force={pull:0,axle:0,rail:0,air:0,brake:0};note(s,true);finish(s);}
+  else note(s);
+}
+function note(s,must){const l=s.path[s.path.length-1];if(must||!l||s.x-l[0]>2||(s.braked=brakes)&&s.x-l[0]>.25)s.path.push([s.x,energy(s.v),heatOf(s)]);}
+
+function why(s){const w=[];const n={axle:'axles',rail:'rails',air:'air'};
+  const left=Object.keys(n).filter(k=>!s.gone[k]).map(k=>n[k]);
+  if(left.length)w.push(left.length===3?'ordinary friction':left.join(' and '));
+  if(s.loads.length)w.push('brakes pressing like '+s.loads.join(', then ')+' tonnes');
+  return w.length?w.join(', ')+(s.brakeX>1?', put on at '+commas(s.brakeX)+' m':''):'nothing';}
+function addRow(s,far){if(s.row)return;s.row=true;rows.push([s.kmh+' km/h',(energy(s.target)/1e6).toFixed(1)+' million joules',why(s),far]);if(rows.length>10)rows.shift();drawRows();}
+function drawRows(){const tb=$('runs');tb.replaceChildren();
+  for(const r of rows.length?rows:[['Each run you make goes here.']]){const tr=document.createElement('tr');for(const c of r){const td=document.createElement('td');td.textContent=c;if(r.length===1){td.colSpan=4;}tr.append(td);}tb.append(tr);}}
+function finish(s){addRow(s,commas(s.x)+' m');
+  const d=s.x-flag,secs=s.t-s.shutT,m=Math.floor(secs/60),c=Math.round(secs%60);
+  const time=m?m+(m===1?' minute':' minutes')+(c?' and '+c+' seconds':''):c+' seconds';
+  let say='The train rolled '+commas(s.x)+' metres after the steam shut off. That took '+time+'. ';
+  if(s.brakeX>1)say+='With the brakes on, it went '+commas(s.x-s.brakeX)+' metres. ';
+  say+=Math.abs(d)<1?'It stopped right at the flag.':'It stopped '+commas(Math.abs(d))+' metres '+(d<0?'before':'past')+' the flag.';
+  tell(say);$('go').textContent='Start again';}
+const tell=t=>{if($('say').textContent!==t)$('say').textContent=t;};
+
+function start(){if(S.path.length>2){old.push({path:S.path});if(old.length>6)old.shift();}
+  S=fresh();S.phase='steam';note(S,true);$('go').textContent='Start again';
+  tell(brakes?'Steam is pushing the train. The brakes will go on when the steam shuts off.':'Steam is pushing the train. It shuts off at '+speed+' kilometres an hour.');}
+function toTop(){$('stage').scrollIntoView({behavior:matchMedia('(prefers-reduced-motion: reduce)').matches?'auto':'smooth',block:'start'});}
+
+// time runs 10 times fast, or 2 times fast while the brakes are on, so that a stop can be watched
+const pace=()=>real?1:(S.phase==='roll'&&brakes?2:10);
+let paceNow=10;
+function tick(dt){
+  if(S.phase!=='steam'&&S.phase!=='roll')return;
+  let left=Math.min(dt,.05)*(paceNow=pace());
+  while(left>1e-6&&(S.phase==='steam'||S.phase==='roll')){const h=Math.min(.02,left);
+    const was=S.phase;advance(S,h);left-=h;
+    if(was==='steam'&&S.phase==='roll'){tell(brakes?'The steam is off and the brakes are on.':'The steam is off. Nothing is pushing the train now.');break;}}
+  if(S.phase==='roll'&&S.x>20000&&!S.row){addRow(S,'more than 20,000 m, and still rolling');
+    tell(S.v>S.target-.01?'It has rolled 20 kilometres and it has not slowed down at all. With nothing rubbing on it, it has no reason to stop.':'It has rolled 20 kilometres and it is still going.');}
+}
+
+// ---------- canvases ----------
+function prep(c){const d=Math.min(3,devicePixelRatio||1),w=c.clientWidth,h=c.clientHeight;
+  if(c.width!==Math.round(w*d)||c.height!==Math.round(h*d)){c.width=Math.round(w*d);c.height=Math.round(h*d);}
+  const g=c.getContext('2d');g.setTransform(d,0,0,d,0,0);g.clearRect(0,0,w,h);g.lineCap='butt';g.globalAlpha=1;return{g,w,h};}
+const font=(g,n,i)=>{g.font=(i?'italic ':'')+n+'px Georgia,serif';};
+function text(g,t,x,y,al='left',col=INK){g.textAlign=al;g.fillStyle=col;g.fillText(t,x,y);}
+function box(g,x,y,w,h,r,fill,line){g.beginPath();g.roundRect(x,y,w,h,r);if(fill){g.fillStyle=fill;g.fill();}if(line){g.strokeStyle=line;g.stroke();}}
+function arrow(g,x,y,len,col,wd=5){if(Math.abs(len)<1)return;const s=Math.sign(len),hd=Math.min(12,Math.abs(len));
+  g.strokeStyle=g.fillStyle=col;g.lineWidth=wd;g.lineCap='butt';g.beginPath();g.moveTo(x,y);g.lineTo(x+len-s*hd*.8,y);g.stroke();
+  g.beginPath();g.moveTo(x+len,y);g.lineTo(x+len-s*hd,y-hd*.65);g.lineTo(x+len-s*hd,y+hd*.65);g.fill();}
+function arrowV(g,x,y,len,col,wd=5){g.save();g.translate(x,y);g.rotate(Math.PI/2);arrow(g,0,0,len,col,wd);g.restore();}
+
+// ---------- the train, drawn in metres with the rail at y = 0 and the front at x = 0 ----------
+const IRON='#2f2d2a',IRON2='#4d4943',BRASS='#b98b3a',BODY='#5b3d2a',BODY2='#73513a';
+function wheel(g,x,r,spin,n,fast,rim=IRON){g.save();g.translate(x,-r);
+  g.strokeStyle=rim;g.lineWidth=r*.17;g.beginPath();g.arc(0,0,r*.915,0,TAU);g.stroke();
+  if(fast){g.fillStyle='rgba(47,45,42,.3)';g.beginPath();g.arc(0,0,r*.85,0,TAU);g.fill();}
+  else{g.rotate(spin/r);g.lineWidth=r*.085;g.beginPath();for(let i=0;i<n;i++){const a=i/n*TAU;g.moveTo(0,0);g.lineTo(Math.cos(a)*r*.86,Math.sin(a)*r*.86);}g.stroke();}
+  g.fillStyle=rim;g.beginPath();g.arc(0,0,r*.2,0,TAU);g.fill();g.restore();}
+function buffers(g,x,s){g.fillStyle=IRON;g.fillRect(x,-1.12,s*.38,.16);g.fillRect(x+s*.3,-1.27,s*.1,.46);}
+function engine(g,spin,fast){
+  for(const x of[-3.75,-6.45])wheel(g,x,.965,spin,16,fast);wheel(g,-1.35,.58,spin,10,fast);
+  buffers(g,-.1,1);
+  g.fillStyle=IRON;g.fillRect(-8.5,-1.45,8.4,.26);g.fillRect(-.35,-1.6,.25,.75);        // frame and buffer beam
+  const b=g.createLinearGradient(0,-3.1,0,-1.75);b.addColorStop(0,'#5c5850');b.addColorStop(.3,'#8d877a');b.addColorStop(.5,'#4d4943');b.addColorStop(1,'#26241f');
+  g.fillStyle=b;g.fillRect(-7,-3.1,6.4,1.35);                                           // boiler
+  g.fillStyle=IRON;g.fillRect(-1.85,-3.17,1.45,1.6);                                     // smokebox
+  g.fillStyle=BRASS;for(const x of[-2,-3.4,-4.8,-6.2])g.fillRect(x,-3.12,.07,1.38);
+  g.fillStyle=IRON2;g.fillRect(-.42,-2.85,.07,.95);
+  g.fillStyle=IRON;g.beginPath();g.moveTo(-1.38,-3.1);g.lineTo(-1.44,-4.45);g.lineTo(-1.56,-4.62);g.lineTo(-.74,-4.62);g.lineTo(-.86,-4.45);g.lineTo(-.92,-3.1);g.fill(); // chimney
+  g.fillStyle=BRASS;g.fillRect(-1.6,-4.67,.9,.09);
+  g.beginPath();g.moveTo(-3.95,-3.08);g.lineTo(-3.95,-3.55);g.bezierCurveTo(-3.95,-4.05,-3.05,-4.05,-3.05,-3.55);g.lineTo(-3.05,-3.08);g.fill(); // dome
+  g.fillStyle=IRON;g.fillRect(-5.75,-3.45,.4,.4);g.fillRect(-5.85,-3.52,.6,.1);
+  g.beginPath();g.moveTo(-7,-1.3);g.lineTo(-7,-3.75);g.lineTo(-6.7,-4);g.lineTo(-8.65,-4);g.lineTo(-8.65,-3.86);g.lineTo(-8.1,-3.8);g.lineTo(-7.95,-2.55);g.lineTo(-8.5,-2.45);g.lineTo(-8.5,-1.3);g.fill(); // cab
+  g.fillStyle='#d9cfba';g.beginPath();g.arc(-7.42,-3.22,.24,0,TAU);g.fill();
+  g.strokeStyle=IRON2;g.lineWidth=.09;for(const x of[-3.75,-6.45]){g.beginPath();g.arc(x,-.97,1.12,Math.PI*1.1,Math.PI*1.9);g.stroke();} // splashers
+  g.fillStyle=IRON2;g.beginPath();g.roundRect(-2.55,-1.3,1.05,.62,.1);g.fill();           // cylinder
+  const a=spin/.965,cx=Math.cos(a)*.32,cy=Math.sin(a)*.32;                              // rods, 0.32 m crank
+  if(!fast){g.strokeStyle='#9a9384';g.lineWidth=.13;g.lineCap='round';g.beginPath();g.moveTo(-3.75+cx,-.965+cy);g.lineTo(-6.45+cx,-.965+cy);g.stroke();
+    g.lineWidth=.1;g.beginPath();g.moveTo(-3.75+cx,-.965+cy);g.lineTo(-2.75+cx*.95,-.98);g.lineTo(-2.4,-.98);g.stroke();}
+  else{g.fillStyle='rgba(154,147,132,.45)';g.fillRect(-6.8,-1.25,3.4,.56);}
+}
+function tender(g,spin,fast){for(const x of[-1.4,-4.4])wheel(g,x,.6,spin,10,fast);
+  g.fillStyle=IRON;g.fillRect(-6,-1.4,6,.3);g.fillStyle='#3d3a35';g.beginPath();g.roundRect(-5.9,-2.75,5.4,1.4,.08);g.fill();
+  g.strokeStyle=BRASS;g.lineWidth=.04;g.strokeRect(-5.65,-2.55,4.9,1);
+  g.fillStyle='#191816';g.beginPath();g.moveTo(-5.5,-2.74);g.lineTo(-4.9,-3.15);g.lineTo(-4,-3.05);g.lineTo(-3.1,-3.3);g.lineTo(-2,-3.12);g.lineTo(-.9,-2.74);g.fill();}
+function van(g,spin,fast,kind){for(const x of[-1.9,-6.1])wheel(g,x,.52,spin,9,fast);
+  g.fillStyle=IRON;g.fillRect(-8,-1.25,8,.22);buffers(g,0,1);buffers(g,-8,-1);
+  g.fillStyle=BODY;g.beginPath();g.roundRect(-7.95,-3.35,7.9,2.15,.08);g.fill();
+  g.fillStyle='#8a8170';g.beginPath();g.moveTo(-8.1,-3.3);g.quadraticCurveTo(-4,-3.85,.1,-3.3);g.fill();
+  g.strokeStyle='#3d2718';g.lineWidth=.05;
+  if(kind){for(let i=0;i<4;i++){const x=-7.75+i*1.95;g.strokeRect(x,-3.1,1.65,1.8);g.fillStyle='#e9dcc0';for(const w of[.1,.62,1.14])g.fillRect(x+w,-2.95,.4,.72);}}
+  else{g.beginPath();for(let x=-7.5;x<-.2;x+=.5){g.moveTo(x,-3.2);g.lineTo(x,-1.25);}g.stroke();g.fillStyle=BODY2;g.fillRect(-5.1,-3.05,2.1,1.8);g.strokeRect(-5.1,-3.05,2.1,1.8);}}
+function sledge(g,n,on){                          // each iron weight is 10 tonnes
+  g.fillStyle=on?'#6b4a1d':'#b7a584';g.fillRect(-6,-.75,6,.2);for(const x of[-5.2,-3,-.8])g.fillRect(x-.08,-.6,.16,.4);
+  g.strokeStyle=on?IRON:'#a39a88';g.lineWidth=.2;g.lineCap='round';g.beginPath();g.moveTo(-6,-.1);g.lineTo(-.25,-.1);g.quadraticCurveTo(.2,-.12,.3,-.75);g.stroke();
+  for(let i=0;i<n;i++){const col=i%3,r=Math.floor(i/3),x=-5.65+col*1.85,y=-.75-(r+1)*.98;
+    g.fillStyle=on?IRON2:'#c9bfaa';g.beginPath();g.roundRect(x,y+.1,1.65,.86,.1);g.fill();g.fillStyle=on?IRON:'#b9ae97';g.fillRect(x+.55,y,.55,.14);
+    g.fillStyle=on?'#efe5cf':'#8f846f';g.font='.52px Georgia,serif';g.textAlign='center';g.fillText('10',x+.825,y+.72);}}
+
+function trainScale(w){return Math.min(26,(w*.965)/46.6);}
+function drawScene(){
+  const{g,w,h}=prep($('scene')),s=trainScale(w),small=w<620,ry=small?112:138,ax=ry+(small?46:50),fs=small?13:15;
+  const vis=S.v*(S.phase==='steam'||S.phase==='roll'?paceNow:0),fast=vis*s>420*.965*1.2||vis>14;
+  // sky, hills and the ground sliding past
+  const sky=g.createLinearGradient(0,0,0,ry);sky.addColorStop(0,'#e6ddc6');sky.addColorStop(1,'#fbf4e4');g.fillStyle=sky;g.fillRect(0,0,w,ry);
+  const hill=(k,amp,base,col)=>{g.fillStyle=col;g.beginPath();g.moveTo(0,ry);for(let x=0;x<=w+8;x+=8){const u=(x+S.x*s*k)/170;g.lineTo(x,ry-base-amp*(Math.sin(u)+.6*Math.sin(u*1.73+1)));}g.lineTo(w,ry);g.fill();};
+  hill(.004,9,30,'#dfd3b6');hill(.012,6,15,'#d0c4a0');
+  const px=100;const first=Math.floor((S.x-w/s)/px);
+  for(let i=first;i<S.x/px+1;i++){const X=w*.985-(S.x-i*px)*s;if(X<-20||X>w+20)continue;g.fillStyle='#a3936f';g.fillRect(X-1.5,ry-5.6*s,3,5.6*s);g.fillRect(X-.8*s,ry-5.2*s,1.6*s,2);}
+  g.fillStyle='#cbbb96';g.fillRect(0,ry+4,w,9);g.fillStyle=CARD;g.fillRect(0,ry+13,w,h);
+  if(!fast){g.fillStyle='#8a7350';const gap=.8*s,off=((S.x*s)%gap+gap)%gap;for(let X=-off;X<w;X+=gap)g.fillRect(X,ry+3,Math.max(1.5,.24*s),4);}
+  else{g.fillStyle='#ad9970';g.fillRect(0,ry+3,w,4);}
+  g.fillStyle='#55504a';g.fillRect(0,ry,w,3);
+  // the train
+  g.save();g.translate(w*.985-.4*s,ry);g.scale(s,s);
+  if(S.phase==='steam'){for(let i=0;i<7;i++){const u=((S.t*.35+i/7)%1);g.fillStyle='rgba(255,255,255,'+(.8*(1-u))+')';g.beginPath();g.arc(-1.2-u*9,-4.9-u*.9,.3+u*.8,0,TAU);g.fill();}}
+  const at=(x,f)=>{g.save();g.translate(x,0);f();g.restore();};
+  const link=x=>{g.fillStyle=IRON;g.fillRect(x,-1.08,1,.1);};
+  engine(g,S.spin,fast);link(-9.3);at(-9.1,()=>tender(g,S.spin,fast));link(-16);at(-15.9,()=>van(g,S.spin,fast,0));
+  at(-24.7,()=>{g.fillStyle=BODY;for(const x of[-1,-2,-3])g.fillRect(x-.1,-2.3,.35,.35);});
+  at(-28.9,()=>van(g,S.spin,fast,1));
+  const on=brakes&&S.phase!=='steam',moving=S.phase==='roll'&&S.v>0;
+  g.strokeStyle=on?IRON:'#a39a88';g.lineWidth=.1;g.setLineDash([.3,.16]);g.beginPath();g.moveTo(-37.1,-1);g.lineTo(-39.3,-.75);g.stroke();g.setLineDash([]);
+  if(on&&moving){g.fillStyle='rgba(224,104,40,.45)';g.beginPath();g.ellipse(-42.6,-.05,3.6,.35,0,0,TAU);g.fill();
+    for(const x of[-10.5,-13.5,-17.8,-22,-30.8,-35]){g.beginPath();g.arc(x,-.52,.8,0,TAU);g.fill();}}
+  at(-39.6,()=>{if(!on)g.translate(0,-.22);sledge(g,load/10,on);});
+  g.restore();
+  font(g,small?11:14,true);text(g,'10 more',w*.985-26.75*s,ry-3.7*s,'center',SOFT);
+  font(g,fs,true);
+  text(g,S.phase==='roll'||S.phase==='steam'?(paceNow===1?'Real time':'Time is running '+paceNow+' times fast'):'',12,22,'left',SOFT);
+  // the forces, all drawn to one scale
+  const F=S.force,rub=F.axle+F.rail+F.air,ox=small?w*.5:w*.7,k=(ox-16)/300000;font(g,fs);
+  const nw=n=>commas(round(n,100))+' newtons';
+  g.fillStyle=LINE;g.fillRect(ox-.75,ax-8,1.5,70);
+  if(F.pull){text(g,'steam, '+nw(F.pull),ox+7,ax-6,'left',MOVE);arrow(g,ox,ax+6,F.pull*k,MOVE);}
+  if(rub){text(g,'friction, '+nw(rub),ox-7,ax-6,'right',SOFT);arrow(g,ox,ax+6,-Math.max(8,rub*k),'#55606a');}
+  if(F.brake){text(g,'brakes, '+nw(F.brake),ox-7,ax+34,'right',HEAT);arrow(g,ox,ax+48,-F.brake*k,HEAT,8);}
+  if(!F.pull&&!rub&&!F.brake){const q=S.phase==='roll'?'No force on it, forward or back':S.phase==='ready'?'Forces will show here':'Stopped';
+    font(g,fs,true);text(g,q,ox-7,ax+8,'right',SOFT);}
+}
+
+// ---------- the graph: along the bottom the track, up the side the energy ----------
+let win=[-2000,4500],flagDrag=false,GB=null;
+function wantWin(){
+  if(zoom){const b=S.brakeX??0;return[b-100,Math.max(b+600,S.phase==='roll'?S.x+50:0)];}
+  const lo=Math.min(-500,...[S,...old].map(s=>s.path[0]?.[0]??s.x??0));
+  return[Math.floor(lo/500)*500,Math.max(4500,S.x*1.08)];}
+function niceStep(span,n){const r=span/n,p=10**Math.floor(Math.log10(r));return[1,2,5,10].map(q=>q*p).find(q=>q>=r);}
+function drawGraph(dt){
+  const{g,w,h}=prep($('graph')),small=w<620,L=small?34:52,R=w-14,T=34,B=h-44,ww=wantWin(),e=Math.min(1,dt*6);
+  win=win.map((q,i)=>Math.abs(ww[i]-q)<1?ww[i]:q+(ww[i]-q)*e);
+  const X=x=>L+(x-win[0])/(win[1]-win[0])*(R-L),MAX=Math.max(25,...[S,...old].map(s=>{const l=s.path[s.path.length-1];return l?(l[1]+l[2])/1e6*1.08:0;})),Y=j=>B-j/1e6/MAX*(B-T);
+  GB={L,R,w};font(g,small?12:13);
+  for(let j=10;j<=MAX;j+=10){g.fillStyle=LINE;g.fillRect(L,Y(j*1e6),R-L,1);text(g,String(j),L-6,Y(j*1e6)+4,'right',SOFT);}
+  text(g,'0',L-6,B+4,'right',SOFT);text(g,'million joules',small?8:12,18,'left',SOFT);
+  const st=niceStep(win[1]-win[0],small?4:9);
+  for(let x=Math.ceil(win[0]/st)*st;x<=win[1];x+=st){g.fillStyle=SOFT;g.fillRect(X(x)-.5,B,1,6);const lx=clamp(X(x),L+8,R-22);text(g,commas(Math.abs(x)<.5?0:x)+(Math.abs(x)<.5||!small?' m':''),lx,B+20,'center',SOFT);}
+  g.save();g.beginPath();g.rect(L,0,R-L,h);g.clip();
+  if(X(0)>L&&X(0)<R){g.fillStyle=SOFT;for(let y=T;y<B;y+=8)g.fillRect(X(0)-.5,y,1,4);font(g,13,true);text(g,'steam shuts off here',clamp(X(0)+6,L+4,R-130),T-16,'left',SOFT);font(g,13);}
+  const P=S.path;
+  const trace=(p,q)=>{g.beginPath();p.forEach((a,i)=>i?g.lineTo(X(a[0]),Y(q(a))):g.moveTo(X(a[0]),Y(q(a))));};
+  if(P.length>1){const x0=X(P[0][0]),x1=X(P[P.length-1][0]);
+    trace(P,a=>a[1]+a[2]);for(let i=P.length-1;i>=0;i--)g.lineTo(X(P[i][0]),Y(P[i][1]));g.closePath();g.fillStyle='rgba(181,85,43,.30)';g.fill();
+    trace(P,a=>a[1]);g.lineTo(x1,B);g.lineTo(x0,B);g.closePath();g.fillStyle='rgba(63,111,154,.30)';g.fill();}
+  g.strokeStyle='rgba(106,95,78,.6)';g.lineWidth=1.3;for(const o of old){trace(o.path,a=>a[1]);g.stroke();}
+  if(P.length>1){trace(P,a=>a[1]);g.strokeStyle=MOVE;g.lineWidth=3;g.lineJoin='round';g.stroke();
+    // words inside the colours, only where they fit
+    font(g,small?13:15,true);
+    const tag=(t,lo,hi,col)=>{const tw=g.measureText(t).width+14;let best=null;
+      for(let cx=L+tw/2;cx<R-tw/2;cx+=8){if(Math.abs(cx-X(0))<tw/2)continue;let top=1e9,bot=-1e9,ok=true;for(let q=-tw/2;q<=tw/2;q+=tw/6){const wx=win[0]+(cx+q-L)/(R-L)*(win[1]-win[0]);
+          if(wx<P[0][0]||wx>P[P.length-1][0]){ok=false;break;}let a=0,b=P.length-1;while(b-a>1){const m=(a+b)>>1;P[m][0]<wx?a=m:b=m;}const p=P[b];top=Math.min(top,Y(lo(p)));bot=Math.max(bot,Y(hi(p)));}
+        if(ok&&top-bot>20&&(!best||top-bot>best[0]+.5))best=[top-bot,cx,(top+bot)/2];}
+      if(best)text(g,t,best[1],best[2]+5,'center',col);};
+    tag('moving',()=>0,a=>a[1],'#2b5276');tag('turned into heat',a=>a[1],a=>a[1]+a[2],'#7d351c');}
+  if(S.brakeX!==null&&S.phase!=='ready'){const bx=X(S.brakeX);g.fillStyle=HEAT;g.beginPath();g.moveTo(bx,B);g.lineTo(bx-6,B+10);g.lineTo(bx+6,B+10);g.fill();}
+  // the flag
+  const fx=X(flag);g.fillStyle=RED;g.fillRect(fx-1,B-34,2,34);g.beginPath();g.moveTo(fx,B-35);g.lineTo(fx+17,B-29);g.lineTo(fx,B-22);g.fill();
+  // the train on the track, its true length (about 125 m)
+  const tx=X(S.x),len=Math.max(5,125/(win[1]-win[0])*(R-L));g.fillStyle=INK;g.fillRect(tx-len,B-5,len,5);g.beginPath();g.arc(tx,Y(energy(S.v)),5,0,TAU);g.fillStyle=MOVE;g.fill();
+  g.restore();
+  g.fillStyle=INK;g.fillRect(L,B,R-L,1.5);
+  font(g,13,true);text(g,small?'metres along the track':'metres along the track, measured from where the steam shuts off',(L+R)/2,h-7,'center',SOFT);
+}
+const gc=$('graph'),toX=e=>win[0]+(e.clientX-gc.getBoundingClientRect().left-GB.L)/(GB.R-GB.L)*(win[1]-win[0]);
+const setFlag=x=>{const st=zoom?5:50;flag=clamp(round(x,st),st,Math.max(4500,win[1]-20));};
+const nearFlag=e=>Math.abs(e.clientX-gc.getBoundingClientRect().left-(GB.L+(flag-win[0])/(win[1]-win[0])*(GB.R-GB.L)))<26;
+gc.addEventListener('pointerdown',e=>{if(nearFlag(e)){flagDrag=true;gc.setPointerCapture(e.pointerId);}});
+gc.addEventListener('pointermove',e=>{if(flagDrag)setFlag(toX(e));else gc.style.cursor=nearFlag(e)?'ew-resize':'';});
+for(const n of['pointerup','pointercancel'])gc.addEventListener(n,()=>flagDrag=false);
+gc.addEventListener('keydown',e=>{const d={ArrowLeft:-1,ArrowRight:1}[e.key];if(d){setFlag(flag+d*(zoom?5:50));e.preventDefault();}});
+
+// ---------- how high the energy would lift the train ----------
+const SPEEDS=[10,20,30,40,50,60,70];
+function drawLift(){const{g,w,h}=prep($('lift')),small=w<620,B=h-34,T=62,k=(B-T)/19.4,cw=(w-20)/7,es=Math.min(cw*.88/9.4,small?5:12);
+  font(g,13,true);g.fillStyle='#8a7350';for(let x=0;x<w;x+=9)g.fillRect(x,B-10*k,5,1);
+  text(g,small?'10 m, the station floor':'10 metres: about as high as the station floor stood above the street',10,B-10*k-6,'left',SOFT);
+  SPEEDS.forEach((s,i)=>{const v=s/3.6,m=v*v/2/G,x=10+i*cw,on=s===speed,top=B-m*k;
+    g.fillStyle=on?'rgba(63,111,154,.55)':'rgba(63,111,154,.2)';g.fillRect(x+cw*.06,top,cw*.88,m*k);
+    g.save();g.globalAlpha=on?1:.4;g.translate(x+cw*.5+4.4*es,top);g.scale(es,es);engine(g,0,false);g.restore();
+    font(g,small?12:14);if(m*k>22)text(g,m.toFixed(1)+' m',x+cw/2,top+17,'center');else text(g,m.toFixed(1)+' m',x+cw/2,top-es*4.8-5,'center');
+    text(g,small?String(s):s+' km/h',x+cw/2,h-12,'center',on?INK:SOFT);});}
+$('lift').addEventListener('click',e=>{const r=$('lift').getBoundingClientRect();setSpeed(SPEEDS[clamp(Math.floor((e.clientX-r.left-10)/((r.width-20)/7)),0,6)]);});
+
+// ---------- close-ups ----------
+const panels=[...document.querySelectorAll('.panel[data-k]')];
+let spinP=0;
+function drawParts(){
+  const v=S.v||0,show=S.phase==='steam'||S.phase==='roll'?v:speed/3.6,moving=v>0;
+  const F={axle:gone.axle?0:AXLE,rail:gone.rail?0:RAIL,air:gone.air?0:AIR*show*show};
+  for(const p of panels){const k=p.dataset.k,{g,w,h}=prep(p.querySelector('canvas')),cx=w/2;
+    p.classList.toggle('off',gone[k]);
+    p.querySelector('.num').textContent=gone[k]?'Taken away.':commas(round(F[k],100))+' newtons at '+Math.round(show*3.6)+' km/h.';
+    font(g,14,true);
+    if(k==='axle'){const cy=h*.56,r=46;
+      box(g,cx-86,cy-86,172,150,10,'#6b665c');g.fillStyle=CARD;g.beginPath();g.arc(cx,cy,r+7,0,TAU);g.fill();
+      g.fillStyle='#d9a441';g.beginPath();g.arc(cx,cy,r+7,0,TAU);g.fill();                      // oil all round
+      g.fillStyle=BRASS;g.beginPath();g.arc(cx,cy,r+26,Math.PI*1.08,Math.PI*1.92);g.arc(cx,cy,r+4,Math.PI*1.92,Math.PI*1.08,true);g.fill();
+      g.fillStyle='#8d8a84';g.beginPath();g.arc(cx,cy,r,0,TAU);g.fill();g.save();g.translate(cx,cy);g.rotate(spinP);g.strokeStyle='#6c6963';g.lineWidth=4;g.beginPath();g.moveTo(-r*.7,0);g.lineTo(r*.7,0);g.moveTo(0,-r*.7);g.lineTo(0,r*.7);g.stroke();g.restore();
+      arrowV(g,cx,6,34,INK,6);text(g,'weight',cx+14,20);text(g,'brass',cx+92,cy-34);text(g,'oil',cx+92,cy+22);text(g,'axle',cx,cy+22,'center',CARD);
+      g.strokeStyle=SOFT;g.lineWidth=1;g.beginPath();g.moveTo(cx+90,cy-38);g.lineTo(cx+50,cy-32);g.moveTo(cx+90,cy+18);g.lineTo(cx+50,cy+14);g.stroke();}
+    if(k==='rail'){const y=h*.68,r=250;
+      g.save();g.beginPath();g.rect(0,0,w,h);g.clip();g.fillStyle='#8d8a84';g.beginPath();g.arc(cx,y-r+7,r,0,TAU);g.fill();g.strokeStyle='#6c6963';g.lineWidth=3;
+      g.save();g.translate(cx,y-r+7);g.rotate(spinP*.25);g.beginPath();for(let i=0;i<48;i++){const a=i/48*TAU;g.moveTo(Math.cos(a)*(r-26),Math.sin(a)*(r-26));g.lineTo(Math.cos(a)*(r-44),Math.sin(a)*(r-44));}g.stroke();g.restore();
+      g.fillStyle='#55504a';g.beginPath();g.moveTo(0,y);g.lineTo(cx-66,y);g.quadraticCurveTo(cx-50,y+6,cx-40,y+6);g.lineTo(cx+40,y+6);g.quadraticCurveTo(cx+50,y+6,cx+66,y);g.lineTo(w,y);g.lineTo(w,h);g.lineTo(0,h);g.fill();
+      g.fillStyle=HEAT;g.fillRect(cx-42,y+3,84,4);g.restore();
+      text(g,'wheel',cx,y-70,'center',CARD);text(g,'rail',cx,h-22,'center',CARD);text(g,'much too squashed, so you can see it',cx,18,'center',CARD);}
+    if(k==='air'){const y=h*.76,s=Math.min(13,w/24);
+      g.fillStyle='#55504a';g.fillRect(0,y,w,3);g.save();g.translate(w*.46,y);g.scale(s,s);engine(g,S.spin,false);g.restore();
+      g.strokeStyle=MOVE;g.lineWidth=2;const t=moving?S.x*.35:0;
+      for(let i=0;i<6;i++){const y0=y-12-i*s*.95,up=y-s*5-22-i*9;g.globalAlpha=.75;g.beginPath();g.setLineDash([16,9]);g.lineDashOffset=t*s*.5%25*-1;g.moveTo(w,y0);g.bezierCurveTo(w*.62,y0,w*.55,y0,w*.47,Math.min(y0,up+16));g.bezierCurveTo(w*.42,up,w*.3,up,0,up);g.lineDashOffset=-(t*s%25);g.stroke();}
+      g.setLineDash([]);g.globalAlpha=1;}
+  }}
+function drawWheelPanel(){const{g,w,h}=prep($('wheel')),r=78,cx=w/2,cy=h-26-r,on=brakes&&S.phase!=='steam',hot=on&&S.phase==='roll',gap=on?0:7,push=load*.62;
+  g.fillStyle='#55504a';g.fillRect(0,h-26,w,4);
+  if(hot){const q=g.createRadialGradient(cx,cy,r*.7,cx,cy,r*1.5);q.addColorStop(0,'rgba(224,104,40,.55)');q.addColorStop(1,'rgba(224,104,40,0)');g.fillStyle=q;g.fillRect(cx-r*1.6,cy-r*1.6,r*3.2,r*3.2);}
+  g.save();g.translate(cx,cy+r);wheel(g,0,r,0,0,false,'#4d4943');g.translate(0,-r);g.rotate(spinP*.6);g.strokeStyle='#4d4943';g.lineWidth=7;g.beginPath();for(let i=0;i<9;i++){const a=i/9*TAU;g.moveTo(0,0);g.lineTo(Math.cos(a)*r*.85,Math.sin(a)*r*.85);}g.stroke();g.restore();
+  for(const s of[-1,1]){g.save();g.translate(cx+s*gap,cy);g.fillStyle=hot?'#a8481f':'#7a3b22';g.beginPath();const a0=s>0?-.38:Math.PI-.38;g.arc(0,0,r+21,a0,a0+.76);g.arc(0,0,r+1,a0+.76,a0,true);g.fill();g.restore();
+    if(on)arrow(g,cx+s*(r+26+push),cy,-s*push,INK,7);}
+  font(g,14,true);text(g,on?'air pushes the blocks in':'brakes off',cx,16,'center',INK);
+  text(g,'iron block',cx+r+16,cy+54);}
+function drawSledPanel(){const{g,w,h}=prep($('sled')),s=Math.min(40,w/9.5),on=brakes&&S.phase!=='steam',hot=on&&S.phase==='roll',y=h-26;
+  g.fillStyle='#55504a';g.fillRect(0,y,w,4);
+  if(hot){g.fillStyle='rgba(224,104,40,.5)';g.beginPath();g.ellipse(w/2,y,3.6*s,9,0,0,TAU);g.fill();}
+  g.save();g.translate(w/2+3*s,y);g.scale(s,s);sledge(g,load/10,true);g.restore();
+  g.strokeStyle=IRON;g.lineWidth=4;g.setLineDash([9,5]);g.beginPath();g.moveTo(w/2+3.2*s,y-.75*s);g.lineTo(w,y-1.1*s);g.stroke();g.setLineDash([]);
+  font(g,14,true);text(g,'each weight is 10 tonnes',w/2,16,'center',INK);}
+
+function words(){
+  $('speedL').textContent='Get it up to '+speed+' km/h';
+  const how=load+' tonnes'+(load===90?' (air brakes)':load===20?' (hand brakes)':'');
+  $('loadL').textContent='Brakes press like '+how;$('load2L').textContent='Iron on the sled: '+how;
+  $('speed').value=speed;$('load').value=$('load2').value=load;$('brake').setAttribute('aria-pressed',brakes);$('brake').textContent=brakes?'Take the brakes off':'Put the brakes on';
+  const E=energy(speed/3.6);$('boil').textContent='Stopping from '+speed+' km/h turns '+(E/1e6).toFixed(1)+' million joules into heat. That is enough to bring '+Math.round(E/335000)+' litres of cool water to the boil. Here the blocks and the wheels get it, and then the air around them.';
+  $('coal').textContent='At '+speed+' km/h the train carries '+(energy(speed/3.6)/1e6).toFixed(1)+' million joules. The fire had to burn about '+Math.max(1,Math.round(energy(speed/3.6)/30e6/.05))+' kilograms of coal to give it that much. Most of the coal’s heat went up the chimney.';}
+let lastRead=0;
+function reads(now){if(now-lastRead<80&&S.phase==='roll')return;lastRead=now;const mj=j=>(j/1e6).toFixed(1)+' million J';
+  $('rSpeed').textContent=Math.round(S.v*3.6)+' km/h';$('rMove').textContent=mj(energy(S.v));$('rHeat').textContent=mj(heatOf(S));$('rRoll').textContent=commas(Math.max(0,S.x))+' m';
+  const mv=S.phase==='roll'?S.v:speed/3.6,P=press(),D=grip(mv)*P;
+  $('wheelN').textContent='The blocks press with '+commas(round(P,1e4))+' newtons altogether. At '+Math.round(mv*3.6)+' km/h they drag with '+commas(round(D,1e3))+'.';
+  $('sledN').textContent='The runners press with '+commas(round(P,1e4))+' newtons. At '+Math.round(mv*3.6)+' km/h they drag with '+commas(round(D,1e3))+'.';}
+
+function idle(){if(S.phase==='ready')S=fresh();}
+function setSpeed(k){speed=k;if(S.phase==='stopped'){old.push({path:S.path});if(old.length>6)old.shift();S=fresh();}else idle();words();}
+function setLoad(k){load=k;words();}
+$('speed').oninput=e=>setSpeed(+e.target.value);$('load').oninput=$('load2').oninput=e=>setLoad(+e.target.value);
+$('go').onclick=start;
+$('brake').onclick=()=>{brakes=!brakes;words();
+  if(S.phase==='roll')tell(brakes?'The brakes are on.':'The brakes are off again.');};
+$('real').onclick=e=>{real=!real;e.currentTarget.setAttribute('aria-pressed',real);};
+const setZoom=z=>{zoom=z;$('zoom').setAttribute('aria-pressed',z);};
+$('zoom').onclick=()=>setZoom(!zoom);
+$('clear').onclick=()=>{old=[];rows=[];drawRows();};
+$('tryBrake').onclick=()=>{brakes=true;words();start();toTop();};
+function express(k){speed=40;load=k;brakes=true;flag=100;setZoom(true);words();start();toTop();}
+$('hand').onclick=()=>express(20);$('airb').onclick=()=>express(90);
+for(const p of panels){const k=p.dataset.k,b=p.querySelector('button');b.onclick=()=>{gone[k]=!gone[k];S.gone[k]=S.phase==='ready'||S.phase==='steam'||S.phase==='roll'?gone[k]:S.gone[k];b.setAttribute('aria-pressed',gone[k]);b.textContent=gone[k]?'Put it back':'Take it away';idle();};}
+{const b=document.createElement('button');b.textContent='Start the train';b.onclick=()=>{start();toTop();};const d=document.createElement('div');d.className='row';d.style.marginTop='18px';d.append(b);$('fr').append(d);}
+
+S=fresh();words();drawRows();tell('Press Start. Drag the red flag to where you think the train will stop.');
+let last=performance.now();
+function frame(now){const dt=Math.min(.1,(now-last)/1000);last=now;tick(dt);spinP+=(S.phase==='steam'||S.phase==='roll')?Math.min(S.v,14)*dt*.35:0;
+  const seen=id=>{const r=$(id).getBoundingClientRect();return r.bottom>0&&r.top<innerHeight;};
+  if(seen('scene'))drawScene();if(seen('graph'))drawGraph(dt);else win=wantWin();
+  if(seen('lift'))drawLift();if(seen('fr'))drawParts();if(seen('wheel')||seen('sled')){drawWheelPanel();drawSledPanel();}
+  reads(now);requestAnimationFrame(frame);}
+requestAnimationFrame(frame);
+window.bench={get S(){return S},runUp,tick,get win(){return win}};
+}
+</script>
+</body>
+</html>
