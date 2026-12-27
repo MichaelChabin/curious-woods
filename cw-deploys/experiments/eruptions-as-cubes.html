@@ -1,0 +1,464 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<link rel="icon" type="image/png" href="../art/icons/eruption-cubes-icon-256.png">
+<link rel="apple-touch-icon" href="../art/icons/eruption-cubes-icon-256.png">
+<title>Eruptions as cubes</title>
+<meta name="claude:search" content="A 3D page that begins with North America from space and closes in on the Rio Grande valley in New Mexico, shown with real heights and satellite pictures. The reader clicks the names of volcanoes to see the rock from each giant eruption standing in the valley as a true-scale cube, drags the cubes, and changes the estimates. Includes Valles Caldera, Questa, La Garita, Yellowstone and Mount St. Helens, with sources.">
+<style>
+:root{--paper:#f4f1e8;--deep:#ece6d6;--ink:#2a241c;--soft:#6b655a;--line:#d6c9ad;--act:#546a80;--acth:#3d3d3a;--copper:#b5652b;color-scheme:light}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--paper);color:var(--ink);font:17px/1.5 Georgia,"Times New Roman",serif;overflow-x:clip;overflow-anchor:none}
+h1{font-size:clamp(28px,3.4vw,38px);line-height:1.1;font-weight:normal;margin:0;padding:16px 22px 12px}
+h2{font-size:22px;line-height:1.2;font-weight:normal;margin:0 0 6px}
+p{margin:0 0 11px;max-width:66ch}
+a{color:var(--act);text-underline-offset:3px}
+[hidden]{display:none!important}
+/* active words: the Time Lab's, coloured and italic */
+button{font:inherit;font-style:italic;color:var(--act);background:none;border:0;padding:5px 0;margin:0;cursor:pointer;text-align:left;border-radius:3px}
+button:hover{color:var(--acth);text-decoration:underline;text-underline-offset:4px;text-decoration-thickness:1px}
+button[aria-pressed=true],button[aria-expanded=true]{color:var(--copper)}
+button:disabled{color:var(--soft);opacity:.55;cursor:default;text-decoration:none}
+button:focus-visible,input:focus-visible,a:focus-visible,canvas:focus-visible{outline:2px solid var(--copper);outline-offset:3px}
+#page{display:grid;grid-template-columns:minmax(0,1fr) 410px;align-items:start}
+#left{position:sticky;top:0}
+#stage{position:relative;height:calc(100vh - 118px);min-height:430px;background:#0b0a08;overflow:hidden}
+#stage canvas{display:block;width:100%;height:100%;touch-action:none;cursor:grab}
+#stage canvas:focus-visible{outline-offset:-3px}
+#labels{position:absolute;inset:0;pointer-events:none;overflow:hidden;font-size:15px;line-height:1.2}
+#labels div{position:absolute;left:0;top:0;white-space:nowrap;text-align:center;will-change:transform}
+.town{color:#fff;text-shadow:0 0 3px #1c140c,0 0 6px #1c140c,0 1px 2px #1c140c}
+.town.far{opacity:.8}.land{font-style:italic;letter-spacing:.03em}.big{font-size:18px}
+.mark{color:#fff;font-size:19px}#spot{border:2px solid #ffb35c;box-shadow:0 0 0 1px rgba(20,12,4,.7),inset 0 0 0 1px rgba(20,12,4,.5);border-radius:2px}
+.cube{background:rgba(255,250,240,.93);border-radius:4px;padding:3px 8px;color:var(--ink)}
+.cube.on{background:var(--ink);color:#fffaf0}
+#over{position:absolute;left:14px;top:10px}
+#over button{color:#fffaf0;font-size:19px;background:rgba(20,15,10,.5);padding:7px 12px}
+#over button:disabled{opacity:1}
+.words{display:flex;flex-wrap:wrap;gap:0 18px;padding:5px 22px;font-size:16px;line-height:1.4;align-items:baseline}
+#side{padding:4px 24px 30px;border-left:1px solid var(--line)}
+#side section{padding-top:14px}#about-valley #intro{padding:0}
+#list{display:grid}
+#list button{padding:4px 0;line-height:1.3}
+#list i{display:inline-block;width:11px;height:11px;margin-right:9px;border:1px solid #6b5d4d;opacity:.28}
+#list [aria-pressed=true] i,#list .out i{opacity:1}
+#list small{font-style:normal;font-size:14px;color:var(--soft);margin-left:4px}
+#one{margin-top:14px;border-top:1px solid var(--line)}
+#one label{display:block;color:var(--soft);line-height:1.35;margin-top:4px}
+#one .words{padding:0 0 8px}
+input[type=range]{width:100%;height:38px;margin:0;accent-color:var(--copper)}
+.soft{color:var(--soft)}
+#compare{margin-top:14px;border-top:1px solid var(--line)}
+.bar{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:1px 18px;font-size:14px;line-height:1.3;padding:6px 0}
+.bar b{grid-column:1/-1;font-weight:normal;font-size:15px}
+.bar i{display:block;height:10px;margin:2px 0;min-width:1px;outline:1px solid #6b5d4d}
+.bar.head{font-size:15px;color:var(--soft);padding-bottom:0}
+#know{border-top:1px solid var(--line);padding:30px 22px 50px;background:var(--deep)}
+#know>*{max-width:680px;margin-left:auto;margin-right:auto}
+#know h2{font-size:26px}
+ul{padding-left:20px;margin:0 0 14px}li{margin:0 0 9px}
+.guess{background:#f0d5bd;padding:0 4px}
+@media(max-width:900px){#page{grid-template-columns:minmax(0,1fr)}#left{display:contents}#stage{position:sticky;top:0;z-index:2;height:50vh;min-height:300px}#labels{font-size:13px}.big,.mark{font-size:15px}#side{border:0;padding:4px 16px 26px}h1{padding:14px 16px 10px}.words{padding:4px 16px}button{padding:9px 0}#list button{padding:8px 0}#know{padding:26px 16px 40px}}
+</style>
+</head>
+<body>
+<h1>Eruptions as cubes</h1>
+<div id="page">
+<div id="left">
+  <div id="stage">
+    <canvas id="c" tabindex="0" aria-label="A picture of the land that you can turn. It begins with North America and closes in on the Rio Grande valley. When cubes are out, drag a cube to move it, or use the arrow keys to move the chosen cube one kilometre."></canvas>
+    <div id="labels"></div>
+    <div id="over"><button id="go" disabled>Fetching the picture</button></div>
+  </div>
+  <div class="words" id="views" hidden>
+    <span>Look from</span> <button id="v-south">the south</button> <button id="v-top">straight above</button>
+    <span>or from a balloon 1 km above</span> <button id="v-sf">Santa Fe</button> <button id="v-la">Los Alamos</button> <button id="v-ta">Taos</button>
+  </div>
+  <div class="words" id="empty" hidden><span>The valley is empty.</span> <button id="to-list">Choose an eruption</button></div>
+  <div class="words" id="places" hidden>
+    <span>Put the cubes</span> <button id="p-valley">in the valley</button> <button id="p-home">where the volcanoes erupted</button> <button id="p-none">away</button>
+  </div>
+  <div class="words soft" id="note" role="status"></div>
+</div>
+
+<div id="side">
+  <section id="intro">
+    <p>Some volcanic eruptions are so large that they are hard to picture. Geologists measure the rock that comes out of a volcano in cubic kilometres, and few people have ever seen a cubic kilometre.</p>
+    <p>If we want to compare volcanoes, it helps to imagine all the rock from one eruption stacked up as a single cube. Then we can set several of these cubes down in the same place, and compare them with each other and with the land around them.</p>
+    <p>The place we have picked is the Rio Grande valley, in the southwest of the United States. <span id="marked">It is marked on the picture. </span>It is an interesting valley, and some of the largest eruptions we know about happened in it or close by.</p>
+    <p id="go2p"><button id="go2" disabled>Go to the valley</button></p>
+  </section>
+
+  <section id="valley" hidden>
+    <button id="about-word" aria-expanded="true" aria-controls="about-valley">About this valley</button>
+    <div id="about-valley">
+      <p>This is the Rio Grande valley, in New Mexico and Colorado. The mountains you see are real, and so are their heights. The map covers about 68,000 square kilometres.</p>
+      <p>The valley began to open about 25 million years ago. The Earth's crust, which is the hard outer layer we live on, was slowly being pulled apart here, and the land in the middle sank. A valley made this way is called a rift.</p>
+      <p>The mountains on the west side of the valley are the Jemez Mountains. Their highest peaks are about 3,500 metres above the sea. The mountains on the east side are the Sangre de Cristo Mountains, and their peaks near Santa Fe and Taos are about 4,000 metres above the sea.</p>
+      <p>The Rio Grande, which means "big river" in Spanish, flows between them from north to south. Where the river enters New Mexico it is about 2,300 metres above the sea. By the time it reaches Albuquerque it has come down to about 1,500.</p>
+      <p>You can move around in this space. Drag the land to turn it. Scroll, or spread two fingers, to come closer.</p>
+      <p>The valley is empty now. Click the name of an eruption in the list below, and all the rock that came out in that eruption will appear in the valley as a cube.</p>
+    </div>
+    <h2 id="list-top" style="margin-top:8px">Eruptions</h2>
+    <div id="list"></div>
+  </section>
+
+  <section id="one" hidden aria-live="polite">
+    <h2 id="name"></h2>
+    <p class="soft" id="when"></p>
+    <p id="big"></p>
+    <label for="vol" id="volLabel"></label>
+    <input type="range" id="vol" min="0" max="1000" step="1">
+    <div class="words"><button id="half">Half as much rock</button><button id="twice">Twice as much rock</button><button id="reset">The published estimate</button><button id="away">Put this cube away</button></div>
+    <p id="about"></p>
+    <p id="facts"></p>
+  </section>
+
+  <section id="compare" hidden>
+    <h2>How wide, and how much</h2>
+    <p>The bars on the left show how wide each cube is. The bars on the right show how much rock is in each cube. The two sets of bars look very different, because a cube that is twice as wide is also twice as deep and twice as tall.</p>
+    <div id="bars"></div>
+  </section>
+</div>
+</div>
+
+<div id="know">
+  <h2>How do we know?</h2>
+  <p>We don't know exactly. Nobody can hold a measuring cup under a volcano. Geologists walk the edges of the old ash, measure how thick it is, and work out how much there must have been before the rain and rivers carried some away. Good geologists get different answers. That is why you can change the size of every cube.</p>
+  <ul>
+    <li><b>Ash is mostly holes.</b> Loose ash is full of air, so it takes up far more room than the melted rock it came from. To be fair, geologists often work out the size it would be with all the air squeezed out. They call that the dense-rock equivalent, or DRE. We found DRE figures for Mount St. Helens and the first Valles eruption. For the others, the sources we read give a volume without saying whether the air was taken out. <span class="guess">Those cubes may not be measured in quite the same way.</span></li>
+    <li><b>Mount St. Helens, 1980:</b> 0.3 cubic kilometres of magma, DRE. An earlier estimate was 0.20 to 0.25. <a href="https://pubs.usgs.gov/of/2020/1133/ofr20201133.pdf">US Geological Survey, 2020</a>.</li>
+    <li><b>Valles, the first eruption:</b> between 216 and 550 cubic kilometres, DRE. <span class="guess">We drew 380, near the middle.</span> <a href="https://link.springer.com/doi/10.1007/s00445-016-1000-0">Cook, Wolff and Self, 2016</a>.</li>
+    <li><b>Valles, the second eruption:</b> about 400 cubic kilometres. One source calls this the bulk volume, which means the air is still in it. <a href="https://link.springer.com/article/10.1007/s00445-025-01866-5">Bulletin of Volcanology, 2025</a>; <a href="https://geoinfo.nmt.edu/publications/periodicals/nmg/44/n1/nmg_v44_n1_p1.pdf">New Mexico Geology</a>. The US Geological Survey gives <a href="https://usgs.gov/observatories/yvo/news/pantheon-caldera-eruptions-where-does-yellowstone-rank">300</a> for Valles.</li>
+    <li><b>Questa:</b> about 500 cubic kilometres. <a href="https://nmt.edu/academics/ees/theses/2008i_zimmerer_m.pdf">Zimmerer, 2008</a>. Other estimates run <a href="https://en.wikipedia.org/wiki/Amalia_Tuff">up to 1,000</a>.</li>
+    <li><b>La Garita:</b> about 5,000 cubic kilometres. The geologists who worked it out called their own estimate "crude but conservative." <a href="https://physpet.ess.washington.edu/wp-content/uploads/sites/13/2014/09/Bachmann_JVGR_2000.pdf">Bachmann and others, 2000</a>.</li>
+    <li><b>Yellowstone:</b> 2,450, then 280, then 1,000 cubic kilometres. <a href="https://www.usgs.gov/volcanoes/yellowstone/science/summary-yellowstone-eruption-history">US Geological Survey</a>.</li>
+    <li><b>The land:</b> the picture was taken by the Sentinel-2 satellites on 17 and 19 October 2025 (it contains modified Copernicus Sentinel data). We brightened it and drew the Rio Grande in blue, following the lowest ground. The picture of the rest of North America is NASA's Blue Marble, made from satellite pictures of July 2004, with borders from <a href="https://www.naturalearthdata.com/">Natural Earth</a>. The heights come from the open <a href="https://registry.opendata.aws/terrain-tiles/">Terrain Tiles</a>, which use measurements from the US Geological Survey. Nothing is stretched. The mountains look low because, next to these cubes, they are. The ground curves away with the curve of the Earth.</li>
+    <li><b>The valley:</b> the part of the valley around Española began to sink about <a href="https://en.wikipedia.org/wiki/Espanola_basin">25 million years ago</a>. The heights of the mountains and the river are our own readings from the Terrain Tiles, rounded.</li>
+    <li><b>The caldera:</b> the US Geological Survey says there was <a href="https://www.usgs.gov/observatories/yvo/news/new-mexicos-answer-yellowstone-geological-story-valles-caldera">never one main volcano</a> in the middle of the Jemez Mountains, so it was the land that sank, not a single mountain.</li>
+    <li><b>The cubes that hold more than one eruption:</b> we added the published estimates together. Each eruption is a layer, with the oldest at the bottom.</li>
+    <li><b>The cubes:</b> a cube's volume is its width times its width times its width. Each one rests at the average height of the ground beneath it. No eruption ever made a cube, of course.</li>
+  </ul>
+</div>
+
+<script src="eruptions-as-cubes/three.min.js"></script>
+<script src="eruptions-as-cubes/OrbitControls.js"></script>
+<script>
+{
+const $=i=>document.getElementById(i), fmt=(v,d=0)=>v.toLocaleString('en-US',{maximumFractionDigits:d,minimumFractionDigits:d});
+/* Places are UTM zone 13 kilometres [east, north]. In the scene x = east-400, z = -(north-3970), y = height, all in km. */
+const TOWNS=[['Santa Fe',415.1,3949.6],['Los Alamos',382,3972.3],['Española',402.6,3983.5],['Taos',448.6,4029.2],['Albuquerque',349.6,3883.6],['Valles Caldera',361.9,3973.9],['Questa',446.9,4062.2],['Creede',330.5,4190.8]];
+const RANGES=[['Jemez Mountains',371,3990],['Sangre de Cristo Mountains',441,3984],['Rio Grande',394.5,3966.5]];
+/* spot = place in the valley, home = where it erupted (null: off this map), say = how the sentences name it,
+   parts = the eruptions in it, oldest first (they are drawn as layers, and the cube takes their place) */
+const CUBES=[
+ {id:'msh',name:'Mount St. Helens',say:'the 1980 eruption of Mount St. Helens',age:'1980',when:'Washington State, 18 May 1980',v:.3,color:'#e9e4da',spot:[406.5,3951],
+  about:'Mount St. Helens is the eruption that many people remember. The explosion blew away the top and one side of the mountain, and its ash fell on eleven states. Beside the other cubes, the cube for Mount St. Helens is hard to find.'},
+ {id:'val1',name:'Valles, first eruption',say:'the first Valles eruption',age:'1.6 million years ago',when:'Jemez Mountains, New Mexico, about 1.6 million years ago',v:380,color:'#e8a06a',spot:[382,3955.5],home:[357.2,3974],
+  about:'This was the first of two giant eruptions in the Jemez Mountains, in almost the same place. Published estimates of its size run from 216 to 550 cubic kilometres, so we drew 380, which is near the middle. The cliffs around Los Alamos are made of ash from these two eruptions.'},
+ {id:'val2',name:'Valles, second eruption',say:'the second Valles eruption',age:'1.2 million years ago',when:'Jemez Mountains, New Mexico, about 1.2 million years ago',v:400,color:'#d9783f',spot:[398,3958.5],home:[366.4,3974],
+  about:'So much melted rock came out from under the ground in this eruption that the land above it, many kilometres across, sank into the space left behind. A hollow made this way is called a caldera. This one is known today as Valles Caldera.'},
+ {id:'valB',name:'Valles, both eruptions',say:'both Valles eruptions together',age:'added together',when:'Jemez Mountains, New Mexico, about 1.6 and 1.2 million years ago',v:780,parts:['val1','val2'],color:'#e08c54',spot:[391,3957.5],home:[361.9,3974],
+  about:'This cube holds the rock from both of the Valles eruptions. The lower layer is the first eruption, and the upper layer is the second. Together they have nearly twice as much rock as the second eruption alone, yet this cube is only a quarter wider than the cube for the second eruption.'},
+ {id:'que',name:'Questa',say:'the Questa eruption',age:'25 million years ago',when:'North of Taos, New Mexico, about 25 million years ago',v:500,color:'#8fae6b',spot:[419,3967],home:[446.9,4062.2],
+  about:'This eruption is named for the town of Questa, which stands there today. Published estimates of its size run from 500 to 1,000 cubic kilometres, and we drew 500. Click "Twice as much rock" to see the larger estimate.'},
+ {id:'gar',name:'La Garita',say:'the La Garita eruption',age:'28 million years ago',when:'San Juan Mountains, Colorado, about 28 million years ago',v:5000,color:'#b5483a',spot:[391,3996],home:[329.6,4180.5],
+  about:'The La Garita eruption is one of the largest that anyone has found. The land above the melted rock sank here too, and the town of Creede, Colorado, now stands inside the caldera.'},
+ {id:'yel1',name:'Yellowstone, largest',say:'the largest Yellowstone eruption',age:'2.1 million years ago',when:'Wyoming, about 2.1 million years ago',v:2450,color:'#e3bf4a',spot:[413.5,4001],
+  about:'Yellowstone has had three giant eruptions. This was the first of the three, and the largest. Yellowstone is about 1,000 km north of this valley. We have brought its rock here so that you can compare it with the others.'},
+ {id:'yel2',name:'Yellowstone, smallest',say:'the smallest of the three giant Yellowstone eruptions',age:'1.3 million years ago',when:'Wyoming, about 1.3 million years ago',v:280,color:'#f0dc92',spot:[432,3988],
+  about:'This was the second of the three giant eruptions at Yellowstone, and the smallest of them. It still gave more than 900 times as much rock as Mount St. Helens did in 1980.'},
+ {id:'yel3',name:'Yellowstone, latest',say:'the latest giant Yellowstone eruption',age:'640,000 years ago',when:'Wyoming, about 640,000 years ago',v:1000,color:'#c99a2c',spot:[434,4004],
+  about:'This was the last of the three giant eruptions at Yellowstone. The land sank after this eruption, and much of what visitors see in Yellowstone National Park today is inside the caldera it left.'},
+ {id:'yelA',name:'Yellowstone, all three eruptions',say:'all three giant Yellowstone eruptions together',age:'added together',when:'Wyoming, about 2.1 million, 1.3 million and 640,000 years ago',v:3730,parts:['yel1','yel2','yel3'],color:'#d9b03c',spot:[414.5,4003],
+  about:'This cube holds the rock from all three of the giant Yellowstone eruptions. The oldest eruption is the bottom layer, and the latest is the top layer. The thin layer between them is the smallest eruption.'}];
+const byId=i=>CUBES.find(c=>c.id===i);
+const LO=Math.log(.1),HI=Math.log(8000); // the slider runs evenly in multiples, so one push doubles any cube
+const side=c=>Math.cbrt(c.vol), sideText=s=>s<1?fmt(s*1000/10)*10+' metres':fmt(s,1)+' km';
+const volText=v=>v<10?fmt(v,v<1?2:1).replace(/0$/,''):fmt(+v.toPrecision(3));
+let sel=null, need=true, mode='sky';   // sky: the continent; fly: closing in or going back; land: in the valley
+CUBES.forEach(c=>{c.vol=c.v;c.e=c.spot[0];c.n=c.spot[1]});
+
+/* ---------- land ---------- */
+const LAND={e0:300,n1:4210,d:.5,w:401,h:681}, VAL={e0:370,n1:4010,d:.16,w:501,h:501};
+function hAt(g,e,n){const x=Math.min(Math.max((e-g.e0)/g.d,0),g.w-1.001),y=Math.min(Math.max((g.n1-n)/g.d,0),g.h-1.001),i=x|0,j=y|0,a=x-i,b=y-j,k=j*g.w+i,H=g.H;
+  return (H[k]*(1-a)+H[k+1]*a)*(1-b)+(H[k+g.w]*(1-a)+H[k+g.w+1]*a)*b}
+const inVal=(e,n)=>e>=370&&e<=450&&n>=3930&&n<=4010;
+const height=(e,n)=>hAt(inVal(e,n)?VAL:LAND,e,n);   // metres above the sea, in km
+/* The Earth is a ball of 6,371 km touching the scene's sea level under the middle of the valley, so the ground falls away with distance. */
+const RE=6371,CX=5,CZ=-5,LON0=-106.05291*Math.PI/180,LAT0=35.914704*Math.PI/180,GAM=-.6176159*Math.PI/180;
+const bend=(x,z)=>-((x-CX)**2+(z-CZ)**2)/(2*RE), ground=(e,n)=>height(e,n)+bend(e-400,3970-n);
+function onBall(lon,lat,h,o){const a=lat*Math.PI/180,d=lon*Math.PI/180-LON0,ca=Math.cos(a),sa=Math.sin(a),c0=Math.cos(LAT0),s0=Math.sin(LAT0),r=RE+h;
+  const e=r*ca*Math.sin(d),n=r*(c0*sa-s0*ca*Math.cos(d)),u=r*(s0*sa+c0*ca*Math.cos(d));
+  return (o||new THREE.Vector3()).set(CX+e*Math.cos(GAM)-n*Math.sin(GAM),u-RE,CZ-(n*Math.cos(GAM)+e*Math.sin(GAM)))}
+
+const FILES=[["america.jpg", 801661], ["southwest.jpg", 1478079], ["southwest-heights.png", 259844], ["land.jpg", 2333246], ["valley.jpg", 2931916], ["land-heights.png", 456653], ["valley-heights.png", 385089]];
+const got=FILES.map(()=>0), total=FILES.slice(1).reduce((a,f)=>a+f[1],0); let ready=false;
+async function grab(i){
+  const r=await fetch('eruptions-as-cubes/'+FILES[i][0]); if(!r.ok) throw new Error(FILES[i][0]+' '+r.status);
+  const rd=r.body.getReader(), parts=[];
+  for(;;){const {done,value}=await rd.read(); if(done)break; parts.push(value); got[i]+=value.length; if(i)waiting(got.slice(1).reduce((a,b)=>a+b)/total)}
+  const im=new Image(); im.src=URL.createObjectURL(new Blob(parts,{type:FILES[i][0].endsWith('png')?'image/png':'image/jpeg'})); await im.decode(); return im;
+}
+let wants=false;   // she asked for the valley before it had arrived
+function waiting(f){if(!ready&&wants)$('go').textContent=`Fetching the valley, ${Math.min(99,Math.round(f*100))}%`}
+function heights(im,g){const c=document.createElement('canvas');c.width=g.w;c.height=g.h;const x=c.getContext('2d',{willReadFrequently:true});x.drawImage(im,0,0);
+  const d=x.getImageData(0,0,g.w,g.h).data;g.H=new Float32Array(g.w*g.h);for(let i=0;i<g.H.length;i++)g.H[i]=(d[i*4]*256+d[i*4+1])/10000}
+
+const canvas=$('c'), renderer=new THREE.WebGLRenderer({canvas,antialias:true});
+renderer.setPixelRatio(Math.min(devicePixelRatio||1,2)); renderer.outputEncoding=THREE.sRGBEncoding;
+renderer.shadowMap.enabled=true; renderer.shadowMap.type=THREE.PCFSoftShadowMap; renderer.shadowMap.autoUpdate=false;
+const scene=new THREE.Scene(), HAZE=new THREE.Color('#c3d3dc'); scene.fog=new THREE.Fog(HAZE.clone(),130,620); renderer.setClearColor('#0b0a08');
+const cam=new THREE.PerspectiveCamera(42,2,.05,900), ctl=new THREE.OrbitControls(cam,canvas);
+ctl.enableDamping=false; ctl.minDistance=.5; ctl.maxDistance=230; ctl.enabled=false; ctl.screenSpacePanning=false; ctl.addEventListener('change',()=>need=true);
+{ // sky: haze at the horizon, blue overhead
+  const g=new THREE.SphereGeometry(1,32,16), m=new THREE.ShaderMaterial({side:THREE.BackSide,depthWrite:false,depthTest:false,fog:false,uniforms:{space:{value:1}},
+    vertexShader:'varying vec3 p;void main(){p=position;gl_Position=projectionMatrix*modelViewMatrix*vec4(position,1.);}',
+    fragmentShader:'varying vec3 p;uniform float space;void main(){float t=clamp(normalize(p).y*2.4,0.,1.);gl_FragColor=vec4(mix(mix(vec3(.765,.827,.863),vec3(.29,.50,.72),pow(t,.7)),vec3(.043,.039,.031),space),1.);}'});
+  const s=new THREE.Mesh(g,m); s.renderOrder=-1; s.frustumCulled=false; scene.add(s); scene.userData.sky=s;
+}
+scene.add(new THREE.HemisphereLight('#dfeaf2','#a98e70',.6));
+const sun=new THREE.DirectionalLight('#fff3df',.95); sun.castShadow=true; sun.shadow.mapSize.set(2048,2048); scene.add(sun,sun.target);
+const SUN=new THREE.Vector3(.62,.85,.72).normalize(); // from the south-east, like the morning satellite pass
+
+function mesh(g,im,hole){
+  const {w,h,d}=g,P=new Float32Array(w*h*3),U=new Float32Array(w*h*2),I=[];
+  for(let j=0;j<h;j++)for(let i=0;i<w;i++){const k=j*w+i;P[k*3]=g.e0+i*d-400;P[k*3+2]=3970-(g.n1-j*d);P[k*3+1]=g.H[k]+bend(P[k*3],P[k*3+2]);U[k*2]=i/(w-1);U[k*2+1]=1-j/(h-1)}
+  for(let j=0;j<h-1;j++)for(let i=0;i<w-1;i++){if(hole&&i>=140&&i<300&&j>=400&&j<560)continue;const a=j*w+i;I.push(a,a+w,a+1,a+1,a+w,a+w+1)}
+  const b=new THREE.BufferGeometry();b.setAttribute('position',new THREE.BufferAttribute(P,3));b.setAttribute('uv',new THREE.BufferAttribute(U,2));b.setIndex(I);b.computeVertexNormals();
+  const t=new THREE.Texture(im);t.encoding=THREE.sRGBEncoding;t.anisotropy=renderer.capabilities.getMaxAnisotropy();t.needsUpdate=true;
+  const m=new THREE.Mesh(b,new THREE.MeshLambertMaterial({map:t}));m.receiveShadow=true;scene.add(m);
+}
+function skirt(){ // cut edge of the land, like a slab lifted out
+  const g=LAND,P=[],I=[],ring=[];
+  for(let i=0;i<g.w;i++)ring.push([i,0]);for(let j=1;j<g.h;j++)ring.push([g.w-1,j]);for(let i=g.w-2;i>=0;i--)ring.push([i,g.h-1]);for(let j=g.h-2;j>=0;j--)ring.push([0,j]);
+  ring.forEach(([i,j],k)=>{const x=g.e0+i*g.d-400,z=3970-(g.n1-j*g.d);P.push(x,g.H[j*g.w+i]+bend(x,z),z,x,bend(x,z)-1.5,z);if(k)I.push(k*2-2,k*2-1,k*2,k*2,k*2-1,k*2+1)});
+  const b=new THREE.BufferGeometry();b.setAttribute('position',new THREE.Float32BufferAttribute(P,3));b.setIndex(I);b.computeVertexNormals();
+  scene.add(new THREE.Mesh(b,new THREE.MeshLambertMaterial({color:'#8a6a50',side:THREE.DoubleSide})));
+}
+
+/* ---------- the rest of the Earth ---------- */
+const tex=im=>{const t=new THREE.Texture(im);t.encoding=THREE.sRGBEncoding;t.anisotropy=renderer.capabilities.getMaxAnisotropy();t.needsUpdate=true;return t};
+function patch(im,W,E,S,N,nx,ny,H,mat){ // a piece of the ball between two longitudes and two latitudes; H: heights in km, with soft edges
+  const P=new Float32Array((nx+1)*(ny+1)*3),U=new Float32Array((nx+1)*(ny+1)*2),C=H&&new Float32Array((nx+1)*(ny+1)*4),I=[],o=new THREE.Vector3();
+  for(let j=0;j<=ny;j++)for(let i=0;i<=nx;i++){const k=j*(nx+1)+i;let h=H?H[k]:0;onBall(W+(E-W)*i/nx,N-(N-S)*j/ny,h,o);
+    if(H){const d=Math.min(o.x+100,100-o.x,o.z+240,100-o.z);if(d>0)o.y-=Math.min(5,.12+d*.2);const f=Math.min(i,j,nx-i,ny-j)/40;C.set([1,1,1,Math.min(1,f)],k*4)} // sinks beneath the detailed land
+    P.set([o.x,o.y,o.z],k*3);U[k*2]=i/nx;U[k*2+1]=1-j/ny}
+  for(let j=0;j<ny;j++)for(let i=0;i<nx;i++){const a=j*(nx+1)+i;I.push(a,a+nx+1,a+1,a+1,a+nx+1,a+nx+2)}
+  const b=new THREE.BufferGeometry();b.setAttribute('position',new THREE.BufferAttribute(P,3));b.setAttribute('uv',new THREE.BufferAttribute(U,2));if(C)b.setAttribute('color',new THREE.BufferAttribute(C,4));b.setIndex(I);if(H)b.computeVertexNormals();
+  mat.map=tex(im);const m=new THREE.Mesh(b,mat);scene.add(m);return m}
+const frameLine=new THREE.Line(new THREE.BufferGeometry(),new THREE.LineBasicMaterial({color:'#ffc27d',transparent:true,depthTest:false,fog:false}));
+function continent(im){
+  const ball=new THREE.Mesh(new THREE.SphereGeometry(RE-6,96,64),new THREE.MeshBasicMaterial({color:new THREE.Color('#587ca8').convertSRGBToLinear()}));ball.position.set(CX,-RE,CZ);scene.add(ball);
+  patch(im,-180,0,-30,90,240,160,null,new THREE.MeshBasicMaterial());
+  const q=[];for(const [a,b] of [[-100,-240],[100,-240],[100,100],[-100,100],[-100,-240]])q.push(new THREE.Vector3(a,8+bend(a,b),b));frameLine.geometry.setFromPoints(q);frameLine.renderOrder=5;scene.add(frameLine)}
+const SKY=[['Canada',-106,56,1500,1e6,'big'],['United States',-91,40.5,2600,1e6,'big'],['Mexico',-103,24.5,1500,1e6,'big'],['Pacific Ocean',-131,33,3000,1e6,''],['Colorado',-104.2,39.2,420,2600,''],['New Mexico',-106.6,33.6,420,2600,''],['Texas',-99.8,31.8,600,2600,''],['Arizona',-111.7,34.4,600,2600,''],['Utah',-111.6,39.3,600,2600,'']];
+
+/* ---------- cubes ---------- */
+function rock(color){ // one tile is one square kilometre of face
+  const S=256,c=document.createElement('canvas');c.width=c.height=S;const x=c.getContext('2d');x.fillStyle=color;x.fillRect(0,0,S,S);
+  let r=7;const rnd=()=>(r=(r*16807)%2147483647)/2147483647;
+  for(let i=0;i<900;i++){x.fillStyle=rnd()<.5?'rgba(255,255,255,.10)':'rgba(40,20,5,.09)';const s=2+rnd()*9;x.fillRect(rnd()*S,rnd()*S,s,s*.7)}
+  x.strokeStyle='rgba(45,25,10,.62)';x.lineWidth=12;x.strokeRect(0,0,S,S);
+  const t=new THREE.CanvasTexture(c);t.wrapS=t.wrapT=THREE.RepeatWrapping;t.encoding=THREE.sRGBEncoding;t.anisotropy=renderer.capabilities.getMaxAnisotropy();return t}
+function dress(c){ // rebuild the cube at its present volume; a cube of several eruptions is laid down in layers
+  const s=side(c),parts=c.parts?c.parts.map(byId):[c],V=parts.reduce((a,p)=>a+p.v,0),P=[],N=[],U=[],I=[],g=new THREE.BufferGeometry();let y=-s/2;
+  parts.forEach((p,i)=>{const h=s*p.v/V,b=new THREE.BoxGeometry(s,h,s),q=b.attributes,at=P.length/3,flat=k=>Math.abs(q.normal.getY(k))>.5;
+    for(let k=0;k<q.position.count;k++){P.push(q.position.getX(k),q.position.getY(k)+y+h/2,q.position.getZ(k));N.push(q.normal.getX(k),q.normal.getY(k),q.normal.getZ(k));U.push(q.uv.getX(k)*s,flat(k)?q.uv.getY(k)*s:y+s/2+q.uv.getY(k)*h)}
+    g.addGroup(I.length,b.index.count,i);for(const k of b.index.array)I.push(k+at);y+=h;b.dispose()});
+  g.setAttribute('position',new THREE.Float32BufferAttribute(P,3));g.setAttribute('normal',new THREE.Float32BufferAttribute(N,3));g.setAttribute('uv',new THREE.Float32BufferAttribute(U,2));g.setIndex(I);
+  c.mesh.geometry.dispose();c.mesh.geometry=g;c.edge.geometry.dispose();const e=new THREE.BoxGeometry(s,s,s);c.edge.geometry=new THREE.EdgesGeometry(e);seat(c);
+}
+function seat(c){const s=side(c);let a=0;const N=12;for(let i=0;i<N;i++)for(let j=0;j<N;j++)a+=height(c.e+s*((i+.5)/N-.5),c.n+s*((j+.5)/N-.5));
+  c.base=a/N/N; const k=c.grow==null?1:c.grow;c.mesh.scale.setScalar(k);c.mesh.position.set(c.e-400,c.base+bend(c.e-400,3970-c.n)+s*k/2,3970-c.n); c.mesh.visible=!!c.on; shade()}
+function shade(){ // aim the sun's shadow camera at the cubes that are out
+  const b=new THREE.Box3();CUBES.forEach(c=>c.on&&c.mesh&&b.expandByPoint(c.mesh.position));if(b.isEmpty())return;
+  const m=b.getCenter(new THREE.Vector3()),r=b.getSize(new THREE.Vector3()).length()/2+26;
+  sun.target.position.copy(m);sun.position.copy(m).addScaledVector(SUN,r*2);const k=sun.shadow.camera;k.left=k.bottom=-r;k.right=k.top=r;k.near=1;k.far=r*4;k.updateProjectionMatrix();
+  sun.shadow.bias=-.0006;sun.shadow.normalBias=.03;renderer.shadowMap.needsUpdate=true;need=true}
+const hits=(c,e,n)=>CUBES.some(o=>{if(o===c||!o.on)return false;const g=(side(c)+side(o))/2+.05;return Math.abs(o.e-e)<g&&Math.abs(o.n-n)<g});
+function move(c,e,n){
+  const s=side(c)/2+.6,E=Math.min(Math.max(e,300+s),500-s),N=Math.min(Math.max(n,3870+s),4210-s);
+  if(!hits(c,E,N)||hits(c,c.e,c.n)){c.e=E;c.n=N}else if(!hits(c,E,c.n))c.e=E;else if(!hits(c,c.e,N))c.n=N;else return;
+  seat(c);facts()}
+function clear(c){ // step a cube aside until it touches nothing
+  if(!hits(c,c.e,c.n))return;const e=c.e,n=c.n;
+  for(let r=1;r<120;r++)for(let a=0;a<16;a++){const E=e+r*Math.cos(a*Math.PI/8),N=n+r*Math.sin(a*Math.PI/8),s=side(c)/2+.6;if(E<300+s||E>500-s||N<3870+s||N>4210-s||hits(c,E,N))continue;c.e=E;c.n=N;return}}
+
+/* ---------- labels ---------- */
+const box=$('labels'), q0=new THREE.Vector3(), v3=new THREE.Vector3(), ray=new THREE.Raycaster();
+TOWNS.forEach(t=>{t.el=document.createElement('div');t.el.className='town';t.el.textContent=t[0];box.append(t.el)});
+RANGES.forEach(t=>{t.el=document.createElement('div');t.el.className='town land';t.el.textContent=t[0];box.append(t.el)});
+SKY.forEach(t=>{t.el=document.createElement('div');t.el.className='town '+t[5];t.el.textContent=t[0];box.append(t.el)});
+const markEl=document.createElement('div');markEl.className='town mark';markEl.textContent='The Rio Grande valley';box.append(markEl);const spotEl=document.createElement('div');spotEl.id='spot';box.append(spotEl);
+CUBES.forEach(c=>{c.el=document.createElement('div');c.el.className='cube';box.append(c.el)});
+function put(el,x,y,z,dy){v3.set(x,y,z).project(cam);const W=canvas.clientWidth,H=canvas.clientHeight,ok=v3.z<1&&Math.abs(v3.x)<1.05&&Math.abs(v3.y)<1.1;
+  el.style.display=ok?'':'none';if(!ok)return null;const px=(v3.x+1)/2*W,py=(1-v3.y)/2*H;el._x=px;el._y=py+dy;return el}
+function labels(){
+  const W=canvas.clientWidth,H=canvas.clientHeight,out=CUBES.filter(c=>c.on),ms=out.map(c=>c.mesh),used=[[0,0,$('over').offsetWidth+16,56]],far=cam.position.distanceTo(ctl.target);
+  const place=(el,must)=>{const w=el.offsetWidth,h=el.offsetHeight;let x=must?Math.min(Math.max(el._x-w/2,4),W-w-4):el._x-w/2,y=must?Math.min(Math.max(el._y-h,4),H-h-4):el._y-h;
+    const hit=()=>used.find(u=>x<u[0]+u[2]&&x+w>u[0]&&y<u[1]+u[3]&&y+h>u[1]);let t=0,u;
+    while((u=hit())&&t++<8){if(!must){el.style.display='none';return}y=u[1]-h-3;if(y<4){y=u[1]+u[3]+3}}
+    used.push([x,y,w,h]);el.style.transform=`translate(${x.toFixed(1)}px,${y.toFixed(1)}px)`};
+  spotEl.style.display='none';if(far>1500&&put(spotEl,-100,0,-240,0)){const x=spotEl._x,y=spotEl._y;put(spotEl,100,0,100,0);Object.assign(spotEl.style,{width:spotEl._x-x+'px',height:spotEl._y-y+'px',transform:`translate(${x}px,${y}px)`})}
+  if(far>420&&put(markEl,100,0,-70,8)){markEl._x+=markEl.offsetWidth/2+10;place(markEl,true)}else markEl.style.display='none';
+  SKY.forEach(t=>{onBall(t[1],t[2],0,q0);if(far<t[3]||far>t[4]||!put(t.el,q0.x,q0.y,q0.z,8)){t.el.style.display='none';return}place(t.el,false)});
+  if(far>420){[...TOWNS,...RANGES].forEach(t=>t.el.style.display='none');CUBES.forEach(c=>c.el.style.display='none');return}
+  [sel,...out.filter(c=>c!==sel)].forEach(c=>{if(!c||!c.on)return;const p=c.mesh.position;c.el.classList.toggle('on',c===sel);
+    const top=new THREE.Vector3(p.x,p.y+side(c)/2+.01,p.z),d=top.distanceTo(cam.position);ray.set(cam.position,top.clone().sub(cam.position).normalize());ray.far=d;
+    if(c!==sel&&ray.intersectObjects(ms.filter(m=>m!==c.mesh),false).length&&side(c)<3){c.el.style.display='none';return} // a small cube hidden behind a big one
+    if(put(c.el,p.x,p.y+side(c)/2,p.z,-6))place(c.el,true)});
+  CUBES.forEach(c=>{if(!c.on)c.el.style.display='none'});
+  TOWNS.forEach(t=>{const x=t[1]-400,z=3970-t[2],y=ground(t[1],t[2]);
+    if(!put(t.el,x,y+.05,z,-4))return;const p=new THREE.Vector3(x,y+.15,z),d=p.distanceTo(cam.position);
+    ray.set(cam.position,p.clone().sub(cam.position).normalize());ray.far=d;if(d<1.5||ray.intersectObjects(ms,false).length){t.el.style.display='none';return}
+    t.el.classList.toggle('far',d>120);place(t.el,false)});
+  RANGES.forEach(t=>{const p=new THREE.Vector3(t[1]-400,ground(t[1],t[2])+.3,3970-t[2]),d=p.distanceTo(cam.position);if(d<6||d>260||!put(t.el,p.x,p.y,p.z,0)){t.el.style.display='none';return}
+    ray.set(cam.position,p.clone().sub(cam.position).normalize());ray.far=d;if(ray.intersectObjects(ms,false).length){t.el.style.display='none';return}const hw=t.el.offsetWidth/2+6;t.el._x=Math.min(Math.max(t.el._x,hw),W-hw);place(t.el,false)});
+}
+const pins=new THREE.Group(); // a white dot on the ground for each town
+function pin(){TOWNS.forEach(t=>{const m=new THREE.Mesh(new THREE.SphereGeometry(.32,12,8),new THREE.MeshBasicMaterial({color:'#fff'}));m.position.set(t[1]-400,ground(t[1],t[2])+.05,3970-t[2]);t.pin=m;pins.add(m)});scene.add(pins)}
+
+/* ---------- words and bars ---------- */
+function under(c){const s=side(c)/2;return TOWNS.filter(t=>!/Valles|Questa/.test(t[0])&&Math.abs(t[1]-c.e)<s&&Math.abs(t[2]-c.n)<s).map(t=>t[0])}
+function facts(){
+  const c=sel,out=CUBES.filter(k=>k.on);
+  CUBES.forEach(k=>{k.el.textContent=`${k.name}: ${volText(k.vol)} km³`;k.btn.setAttribute('aria-pressed',k===c);k.btn.classList.toggle('out',!!k.on)});
+  $('one').hidden=!c;$('compare').hidden=out.length<2;$('places').hidden=!out.length;$('empty').hidden=!!out.length||mode!=='land';if(out.length>1)bars();need=true;
+  if(!c)return;
+  const s=side(c),top=(c.base||0)+s,u=under(c),b=[],same=Math.abs(c.vol-c.v)<1e-6;
+  $('name').textContent=c.name;$('when').textContent=c.when;$('about').textContent=c.about;
+  $('big').textContent=same?`The rock from ${c.say} would fill about ${volText(c.vol)} cubic kilometres. As a cube, it is ${sideText(s)} wide, ${sideText(s)} deep and ${sideText(s)} tall.`
+    :`You have changed the estimate for ${c.say} to ${volText(c.vol)} cubic kilometres. The cube is now ${sideText(s)} wide, deep and tall. The published estimate is ${volText(c.v)}.`;
+  if(u.length)b.push(`Right now this cube is standing on ${u.join(' and ')}.`);
+  b.push(`The top of this cube is ${fmt(top,1)} km above the sea. `+(top>11?'Airliners fly at about 11 km, so they would have to go around the cube.':top>8.85?'That is higher than Mount Everest.':'Airliners fly at about 11 km, so they would pass over the cube.'));
+  const hr=s*4/5;b.push(`Walking once around the bottom of the cube, at 5 km an hour, would take ${hr<1?fmt(hr*60)+' minutes':fmt(hr,1)+' hours'}.`);
+  if(c.id!=='msh')b.push(`Mount St. Helens gave about 0.3 cubic kilometres in 1980. It would take about ${fmt(+(c.vol/.3).toPrecision(2))} eruptions of that size to make this cube.`);
+  $('facts').textContent=b.join(' ');
+  $('volLabel').textContent=`The estimated volume of ${c.say}: ${volText(c.vol)} cubic kilometres. Slide to change this cube.`;
+  $('vol').value=(Math.log(c.vol)-LO)/(HI-LO)*1000;$('vol').setAttribute('aria-valuetext',volText(c.vol)+' cubic kilometres');
+  $('reset').disabled=same}
+function bars(){const o=CUBES.filter(c=>c.on),S=Math.max(...o.map(side)),V=Math.max(...o.map(c=>c.vol)),paint=c=>{if(!c.parts)return c.color;let at=0;const T=c.parts.reduce((a,p)=>a+byId(p).v,0);return `linear-gradient(90deg,${c.parts.map(p=>{const k=byId(p),a=at;at+=k.v/T*100;return `${k.color} ${a}% ${at}%`}).join()})`};
+  $('bars').innerHTML='<div class="bar head"><span>How wide</span><span>How much rock</span></div>'+[...o].sort((a,b)=>a.vol-b.vol).map(c=>
+  `<div class="bar"><b>${c.name}</b><span><i style="width:${side(c)/S*100}%;background:${c.color}"></i>${sideText(side(c))}</span><span><i style="width:${c.vol/V*100}%;background:${paint(c)}"></i>${volText(c.vol)} km³</span></div>`).join('')}
+CUBES.forEach(c=>{const b=c.btn=document.createElement('button');b.id='w-'+c.id;b.innerHTML=`<i style="background:${c.color}"></i>${c.name} <small>${c.age}</small>`;b.onclick=()=>choose(c);$('list').append(b)});
+const reduce=matchMedia('(prefers-reduced-motion: reduce)');
+function choose(c){ // bring the cube out if it is away, and make it the one the words describe
+  if(!c.on){
+    CUBES.forEach(k=>{if(k.on&&((c.parts&&c.parts.includes(k.id))||(k.parts&&k.parts.includes(c.id)))){k.on=0;seat(k)}});   // the same rock is never shown twice
+    const p=atHome&&c.home||c.spot;c.e=p[0];c.n=p[1];c.on=1;clear(c);c.grow=reduce.matches?null:.02;c.t0=performance.now();seat(c)}
+  const y=c.btn.getBoundingClientRect().top;   // fold the story away, but keep the word she clicked where it is
+  if($('about-word').getAttribute('aria-expanded')==='true')about(false);
+  pick(c);scrollBy(0,c.btn.getBoundingClientRect().top-y)}
+function growing(now){CUBES.forEach(c=>{if(c.grow==null)return;const k=Math.min((now-c.t0)/900,1);c.grow=k>=1?null:Math.max(.02,1-(1-k)**3);seat(c)})}
+function putAway(c){c.on=0;seat(c);if(sel===c)sel=CUBES.find(k=>k.on)||null;facts()}
+$('to-list').onclick=()=>{const small=innerWidth<=900,y=small?$('list-top').getBoundingClientRect().top-$('stage').offsetHeight-14:Math.max(0,$('list').getBoundingClientRect().bottom+16-innerHeight);scrollBy({top:y,behavior:reduce.matches?'auto':'smooth'});$('w-msh').focus({preventScroll:true})};
+$('away').onclick=()=>sel&&putAway(sel);
+$('p-none').onclick=()=>{CUBES.forEach(c=>{c.on=0;seat(c)});sel=null;$('note').textContent='';facts()};
+function about(open){$('about-word').setAttribute('aria-expanded',open);$('about-valley').hidden=!open}
+$('about-word').onclick=()=>about($('about-valley').hidden);
+function pick(c){sel=c;facts()}
+function size(v){v=Math.min(Math.max(v,.1),8000);sel.vol=v;sel.grow=null;clear(sel);const s=side(sel)/2+.6;sel.e=Math.min(Math.max(sel.e,300+s),500-s);sel.n=Math.min(Math.max(sel.n,3870+s),4210-s);dress(sel);facts()}
+$('vol').oninput=e=>size(Math.exp(LO+e.target.value/1000*(HI-LO)));
+$('half').onclick=()=>size(sel.vol/2);$('twice').onclick=()=>size(sel.vol*2);$('reset').onclick=()=>size(sel.v);
+
+/* ---------- where to stand, where to put them ---------- */
+let fly=null,atHome=false;const still=reduce;
+function go(p,t,fov,polar){if(mode!=='land')return;ctl.maxPolarAngle=Math.PI;const to={p:new THREE.Vector3(...p),t:new THREE.Vector3(...t),fov,polar};
+  const f={p:cam.position.clone(),t:ctl.target.clone(),fov:cam.fov,t0:performance.now()};if(still.matches)f.t0=-1e9;fly={f,to};need=true}
+/* Between the continent and the valley the camera hangs straight above and closes in, each second by the same multiple; near the ground it leans back. */
+const CEN=new THREE.Vector3(CX,2,CZ), soft=x=>{x=Math.min(Math.max(x,0),1);return x*x*(3-2*x)};let dive=null;
+const highD=()=>7400*Math.max(1,.95/wide());
+function hang(k){ // k: 0 the continent, 1 the view from the south
+  const b=back(),e1=[12,15+6*b,20+44*b],t1=[4,5,-12],v=new THREE.Vector3(e1[0]-t1[0],e1[1]-t1[1],e1[2]-t1[2]),D1=v.length(),lean=soft((k-.7)/.3),ph=Math.acos(v.y/D1)*lean,az=Math.atan2(v.x,v.z)*lean;
+  const D=Math.exp(Math.log(highD())+(Math.log(D1)-Math.log(highD()))*k);
+  ctl.target.lerpVectors(CEN,q0.set(...t1),lean);
+  cam.position.set(ctl.target.x+D*Math.sin(ph)*Math.sin(az),ctl.target.y+D*Math.cos(ph),ctl.target.z+D*Math.sin(ph)*Math.cos(az));
+  cam.up.set(-Math.sin(az)*Math.cos(ph),Math.sin(ph),-Math.cos(az)*Math.cos(ph));cam.fov=42;cam.updateProjectionMatrix();cam.lookAt(ctl.target);need=true}
+function toLand(){if(mode!=='sky')return;waited=true;if(!ready){wants=true;$('go').disabled=true;waiting(0);return}
+  mode='fly';$('go').hidden=true;
+  $('marked').hidden=$('go2p').hidden=true;if($('intro').parentNode!==$('about-valley'))$('about-valley').prepend($('intro'));   // the opening words stay, so she can finish reading them
+  $('valley').hidden=false;dive={from:0,to:1,t0:performance.now(),ms:still.matches?1:7500};need=true}
+function toSky(){if(mode!=='land')return;mode='fly';fly=null;ctl.enabled=false;$('views').hidden=$('empty').hidden=true;$('go').hidden=true;
+  const p0=cam.position.clone(),t0=ctl.target.clone(),f0=cam.fov;dive={from:1,to:0,t0:performance.now(),ms:still.matches?1:6000,p0,t0v:t0,f0};need=true}
+let opened=0,waited=false;   // if she has not clicked three seconds after the picture appears, go to the valley anyway (only on opening)
+function diving(now){if(!opened)opened=now;if(!waited&&now-opened>3000){waited=true;toLand()}
+  if(!dive)return;if(!(dive.seen>1)){dive.seen=(dive.seen||0)+1;dive.t0=now}   // start the clock once the land has been drawn
+  const u=Math.min((now-dive.t0)/dive.ms,1),k=dive.from+(dive.to-dive.from)*soft(u);hang(k);
+  if(dive.p0&&u<.3){const w=soft(u/.3);cam.position.lerpVectors(dive.p0,q0.copy(cam.position),w);ctl.target.lerpVectors(dive.t0v,q0.copy(ctl.target),w);cam.up.lerp(v3.set(0,1,0),1-w).normalize();cam.fov=dive.f0+(42-dive.f0)*w;cam.updateProjectionMatrix();cam.lookAt(ctl.target)}
+  if(u<1)return;const land=dive.to===1;dive=null;mode=land?'land':'sky';
+  if(land){cam.up.set(0,1,0);ctl.maxPolarAngle=LOW;ctl.enabled=true;ctl.update();$('views').hidden=false;$('empty').hidden=CUBES.some(c=>c.on);$('go').textContent='See where this is'}else $('go').textContent='Go to the valley';
+  $('go').hidden=false;$('go').disabled=false;need=true}
+$('go').onclick=()=>mode==='sky'?toLand():toSky();$('go2').onclick=toLand;
+function step(now){if(!fly)return;const k=Math.min((now-fly.f.t0)/1300,1),e=k*k*(3-2*k),{f,to}=fly;
+  cam.position.lerpVectors(f.p,to.p,e);ctl.target.lerpVectors(f.t,to.t,e);cam.fov=f.fov+(to.fov-f.fov)*e;cam.updateProjectionMatrix();if(k===1){ctl.maxPolarAngle=to.polar;fly=null}ctl.update();need=true}
+const wide=()=>canvas.clientWidth/canvas.clientHeight, back=()=>Math.max(1,1.75/wide());
+const LOW=Math.PI*.488;
+const south=()=>{const b=back();go([12,15+6*b,20+44*b],[4,5,-12],42,LOW)};
+const homeView=()=>{const b=back();go([-6,34+40*b,10+80*b],[-14,0,-92],46,LOW)};
+
+function stand(t,look){ // a balloon 1 km above a town
+  const x=t[1]-400,z=3970-t[2],y=ground(t[1],t[2])+1,d=new THREE.Vector3(look.x-x,look.y-y,look.z-z).normalize();
+  go([x,y,z],[x+d.x*.5,y+d.y*.5,z+d.z*.5],62,Math.PI*.75)}
+function middle(from){const o=CUBES.filter(c=>c.on&&side(c)>3&&!under(c).includes(from[0]));const m=new THREE.Vector3();if(!o.length)return new THREE.Vector3(0,3,-20);
+  const x=from[1]-400,z=3970-from[2];let a=0,b=0;o.forEach(c=>{const p=c.mesh.position,d=Math.hypot(p.x-x,p.z-z)||1,w=side(c)/d;a+=w*(p.x-x)/d;b+=w*(p.z-z)/d});const l=Math.hypot(a,b)||1;return m.set(x+a/l*30,ground(from[1],from[2])+6,z+b/l*30)}
+$('v-south').onclick=()=>atHome?homeView():south();
+$('v-top').onclick=()=>{const b=back();atHome?go([-12,250*b,-94],[-12,0,-95],46,LOW):go([4,95*b,-9],[4,0,-10],42,LOW)};
+for(const [id,i] of [['v-sf',0],['v-la',1],['v-ta',3]])$(id).onclick=()=>{const t=TOWNS[i],on=CUBES.find(c=>c.on&&under(c).includes(t[0]));$('note').textContent=on?`${t[0]} is under ${on.name} just now. Move that cube first.`:'';if(!on)stand(t,middle(t))};
+$('p-valley').onclick=()=>{atHome=false;CUBES.forEach(c=>{c.e=c.spot[0];c.n=c.spot[1]});settle();$('note').textContent='';south()};
+$('p-home').onclick=()=>{atHome=true;CUBES.forEach(c=>{const p=c.home||c.spot;c.e=p[0];c.n=p[1]});settle();$('note').textContent='Valles, Questa and La Garita are on this map, so their cubes now stand where those volcanoes erupted. Yellowstone and Mount St. Helens are far to the north, off this map, so their cubes stay in the valley.';homeView()};
+function settle(){CUBES.forEach(c=>{if(c.on)clear(c)});CUBES.forEach(seat);facts()}
+
+/* ---------- dragging ---------- */
+let drag=null;const mouse=new THREE.Vector2(),plane=new THREE.Plane(new THREE.Vector3(0,1,0)),q=new THREE.Vector3();
+const aim=e=>{const r=canvas.getBoundingClientRect();mouse.set((e.clientX-r.left)/r.width*2-1,1-(e.clientY-r.top)/r.height*2);ray.far=Infinity;ray.setFromCamera(mouse,cam)};
+const hit=()=>{const h=ray.intersectObjects(CUBES.filter(c=>c.on&&c.mesh).map(c=>c.mesh),false)[0];return h&&{c:CUBES.find(c=>c.mesh===h.object),p:h.point}};
+canvas.addEventListener('pointerdown',e=>{if(mode!=='land'||drag||e.button||!e.isPrimary)return;fly=null;aim(e);const h=hit();if(!h)return;e.stopImmediatePropagation();
+  h.c.grow=null;seat(h.c);if(sel!==h.c)pick(h.c);plane.constant=-h.p.y;drag={c:h.c,id:e.pointerId,dx:h.p.x-(h.c.e-400),dz:h.p.z-(3970-h.c.n),flat:Math.abs(ray.ray.direction.y)<.06||h.p.y>cam.position.y,sx:e.clientX,e:h.c.e,n:h.c.n,far:h.p.distanceTo(cam.position)};canvas.setPointerCapture(e.pointerId);canvas.style.cursor='grabbing'},true);
+canvas.addEventListener('pointermove',e=>{if(!drag){if(mode!=='land'){canvas.style.cursor='default';return}if(e.pointerType==='mouse'&&!e.buttons){aim(e);canvas.style.cursor=hit()?'move':'grab'}return}
+  if(e.pointerId!==drag.id)return;const c=drag.c;
+  if(drag.flat){ // seen from the ground: slide sideways only
+    const k=(e.clientX-drag.sx)/canvas.clientHeight*2*Math.tan(cam.fov*Math.PI/360)*drag.far,m=cam.matrixWorld.elements;move(c,drag.e+m[0]*k,drag.n-m[2]*k);return}
+  aim(e);if(!ray.ray.intersectPlane(plane,q)||q.distanceTo(cam.position)>400)return;move(c,q.x-drag.dx+400,3970-(q.z-drag.dz))});
+const drop=e=>{if(drag&&e.pointerId===drag.id){drag=null;canvas.style.cursor='grab';facts()}};
+canvas.addEventListener('pointerup',drop);canvas.addEventListener('pointercancel',drop);
+canvas.addEventListener('wheel',()=>fly=null,{passive:true});
+canvas.addEventListener('keydown',e=>{const k={ArrowLeft:[-1,0],ArrowRight:[1,0],ArrowUp:[0,1],ArrowDown:[0,-1]}[e.key];if(k&&sel&&sel.on&&mode==='land'){e.preventDefault();move(sel,sel.e+k[0],sel.n+k[1])}});
+
+/* ---------- start ---------- */
+function fit(){const w=$('stage').clientWidth,h=$('stage').clientHeight;renderer.setSize(w,h,false);cam.aspect=w/h;cam.updateProjectionMatrix();need=true}
+const sizer=new ResizeObserver(fit);sizer.observe($('stage'));
+function frame(now){diving(now);step(now);if(ready)growing(now);if(need){need=false;
+    const sky=scene.userData.sky,far=cam.position.distanceTo(ctl.target);
+    if(mode==='land'){ctl.target.x=Math.min(Math.max(ctl.target.x,-100),100);ctl.target.z=Math.min(Math.max(ctl.target.z,-240),100);
+      const e=cam.position.x+400,n=3970-cam.position.z;if(e>300&&e<500&&n>3870&&n<4210){const g=ground(e,n)+.05;if(cam.position.y<g)cam.position.y=g}}
+    const alt=Math.max(0,cam.position.y),thin=soft((alt-70)/500);
+    cam.near=Math.min(20,Math.max(.05,alt/300));cam.far=1600+alt*2.2+Math.sqrt(alt*2*RE);cam.updateProjectionMatrix();
+    scene.fog.near=130+alt*5;scene.fog.far=620+alt*14;sky.material.uniforms.space.value=thin;sky.scale.setScalar(cam.near*4);sky.position.copy(cam.position);
+    frameLine.material.opacity=soft((far-500)/900);frameLine.visible=far>500&&far<=1500;
+    TOWNS.forEach(t=>t.pin&&t.pin.scale.setScalar(far>420?.001:Math.min(1,Math.max(.05,t.pin.position.distanceTo(cam.position)/70))));
+    cam.updateMatrixWorld();renderer.render(scene,cam);labels()}
+  requestAnimationFrame(frame)}
+CUBES.forEach(c=>c.on=0);
+const sorry=e=>{$('go').textContent='The picture did not arrive. Reload the page to try again.';$('go').disabled=true;console.error(e)};
+grab(0).then(im=>{
+  continent(im);fit();hang(0);requestAnimationFrame(frame);$('go').textContent='Go to the valley';$('go').disabled=$('go2').disabled=false;
+  return Promise.all(FILES.slice(1).map((_,i)=>grab(i+1)))}).then(([sw,swh,a,b,c,d])=>{
+  heights(c,LAND);heights(d,VAL);const SW={w:376,h:376};heights(swh,SW);
+  // make the fine land meet the coarse land exactly along its border
+  for(let j=0;j<VAL.h;j++)for(let i=0;i<VAL.w;i++)if(!i||!j||i===VAL.w-1||j===VAL.h-1)VAL.H[j*VAL.w+i]=hAt(LAND,VAL.e0+i*VAL.d,VAL.n1-j*VAL.d);
+  patch(sw,-115.3125,-98.4375,28.125,45,375,375,SW.H,new THREE.MeshLambertMaterial({vertexColors:true,transparent:true}));
+  mesh(LAND,a,true);mesh(VAL,b,false);skirt();pin();
+  const mat={};CUBES.forEach(k=>{if(!k.parts)mat[k.id]=new THREE.MeshLambertMaterial({map:rock(k.color)})});
+  CUBES.forEach(k=>{k.mesh=new THREE.Mesh(new THREE.BufferGeometry(),(k.parts||[k.id]).map(p=>mat[p]));k.mesh.castShadow=k.mesh.receiveShadow=true;
+    k.edge=new THREE.LineSegments(new THREE.BufferGeometry(),new THREE.LineBasicMaterial({color:'#3a2212'}));k.mesh.add(k.edge);scene.add(k.mesh)});
+  CUBES.forEach(dress);facts();ready=true;need=true;if(wants){wants=false;$('go').disabled=false;toLand()}
+}).catch(sorry);
+window.cubesTest={CUBES,side,height,cam,ctl,under,mode:()=>mode,ready:()=>ready,hang,LAND};
+}
+</script>
+<script>var CW_VERSION = '2026-12-27 · eruptions-as-cubes'; try { console.log('Curious Woods · ' + document.title + ' · ' + CW_VERSION); } catch (e) {}</script>
+</body>
+</html>
