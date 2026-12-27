@@ -1,0 +1,558 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Stopping a train</title>
+<meta name="claude:search" content="A physics bench with one steam train of 1895 on a long straight level track. You pick a speed, switch three kinds of friction on or off, load iron onto a sled that stands in for the brakes, and watch how far the train rolls after the steam is shut off. Arrows show forces in newtons, bars show energy in joules, and a graph of force against distance shows friction times distance using up the train's energy. Side view drawing in the style of an old engraving on cream paper.">
+<style>
+/* One visual world: an engraver's page. Cream paper, brown ink, Georgia; the track runs the full width and everything else hangs beneath it. */
+:root{
+  --paper:#f3ecdc; --card:#fffaf0; --ink:#2a241b; --soft:#6f6656; --line:#d9cfba;
+  --pull:#a0442c; --axle:#b5652b; --rail:#5d8a4a; --air:#3f6f9a; --sled:#8a5d8a; --move:#6b4a1d;
+  --body:Georgia,"Times New Roman",serif;
+  color-scheme:light;
+}
+*{box-sizing:border-box}
+html,body{margin:0}
+body{background:var(--paper);color:var(--ink);font-family:var(--body);font-size:17px;line-height:1.5}
+main{max-width:1180px;margin:0 auto;padding:22px 20px 60px;display:flex;flex-direction:column;gap:16px}
+h1{font-size:30px;font-weight:normal;margin:0;text-wrap:balance}
+h2{font-size:19px;font-weight:normal;font-style:italic;margin:0 0 6px}
+p{margin:0;max-width:66ch}
+.soft{color:var(--soft)}
+canvas{display:block;width:100%;background:var(--card);border:1px solid var(--line);border-radius:6px}
+.hud{display:flex;flex-wrap:wrap;gap:4px 26px;font-variant-numeric:tabular-nums;min-height:1.6em}
+.hud b{font-weight:normal;font-size:21px}
+.row{display:flex;flex-wrap:wrap;gap:12px 18px;align-items:flex-start}
+.panel{background:var(--card);border:1px solid var(--line);border-radius:6px;padding:12px 16px;flex:1 1 250px;min-width:0}
+.panel label{display:block;padding:2px 0}
+.panel input[type=range]{width:100%;accent-color:var(--move);margin:6px 0 2px}
+.panel input[type=checkbox]{accent-color:var(--move);width:18px;height:18px;vertical-align:-3px;margin-right:6px}
+.sw{display:inline-block;width:.8em;height:.8em;border-radius:50%;margin-right:.4em}
+.val{font-variant-numeric:tabular-nums}
+button{font:inherit;font-size:16px;color:var(--ink);background:rgba(255,252,244,.9);border:1px solid rgba(80,62,38,.4);border-radius:999px;padding:9px 18px;min-height:44px;cursor:pointer}
+button.go{background:var(--ink);color:var(--paper);border-color:var(--ink);padding:9px 26px}
+button:disabled{opacity:.4;cursor:default}
+button:focus-visible,input:focus-visible,summary:focus-visible{outline:2px solid var(--move);outline-offset:3px}
+button.word{border:0;background:none;padding:0;min-height:32px;font-style:italic;color:var(--pull);text-decoration:underline;text-underline-offset:4px;border-radius:3px}
+.bars{display:grid;grid-template-columns:auto 1fr auto;gap:7px 12px;align-items:center;font-size:15px;font-variant-numeric:tabular-nums}
+.bars .track{height:10px;background:rgba(42,36,27,.1);border-radius:2px;overflow:hidden;min-width:60px}
+.bars .fill{height:100%;width:0}
+.bars .num{text-align:right;white-space:nowrap}
+.tablewrap{overflow-x:auto}
+table{border-collapse:collapse;font-size:15px;font-variant-numeric:tabular-nums;width:100%}
+th,td{text-align:left;padding:4px 14px 4px 0;white-space:nowrap}
+th{font-weight:normal;font-style:italic;color:var(--soft);border-bottom:1px solid var(--line)}
+td.r,th.r{text-align:right}
+details{background:var(--card);border:1px solid var(--line);border-radius:6px;padding:10px 16px}
+summary{cursor:pointer;font-style:italic}
+details p,details li{font-size:15.5px;max-width:74ch}
+details ul{margin:8px 0;padding-left:20px}
+details p{margin:8px 0}
+.guess{background:rgba(160,68,44,.12);padding:0 4px;border-radius:3px}
+</style>
+</head>
+<body>
+<main>
+  <header>
+    <h1>Stopping a train</h1>
+    <p>Here is an express train of 1895: an engine, its tender of coal and water, and ten carriages. All together it weighs about 240 tonnes. The track is straight and level and goes on as far as you like. The engine gets the train up to speed. At the mark the driver shuts off the steam, and from there the train is on its own.</p>
+  </header>
+
+  <canvas id="ride" data-h="330" style="height:330px" aria-label="Side view of a steam engine, tender and ten carriages on a track, with a sled of iron blocks dragged behind. A round close-up shows one wheel, its axle box, the rail and a brake block. Arrows show the engine's pull and the friction."></canvas>
+
+  <div class="hud" id="hud" aria-live="off"></div>
+
+  <div class="row">
+    <button class="go" id="go">Go</button>
+    <button id="again" disabled>Back to the start</button>
+    <button id="sound" aria-pressed="false">Sound OK?</button>
+  </div>
+
+  <div class="row">
+    <div class="panel">
+      <label for="speed">Speed at the mark: <span class="val" id="speedV"></span></label>
+      <input type="range" id="speed" min="10" max="80" step="5" value="40">
+      <div class="soft" id="speedMs"></div>
+    </div>
+    <div class="panel">
+      <div>What rubs</div>
+      <label><input type="checkbox" id="fAx" checked><span class="sw" style="background:var(--axle)"></span>the axles in their boxes</label>
+      <label><input type="checkbox" id="fRail" checked><span class="sw" style="background:var(--rail)"></span>the wheels on the rails</label>
+      <label><input type="checkbox" id="fAir" checked><span class="sw" style="background:var(--air)"></span>the air</label>
+    </div>
+    <div class="panel">
+      <label for="iron"><span class="sw" style="background:var(--sled)"></span>Iron on the sled: <span class="val" id="ironV"></span></label>
+      <input type="range" id="iron" min="0" max="200" step="10" value="0">
+      <div class="soft">The sled is let down onto the rails at the mark.</div>
+      <div><button class="word" id="hand">the hand brake on the tender</button> &nbsp; <button class="word" id="airb">the air brake on every carriage</button></div>
+    </div>
+    <div class="panel">
+      <label><input type="checkbox" id="bufOn">Put the end of the line <span class="val" id="bufV"></span> past the mark</label>
+      <input type="range" id="buf" min="50" max="1000" step="50" value="300" aria-label="Distance from the mark to the end of the line, in metres">
+      <div class="soft">Where the track stops there are buffers, a heavy frame across the rails.</div>
+    </div>
+  </div>
+
+  <div>
+    <h2>The whole run, from above, and the forces along it</h2>
+    <canvas id="map" data-h="360" style="height:360px" aria-label="A map of the track with the train on it, and under it a graph of force in newtons against distance in metres. The engine's pull is drawn before the mark and the friction all the way along."></canvas>
+    <p id="sum" style="margin-top:8px;min-height:3em"></p>
+  </div>
+
+  <div class="row">
+    <div class="panel" style="flex:1 1 360px">
+      <h2>Where the energy is</h2>
+      <div class="bars" id="bars"></div>
+      <p class="soft" id="boil" style="margin-top:10px;font-size:15px;min-height:1.5em"></p>
+    </div>
+    <div class="panel" style="flex:2 1 480px">
+      <h2>Your runs</h2>
+      <div class="tablewrap"><table id="table"></table></div>
+      <div style="margin-top:6px"><button class="word" id="clear">Clear the table</button></div>
+    </div>
+  </div>
+
+  <div class="row">
+    <div class="panel">
+      <h2>Friction</h2>
+      <p>Wherever two things rub, the rubbing pushes back against the motion. That push is friction. It takes energy out of the moving train and turns it into heat. The round window shows one wheel close up, and the three places where this train rubs glow when they are making heat.</p>
+    </div>
+    <div class="panel">
+      <h2>The brakes, and the sled</h2>
+      <p>A brake on this train was a block of iron pressed against the rim of a wheel. The harder it pressed, the harder it rubbed. That is difficult to see, so here a sled does the same job in the open. A sled carrying 10 tonnes of iron presses on the rails exactly as hard as brake blocks pressed with the weight of 10 tonnes. The sled stands in for the blocks, so its iron is not counted as part of the train.</p>
+    </div>
+    <div class="panel">
+      <h2>One pipe of air</h2>
+      <p>The train had two kinds of brake. A wheel on the tender could be wound by hand to press the tender's own blocks. And a pipe full of squeezed air ran under every carriage: when the driver let the air out, the blocks on every wheel of the train pressed on at once.</p>
+    </div>
+  </div>
+
+  <details>
+    <summary>How do we know? The numbers, and which ones are guesses</summary>
+    <p>This bench is for trying ideas. It is not yet the accident at the Montparnasse station on 22 October 1895, only the same kind of train on an empty track.</p>
+    <ul>
+      <li><b>The train.</b> Engine no. 721 of the Ouest railway, a tender, three luggage vans, a post van and six carriages (G. Richou, <i>La Nature</i>, 9 November 1895, as given by Wikipedia; the railway's own notice and other accounts say eight or ten carriages).</li>
+      <li><b>240 tonnes.</b> One French railway history site (argentanwebferro.fr) gives the carriages and vans as "a little over 160 tonnes" empty; it names no source. The engine is often given as about 50 tonnes. <span class="guess">The tender at 25 tonnes and 5 tonnes for people and luggage are guesses.</span> We have not yet read Richou's article itself for a weight.</li>
+      <li><b>The engine's pull.</b> <span class="guess">Borrowed, not known for no. 721.</span> Another express engine of the same railway, no. 500 of 1884, is listed (loco-info.com) at about 36,000 newtons from a standing start and 350,000 watts. The bench uses 30,000 newtons and never more than 350,000 watts.</li>
+      <li><b>Ordinary friction.</b> A French railway handbook of 1895 (Deharme and Pulin) gives 1.5 kilograms of pull for each tonne at walking pace for carriages. The 1911 <i>Encyclopaedia Britannica</i> ("Railways") works an example at 40 miles an hour: 8.5 pounds for each ton of carriages, 20 for each ton of engine and tender. The bench is fitted to those: 5,900 newtons for the whole train when barely moving and 12,400 at 64 km/h. <span class="guess">How that total is shared between axles (4,200 newtons), rails (1,700) and air is our estimate.</span> "Air" here also holds the shaking and swaying that grow with speed.</li>
+      <li><b>The sled.</b> Iron rubbing on steel, friction 0.15 of the weight. Douglas Galton measured brake blocks on wheels in 1878: 0.33 when just moving, falling to 0.11 at 55 miles an hour. <span class="guess">The bench keeps one middle value at every speed.</span></li>
+      <li><b>The two brake buttons.</b> <span class="guess">Both guesses:</span> 20 tonnes for the tender's hand brake, 150 tonnes for the air brake on every carriage.</li>
+      <li><b>Boiling water.</b> 4,186 joules warm a litre of water by one degree; from 15 degrees to boiling takes about 356,000.</li>
+    </ul>
+  </details>
+</main>
+
+<script>
+const CW_VERSION = '2026-12-27 · montparnasse-1';
+try{console.log('Curious Woods · '+document.title+' · '+CW_VERSION);}catch(e){}
+{
+// ---------- the physics: metres, kilograms, seconds, newtons, joules, watts ----------
+const G=9.81, M=240000;            // the whole train, kilograms
+const PULL_MAX=30000, POWER_MAX=350000;   // the engine: newtons, watts
+const F_AXLE=0.0018*M*G;           // axles in their boxes, newtons, the same at every speed
+const F_RAIL=0.0007*M*G;           // wheels rolling on rails
+const K_AIR=20.3;                  // air and shaking: newtons for each (metre a second) squared
+const MU_SLED=0.15;                // iron sliding on steel
+const H=0.02;                      // one step of train time, seconds
+const FAR=20000;                   // with nothing rubbing we stop watching here
+const J_PER_LITRE=4186*85;
+
+const $=id=>document.getElementById(id);
+const clamp=(v,a,b)=>Math.max(a,Math.min(b,v));
+const commas=x=>Math.round(x).toLocaleString('en-US');
+const sig=(x,n=3)=>{if(x===0)return 0;const p=Math.pow(10,n-1-Math.floor(Math.log10(Math.abs(x))));return Math.round(x*p)/p;};
+const newtons=f=>commas(sig(f))+' newtons';
+const joules=e=>e>=1e6?(e/1e6).toFixed(1)+' million joules':commas(sig(e))+' joules';
+const metres=d=>d>=10000?(d/1000).toFixed(1)+' km':commas(d)+' m';
+const clock=t=>{t=Math.floor(t);const m=Math.floor(t/60),s=t%60;return m+':'+String(s).padStart(2,'0');};
+const kmh=v=>v*3.6;
+
+function forces(v,cfg,phase){
+  const moving=v>1e-6||phase==='pull';
+  return {
+    pull: phase==='pull'?Math.min(PULL_MAX,POWER_MAX/Math.max(v,0.5)):0,
+    ax:   cfg.ax&&moving?F_AXLE:0,
+    rail: cfg.rail&&moving?F_RAIL:0,
+    air:  cfg.air?K_AIR*v*v:0,
+    sled: phase==='roll'&&moving?MU_SLED*cfg.iron*1000*G:0
+  };
+}
+// Run the whole thing ahead of time, to know how far and how long (for the view and the clock).
+function plan(cfg){
+  const v0=cfg.kmh/3.6; let v=0,x=0,t=0;
+  while(v<v0){const f=forces(v,cfg,'pull');v+=(f.pull-f.ax-f.rail-f.air)/M*H;x+=v*H;t+=H;}
+  const p={dPull:x,tPull:t,v0,never:false,maxF:PULL_MAX};
+  v=v0;x=0;t=0;
+  for(;;){const f=forces(v,cfg,'roll'),tot=f.ax+f.rail+f.air+f.sled;p.maxF=Math.max(p.maxF,tot);
+    if(tot<=0){p.never=true;x=FAR;t=FAR/v0;break;}
+    v-=tot/M*H;if(v<=0)break;x+=v*H;t+=H;if(x>=FAR){p.never=true;break;}}
+  p.dRoll=x;p.tRoll=t;return p;
+}
+
+// ---------- state ----------
+let cfg={kmh:40,ax:true,rail:true,air:true,iron:0,bufOn:false,buf:300};
+let runs=[];           // finished runs, for the table and the grey lines
+let S=null;            // the run in hand
+function fresh(){
+  const p=plan(cfg);
+  S={phase:'ready',cfg:{...cfg},p,x:-p.dPull,v:0,t:0,tRoll:0,E:{eng:0,ax:0,rail:0,air:0,sled:0},
+     sam:[],lastSam:-1e9,bufV:null,rate:1,f:forces(0,cfg,'ready'),puffs:[],never:false};
+}
+function step(){ // one H of train time
+  const s=S,c=s.cfg,f=forces(s.v,c,s.phase);s.f=f;
+  if(s.phase==='pull'){
+    s.v+=(f.pull-f.ax-f.rail-f.air)/M*H;const dx=s.v*H;s.x+=dx;s.t+=H;
+    s.E.eng+=f.pull*dx;s.E.ax+=f.ax*dx;s.E.rail+=f.rail*dx;s.E.air+=f.air*dx;
+    if(s.v>=s.p.v0){s.v=s.p.v0;s.x=0;s.phase='roll';chuff(0);}
+  }else if(s.phase==='roll'){
+    const tot=f.ax+f.rail+f.air+f.sled,v1=s.v-tot/M*H;
+    if(v1<=0){s.v=0;finish(false);return;}
+    s.v=v1;const dx=s.v*H,x0=s.x;s.x+=dx;s.t+=H;s.tRoll+=H;
+    s.E.ax+=f.ax*dx;s.E.rail+=f.rail*dx;s.E.air+=f.air*dx;s.E.sled+=f.sled*dx;
+    if(c.bufOn&&s.bufV===null&&x0<c.buf&&s.x>=c.buf)s.bufV=s.v;
+    if(s.x>=FAR){finish(true);return;}
+  }
+  const every=(s.p.dPull+s.p.dRoll)/500;
+  if(s.x-s.lastSam>=every){s.lastSam=s.x;s.sam.push([s.x,f.pull,f.ax,f.rail,f.air,f.sled]);}
+}
+function finish(never){
+  const s=S;s.phase='done';s.never=never;s.f=forces(0,s.cfg,'done');
+  s.sam.push([s.x,0,0,0,0,0]);
+  const heat=s.E.ax+s.E.rail+s.E.air+s.E.sled;
+  const e0=0.5*M*s.p.v0*s.p.v0;
+  runs.push({kmh:s.cfg.kmh,ax:s.cfg.ax,rail:s.cfg.rail,air:s.cfg.air,iron:s.cfg.iron,e0,d:s.x,t:s.tRoll,never,
+    avgF:never?0:e0/s.x,bufOn:s.cfg.bufOn,buf:s.cfg.buf,bufV:s.bufV,
+    line:s.sam.filter(a=>a[0]>=0).map(a=>[a[0],a[2]+a[3]+a[4]+a[5]])});
+  if(runs.length>8)runs.shift();
+  drawTable();setControls();
+}
+
+// ---------- controls ----------
+function readControls(){
+  cfg.kmh=+$('speed').value;cfg.ax=$('fAx').checked;cfg.rail=$('fRail').checked;cfg.air=$('fAir').checked;
+  cfg.iron=+$('iron').value;cfg.bufOn=$('bufOn').checked;cfg.buf=+$('buf').value;
+  $('speedV').textContent=cfg.kmh+' km/h';
+  $('speedMs').textContent='That is '+(cfg.kmh/3.6).toFixed(1)+' metres every second.';
+  $('ironV').textContent=cfg.iron+' tonnes';
+  $('bufV').textContent=cfg.buf+' m';
+  if(S&&S.phase==='ready')fresh();
+}
+function writeControls(){
+  $('speed').value=cfg.kmh;$('fAx').checked=cfg.ax;$('fRail').checked=cfg.rail;$('fAir').checked=cfg.air;
+  $('iron').value=cfg.iron;$('bufOn').checked=cfg.bufOn;$('buf').value=cfg.buf;readControls();
+}
+function setControls(){
+  const busy=S.phase==='pull'||S.phase==='roll';
+  for(const id of ['speed','fAx','fRail','fAir','iron','bufOn','buf','hand','airb'])$(id).disabled=S.phase!=='ready';
+  $('go').disabled=S.phase!=='ready';$('again').disabled=S.phase==='ready';
+  $('again').textContent=busy?'Stop and go back':'Back to the start';
+}
+for(const id of ['speed','fAx','fRail','fAir','iron','bufOn','buf'])$(id).addEventListener('input',readControls);
+$('hand').onclick=()=>{$('iron').value=20;readControls();};
+$('airb').onclick=()=>{$('iron').value=150;readControls();};
+$('go').onclick=()=>{if(S.phase!=='ready')return;fresh();S.phase='pull';setControls();chuff(0);};
+$('again').onclick=()=>{fresh();setControls();};
+$('clear').onclick=()=>{runs=[];drawTable();};
+
+// ---------- sound: a soft chuff while the engine pulls. Silent until she says yes. ----------
+let ac=null,soundOn=false,nextChuff=0;
+function chuff(){if(!soundOn||!ac)return;try{const t=ac.currentTime,n=ac.createBufferSource(),b=ac.createBuffer(1,2205,22050),d=b.getChannelData(0);
+  for(let i=0;i<d.length;i++)d[i]=(Math.random()*2-1)*Math.pow(1-i/d.length,2);n.buffer=b;const gn=ac.createGain();gn.gain.value=.12;n.connect(gn);gn.connect(ac.destination);n.start(t);}catch(_){}}
+$('sound').onclick=e=>{soundOn=!soundOn;e.target.setAttribute('aria-pressed',soundOn);e.target.textContent=soundOn?'Sound: on':'Sound OK?';
+  if(soundOn){try{ac=ac||new (window.AudioContext||window.webkitAudioContext)();ac.resume();}catch(_){}}};
+
+// ---------- canvases, sharp on any screen ----------
+const css=n=>getComputedStyle(document.documentElement).getPropertyValue(n).trim();
+const COL={ink:css('--ink'),soft:css('--soft'),line:css('--line'),pull:css('--pull'),ax:css('--axle'),rail:css('--rail'),air:css('--air'),sled:css('--sled'),move:css('--move'),card:css('--card')};
+function fit(cv){const dpr=Math.max(1,devicePixelRatio||1),w=cv.clientWidth,h=+cv.dataset.h;
+  if(cv.width!==Math.round(w*dpr)||cv.height!==Math.round(h*dpr)){cv.width=Math.round(w*dpr);cv.height=Math.round(h*dpr);}
+  const g=cv.getContext('2d');g.setTransform(dpr,0,0,dpr,0,0);return [g,w,h];}
+const FONT=(px,it)=>(it?'italic ':'')+px+'px Georgia,serif';
+
+function arrow(g,x0,y,len,col,label,leftward,labelBelow){
+  if(len<2)return;const s=leftward?-1:1;g.strokeStyle=g.fillStyle=col;g.lineWidth=4;g.lineCap='butt';
+  g.beginPath();g.moveTo(x0,y);g.lineTo(x0+s*len,y);g.stroke();
+  g.beginPath();g.moveTo(x0+s*(len+11),y);g.lineTo(x0+s*(len-1),y-7);g.lineTo(x0+s*(len-1),y+7);g.fill();
+  g.font=FONT(14);g.textAlign=leftward?'right':'left';g.fillText(label,x0,y+(labelBelow?20:-11));
+}
+function glow(g,x,y,r,a,col='230,110,50'){if(a<=0.01)return;const gl=g.createRadialGradient(x,y,0,x,y,r);gl.addColorStop(0,'rgba('+col+','+clamp(a,0,.75)+')');gl.addColorStop(1,'rgba('+col+',0)');g.fillStyle=gl;g.beginPath();g.arc(x,y,r,0,7);g.fill();}
+
+// ---------- the side view: the train stays put, the ground goes by ----------
+const VEH=[];  // every vehicle, measured in metres back from the front of the engine
+{let m=0;VEH.push({k:'engine',m,len:9.5});m+=10.1;VEH.push({k:'tender',m,len:6.5});m+=7.1;
+ for(const k of ['van','van','post','coach','coach','coach','coach','coach','coach','van']){VEH.push({k,m,len:8});m+=8.6;}}
+const TRAIN_LEN=VEH[VEH.length-1].m+8, SLED_GAP=2.2, SLED_LEN=11.6;
+function wheelsOf(v){
+  if(v.k==='engine')return [[1.7,.6],[4.5,1],[7.0,1]];
+  if(v.k==='tender')return [[1.3,.55],[3.25,.55],[5.2,.55]];
+  return [[1.8,.5],[6.2,.5]];
+}
+function drawRide(){
+  const [g,W,Hh]=fit($('ride'));g.clearRect(0,0,W,Hh);
+  const s=S,c=s.cfg,f=s.f,railY=Hh-78;
+  const sc=Math.min(8.2,(W-56)/(TRAIN_LEN+SLED_GAP+SLED_LEN));
+  const frontX=W-28,X=m=>frontX-m*sc,Y=h=>railY-h*sc;
+  const heatK=p=>Math.sqrt(Math.max(0,p)/250000);   // glow from watts of heat
+  // ground: sleepers and posts go by
+  g.fillStyle='#e9dfc8';g.fillRect(0,railY+3,W,Hh-railY);
+  g.strokeStyle='rgba(42,36,27,.28)';g.lineWidth=1;
+  const left=s.x-(frontX)/sc,right=s.x+(W-frontX)/sc,sp=sc>4?1.2:3;g.beginPath();
+  for(let w=Math.ceil(left/sp)*sp;w<=right;w+=sp){const x=frontX+(w-s.x)*sc;g.moveTo(x,railY+3);g.lineTo(x,railY+9);}g.stroke();
+  g.strokeStyle=COL.ink;g.lineWidth=2;g.beginPath();g.moveTo(0,railY+1.5);g.lineTo(W,railY+1.5);g.stroke();
+  // posts every 50 m, and the mark
+  g.font=FONT(13);g.textAlign='center';
+  for(let p=Math.ceil(left/50)*50;p<=right;p+=50){const x=frontX+(p-s.x)*sc;
+    if(p===0){g.strokeStyle=COL.pull;g.lineWidth=2;g.beginPath();g.moveTo(x,railY+2);g.lineTo(x,railY-150);g.stroke();
+      g.fillStyle=COL.pull;g.font=FONT(14,true);g.fillText('the mark: steam off',clamp(x,70,W-70),railY-156);g.font=FONT(13);}
+    else{g.strokeStyle=COL.soft;g.lineWidth=1.5;g.beginPath();g.moveTo(x,railY+2);g.lineTo(x,railY+16);g.stroke();
+      g.fillStyle=COL.soft;if(p%100===0)g.fillText((p<0?'':'')+commas(p)+' m',x,railY+31);}}
+  if(c.bufOn){const x=frontX+(c.buf-s.x)*sc;if(x>-20&&x<W+20){g.fillStyle=COL.ink;g.fillRect(x,railY-2.6*sc,5,2.6*sc);g.fillRect(x-.9*sc,railY-1.8*sc,.9*sc,4);
+    g.font=FONT(14,true);g.textAlign='center';g.fillText('the end of the line',clamp(x,70,W-70),railY-2.6*sc-8);}}
+  // air: streaks over the roofs
+  if(c.air&&s.v>0.3){const a=clamp(heatK(f.air*s.v)*.9,0,.7);g.strokeStyle='rgba(63,111,154,'+a+')';g.lineWidth=1.5;g.beginPath();
+    for(let i=0;i<14;i++){const ph=((i*37.7-s.x*1.3)%TRAIN_LEN+TRAIN_LEN)%TRAIN_LEN,x=X(ph),y=Y(3.7+((i*7)%5)*.22),l=8+s.v*1.6;g.moveTo(x,y);g.lineTo(x-l,y);}g.stroke();}
+  // the vehicles
+  g.lineJoin='round';
+  for(const v of VEH){drawVehicle(g,v,X,Y,sc,s);}
+  // heat at the axles and where wheels meet rails
+  for(const v of VEH)for(const [wm,r] of wheelsOf(v)){const x=X(v.m+wm);
+    if(c.ax)glow(g,x,Y(r),Math.max(7,r*sc*1.5),heatK(f.ax*s.v)*1.2);
+    if(c.rail)glow(g,x,railY,Math.max(6,r*sc*1.1),heatK(f.rail*s.v)*1.6);}
+  // smoke while pulling
+  if(s.phase==='pull'){if(s.puffs.length<26&&Math.random()<.5)s.puffs.push({m:1.15,h:4.3,r:.35,a:.5});}
+  for(const p of s.puffs){p.m+=.12+s.v*.02;p.h+=.07;p.r+=.035;p.a-=.012;g.fillStyle='rgba(90,84,74,'+Math.max(0,p.a)+')';g.beginPath();g.arc(X(p.m),Y(p.h),p.r*sc,0,7);g.fill();}
+  s.puffs=s.puffs.filter(p=>p.a>0);
+  // the sled: on its hook until the mark, then down on the rails
+  drawSled(g,X,Y,sc,s,heatK);
+  // arrows, all to one scale for this run
+  const aS=Math.min(230,W*.3)/s.p.maxF,mid=Y(1.2);
+  if(f.pull>0)arrow(g,X(8.5),Y(4.9),f.pull*aS,COL.pull,'the engine pulls, '+newtons(f.pull),false);
+  const ord=f.ax+f.rail+f.air;
+  if(ord>0&&s.v>0)arrow(g,X(TRAIN_LEN*.42),railY+(W<600?70:52),Math.max(6,ord*aS),COL.ink,'friction, '+newtons(ord),true);
+  drawLens(g,W,s,heatK);
+}
+function drawVehicle(g,v,X,Y,sc,s){
+  const x0=X(v.m),ink=COL.ink;g.strokeStyle=ink;g.lineWidth=1.3;
+  const box=(a,b,h0,h1,fill)=>{g.fillStyle=fill;g.beginPath();g.rect(X(v.m+b),Y(h1),(b-a)*sc,(h1-h0)*sc);g.fill();g.stroke();};
+  if(v.k==='engine'){
+    box(.2,9.3,1.05,1.45,'#cfc3a8');                       // frame
+    box(.5,1.7,1.45,3.2,'#4a4744');                        // smokebox
+    box(1.7,6.6,1.6,3.05,'#5f6b72');                       // boiler
+    for(const b of [2.9,4.1,5.3]){g.beginPath();g.moveTo(X(b),Y(1.6));g.lineTo(X(b),Y(3.05));g.stroke();}   // boiler bands
+    box(.85,1.4,3.2,4.25,'#4a4744');                       // chimney
+    g.fillStyle='#b08a5a';g.beginPath();g.arc(X(3.9),Y(3.05),.55*sc,Math.PI,0);g.fill();g.stroke();          // dome
+    box(6.6,8.9,1.45,3.5,'#8a6a42');                       // cab
+    g.fillStyle=COL.card;g.fillRect(X(8.3),Y(3.2),.9*sc,.8*sc);g.strokeRect(X(8.3),Y(3.2),.9*sc,.8*sc);
+    g.beginPath();g.moveTo(X(6.4),Y(3.5));g.lineTo(X(9.3),Y(3.5));g.lineWidth=2.4;g.stroke();g.lineWidth=1.3;
+    g.beginPath();g.moveTo(X(0),Y(.9));g.lineTo(X(0),Y(1.6));g.lineWidth=3;g.stroke();g.lineWidth=1.3;         // buffer beam
+    if(sc>5){g.fillStyle=COL.card;g.font=FONT(Math.max(9,sc*1.1));g.textAlign='center';g.fillText('721',X(7.75),Y(1.75));}
+  }else if(v.k==='tender'){
+    box(0,6.5,1.05,2.9,'#8a6a42');g.fillStyle='#3a3632';g.beginPath();g.moveTo(X(v.m+.4),Y(2.9));g.quadraticCurveTo(X(v.m+2.4),Y(3.5),X(v.m+4.6),Y(2.9));g.fill();
+  }else{
+    const fill=v.k==='coach'?'#b79a6c':v.k==='post'?'#9a8a66':'#a58c62';
+    box(0,8,1.0,3.25,fill);
+    g.beginPath();g.moveTo(X(v.m-.1),Y(3.25));g.quadraticCurveTo(X(v.m+4),Y(3.75),X(v.m+8.1),Y(3.25));g.fillStyle='#6f6656';g.fill();g.stroke();
+    if(v.k==='coach'){g.fillStyle=COL.card;for(let i=0;i<5;i++){const a=.55+i*1.5;g.fillRect(X(v.m+a+.9),Y(2.9),.9*sc,.85*sc);g.strokeRect(X(v.m+a+.9),Y(2.9),.9*sc,.85*sc);
+        g.beginPath();g.moveTo(X(v.m+a-.3),Y(1.0));g.lineTo(X(v.m+a-.3),Y(3.25));g.globalAlpha=.35;g.stroke();g.globalAlpha=1;}}
+    else if(v.k==='van'){g.strokeRect(X(v.m+5.2),Y(3.0),2.4*sc,1.8*sc);g.beginPath();g.moveTo(X(v.m+4),Y(3.0));g.lineTo(X(v.m+4),Y(1.2));g.stroke();}
+    else{g.fillStyle=COL.card;g.fillRect(X(v.m+2.2),Y(2.9),1*sc,.7*sc);g.strokeRect(X(v.m+2.2),Y(2.9),1*sc,.7*sc);
+      if(sc>5){g.fillStyle=ink;g.font=FONT(Math.max(8,sc*.95));g.textAlign='center';g.fillText('POSTES',X(v.m+5.4),Y(1.9));}}
+  }
+  // couplings
+  if(v.m>0){g.beginPath();g.moveTo(X(v.m),Y(1.2));g.lineTo(X(v.m-.6),Y(1.2));g.lineWidth=2;g.stroke();g.lineWidth=1.3;}
+  // wheels
+  for(const [wm,r] of wheelsOf(v)){const cx=X(v.m+wm),cy=Y(r),rr=r*sc;
+    g.fillStyle='#ddd2ba';g.beginPath();g.arc(cx,cy,rr,0,7);g.fill();g.lineWidth=Math.max(1.2,rr*.16);g.stroke();g.lineWidth=1;
+    const n=r>=1?8:4,a0=s.x/r;g.beginPath();for(let i=0;i<n;i++){const a=a0+i*Math.PI*2/n;g.moveTo(cx,cy);g.lineTo(cx+Math.cos(a)*rr*.86,cy+Math.sin(a)*rr*.86);}g.stroke();
+    g.fillStyle=ink;g.beginPath();g.arc(cx,cy,Math.max(1.4,rr*.18),0,7);g.fill();}
+  if(v.k==='engine'){ // the rod joining the two big wheels
+    const a=s.x/1,dx=Math.cos(a)*.55*sc,dy=Math.sin(a)*.55*sc;g.strokeStyle=ink;g.lineWidth=2.4;g.beginPath();g.moveTo(X(4.5)+dx,Y(1)+dy);g.lineTo(X(7.0)+dx,Y(1)+dy);g.stroke();}
+}
+function drawSled(g,X,Y,sc,s,heatK){
+  const c=s.cfg,m0=TRAIN_LEN+SLED_GAP,down=s.phase==='roll'||s.phase==='done',lift=down?0:.55;
+  const xa=X(m0),xb=X(m0+SLED_LEN),yb=Y(lift),ink=COL.ink;
+  g.strokeStyle=ink;g.lineWidth=1.5;g.beginPath();g.moveTo(X(TRAIN_LEN),Y(1.2));g.lineTo(xa+1.1*sc,Y(lift+.75));g.stroke();           // chain
+  if(!down){g.setLineDash([3,3]);g.strokeStyle=COL.soft;g.beginPath();g.moveTo(X(m0+2),yb);g.lineTo(X(m0+2),Y(0));g.moveTo(X(m0+9.5),yb);g.lineTo(X(m0+9.5),Y(0));g.stroke();g.setLineDash([]);}
+  // runner with a turned-up nose
+  g.strokeStyle=ink;g.fillStyle='#8a6a42';g.lineWidth=1.5;g.beginPath();g.moveTo(xb,yb);g.lineTo(xa+1.2*sc,yb);g.quadraticCurveTo(xa,yb,xa,yb-.9*sc);
+  g.lineTo(xa+.3*sc,yb-.9*sc);g.quadraticCurveTo(xa+.4*sc,yb-.4*sc,xa+1.3*sc,yb-.4*sc);g.lineTo(xb,yb-.4*sc);g.closePath();g.fill();g.stroke();
+  // iron blocks: 10 tonnes each, a cube a little over a metre
+  const n=c.iron/10,B=1.02;g.font=FONT(Math.max(9,sc*.62));g.textAlign='center';
+  for(let i=0;i<n;i++){const col=i%10,row=Math.floor(i/10),bx=X(m0+1.3+col*B+B),by=yb-(.4+(row+1)*B)*sc;
+    g.fillStyle='#6d6470';g.fillRect(bx,by,B*sc-1,B*sc-1);g.strokeStyle=ink;g.lineWidth=1;g.strokeRect(bx,by,B*sc-1,B*sc-1);
+    if(sc>6.5){g.fillStyle=COL.card;g.fillText('10',bx+B*sc/2-.5,by+B*sc*.68);}}
+  const cx=(xa+xb)/2;
+  g.fillStyle=COL.sled;g.font=FONT(14);g.textAlign='right';const lx=Math.max(xa-2,236);
+  const top=yb-(.4+Math.ceil(n/10)*B)*sc;
+  g.fillText(c.iron?c.iron+' tonnes of iron':'the sled, empty',lx,top-(c.iron?30:8));
+  if(c.iron){ // weight arrow, straight down, in newtons
+    const w=c.iron*1000*G;g.strokeStyle=g.fillStyle=COL.sled;g.lineWidth=3;const ax=xb-10,ay=top-22;
+    g.font=FONT(13);g.fillText('presses down, '+commas(sig(w))+' newtons',lx,top-13);
+  }
+  if(down&&s.v>0&&s.f.sled>0){
+    glow(g,cx,yb,SLED_LEN*sc*.55,heatK(s.f.sled*s.v)*.9);
+    const aS=Math.min(230,g.canvas.clientWidth*.3)/s.p.maxF;
+    arrow(g,xa+SLED_LEN*sc,yb+24,Math.max(6,s.f.sled*aS),COL.sled,'',true);
+    g.fillStyle=COL.sled;g.font=FONT(14);g.textAlign='left';g.fillText('the sled rubs, '+newtons(s.f.sled),Math.max(8,xb-s.f.sled*aS-10),yb+48);
+  }
+}
+// the round window: one carriage wheel, close up
+function drawLens(g,W,s,heatK){
+  const c=s.cfg,f=s.f,R=78,cx=R+14,cy=R+12,wr=52,wy=cy+8,railY=wy+wr;
+  g.save();g.beginPath();g.arc(cx,cy,R,0,7);g.clip();
+  g.fillStyle=COL.card;g.fillRect(cx-R,cy-R,2*R,2*R);
+  g.fillStyle='#e9dfc8';g.fillRect(cx-R,railY+5,2*R,R);
+  g.fillStyle=COL.ink;g.fillRect(cx-R,railY,2*R,5);
+  const sl=((s.x*40)%26+26)%26;g.fillStyle='rgba(42,36,27,.35)';for(let x=cx-R-26+ (26-sl);x<cx+R+26;x+=26)g.fillRect(x,railY+5,7,9);
+  // carriage floor and spring
+  g.fillStyle='#b79a6c';g.fillRect(cx-R,cy-R,2*R,R-52);g.strokeStyle=COL.ink;g.lineWidth=1.5;g.beginPath();g.moveTo(cx-R,cy-52);g.lineTo(cx+R,cy-52);g.stroke();
+  // wheel
+  g.fillStyle='#ddd2ba';g.beginPath();g.arc(cx,wy,wr,0,7);g.fill();g.lineWidth=7;g.strokeStyle=COL.ink;g.stroke();
+  g.lineWidth=2.5;g.beginPath();const a0=s.x/.5;for(let i=0;i<8;i++){const a=a0+i*Math.PI/4;g.moveTo(cx,wy);g.lineTo(cx+Math.cos(a)*(wr-5),wy+Math.sin(a)*(wr-5));}g.stroke();
+  // axle box
+  g.fillStyle='#8a6a42';g.strokeStyle=COL.ink;g.lineWidth=1.5;g.beginPath();g.rect(cx-15,wy-15,30,27);g.fill();g.stroke();
+  g.beginPath();g.moveTo(cx-34,cy-52);g.quadraticCurveTo(cx,wy-24,cx+34,cy-52);g.stroke();
+  g.fillStyle=COL.ink;g.beginPath();g.arc(cx,wy,5,0,7);g.fill();
+  if(c.ax)glow(g,cx,wy,34,heatK(f.ax*s.v)*1.4);
+  if(c.rail)glow(g,cx,railY,26,heatK(f.rail*s.v)*1.8);
+  // brake block, behind the wheel: it closes on the rim when the sled is down and loaded
+  const on=(s.phase==='roll'||s.phase==='done')&&c.iron>0,gap=on?0:9,bx=cx-wr-4-gap;
+  g.save();g.translate(bx,wy);g.fillStyle='#6d6470';g.strokeStyle=COL.ink;g.lineWidth=1.5;
+  g.beginPath();g.arc(wr+4,0,wr+4,Math.PI-.42,Math.PI+.42);g.arc(wr+4,0,wr+17,Math.PI+.36,Math.PI-.36,true);g.closePath();g.fill();g.stroke();
+  g.beginPath();g.moveTo(-13,0);g.lineTo(-40,-34);g.lineWidth=3;g.stroke();g.restore();
+  if(on&&s.v>0)glow(g,cx-wr-2,wy,24,heatK(f.sled*s.v)*.7);
+  if(c.air&&s.v>0.3){g.strokeStyle='rgba(63,111,154,'+clamp(heatK(f.air*s.v),0,.7)+')';g.lineWidth=1.5;g.beginPath();for(let i=0;i<4;i++){const x=cx+R-((s.x*30+i*47)%(2*R)),y=cy-R+10+i*5;g.moveTo(x,y);g.lineTo(x-16,y);}g.stroke();}
+  g.restore();
+  g.strokeStyle=COL.ink;g.lineWidth=2;g.beginPath();g.arc(cx,cy,R,0,7);g.stroke();
+  // names for the parts, beside the window
+  if(W>720){g.font=FONT(14,true);g.textAlign='left';const lx=cx+R+26;
+    const tag=(ty,px,py,txt,col)=>{g.strokeStyle='rgba(42,36,27,.45)';g.lineWidth=1;g.beginPath();g.moveTo(lx-5,ty-5);g.lineTo(px,py);g.stroke();g.fillStyle=col;g.fillText(txt,lx,ty);};
+    tag(34,cx+14,wy-8,'the axle turns in its box',COL.ax);
+    tag(58,cx-wr-2,wy-14,'a brake block'+(on?', pressed on':', held off'),COL.sled);
+    tag(82,cx+10,railY-1,'the wheel rolls on the rail',COL.rail);
+  }
+}
+
+// ---------- the map and the graph, sharing one line of metres ----------
+function niceStep(span,n){const raw=span/n,p=Math.pow(10,Math.floor(Math.log10(raw)));for(const k of [1,2,5,10])if(k*p>=raw)return k*p;return 10*p;}
+let view={x0:-500,x1:600,fMax:32000};
+function drawMap(dt){
+  const [g,W,Hh]=fit($('map'));g.clearRect(0,0,W,Hh);
+  const s=S,c=s.cfg,p=s.p;
+  const after=s.phase==='roll'||s.phase==='done',span0=p.never?1500:p.dRoll;
+  const wantX0=after?-Math.min(p.dPull*1.06+20,Math.max(span0*.3,40)):-p.dPull*1.06-20, wantX1=Math.max(p.never?Math.max(1500,s.x*1.25):p.dRoll*1.12, c.bufOn?c.buf*1.15:0, 60);
+  const wantF=p.maxF*1.12,k=Math.min(1,dt*3);
+  view.x0+=(wantX0-view.x0)*k;view.x1+=(wantX1-view.x1)*k;view.fMax+=(wantF-view.fMax)*k;
+  const L=74,Rr=W-18,trackY=44,gy0=92,gy1=Hh-44;
+  const X=x=>L+(x-view.x0)/(view.x1-view.x0)*(Rr-L),Yf=f=>gy1-f/view.fMax*(gy1-gy0);
+  // metres along the bottom and on the track
+  const st=niceStep(view.x1-view.x0,Math.max(4,Math.floor(W/130)));
+  g.font=FONT(13);g.textAlign='center';
+  for(let m=Math.ceil(view.x0/st)*st;m<=view.x1;m+=st){const x=X(m);g.strokeStyle=COL.line;g.lineWidth=1;g.beginPath();g.moveTo(x,gy0);g.lineTo(x,gy1);g.stroke();
+    g.strokeStyle=COL.soft;g.beginPath();g.moveTo(x,trackY);g.lineTo(x,trackY+7);g.stroke();
+    g.fillStyle=COL.soft;g.fillText(m===0?'0':metres(Math.abs(m))+(m<0?' before':''),x,gy1+18);}
+  g.fillText('metres from the mark',(L+Rr)/2,gy1+36);
+  // newtons up the side
+  const fs=niceStep(view.fMax,4);g.textAlign='right';
+  for(let f=0;f<=view.fMax;f+=fs){const y=Yf(f);g.strokeStyle=COL.line;g.beginPath();g.moveTo(L,y);g.lineTo(Rr,y);g.stroke();g.fillStyle=COL.soft;g.fillText(commas(f),L-8,y+4);}
+  g.save();g.translate(16,(gy0+gy1)/2);g.rotate(-Math.PI/2);g.textAlign='center';g.fillText('newtons',0,0);g.restore();
+  g.strokeStyle=COL.soft;g.lineWidth=1;g.beginPath();g.moveTo(L,gy0-6);g.lineTo(L,gy1);g.lineTo(Rr,gy1);g.stroke();
+  // the track, the mark, the end of the line
+  g.strokeStyle=COL.ink;g.lineWidth=2;g.beginPath();g.moveTo(L,trackY);g.lineTo(Rr,trackY);g.stroke();
+  const xm=X(0);g.strokeStyle=COL.pull;g.lineWidth=1.5;g.setLineDash([5,4]);g.beginPath();g.moveTo(xm,trackY-22);g.lineTo(xm,gy1);g.stroke();g.setLineDash([]);
+  g.fillStyle=COL.pull;g.font=FONT(13,true);g.textAlign='center';g.fillText('the mark',xm,trackY-27);
+  if(c.bufOn){const xb=X(c.buf);if(xb<Rr+2){g.fillStyle=COL.ink;g.fillRect(xb,trackY-13,4,13);g.fillRect(xb-7,trackY-9,7,3);g.font=FONT(13,true);g.fillText('end of the line',Math.min(xb,Rr-44),trackY-19);
+      g.strokeStyle='rgba(42,36,27,.4)';g.setLineDash([2,4]);g.beginPath();g.moveTo(xb+2,trackY);g.lineTo(xb+2,gy1);g.stroke();g.setLineDash([]);}}
+  // earlier runs: where each stopped, and its friction, in grey
+  g.save();g.beginPath();g.rect(L,0,Rr-L+2,Hh);g.clip();
+  for(const r of runs.slice(0,s.phase==='done'?-1:undefined)){if(r.never)continue;
+    g.strokeStyle='rgba(111,102,86,.45)';g.lineWidth=1.2;g.beginPath();r.line.forEach((a,i)=>i?g.lineTo(X(a[0]),Yf(a[1])):g.moveTo(X(a[0]),Yf(a[1])));g.stroke();
+    g.fillStyle='rgba(111,102,86,.6)';g.beginPath();g.arc(X(r.d),trackY,3.5,0,7);g.fill();}
+  // this run: stacked friction, and the engine's pull before the mark
+  const sam=s.sam.length?s.sam.concat([[s.x,s.f.pull,s.f.ax,s.f.rail,s.f.air,s.f.sled]]):[];
+  if(sam.length>1){
+    const layers=[[2,COL.ax],[3,COL.rail],[4,COL.air],[5,COL.sled]];let base=sam.map(()=>0);
+    for(const [idx,col] of layers){const top=sam.map((a,i)=>base[i]+a[idx]);
+      g.fillStyle=col;g.globalAlpha=.72;g.beginPath();sam.forEach((a,i)=>i?g.lineTo(X(a[0]),Yf(top[i])):g.moveTo(X(a[0]),Yf(top[i])));
+      for(let i=sam.length-1;i>=0;i--)g.lineTo(X(sam[i][0]),Yf(base[i]));g.closePath();g.fill();g.globalAlpha=1;base=top;}
+    const pl=sam.filter(a=>a[0]<=0&&a[1]>0);
+    if(pl.length>1){g.fillStyle='rgba(160,68,44,.13)';g.beginPath();g.moveTo(X(pl[0][0]),Yf(0));pl.forEach(a=>g.lineTo(X(a[0]),Yf(a[1])));g.lineTo(X(pl[pl.length-1][0]),Yf(0));g.fill();
+      g.strokeStyle=COL.pull;g.lineWidth=2.2;g.beginPath();pl.forEach((a,i)=>i?g.lineTo(X(a[0]),Yf(a[1])):g.moveTo(X(a[0]),Yf(a[1])));g.stroke();
+      g.fillStyle=COL.pull;g.font=FONT(13,true);g.textAlign='left';g.fillText('the engine’s pull',Math.max(L,X(pl[0][0]))+6,Yf(pl[pl.length-1][1])-7);}
+  }
+  g.restore();
+  // the train on the track, to scale (but never too small to see)
+  const tl=Math.max(12,TRAIN_LEN/(view.x1-view.x0)*(Rr-L)),tx=X(s.x);
+  g.fillStyle=COL.ink;g.fillRect(tx-tl,trackY-8,tl,7);g.fillStyle=COL.pull;g.fillRect(tx-Math.min(5,tl/3),trackY-11,Math.min(5,tl/3),10);
+  if(s.phase==='ready'){g.fillStyle=COL.soft;g.font=FONT(15,true);g.textAlign='center';g.fillText('The forces are drawn here as the train goes.',(L+Rr)/2,(gy0+gy1)/2);}
+}
+
+// ---------- words and bars ----------
+function drawHud(){
+  const s=S;let h='<span><b>'+kmh(s.v).toFixed(s.v&&s.v<2.8?1:0)+' km/h</b> &nbsp;'+s.v.toFixed(1)+' metres a second</span>';
+  if(s.phase==='ready')h+='<span class="soft">Standing '+commas(s.p.dPull)+' m before the mark, steam up.</span>';
+  else{h+='<span>'+(s.x<0?commas(-s.x)+' m to the mark':'<b>'+metres(s.x)+'</b> past the mark')+'</span>';
+    h+='<span>clock '+clock(s.t)+(s.phase!=='done'&&s.rate>=1.5?' <span class="soft">(running '+Math.round(s.rate)+' times fast)</span>':'')+'</span>';
+    if(s.phase==='pull')h+='<span>the engine is working at '+commas(sig(s.f.pull*s.v,2))+' watts</span>';}
+  $('hud').innerHTML=h;
+}
+const BAR=[['eng','The engine has given',COL.pull],['move','In the moving train',COL.move],['ax','Heat in the axle boxes',COL.ax],['rail','Heat in wheels and rails',COL.rail],['air','Stirring the air',COL.air],['sled','Heat under the sled',COL.sled]];
+$('bars').innerHTML=BAR.map(b=>'<div>'+b[1]+'</div><div class="track"><div class="fill" id="b_'+b[0]+'" style="background:'+b[2]+'"></div></div><div class="num" id="n_'+b[0]+'"></div>').join('');
+function drawBars(){
+  const s=S,E={...s.E,move:.5*M*s.v*s.v},full=Math.max(.5*M*s.p.v0*s.p.v0,s.E.eng,1);
+  for(const b of BAR){$('b_'+b[0]).style.width=clamp(E[b[0]]/full*100,0,100)+'%';$('n_'+b[0]).textContent=joules(E[b[0]]);}
+  const heat=s.E.ax+s.E.rail+s.E.air+s.E.sled;
+  $('boil').textContent=heat>J_PER_LITRE?'The heat made so far would bring '+commas(sig(heat/J_PER_LITRE,2))+' litres of cold water to the boil.':'';
+}
+function drawSum(){
+  const s=S,c=s.cfg,el=$('sum');let t='';
+  if(s.phase==='ready')t='<span class="soft">Height on this graph is force, in newtons. Width is distance, in metres. A force of one newton kept up for one metre moves one joule of energy.</span>';
+  else if(s.phase==='pull')t='The engine pulls harder than the friction pulls back, and the difference goes into the moving train.';
+  else if(s.phase==='roll'){
+    t=(s.f.ax+s.f.rail+s.f.air+s.f.sled>0)?'Steam off. Now only friction is acting, and every metre takes a little more out of the moving train.':'Steam off. Nothing is pushing the train now, and nothing is slowing it.';
+    if(s.bufV!==null)t+=' It passed the end of the line doing '+kmh(s.bufV).toFixed(0)+' km/h.';}
+  else if(s.never)t='We stopped watching after 20 kilometres. Nothing rubbed, so nothing changed: the train is still doing '+c.kmh+' km/h, and it still has all '+joules(.5*M*s.p.v0*s.p.v0)+'.';
+  else{const e0=.5*M*s.p.v0*s.p.v0;
+    t='It rolled <b>'+metres(s.x)+'</b> in '+clock(s.tRoll)+'. Friction, '+newtons(e0/s.x)+' on average, kept up for '+commas(s.x)+' metres: '+commas(sig(e0/s.x))+' × '+commas(s.x)+' = '+joules(e0)+'. That is everything the moving train had at the mark.';
+    if(c.bufOn)t+=s.bufV!==null?' It was still doing <b>'+kmh(s.bufV).toFixed(0)+' km/h</b> at the end of the line.':' It stopped '+commas(c.buf-s.x)+' m short of the end of the line.';}
+  if(el.innerHTML!==t)el.innerHTML=t;
+}
+function drawTable(){
+  let h='<tr><th>Speed</th><th>Rubbing</th><th class="r">On the sled</th><th class="r">Energy at the mark</th><th class="r">Friction, on average</th><th class="r">Rolled</th><th class="r">Took</th></tr>';
+  if(!runs.length)h+='<tr><td colspan="7" class="soft">Each run you make goes here.</td></tr>';
+  for(const r of runs){const rub=[r.ax&&'axles',r.rail&&'rails',r.air&&'air'].filter(Boolean).join(', ')||'nothing';
+    h+='<tr><td>'+r.kmh+' km/h</td><td>'+rub+'</td><td class="r">'+r.iron+' t</td><td class="r">'+joules(r.e0)+'</td><td class="r">'+(r.never?'none':newtons(r.avgF))+'</td><td class="r">'+(r.never?'still going':metres(r.d))+'</td><td class="r">'+(r.never?'':clock(r.t))+'</td></tr>';}
+  $('table').innerHTML=h;
+}
+
+// ---------- the loop ----------
+let last=performance.now(),acc=0;
+function frame(now){
+  const dt=Math.min(.05,(now-last)/1000);last=now;const s=S;
+  if(s.phase==='pull'||s.phase==='roll'){
+    const want=s.phase==='pull'?clamp(s.p.tPull/8,1,40):clamp(s.p.tRoll/14,1,60);
+    s.rate+=(want-s.rate)*Math.min(1,dt*4);
+    acc+=dt*s.rate;let n=Math.floor(acc/H);acc-=n*H;const ph=s.phase;
+    while(n-->0&&(S.phase==='pull'||S.phase==='roll')){step();if(S.phase!==ph)break;}
+    if(soundOn&&s.phase==='pull'&&now>nextChuff){chuff();nextChuff=now+clamp(900/(1+s.v),90,700);}
+  }
+  drawRide();drawMap(dt);drawHud();drawBars();drawSum();
+  requestAnimationFrame(frame);
+}
+// what a new version of the page should keep: her settings and her table
+function start(d){
+  if(d&&d.cfg)cfg={...cfg,...d.cfg};if(d&&Array.isArray(d.runs))runs=d.runs;
+  writeControls();fresh();setControls();drawTable();
+  const p=S.p;view={x0:-p.dPull*1.06-20,x1:Math.max(p.dRoll*1.12,60),fMax:p.maxF*1.12};
+  requestAnimationFrame(frame);
+}
+const hot=window.claude&&window.claude.hot;
+if(hot&&hot.snapshot)hot.snapshot(()=>({cfg,runs}));
+if(hot&&hot.ready)hot.ready(start);else start(hot&&hot.data||{});
+window.__bench={get S(){return S},plan,step,runs:()=>runs};
+}
+</script>
+</body>
+</html>
