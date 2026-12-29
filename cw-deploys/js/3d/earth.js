@@ -2476,6 +2476,7 @@ export async function cwEarth(view, o = {}) {
     flatS = s; uFlatCoastHalfW.value = COAST_PX / 2 / s; uFlatLimbHalfW.value = 0.5 / s;   // a CSS pixel, as the ball's limb line
     marksKey = ''; view.redraw();
   }
+  function flatScale(s) { flatS = s; uFlatCoastHalfW.value = COAST_PX / 2 / s; uFlatLimbHalfW.value = 0.5 / s; marksKey = ''; }   // 29 Dec 2026: a page that zooms the map keeps its lines a pixel wide
   function projectFlat(lon, lat, plate) {   // a place today → where it was at the age → the plane → the stage's pixels
     const a = placeAt(lon, lat, plate), [X, Y] = eeForward(a.lon, a.lat), w = view.host.clientWidth, h = view.host.clientHeight;
     return { x: (X - flatCam.left) / (flatCam.right - flatCam.left) * w, y: (flatCam.top - Y) / (flatCam.top - flatCam.bottom) * h, front: true };
@@ -2591,7 +2592,7 @@ export async function cwEarth(view, o = {}) {
     setTier: async tier => { await Promise.all([wantBlue(tier), wantFloor(tier)]); sea.geometry.dispose(); sea.geometry = new THREE.SphereGeometry(SEA_R, tier === 'floor' ? 96 : tier === 'middle' ? 128 : 160, tier === 'floor' ? 48 : tier === 'middle' ? 64 : 80); viewKey = ''; zoomFor = ''; view.redraw(); },
     // close in (step 5): settle() as when a gesture ends (for a page that moves the view itself), and what the tiles hold
     // step 6: the flat world, the tap, the glide
-    setFlat, flat: () => flat, tap, markAt, flatLonLatAt, projectFlat, flatScene, flatCamera: flatCam, eeForward, eeInverse, placeNear,
+    setFlat, flatScale, flat: () => flat, tap, markAt, flatLonLatAt, projectFlat, flatScene, flatCamera: flatCam, eeForward, eeInverse, placeNear,
     glide: () => ({ on: ma > seam && ma < GLIDE_TO, t: ma > seam && ma < GLIDE_TO ? glideT(ma) : (ma >= GLIDE_TO ? 1 : 0), to: GLIDE_TO }),
     settle, marks: () => lastMarks, setPlaces: on => { placesOn = !!on; marksKey = ''; drawMarks(true); view.redraw(); }, places: () => placesOn,
     addMarks: list => { for (const p of list) { const pc = plateAt(p.lon, p.lat); marks.push(Object.assign({ type: 'place', plate: pc ? pc.plate : null, from: pc ? pc.from : 4000 }, p)); } marksKey = ''; drawMarks(true); },   // bench only: places of a check's own

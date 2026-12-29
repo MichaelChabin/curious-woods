@@ -318,6 +318,7 @@
   .items .word { font-size: 15px; border-bottom: 0; }
   #scales .word { white-space: nowrap; }
   /* step 14: a newcomer's page. The tools wait behind More tools; the bench's notes show only with ?bench=1 */
+  #wSeas { display: none !important; }   /* step 18: the shallow seas are on; a story about the plates may still ask for them off (?sea=before) */
   html:not(.tools-open) #liInfo, html:not(.tools-open) #wPick, html:not(.tools-open) #wFull { display: none !important; }
   html.public #pixelLine, html.public #benchWords { display: none !important; }
   #wTools { font-size: 15px; font-style: italic; margin-top: 6px; }
@@ -474,6 +475,10 @@
   .places .pl-follow[aria-pressed="true"] { color: var(--cw-copper, #b5652b); border-bottom-color: transparent; }
   .places .pl-dist { margin-top: 7px; padding-top: 6px; border-top: 1px solid #e0d8c6; font: 13px/1.45 var(--cw-font, Georgia, serif); color: var(--cw-payne, #546A80); font-variant-numeric: tabular-nums; }
   .places .pl-dist p { margin: 0 0 4px; }
+  .places .pl-know { color: var(--cw-ink, #2a241c); }
+  .places .pl-know p { margin: 6px 0 0; }
+  .places .pl-know .pl-credit { font-size: 12px; color: var(--cw-ink-soft, #6b655a); }
+  .places .pl-know a { color: inherit; }
   .meas-text .gap { margin-top: 7px; padding-top: 6px; border-top: 1px solid #e0d8c6; color: var(--cw-payne, #546A80); }
   #fail { color: var(--cw-vermilion, #c84830); display: none; margin: 12px 0 0; white-space: pre-wrap; font-size: 13px; }
   .word.pick { font-size: 15px; padding-left: 26px; margin-top: 4px; }   /* Pick a time (temporary): at the end of the tools, set as their words are */
@@ -585,7 +590,7 @@
 <div class="world-ground" id="worldGround"></div>
 
 <!-- step 13: the words of the Places panel (moved into it by the script) -->
-<div id="placesWords" style="display:none"><button class="word cmd" id="wDots" type="button">Hide events on the Earth</button><button class="word cmd" id="wCities" type="button">Show cities</button><button class="word cmd" id="wCoasts" type="button" style="display:none">Show coastlines</button><button class="word cmd" id="wGrid" type="button">Show equator and poles</button><button class="word cmd" id="wMarkers" type="button" style="display:none">Place a marker</button></div>
+<div id="placesWords" style="display:none"><button class="word cmd" id="wDots" type="button">Hide events on the Earth</button><button class="word cmd" id="wErupt" type="button">Show eruptions</button><button class="word cmd" id="wQuake" type="button">Show earthquakes</button><button class="word cmd" id="wWhen" type="button" style="display:none">Show them only as they happen</button><button class="word cmd" id="wPlay" type="button">Play</button><button class="word cmd" id="wCities" type="button">Show cities</button><button class="word cmd" id="wCoasts" type="button" style="display:none">Show coastlines</button><button class="word cmd" id="wGrid" type="button">Show equator and poles</button><button class="word cmd" id="wMarkers" type="button" style="display:none">Place a marker</button></div>
 <!-- the bench's own words (moved into the How this works panel by the script) -->
 <div id="benchWords" class="bench-words" style="display:none">
   <span class="label">bench only</span>
@@ -601,7 +606,7 @@
 </div>
 
 <script>
-  const CW_VERSION = '2026-12-26 1e0f865e · places on the Earth, three words';   // date + short commit hash; bump in the same commit as any change
+  const CW_VERSION = '2026-12-29 9dbf3399 · the map zooms; eruptions and earthquakes; Show';   // date + short commit hash; bump in the same commit as any change
   console.log('time-lab', CW_VERSION);
   const $ = id => document.getElementById(id);
   const S = window.CW && window.CW.STYLE;
@@ -730,7 +735,14 @@
     back: 'back', select: 'select', unselect: 'unselect', measure: 'Measure',
     cities: ['Show cities', 'Hide cities'], coasts: ['Show coastlines', 'Hide coastlines'], seas: ['Show shallow seas', 'Hide shallow seas'], markers: ['Place a marker', 'Stop placing'],
     // step 13: Places, the one panel for the marks laid on the Earth
-    places: 'Places', grid: ['Show equator and poles', 'Hide equator and poles'], follow: ['follow', 'following'], remove: 'remove', near: 'near ', markerN: 'Marker ',
+    // step 17c: Claude's draft of 29 Dec 2026, for Michael's reading; not yet his words
+    knowEarth: { word: 'How do we know?', text: [
+      'Earthquakes shake the whole Earth. Since about 1900 there have been instruments that feel the shaking, even from the far side of the world, and write it down. At first there were only a few. Now there are thousands, and no large earthquake is missed. That is why the first years here look quieter than they were.',
+      'Volcanoes keep their own record: layers of ash and lava. People who study them dig down, find a layer, and work out how old it is. A great eruption long ago left a thick layer that is easy to find. A small one left very little, and nobody was there to write about it. So from the far past we know of only a few eruptions, and the giants are the ones least likely to have been missed.',
+      'The Earth was not quieter then. Fewer people were watching.'],
+      creditErupt: 'Eruptions: <a href="https://volcano.si.edu/" target="_blank" rel="noopener">Global Volcanism Program, Smithsonian Institution</a>.',
+      creditQuake: 'Earthquakes: <a href="https://earthquake.usgs.gov/earthquakes/search/" target="_blank" rel="noopener">U.S. Geological Survey</a> and the <a href="https://doi.org/10.31905/D808B825" target="_blank" rel="noopener">ISC-GEM catalogue</a> (CC BY-SA 3.0).' },
+    places: 'Show', grid: ['Show equator and poles', 'Hide equator and poles'], follow: ['follow', 'following'], remove: 'remove', near: 'near ', markerN: 'Marker ',
     to: ' to ', km: ' km', aboutAs: 'about as far as ', lessThan: 'less than ', together: 'in the same place', plNotYet: '{m} is not on this Earth yet: the ground under it had not formed.', plGone: 'The ground under {m} is gone by this year.', plSea: '{m} is on the sea, and this Earth does not carry the sea floor back this far.', noMap: 'This Earth has no map for this year, so there are no distances.',
     view: ['The World', 'Time'], map: ['Map', 'Globe'], pick: 'Pick a time',   // step 9: each word names what a tap will give her
     full: ['Full screen', 'Exit full screen', 'Leave full screen'],   // the browser's full screen (the Mac), and the full page (a touch device)
@@ -2088,7 +2100,8 @@
   // setYear is the one door: the handle moves to the year, its label with it, and the Earth goes there — under her finger
   // too (live, ruled 5 Nov). rough: the year came from a pixel on the line, so the label rounds it as the flags' do.
   const clampMa = ma => Math.max(0, Math.min(LINE_END, ma));
-  function setYear(ma, rough, ofEvent) { lab.ma = clampMa(ma); lab.rough = !!rough; lab.ofEvent = !!ofEvent; if (lab.earth) lab.earth.setTime(Math.min(EARTH_AGE, lab.ma)); tellYear(); }   // ofEvent: the year is an event's own, written exact
+  let eruptHook = null;   // step 17: the eruptions follow the year, once they are made (below)
+  function setYear(ma, rough, ofEvent) { lab.ma = clampMa(ma); lab.rough = !!rough; lab.ofEvent = !!ofEvent; if (lab.earth) lab.earth.setTime(Math.min(EARTH_AGE, lab.ma)); tellYear(); if (eruptHook) eruptHook(); }   // ofEvent: the year is an event's own, written exact
   // The handle's label (step 4): the year and the word of knowing — the three words a child sees (measured, inferred,
   // guessed; Lab-Time, ruled 4 Nov), the Earth's seven grades underneath: ground and measured show as measured, inferred
   // and fitted as inferred, guessed and invented as guessed, none shows no word. The grade's sentence is in How this works.
@@ -2375,6 +2388,80 @@
     if (!force && sig === RINGS.sig) return;
     RINGS.sig = sig; lab.earth.setEventPlaces(groups);
   }
+  // Step 17 (Michael, 28 Dec 2026: at least a start on earthquakes and volcanoes): Show eruptions, a word in Places.
+  // Every volcano with a confirmed eruption inside the years on the line is a small vermilion triangle on the Earth;
+  // the ones erupting at the handle's moment glow, larger for a larger eruption (the VEI). "At the moment" is the
+  // years a few pixels of the line stand for: a three-hundredth of the line, half a year at least. The record is the
+  // Smithsonian's (stories/eruptions.json, CC0); it reaches back about 12,000 years and thins fast before 1500,
+  // because fewer people were watching and writing, not because the Earth was quieter. Nothing is shown on a line
+  // that reaches back past 60,000 years. A tap on a triangle says the volcano's name and the year.
+  // Step 18 (Michael, 29 Dec 2026: "as they happen or all at once"; he could not tell that the earthquakes followed the
+  // line, because the specks showed everything and the rings only the moment): one switch for every layer of things
+  // that happen. All at once: everything on the line, each the same, nothing singled out. As they happen: only what is
+  // happening at the handle's moment. The word names what a tap will give, as the lab's words do.
+  const WHEN = { all: Q.get('when') !== 'now' };
+  function whenWord() { const w = $('wWhen'); w.textContent = WHEN.all ? 'Show them only as they happen' : 'Leave their marks'; w.style.display = ERUPT.on || QUAKE.on ? '' : 'none'; }
+  $('wWhen').addEventListener('click', () => { WHEN.all = !WHEN.all; ERUPT.sent = QUAKE.sent = null; whenWord(); eruptTell(); quakeTell(); });
+  // Step 19 (Michael, 29 Dec 2026): Play. The marker runs from where it is to the newer end of the line (from the older
+  // end, if it is already at the newer), LOOK-free for now: 24 seconds for the whole line. A tap on Stop, or her own
+  // hand on the marker, ends it. With the marks left on (WHEN.all), earthquakes and eruptions appear in order and stay.
+  const PLAY = { raf: null, last: null, ms: 24000 };
+  function playStop() { if (PLAY.raf) cancelAnimationFrame(PLAY.raf); PLAY.raf = null; $('wPlay').textContent = 'Play'; }
+  function playGo() {
+    if (PLAY.raf) { playStop(); setYear(lab.ma, false); return; }
+    const span = STR.b - STR.a; if (!(span > 0)) return;
+    let from = lab.ma; if (from - STR.a < span * 0.02 || from > STR.b) from = STR.b;
+    const t0 = performance.now(), ms = Math.max(1500, PLAY.ms * (from - STR.a) / span);
+    $('wPlay').textContent = 'Stop'; $('welcome').classList.add('absent'); setYear(from, true); PLAY.last = lab.ma;   // the welcome names one year; it goes as the year starts to run
+    const step = now => {
+      if (Math.abs(lab.ma - PLAY.last) > 1e-12) { playStop(); return; }   // something else moved the marker: it is hers
+      const u = Math.min(1, (now - t0) / ms);
+      setYear(from + (STR.a - from) * u, u < 1); PLAY.last = lab.ma;
+      if (u < 1) PLAY.raf = requestAnimationFrame(step); else playStop();
+    };
+    PLAY.raf = requestAnimationFrame(step);
+  }
+  $('wPlay').addEventListener('click', playGo);
+  const ERUPT = { on: Q.get('erupt') === '1', data: null, loading: null, vols: null, sig: '' };
+  function eruptTell() {
+    const E = lab.earth; if (!E || !E.setEruptions) return;
+    const y0 = CW.maToYear(STR.b), y1 = CW.maToYear(STR.a);
+    if (!ERUPT.on || !ERUPT.data || y0 < -60000) { if (ERUPT.sig !== 'off') { ERUPT.sig = 'off'; E.setEruptions(null); } return; }
+    const sig = y0 + '/' + y1;
+    if (sig !== ERUPT.sig) {
+      const by = new Map(), V = ERUPT.data.volcanoes;
+      for (const e of ERUPT.data.eruptions) { if (e[1] > y1) break; if (e[1] + e[2] < y0) continue; let v = by.get(e[0]); if (!v) by.set(e[0], v = { name: V[e[0]][0], lon: V[e[0]][1], lat: V[e[0]][2], plate: null, er: [] }); v.er.push([e[1], e[2], e[3]]); }
+      ERUPT.vols = [...by.values()]; ERUPT.sig = sig;
+    }
+    E.setEruptions(ERUPT.vols, CW.maToYear(lab.ma), Math.max(0.5, (y1 - y0) / 300), WHEN.all);
+  }
+  function setErupt(on) {
+    ERUPT.on = !!on; $('wErupt').textContent = ERUPT.on ? 'Hide eruptions' : 'Show eruptions'; knowTell(); whenWord();
+    if (ERUPT.on && !ERUPT.data && !ERUPT.loading) ERUPT.loading = fetch('../stories/eruptions.json').then(r => r.json()).then(d => { ERUPT.data = d; eruptTell(); }).catch(() => { ERUPT.loading = null; });
+    eruptTell();
+  }
+  $('wErupt').addEventListener('click', () => setErupt(!ERUPT.on));
+  // Step 17b (29 Dec 2026): Show earthquakes, beside it. Every earthquake of magnitude 6 and up on the line (the record
+  // begins in 1900: stories/earthquakes.json, the Survey's list, about half of it ISC-GEM's) is a faint gold speck, so
+  // a century of them draws the edges of the plates; the ones at the handle's moment are open gold rings, wider for a
+  // larger one. Where "the moment" is more than two years only magnitude 7 and up ring, and more than ten, 8 and up.
+  const QUAKE = { on: Q.get('quakes') === '1', data: null, loading: null, sig: '', list: null };
+  function quakeTell() {
+    const E = lab.earth; if (!E || !E.setQuakes) return;
+    const y0 = CW.maToYear(STR.b), y1 = CW.maToYear(STR.a);
+    if (!QUAKE.on || !QUAKE.data || y0 < -60000 || y1 < 1900) { if (QUAKE.sig !== 'off') { QUAKE.sig = 'off'; E.setQuakes(null); } return; }
+    const sig = y0 + '/' + y1;
+    if (sig !== QUAKE.sig) { QUAKE.list = QUAKE.data.quakes.filter(q => q[2] >= y0 && q[2] <= y1 + 1); QUAKE.sig = sig; }
+    const win = Math.max(0.5, (y1 - y0) / 300);
+    E.setQuakes(QUAKE.list, CW.maToYear(lab.ma), win, win > 10 ? 8 : win > 2 ? 7 : 6, WHEN.all);
+  }
+  function setQuake(on) {
+    QUAKE.on = !!on; $('wQuake').textContent = QUAKE.on ? 'Hide earthquakes' : 'Show earthquakes'; knowTell(); whenWord();
+    if (QUAKE.on && !QUAKE.data && !QUAKE.loading) QUAKE.loading = fetch('../stories/earthquakes.json').then(r => r.json()).then(d => { QUAKE.data = d; quakeTell(); }).catch(() => { QUAKE.loading = null; });
+    quakeTell();
+  }
+  $('wQuake').addEventListener('click', () => setQuake(!QUAKE.on));
+  eruptHook = () => { eruptTell(); quakeTell(); };
   function tapPlace(ids) {
     const es = (ids || []).map(id => events.find(x => x.id === id)).filter(Boolean); if (!es.length) return false;
     NAMES.lit = new Set(es.length > 1 ? es.map(e => e.id) : []);
@@ -2382,7 +2469,7 @@
     return true;
   }
   function drawEvents() {
-    tellPlaces();
+    tellPlaces(); eruptTell(); quakeTell();
     while (evSvg.lastChild && evSvg.lastChild.tagName !== 'defs') evSvg.removeChild(evSvg.lastChild);
     const { labels, ticks } = placeEvents();
     labels.forEach(l => {
@@ -2429,7 +2516,7 @@
     // Step 14 (Michael, 23 Dec 2026): upright only while the whole Earth is in sight. Once she has come closer, a place far
     // north or south of the middle would be off the screen, so the globe tips to the place's own latitude as well
     // (the Earth caps the tilt, as it does under her finger).
-    const latFor = p => { const t = E.turn && E.turn(), h = E.home && E.home(); return t && h && p && p.lat != null && t.dist < h.dist * 0.92 ? p.lat : 0; };
+    const latFor = p => { if (E.flat && E.flat() && p && p.lat != null) return p.lat; const t = E.turn && E.turn(), h = E.home && E.home(); return t && h && p && p.lat != null && t.dist < h.dist * 0.92 ? p.lat : 0; };
     if (reduced()) { setYear(e.ma, false, true); E.placeThen(pl.lon, pl.lat, Math.min(EARTH_AGE, e.ma)).then(p => { if (n === FACE.n && !E.held()) E.aim(p.lon, latFor(p), 0); }); return; }
     const travel = LOOK.face.travel && Math.abs(lab.ma - e.ma) > EPS;
     if (!travel) setYear(e.ma, false, true);
@@ -3047,8 +3134,8 @@
   const htw2 = window.CW.createInfoPanel ? (() => {
     const { pn, tools } = titledPanel(LOOK.htwW, WORDS.htwTitle, () => closeHtw2());
     pn.body.innerHTML = '<div class="panel-text"><p>' + esc(WORDS.htwWorld).replace(/\*([^*]+)\*/g, '<i>$1</i>') + '</p><p>' + esc(WORDS.htwSeas) + '</p></div>';
-    const list = [$('wMap')]; if (FULL === 'browser') list.push(wFull);   // Full screen is left out on a touch device, as in step 10
-    list.push($('wPlaces'), $('wSeas'), $('wMeasure'), $('wSound'), $('wPick'));   // step 13: Places in place of Show cities, Show coastlines and Place markers
+    const list = []; if (FULL === 'browser') list.push(wFull);   // step 18 (Michael, 29 Dec 2026): Map is at the top already, and the shallow seas are simply on   // Full screen is left out on a touch device, as in step 10
+    list.push($('wPlaces'), $('wMeasure'), $('wSound'), $('wPick'));   // step 13: Places in place of Show cities, Show coastlines and Place markers
     list.forEach(src => tools.appendChild(mirrorWord(src)));
     pn.body.appendChild(tools);   // step 12d: the bench row of step 12c (the sea, one blue / as before) is gone from here
     return pn;
@@ -3200,6 +3287,16 @@
     if (lit != null) { const b = PLACES.tool.pn.body; b.scrollTop = b.scrollHeight; }   // where the panel scrolls (an upright iPad, How This Works open), the lit marker and the distances come into sight
   }
   function placesFoot() { if (lab.view !== 'world') return 0; const g = $('worldGround').getBoundingClientRect(); return g.height > 0 ? g.top : 0; }   // in The World the panel stays above the line's ground, so the handle and the events stay in reach while she follows
+  function knowTell() {
+    if (!PLACES.know) return;
+    const er = ERUPT.on, qk = QUAKE.on, K = WORDS.knowEarth;
+    if (!er && !qk) { PLACES.know.style.display = 'none'; PLACES.knowOpen = false; if (PLACES.tool && PLACES.tool.up) placesFit(); return; }
+    PLACES.know.innerHTML = '<button class="word cmd" id="wKnow" type="button">' + esc(K.word) + '</button>' +
+      (PLACES.knowOpen ? K.text.map(t => '<p>' + esc(t) + '</p>').join('') : '') +
+      '<p class="pl-credit">' + (er ? K.creditErupt : '') + (er && qk ? ' ' : '') + (qk ? K.creditQuake : '') + '</p>';
+    PLACES.know.style.display = '';
+    if (PLACES.tool && PLACES.tool.up) placesFit();
+  }
   function placesFit() { if (PLACES.tool) fitPanel(PLACES.tool.pn, placesFoot()); }
   function placesClosed() { PLACES.lit = null; renderPlaces(); if (state.markers) setMarkers(false); }
   function follow(id) {   // id, or null to let go
@@ -3210,10 +3307,13 @@
   if (window.CW.createInfoPanel) {
     const body = document.createElement('div'); body.className = 'places';
     const words = document.createElement('div'); words.className = 'tools';
-    ['wDots', 'wCities', 'wCoasts', 'wGrid', 'wMarkers'].forEach(id => words.appendChild($(id)));
+    ['wDots', 'wErupt', 'wQuake', 'wWhen', 'wPlay', 'wCities', 'wCoasts', 'wGrid', 'wMarkers'].forEach(id => words.appendChild($(id)));
     PLACES.list = document.createElement('div'); PLACES.list.className = 'pl-list'; PLACES.list.style.display = 'none';
     PLACES.dist = document.createElement('div'); PLACES.dist.className = 'pl-dist'; PLACES.dist.style.display = 'none';
-    body.append(words, PLACES.list, PLACES.dist); PLACES.body = body;
+    // step 17c (29 Dec 2026): while eruptions or earthquakes show, the word How do we know? (its text opens under it) and the records' credits
+    PLACES.know = document.createElement('div'); PLACES.know.className = 'pl-dist pl-know'; PLACES.know.style.display = 'none';
+    PLACES.know.addEventListener('click', e => { if (e.target.id !== 'wKnow') return; PLACES.knowOpen = !PLACES.knowOpen; knowTell(); });
+    body.append(words, PLACES.list, PLACES.dist, PLACES.know); PLACES.body = body;
     PLACES.tool = toolPanel('places', WORDS.places, null, { both: true, width: LOOK.placesW, body, fit: placesFit, onClose: placesClosed,
       home: el => { const e = $('earthBlock').getBoundingClientRect(), cx = e.left + e.width / 2; return { x: Math.max(LOOK.panelPad, Math.min(e.left + 8, cx - 24 - el.offsetWidth)), y: e.top + 8 }; },   // the upper left of the Earth's box, and clear of its middle, where a followed marker stands (on an upright iPad it reaches a little left of the box)
       homeWorld: el => {   // under How This Works where there is room above the line; else beside it, level with its top
@@ -3425,8 +3525,8 @@
     year: () => lab.ma, setYear, handleX, xOf, maOf, events: () => events, onLine: eventsOnLine, placed: placeEvents, tapEvent: id => { const e = events.find(x => x.id === id); if (e) tapEvent(e); return !!e; }, rec: () => know.event && know.event.rec, openMore: () => { if (know.event) openMore(know.event.rec); },
     fit: () => Object.assign({}, FIT), eventDate, agoParen, periodOf, count: { set: setCount, fromStart: () => COUNT.fromStart, yearWord, yearSpan, yearPhrase }, mapWord: () => $('wMap').textContent, full: { kind: FULL, on: isFull, page: setFullPage, touch: TOUCH }, nesting: k => nesting(WINDOWS[k]), handleWord: () => labelH.textContent, labels: () => [labelEls[1], labelH, labelEls[0], spanWord].map(el => el.textContent + ' @ ' + el.style.left + (el.style.visibility === 'hidden' ? ' (not drawn)' : '') + (el.classList.contains('up') ? ' (up)' : '')),
     setFlat, flat: () => lab.flat, flatWord, knowing, tellYear, reduced, detent: DETENT, turnBench: TURN, tilt: TILT, tree: { list: k => { const l = treeList(WINDOWS[k]); return l && l.map(t => ({ n: t.rec.name, from: t.rec.from, to: t.rec.to, c: t.c })); } }, htwSpan, ground: () => GROUND.u, build: { on: () => BUILD.on, set: on => { BUILD.on = !!on; BUILD.done = false; }, done: () => BUILD.done, running: () => !!BUILD.run, hold: holdBuild, finish: endBuild, last: () => BUILD.last, phase: () => BUILD.run && BUILD.run.phase, count: () => $('buildCount').style.display === 'none' ? null : $('buildCount').textContent }, fullscreen: { on: isFull, enter: enterFull, exit: exitFull, available: FS },
-    tapPlace, rings: RINGS,
-    attachEarth: api => { lab.earth = api; api.setPlaces(state.cities); if (api.ground) api.ground(rgbStr(mix(PARCH, DARK, GROUND.u))); lab.canFlat = !!api.setFlat; if (lab.canFlat) $('wMap').style.display = ''; flatWord(false); if (api.setCoasts) { $('wCoasts').style.display = ''; api.setCoasts(state.coasts); } if (api.setMarkers) { $('wMarkers').style.display = ''; api.setMarkers(state.markers); } if (api.setGrid) api.setGrid(state.grid); if (api.setShelf) { $('wShelf').style.display = ''; setShelf(SHELF.on); } if (api.setSeas) { $('wSeas').style.display = ''; api.setSeas(SEAS.on); if (api.setSeasStrength) api.setSeasStrength(LOOK.seas.strengths[SEAS.name]); } setYear(lab.ma, lab.rough, lab.ofEvent); renderPanel(); tellPlace(); tellPlaces(true); arrive(); linkFace(); },
+    tapPlace, rings: RINGS, erupt: ERUPT, setErupt, when: WHEN, play: PLAY, playGo, quake: QUAKE, setQuake,
+    attachEarth: api => { lab.earth = api; setErupt(ERUPT.on); setQuake(QUAKE.on); api.setPlaces(state.cities); if (api.ground) api.ground(rgbStr(mix(PARCH, DARK, GROUND.u))); lab.canFlat = !!api.setFlat; if (lab.canFlat) $('wMap').style.display = ''; flatWord(false); if (api.setCoasts) { $('wCoasts').style.display = ''; api.setCoasts(state.coasts); } if (api.setMarkers) { $('wMarkers').style.display = ''; api.setMarkers(state.markers); } if (api.setGrid) api.setGrid(state.grid); if (api.setShelf) { $('wShelf').style.display = ''; setShelf(SHELF.on); } if (api.setSeas) { $('wSeas').style.display = ''; api.setSeas(SEAS.on); if (api.setSeasStrength) api.setSeasStrength(LOOK.seas.strengths[SEAS.name]); } setYear(lab.ma, lab.rough, lab.ofEvent); renderPanel(); tellPlace(); tellPlaces(true); arrive(); linkFace(); },
     noEarth: () => { ARRIVE.noEarth = true; if (ARRIVE.state === 'wait' && !events.length) showEarth(); arrive(); },   // step 12: the 3D view could not start: nothing to wait for
     arrival: { state: () => ARRIVE.state, of: () => Object.assign({}, ARRIVE, { e: ARRIVE.e && ARRIVE.e.id, raf: !!ARRIVE.raf, timer: !!ARRIVE.timer }), land: landArrive, hold: u => { if (ARRIVE.state === 'ready') { stopArrive(); showEarth(); ARRIVE.state = 'run'; } if (ARRIVE.state !== 'run') return false; stopArrive(); arriveAt(u); return true; }, flash: () => { handleEl.classList.remove('flash'); void handleEl.offsetWidth; handleEl.classList.add('flash'); }, waiting: () => root.classList.contains('earthwait') },
     warmSpells: () => { const w = W_HUM; if (!w.built) build(w); const runs = []; let cur = null; for (let i = 0; i < w.real; i++) { const warm = w.warmOf[i]; if (warm && !cur) cur = [i, i]; else if (warm) cur[1] = i; else if (cur) { runs.push(cur); cur = null; } } if (cur) runs.push(cur); return runs.map(([a, b]) => [(1000 - a) * 1000, (999 - b) * 1000]); },
@@ -3452,7 +3552,7 @@
   // globe, no sliders, no crop, no Save or share on this page) ----------
   import * as THREE from 'three';
   import { cwScene } from '../js/3d/scene.js?v=2026-10-30b';
-  import { cwEarth } from '../js/3d/earth.js?v=2026-11-25c';
+  import { cwEarth } from '../js/3d/earth.js?v=2026-12-29a';
   const $ = id => document.getElementById(id), S = window.CW.STYLE, Q = new URLSearchParams(location.search);
   if (Q.get('log') === '1') {   // bench only: every console error and warning also written under the page, for a browser whose console cannot be reached
     const show = (kind, args) => { const f = $('fail'); f.style.display = 'block'; f.textContent += '\n' + kind + ': ' + [...args].map(a => a && a.message ? a.message : String(a)).join(' ').slice(0, 1500); };
@@ -3478,7 +3578,7 @@
       camera: { fov: 24, position: [0, 0, HOME_DISTANCE], near: 0.1, far: 50, min: 1.4, max: 12 },
       words: $('cmds'),   // the scene's own words (Let it move, under reduced motion) go under Focus; its Reset view is taken away (step 10)
       onTier: async (tier) => { if (earth) await earth.setTier(tier); },
-      onTap: (x, y) => (earth ? markerHitTap(x, y) || (marking ? markerTap(x, y) : cityTap(x, y) || placeTap(x, y) || mapTap(x, y)) : false)   // step 13: a tap on one of her markers opens Places with it lit, placing or not; while placing (step 5) a tap elsewhere sets one; else a city's point shows or hides its name (step 10) and, on the globe, comes to the middle (step 10c); else, on the flat world, a tap goes back to the globe turned to that longitude (mapTap)
+      onTap: (x, y) => (earth ? markerHitTap(x, y) || (marking ? markerTap(x, y) : cityTap(x, y) || placeTap(x, y) || eruptTap(x, y) || quakeTap(x, y) || mapTap(x, y)) : false)   // step 13: a tap on one of her markers opens Places with it lit, placing or not; while placing (step 5) a tap elsewhere sets one; else a city's point shows or hides its name (step 10) and, on the globe, comes to the middle (step 10c); else, on the flat world, a tap goes back to the globe turned to that longitude (mapTap)
     });
     if (view.resetWord) view.resetWord.remove();   // step 10: no Reset: the Earth has two resting places instead (below)
     earth = await cwEarth(view, { marksHost: $('stage3d'), seed: seed0, onFlat: (on) => window.cwLab.flatWord(on), seas: true, seasStrength: window.cwLab.LOOK.seas.strengths[window.cwLab.seas.strength()], seasCrust: window.cwLab.seas.crust(), shelfColour: window.cwLab.LOOK.seas.bare, oneSea: window.cwLab.seas.one(), seasSoft: window.cwLab.seas.soft(), closeLakes: Q.get('lakes') !== '0' });   // the shallow seas (20 Nov), at the strength the page opens on (step 11); step 12: the shores soft; step 12b: the flooded ground in the shelf's blue ('shelf'; a colour: step 12's grey; false: step 11's look)
@@ -3679,20 +3779,60 @@
   // no larger than fits there. The Earth fits its flat world to the whole stage (fitFlat, each frame the stage's size
   // changes); this sets the flat camera again after it, so everything placed through that camera (a tap, the cities,
   // the coastlines, the markers) follows. In Time the stage is the Earth's box and the fit is the Earth's own.
-  const FLATFIT = { key: '' };
+  // Step 16 (Michael, 26 and 28 Dec 2026): the map zooms and pans. MAPV is how close she is (k, 1 the whole map) and the
+  // point of the plane at the middle of the map's room; one finger moves the map, two or the wheel come closer, holding
+  // the ground under them (the ruled gains of 24 Oct: wheel 0.10, pinch 0.65). The map never leaves its room: where it is
+  // wider or taller than the room its edge stops at the room's, and where it is not it stays centred. Map always opens whole.
+  const FLATFIT = { key: '' }, MAPV = { k: 1, x: 0, y: 0, max: 8, sc: 1, raf: null };
   function fitMap() {
     if (!earth || !earth.flat()) { FLATFIT.key = ''; return; }
     const w = view.host.clientWidth || 1, h = view.host.clientHeight || 1, world = document.documentElement.classList.contains('world');
     const g = world ? document.getElementById('worldGround').getBoundingClientRect() : null, room = g && g.height > 0 ? Math.max(60, Math.min(h, g.top)) : h;
-    const c = earth.flatCamera, key = [w, h, room].join();
+    const c = earth.flatCamera, X = earth.eeForward(180, 0)[0], Y = earth.eeForward(0, 90)[1], M = LK.flatMargin;
+    const base = Math.max(1e-3, Math.min((w - 2 * M) / (2 * X), (room - 2 * M) / (2 * Y))), sc = base * MAPV.k;
+    const mx = Math.max(0, X - (w / 2 - M) / sc), my = Math.max(0, Y - (room / 2 - M) / sc);
+    MAPV.x = Math.max(-mx, Math.min(mx, MAPV.x)); MAPV.y = Math.max(-my, Math.min(my, MAPV.y)); MAPV.sc = sc;
+    const key = [w, h, room, MAPV.k, MAPV.x, MAPV.y].join();
     if (key === FLATFIT.key && c.left === FLATFIT.left && c.top === FLATFIT.top) return;
-    const X = earth.eeForward(180, 0)[0], Y = earth.eeForward(0, 90)[1], M = LK.flatMargin;
-    const sc = Math.max(1e-3, Math.min((w - 2 * M) / (2 * X), (room - 2 * M) / (2 * Y)));
-    c.left = -w / 2 / sc; c.right = w / 2 / sc; c.top = room / 2 / sc; c.bottom = c.top - h / sc; c.updateProjectionMatrix();
+    c.left = MAPV.x - w / 2 / sc; c.right = MAPV.x + w / 2 / sc; c.top = MAPV.y + room / 2 / sc; c.bottom = c.top - h / sc; c.updateProjectionMatrix();
+    if (earth.flatScale) earth.flatScale(sc);
     FLATFIT.key = key; FLATFIT.left = c.left; FLATFIT.top = c.top; FLATFIT.room = room; FLATFIT.mapH = 2 * Y * sc; FLATFIT.mapW = 2 * X * sc;
     overlayKey = ''; earth.settle(); view.redraw();
   }
-  window.cwRest = { cap: () => { if (capTilt()) { earth.settle(); view.redraw(); } }, capLat, step: restStep, state: REST, arm: () => { REST.north = true; }, favour, axis: AXIS, flatFit: () => Object.assign({}, FLATFIT), fitMap: () => fitMap(), run: (n = 60, ms = 16) => { let k = 0; while (k < n && restStep(ms / 1000)) k++; return k; } };   // bench only: the springs run by hand, for a pane that runs frames only while looked at
+  function mapStop() { if (MAPV.raf) cancelAnimationFrame(MAPV.raf); MAPV.raf = null; }
+  function mapWhole() { mapStop(); MAPV.k = 1; MAPV.x = MAPV.y = 0; }
+  function mapZoom(f, px, py) {   // closer by f, the point under (px, py) of the stage held where it is
+    const k = Math.max(1, Math.min(MAPV.max, MAPV.k * f)), c = earth.flatCamera, w = view.host.clientWidth || 1, room = FLATFIT.room || view.host.clientHeight || 1;
+    const X = c.left + px / MAPV.sc, Y = c.top - py / MAPV.sc, sc = MAPV.sc * k / MAPV.k;
+    MAPV.x = X - (px - w / 2) / sc; MAPV.y = Y + (py - room / 2) / sc; MAPV.k = k; fitMap();
+  }
+  function mapTo(lon, lat, ms) {   // close in, a selected place comes to the middle with an ease, her zoom kept; with the whole map in sight nothing moves
+    if (MAPV.k <= 1.001) return;
+    mapStop();
+    const [X, Y] = earth.eeForward(lon, lat), x0 = MAPV.x, y0 = MAPV.y, t0 = performance.now();
+    if (!(ms > 0)) { MAPV.x = X; MAPV.y = Y; fitMap(); return; }
+    const step = now => { const t = Math.min(1, Math.max(0, now - t0) / ms), e = t * t * (3 - 2 * t); MAPV.x = x0 + (X - x0) * e; MAPV.y = y0 + (Y - y0) * e; fitMap(); MAPV.raf = t < 1 ? requestAnimationFrame(step) : null; };
+    MAPV.raf = requestAnimationFrame(step);
+  }
+  function mapGestures(cv) {
+    const P = new Map(); let two = null;
+    const pos = e => { const r = cv.getBoundingClientRect(); return { x: e.clientX - r.left, y: e.clientY - r.top }; };
+    const pair = () => { const [a, b] = [...P.values()]; return { d: Math.hypot(a.x - b.x, a.y - b.y), x: (a.x + b.x) / 2, y: (a.y + b.y) / 2 }; };
+    cv.addEventListener('pointerdown', e => { if (!earth || !earth.flat()) return; mapStop(); const p = pos(e); p.moved = 0; P.set(e.pointerId, p); two = P.size === 2 ? pair() : null; });
+    cv.addEventListener('pointermove', e => {
+      const p = P.get(e.pointerId); if (!p) return; if (!earth.flat()) { P.clear(); return; }
+      const n = pos(e), dx = n.x - p.x, dy = n.y - p.y; p.x = n.x; p.y = n.y; p.moved += Math.abs(dx) + Math.abs(dy);
+      if (P.size === 1) { if (p.moved < 8) return; MAPV.x -= dx / MAPV.sc; MAPV.y += dy / MAPV.sc; fitMap(); }   // under 8 px it is still a tap, as the globe counts it
+      else if (P.size === 2 && two) { const q = pair(); MAPV.x -= (q.x - two.x) / MAPV.sc; MAPV.y += (q.y - two.y) / MAPV.sc; fitMap(); if (q.d > 0 && two.d > 0) mapZoom(Math.pow(q.d / two.d, 0.65), q.x, q.y); two = q; }
+    });
+    const up = e => { P.delete(e.pointerId); two = null; };
+    cv.addEventListener('pointerup', up); cv.addEventListener('pointercancel', up);
+    cv.addEventListener('wheel', e => {
+      if (!earth || !earth.flat()) return; e.preventDefault(); mapStop(); const p = pos(e), d = e.deltaMode === 1 ? e.deltaY * 16 : e.deltaMode === 2 ? e.deltaY * 100 : e.deltaY;
+      mapZoom(e.ctrlKey ? Math.exp(-Math.max(-30, Math.min(30, d)) * 0.0065) : Math.pow(1.1, -Math.max(-1, Math.min(1, d / 100))), p.x, p.y);   // ctrlKey: a pinch on a trackpad, which the browser hands over as a wheel of small steps
+    }, { passive: false });
+  }
+  window.cwRest = { mapv: MAPV, mapZoom, cap: () => { if (capTilt()) { earth.settle(); view.redraw(); } }, capLat, step: restStep, state: REST, arm: () => { REST.north = true; }, favour, axis: AXIS, flatFit: () => Object.assign({}, FLATFIT), fitMap: () => fitMap(), run: (n = 60, ms = 16) => { let k = 0; while (k < n && restStep(ms / 1000)) k++; return k; } };   // bench only: the springs run by hand, for a pane that runs frames only while looked at
   // where a point of today's ground was at an age: carried by the plate whose piece holds it today (Pick a time turns the globe to face an event's place)
   async function thenOf(lon, lat, age) {
     if (!(age > 0.01)) return { lon, lat };
@@ -3732,6 +3872,29 @@
   // Step 15: the places of the events on the line: each a small ring, smaller and fainter than the selected event's.
   // They ride their plates as the cities do. A tap within LK-like reach of one is the place's (placeTap).
   let placePts = [], placeHits = [], placeAsk = 0;
+  // Step 17: the volcanoes with an eruption on the line (v: { name, lon, lat, er: [[year, years it lasted, VEI]] }), the
+  // handle's year and the years that count as "now"; the one she tapped says its name and year
+  let eruptV = null, eruptNow = 0, eruptWin = 1, eruptHits = [], eruptNamed = null;
+  let layersAll = true;   // step 18: all at once, or as they happen
+  function setEruptions(v, now, win, all) { layersAll = all !== false; eruptV = v && v.length ? v : null; eruptNow = now; eruptWin = win; if (!eruptV) eruptNamed = null; overlayKey = ''; if (earth) drawOverlay(true); if (view) view.redraw(); }
+  // Step 17b: the earthquakes on the line ([lon, lat, year, magnitude, depth], oldest first), the handle's year, the years
+  // that count as "now" and the smallest magnitude that rings
+  let quakeQ = null, quakeNow = 0, quakeWin = 1, quakeMin = 6, quakeHits = [], quakeNamed = null;
+  const quakePt = { lon: 0, lat: 0, plate: null };
+  function setQuakes(list, now, win, min, all) { layersAll = all !== false; quakeQ = list && list.length ? list : null; quakeNow = now; quakeWin = win; quakeMin = min || 6; if (!quakeQ) quakeNamed = null; overlayKey = ''; if (earth) drawOverlay(true); if (view) view.redraw(); }
+  function quakeTap(x, y) {
+    let best = null, bd = 10;
+    for (const h of quakeHits) { const d = Math.max(0, Math.hypot(x - h.x, y - h.y) - h.r); if (d < bd) { bd = d; best = h; } }
+    if (!best) { if (quakeNamed) { quakeNamed = null; drawOverlay(true); } return false; }
+    quakeNamed = quakeNamed === best.q ? null : best.q; drawOverlay(true); return true;
+  }
+  function eruptTap(x, y) {
+    let best = null, bd = 12;
+    for (const h of eruptHits) { const d = Math.hypot(x - h.x, y - h.y) - (h.lit ? 3 : 0); if (d <= bd) { bd = d; best = h; } }
+    if (!best) { if (eruptNamed) { eruptNamed = null; drawOverlay(true); } return false; }
+    const e = best.lit || best.v.er.reduce((b, c) => Math.abs(c[0] - eruptNow) < Math.abs(b[0] - eruptNow) ? c : b);
+    eruptNamed = eruptNamed && eruptNamed.v === best.v ? null : { v: best.v, e }; drawOverlay(true); return true;
+  }
   function setEventPlaces(list) {
     const ask = ++placeAsk;
     if (!list || !list.length) { placePts = []; overlayKey = ''; if (earth) drawOverlay(true); return; }
@@ -3838,7 +4001,7 @@
     if (!earth) return;
     const w = view.host.clientWidth, h = view.host.clientHeight; if (!w || !h) return;
     const cam = view.camera.position, bq = view.ball.quaternion, age = earth.time(), flat = earth.flat();
-    const key = [cam.x, cam.y, cam.z, bq.x, bq.y, bq.z, bq.w, w, h, age, flat, coastOn, gridOn, FOL.m ? FOL.m.id : 0, markers.map(m => m.id).join('.'), !!coastPts, cityOn, !!cityPts, cityNamed ? cityNamed.name : '', eventPt ? eventPt.lon + '/' + eventPt.lat + (eventPt.said ? 's' : '') : '', REST.fingers.size > 0, placeAsk, placePts.length].join();
+    const key = [cam.x, cam.y, cam.z, bq.x, bq.y, bq.z, bq.w, w, h, age, flat, flat ? FLATFIT.key : '', coastOn, gridOn, FOL.m ? FOL.m.id : 0, markers.map(m => m.id).join('.'), !!coastPts, cityOn, !!cityPts, cityNamed ? cityNamed.name : '', eventPt ? eventPt.lon + '/' + eventPt.lat + (eventPt.said ? 's' : '') : '', REST.fingers.size > 0, placeAsk, placePts.length].join();
     if (!force && key === overlayKey) return;
     overlayKey = key;
     const dpr = Math.min(2, window.devicePixelRatio || 1);
@@ -3881,7 +4044,7 @@
     // toward the edge it flattens and fades, and it is smallest there and grows as it comes to the middle of the view.
     // A place that holds several events is the same dot with a fine ring round it. On the flat map every dot is whole.
     const fovT = Math.tan((view.camera.fov || 35) * Math.PI / 360), camD = cam.length(), globeR = (h / 2) / fovT / Math.sqrt(Math.max(1e-6, camD * camD - 1));
-    const zoomK = flat ? 0.8 : Math.max(1, Math.min(2.2, globeR / (0.5 * h)));   // 1 with the whole Earth filling the window's height, more as she comes closer
+    const zoomK = flat ? Math.min(1.6, 0.8 * Math.sqrt(MAPV.k)) : Math.max(1, Math.min(2.2, globeR / (0.5 * h)));   // 1 with the whole Earth filling the window's height, more as she comes closer
     const lie = q => { if (flat) return { c: 1, ang: 0 }; const dx = q.x - w / 2, dy = q.y - h / 2, rr = Math.min(1, Math.hypot(dx, dy) / globeR); return { c: Math.sqrt(1 - rr * rr), ang: Math.atan2(dy, dx) }; };
     const oval = (q, L, rad) => { kx.beginPath(); kx.ellipse(q.x, q.y, Math.max(0.6, rad * Math.max(0.2, L.c)), rad, L.ang, 0, 2 * Math.PI); };
     for (const p of placePts) {
@@ -3895,6 +4058,77 @@
       placeHits.push({ p, x: q.x, y: q.y });
     }
     kx.globalAlpha = 1;
+    quakeHits = [];
+    if (quakeQ) {
+      const GOLD = '#e9c452', zk = Math.max(0.8, Math.min(1.6, zoomK)), rings = [];
+      const zs = flat ? Math.sqrt(MAPV.k) : Math.max(1, Math.min(4, globeR / (0.5 * h)));
+      // Step 19 (Michael, 29 Dec 2026): with the marks left on, an earthquake appears at its moment and stays: a see-through
+      // gold disk by its size once it has passed, a filled ring while it is happening. Nothing that has not happened yet
+      // is drawn. With the marks off, only the ones happening. The past disks are one shape, filled once, so where they
+      // pile up they do not go solid.
+      const rOf = m => (2.5 + 4.2 * Math.pow(Math.max(0, m - 6), 1.5)) * zk, pk = Math.min(1.5, 0.75 + 0.25 * zs);
+      kx.beginPath();
+      for (const qk of quakeQ) {
+        if (qk[2] > quakeNow + quakeWin) break;   // oldest first: the rest have not happened
+        const nowish = quakeNow - qk[2] <= quakeWin;
+        if (!nowish && !layersAll) continue;
+        quakePt.lon = qk[0]; quakePt.lat = qk[1];
+        const q = at(quakePt, flat); if (!q || !q.front) continue;
+        if (nowish && qk[3] >= quakeMin) { rings.push({ qk, x: q.x, y: q.y, L: lie(q) }); continue; }
+        const r = Math.max(1.1, rOf(qk[3]) * 0.55 * pk); kx.moveTo(q.x + r, q.y); kx.arc(q.x, q.y, r, 0, 2 * Math.PI);
+      }
+      kx.globalAlpha = 0.5; kx.fillStyle = GOLD; kx.fill();
+      for (const o of rings) {
+        const r = rOf(o.qk[3]), see = 0.35 + 0.65 * o.L.c;
+        kx.globalAlpha = see * 0.3; kx.fillStyle = GOLD; oval(o, o.L, r); kx.fill();
+        kx.globalAlpha = see * 0.7; kx.lineWidth = 2.8; kx.strokeStyle = '#1c1712'; oval(o, o.L, r); kx.stroke();
+        kx.globalAlpha = see; kx.lineWidth = 1.6; kx.strokeStyle = '#ffd95e'; oval(o, o.L, r); kx.stroke();
+        quakeHits.push({ q: o.qk, x: o.x, y: o.y, r });
+      }
+      const nm = quakeNamed && quakeHits.find(h => h.q === quakeNamed);
+      if (nm) {
+        const text = 'Magnitude ' + nm.q[3].toFixed(1) + ', ' + Math.floor(nm.q[2]);
+        kx.globalAlpha = 1; kx.font = '13px ' + (S.font || 'Georgia, serif'); kx.textBaseline = 'middle';
+        const tw = kx.measureText(text).width, left = nm.x + nm.r + 8 + tw > w - 4; kx.textAlign = left ? 'right' : 'left';
+        const tx = nm.x + (left ? -1 : 1) * (nm.r + 8);
+        kx.lineJoin = 'round'; kx.lineWidth = 4; kx.strokeStyle = 'rgba(28,23,18,0.85)'; kx.strokeText(text, tx, nm.y);
+        kx.fillStyle = S.parchment; kx.fillText(text, tx, nm.y);
+      }
+      kx.globalAlpha = 1;
+    }
+    eruptHits = [];
+    if (eruptV) {
+      const VM = S.vermilion || '#c84830', zk = Math.max(0.8, Math.min(1.6, zoomK));
+      const tri = (q, t) => { kx.beginPath(); kx.moveTo(q.x, q.y - t * 1.15); kx.lineTo(q.x + t, q.y + t * 0.75); kx.lineTo(q.x - t, q.y + t * 0.75); kx.closePath(); };
+      const lits = [];
+      for (const v of eruptV) {
+        const q = at(v, flat); if (!q || !q.front) continue;
+        let lit = null;
+        if (v.er[0][0] - eruptWin > eruptNow) continue;   // step 19: it has not erupted yet on this line
+        for (const e of v.er) { if (e[0] - eruptWin > eruptNow) break; if (eruptNow <= e[0] + e[1] + eruptWin && (!lit || e[2] > lit[2])) lit = e; }
+        if (!layersAll && !lit) continue;
+        const L = lie(q), see = 0.35 + 0.65 * L.c;
+        eruptHits.push({ v, x: q.x, y: q.y, lit });
+        if (lit) { lits.push({ q, L, see, lit }); continue; }
+        kx.globalAlpha = see * 0.8; tri(q, 2.3 * zk); kx.fillStyle = VM; kx.fill();
+      }
+      for (const o of lits) {   // the erupting ones over the quiet: a glow by the eruption's size, then the triangle whole
+        const R = (5 + 2.6 * (o.lit[2] < 0 ? 2 : o.lit[2])) * zk, g = kx.createRadialGradient(o.q.x, o.q.y, 0, o.q.x, o.q.y, R);
+        g.addColorStop(0, 'rgba(255,170,70,0.85)'); g.addColorStop(0.45, 'rgba(240,110,40,0.4)'); g.addColorStop(1, 'rgba(240,110,40,0)');
+        kx.globalAlpha = o.see; kx.beginPath(); kx.arc(o.q.x, o.q.y, R, 0, 2 * Math.PI); kx.fillStyle = g; kx.fill();
+        tri(o.q, 3.4 * zk); kx.fillStyle = VM; kx.fill(); kx.lineWidth = 0.9; kx.strokeStyle = '#1c1712'; kx.stroke();
+      }
+      const nm = eruptNamed && eruptHits.find(h => h.v === eruptNamed.v);
+      if (nm) {
+        const y = eruptNamed.e[0], text = nm.v.name + ', ' + (y < 0 ? (-y) + ' BCE' : y);
+        kx.globalAlpha = 1; kx.font = '13px ' + (S.font || 'Georgia, serif'); kx.textBaseline = 'middle';
+        const tw = kx.measureText(text).width, left = nm.x + 11 + tw > w - 4; kx.textAlign = left ? 'right' : 'left';
+        const tx = nm.x + (left ? -11 : 11);
+        kx.lineJoin = 'round'; kx.lineWidth = 4; kx.strokeStyle = 'rgba(28,23,18,0.85)'; kx.strokeText(text, tx, nm.y);
+        kx.fillStyle = S.parchment; kx.fillText(text, tx, nm.y);
+      }
+      kx.globalAlpha = 1;
+    }
     if (cityOn && cityPts && gr !== 'none' && gr !== 'invented') {
       for (const c of cityPts) {
         if (age > c.from) continue;
@@ -4029,6 +4263,7 @@
     // stacked by number, not by order alone: in the pane a canvas laid just over the WebGPU one did not show on the flat
     // world until it had a z-index (found in step 5's check); the coastlines under the Earth's places, the markers over them
     coastCv.style.zIndex = '1'; axisCv.style.zIndex = '1'; if (marks) marks.style.zIndex = '2'; cityCv.style.zIndex = '3'; markCv.style.zIndex = '4';
+    mapGestures(view.renderer.domElement);
     view.onFrame(() => { fitMap(); drawOverlay(false); });   // step 10c: the map's place in The World, before what is drawn on it
   }
   window.cwOverlay = { eventPt: () => eventPt && Object.assign({}, eventPt), eventHit: () => eventHit && Object.assign({}, eventHit), cities: () => cityPts, cityHits: () => cityHits.slice(), cityNamed: () => cityNamed && cityNamed.name, cityTap, loadCities, markers: () => markers.slice(), hits: () => markerHits.slice(), tap: x => markerTap(x[0], x[1]), markAt: (lon, lat) => markAt(lon, lat, earth.time()), loadPieces, loadCoasts, coasts: () => coastPts, draw: () => drawOverlay(true),
@@ -4062,7 +4297,7 @@
       markers: () => markers.map(m => ({ id: m.id, name: m.name, lon: m.lon, lat: m.lat, plate: m.plate, from: m.from, to: m.to, set: m.set })),
       markerNow: id => { const m = markers.find(x => x.id === id); return m ? markerNow(m) : null; },
       follow, followed: () => FOL.m ? FOL.m.id : null, removeMarker,
-      setFlat: on => { earth.setFlat(on); turned(); fitMap(); }, flat: () => earth.flat(),
+      setFlat: on => { mapWhole(); earth.setFlat(on); turned(); fitMap(); }, flat: () => earth.flat(),
       // step 9: the Earth's turn and scale, for Pick a time and its back; the globe turned to face a place of today's ground where it was at an age
       turn: () => { const t = view.turnOf(); return { lon: t.lon, lat: t.lat, dist: view.camera.position.length() }; },
       setTurn: t => { turned(); if (!FOL.m) view.turnTo(t.lon, t.lat); view.zoomTo(t.dist); earth.settle(); view.redraw(); followStep(null); },   // step 13: while a marker is followed, every turn the page makes gives way to it (the size is still set)
@@ -4073,10 +4308,10 @@
       // step 12: the arrival — the globe upright at a longitude (rest: the view has settled there); the Earth ready to be shown at its year (the year's pictures of the seas are in, or ms have passed); the selected event's place
       spin: (lon, rest) => { if (FOL.m) return; view.turnTo(lon, 0); turned(); if (rest) earth.settle(); view.redraw(); },
       ready: ms => new Promise(res => { const t0 = performance.now(), look = () => { const sn = earth.seas && earth.seas(); if (!sn || !sn.on || !sn.between || sn.showing > 0 || performance.now() - t0 > ms) res(); else setTimeout(look, 40); }; look(); }),
-      setEventPlace, setEventPlaces,
+      setEventPlace, setEventPlaces, setEruptions, setQuakes,
       // step 12b: a tapped event's place — where a point of today's ground lay at an age; whether her finger is on the globe; the globe turned to a longitude and a tilt, with an ease (ms; the scene's glide, which a gesture ends) or at once, no zoom. On the map the globe under it is turned at once
       placeThen: (lon, lat, age) => thenOf(lon, lat, age), held: () => REST.fingers.size > 0,
-      aim: (lon, lat, ms) => { if (FOL.m) return; turned(); if (ms > 0 && !earth.flat()) view.glideTo(lon, capLat(lat), null, ms); else { view.turnTo(lon, capLat(lat)); earth.settle(); view.redraw(); } },
+      aim: (lon, lat, ms) => { if (FOL.m) return; turned(); if (ms > 0 && !earth.flat()) view.glideTo(lon, capLat(lat), null, ms); else { view.turnTo(lon, capLat(lat)); if (earth.flat()) mapTo(lon, lat, ms); earth.settle(); view.redraw(); } },
       zoom: () => Object.assign({ dist: view.camera.position.length(), limits: view.zoomLimits() }, ZOOM), zoomStep,
       resized: () => { view.setFrame(null); fitMap(); earth.settle(); view.redraw(); }   // the renderer and the camera take the stage's new size at once, not at the next observed frame
     });
