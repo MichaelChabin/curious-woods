@@ -1400,6 +1400,7 @@ export async function cwEarth(view, o = {}) {
   const uThresh1 = uniform(-1), uGlow1 = uniform(0), uThresh2 = uniform(-1), uGlow2 = uniform(0), uSeaM = uniform(0), uSecond = uniform(0), uSteam = uniform(0);
   // the ground this side of the seam: the sea's level (metres, ≤ 0), how much of the ground's look is in (1 this side of
   // the seam, fading to 0 over the deep ice's ramp past it), the two ice steps' weights; the sea's style; the coast's alpha
+  const uSeaNat = uniform(0);   // 29 Dec 2026: the sea where the ice put it (metres, <= 0); uSea is where it stands, lower still when a hand has lowered it
   const uSea = uniform(0), uGroundT = uniform(1), uIceW = [uniform(0), uniform(0)], uCoastA = uniform(COAST_A);
   const uCoastHalfW = uniform(0.002);   // half the coast's strip, as the ball's radius, set each frame
   // the pieces' pale wash over the picture's sea (the shelf wash at SHELF_A): not drawn this side of the seam (Michael, 29
@@ -1537,7 +1538,23 @@ export async function cwEarth(view, o = {}) {
     return select(layer.greaterThanEqual(0), mix(dp, dt, pg.F.y), under);
   };
   const iceLocalNodes = [texture(iceLocalTex[0]), texture(iceLocalTex[1])];
-  function skinNode(read, island, close, flat) {   // read(tex): the picture at this fragment's place today; close: read at the true ground, with the tiles; flat: on the flat world
+  // The ground a lowered sea bares (29 Dec 2026; Michael's ruling of 19 Oct, and his word of 29 Dec). What the ice bared
+  // was land, and is painted as land by its height above the ice's own shore, as before. What a hand bares below that
+  // never was: neutral gray, lighter on the shelves and darker with depth, never light enough to read as ice nor as dark
+  // as the page round the Earth, with relief from the floor's own depths, lit from the north-west.
+  const FLOOR_W = () => (texFloor && texFloor.image && texFloor.image.width > 4 ? texFloor.image.width : 2048);
+  const depthOfFloor = fv => select(fv.lessThan(0.5), float(0), fv.sub(1).div(253).pow(2).mul(FLOOR_MAX));
+  function baredColour(depth, read2, uvn) {   // read2(tex, uv): the floor read at another place on the picture
+    const natural = mix(SHORE0, SHORE1, clamp(uSeaNat.negate().sub(depth).div(SHORE_M), 0, 1));
+    const du = 1.5 / FLOOR_W(), dv = du * 2;
+    const dE = depthOfFloor(read2(texFloor, uvn.add(vec2(du, 0))).r.mul(255)), dW = depthOfFloor(read2(texFloor, uvn.sub(vec2(du, 0))).r.mul(255));
+    const dN = depthOfFloor(read2(texFloor, uvn.add(vec2(0, dv))).r.mul(255)), dS = depthOfFloor(read2(texFloor, uvn.sub(vec2(0, dv))).r.mul(255));
+    const lit = clamp(float(1).sub(dE.sub(dW).add(dS.sub(dN)).div(2600)), 0.66, 1.30);   // deeper to the east and south: the slope faces away from the light
+    const tone = mix(float(0.54), float(0.20), clamp(depth.div(FLOOR_MAX), 0, 1).pow(0.55)).mul(lit);
+    const gray = vec3(tone, tone, tone.mul(1.03));
+    return mix(natural, gray, clamp(depth.add(uSeaNat).div(60), 0, 1));   // over the first 60 m below the ice's shore, land turns to floor
+  }
+  function skinNode(read, island, close, flat, pv) {   // read(tex): the picture at this fragment's place today; close: read at the true ground, with the tiles; flat: on the flat world
     return Fn(() => {
       const fl = flat ? flatCtx() : null;
       aliveOrDiscard(fl);
@@ -1591,10 +1608,14 @@ export async function cwEarth(view, o = {}) {
       let depth = select(fv.lessThan(0.5), float(-1), fv.sub(1).div(253).pow(2).mul(FLOOR_MAX));
       if (close) depth = tileDepth(uvn, page, depth);   // close in, the shelf's and the floor's finer levels
       const bared = select(uSea.lessThan(0).and(depth.greaterThan(0)).and(depth.lessThanEqual(uSea.negate())), uGroundT, float(0)).mul(sea);
-      const above = clamp(uSea.negate().sub(depth).div(SHORE_M), 0, 1);
-      const shore = mix(SHORE0, SHORE1, above);
+      let bu = uvn, bgx = gx, bgy = gy;
+      if (!bu) {   // far off, where each read finds its own place (readAt): the place and its gradients once more, for the floor's relief
+        bu = uvOf(pv); const b2 = fract(bu.x.add(0.5));
+        bgx = vec2(select(abs(dFdx(bu.x)).lessThan(0.5), dFdx(bu.x), dFdx(b2)), dFdx(bu.y)); bgy = vec2(select(abs(dFdy(bu.x)).lessThan(0.5), dFdy(bu.x), dFdy(b2)), dFdy(bu.y));
+      }
+      const shore = baredColour(depth, (tex, uv) => (tex.isTextureNode ? tex.sample(uv) : texture(tex, uv)).grad(bgx, bgy), bu);
       col = mix(col, shore, bared); sea = sea.mul(float(1).sub(bared));
-      const belowSea = depth.greaterThan(0).and(depth.greaterThan(uSea.negate()));
+      const belowSea = depth.greaterThan(0).and(depth.greaterThan(uSeaNat.negate()));
       let ice0 = read(iceNodes[0]).r, ice1 = read(iceNodes[1]).r;
       if (close) {   // close in, the outlines filled over the box in view
         const lon = uvn.x.sub(0.5).mul(360), lat = uvn.y.sub(0.5).mul(180);
@@ -1630,7 +1651,7 @@ export async function cwEarth(view, o = {}) {
     let out;
     if (blob) {   // shrunk by the curve, the picture read at the shrunk point (as the 2D reads it through the body's inverse)
       const shr = shrinkBlob(p); m.positionNode = shr;
-      const sv = varying(shr); out = skinNode(tex => readAt(tex, sv), false);
+      const sv = varying(shr); out = skinNode(tex => readAt(tex, sv), false, false, false, sv);
     } else { m.positionNode = p; out = skinNode(null, false, true); }   // read at the true ground, with the tiles (step 5)
     m.colorNode = out.rgb; m.opacityNode = out.a;
     return m;
@@ -1642,7 +1663,7 @@ export async function cwEarth(view, o = {}) {
     const f = blob ? uShrink.mul(uBlobF) : uShrink;   // a blob's island: the two shrinks composed
     const shr = normalize(c.add(p.sub(c).mul(f)));   // shrunk: toward the ring's centre by the share's square root
     m.positionNode = shr;
-    const sv = varying(shr), out = skinNode(tex => readAt(tex, sv), true);   // where the island's point lies today, for the picture under it
+    const sv = varying(shr), out = skinNode(tex => readAt(tex, sv), true, false, false, sv);   // where the island's point lies today, for the picture under it
     m.colorNode = out.rgb; m.opacityNode = out.a;
     return m;
   }
@@ -1689,7 +1710,7 @@ export async function cwEarth(view, o = {}) {
       const fv = read(texFloor).r.mul(255), depth0 = select(fv.lessThan(0.5), float(-1), fv.sub(1).div(253).pow(2).mul(FLOOR_MAX));
       const depth = fl ? depth0 : tileDepth(uvn, page, depth0);
       const bared = select(uSea.lessThan(0).and(depth.greaterThan(0)).and(depth.lessThanEqual(uSea.negate())), uGroundT, float(0)).mul(sea);
-      col = mix(col, mix(SHORE0, SHORE1, clamp(uSea.negate().sub(depth).div(SHORE_M), 0, 1)), bared); sea = sea.mul(float(1).sub(bared));
+      col = mix(col, baredColour(depth, (tex, uv) => (tex.isTextureNode ? tex.sample(uv) : texture(tex, uv)).grad(gx, gy), uvn), bared); sea = sea.mul(float(1).sub(bared));
       let ice0 = read(iceNodes[0]).r, ice1 = read(iceNodes[1]).r;
       if (!fl) {
         const lon = uvn.x.sub(0.5).mul(360), lat = uvn.y.sub(0.5).mul(180);
@@ -1697,7 +1718,7 @@ export async function cwEarth(view, o = {}) {
         const inBox = uIceLocal.greaterThan(0.5).and(lu.lessThan(1)).and(lv.greaterThan(0)).and(lv.lessThan(1)), luv = vec2(lu, lv);
         ice0 = select(inBox, iceLocalNodes[0].sample(luv).r, ice0); ice1 = select(inBox, iceLocalNodes[1].sample(luv).r, ice1);
       }
-      const belowSea = depth.greaterThan(0).and(depth.greaterThan(uSea.negate()));
+      const belowSea = depth.greaterThan(0).and(depth.greaterThan(uSeaNat.negate()));
       const ia = min(ice0.mul(uIceW[0]).add(ice1.mul(uIceW[1])), 1).mul(0.94).mul(uGroundT).mul(select(belowSea, float(0), float(1)));
       col = mix(col, ICEF3, ia); sea = sea.mul(float(1).sub(ia));
       return vec4(finish(col, fl), float(1).sub(sea).mul(uUnder));
@@ -2087,6 +2108,7 @@ export async function cwEarth(view, o = {}) {
   view.ball.add(group);   // only now, with every mesh wearing a material: the loop is already drawing
 
   // ---- the age: each body's turn, the raster's order, and the look's numbers ----
+  let seaNat = 0, seaHand = null;   // the ice's own sea level; a hand's (metres, <= 0), or null
   let ma = 0, phaseNow = null, seaM = 0, coastsOn = false, pairsNow = [];
   const q = new THREE.Quaternion();
   // this side of the seam every piece stands where it is today, as the old globe and the map have it (Michael, 29 Oct:
@@ -2119,13 +2141,14 @@ export async function cwEarth(view, o = {}) {
     // of the seam and fading out past it over the ramp the deep ice fades in on, so nothing snaps at 2.6 million years
     const year = CWt.maToYear ? CWt.maToYear(ma) : null;
     const level = seaCurve && CWt.curveAt && year !== null && year >= seaCurve[0][0] ? CWt.curveAt(seaCurve, year) : null;   // before the curve's oldest point the file ends and says nothing
-    seaM = level === null ? 0 : Math.min(0, Math.round(level * 2) / 2);
-    uSea.value = seaM; sea.scale.setScalar(1 + seaM / 6371000);
+    seaNat = level === null ? 0 : Math.min(0, Math.round(level * 2) / 2);
+    seaM = seaHand != null && ma < seam ? Math.min(seaNat, seaHand) : seaNat;   // a hand lowers the sea only this side of the seam, where the floor is today's
+    uSeaNat.value = seaNat; uSea.value = seaM; sea.scale.setScalar(1 + seaM / 6371000);
     const groundT = ma < seam ? 1 : Math.max(0, 1 - (ice ? ice[1] : 1));
     uGroundT.value = groundT;
     uWash.value = Math.max(0, Math.min(1, (ma - seam) / WASH_IN));   // the pieces' pale wash: none this side of the seam, in over the ramp past it
     const iceAgo = Math.max(0, ma * 1e6);
-    pairsNow = iceData && iceAgo > 0 && groundT > 0 ? icePairs(iceAgo, seaM) : [];
+    pairsNow = iceData && iceAgo > 0 && groundT > 0 ? icePairs(iceAgo, seaNat) : [];
     setIceSlot(0, pairsNow[0] ? pairsNow[0][0] : null); setIceSlot(1, pairsNow[1] ? pairsNow[1][0] : null);
     uIceW[0].value = pairsNow[0] ? pairsNow[0][1] : 0; uIceW[1].value = pairsNow[1] ? pairsNow[1][1] : 0;
     // today's coasts: only on their word, at every age (step 5b)
@@ -2580,7 +2603,9 @@ export async function cwEarth(view, o = {}) {
     grade: () => gradeFor(ma),
     moltenPhase: () => (ma > NO_MAP ? moltenState(ma).phase : null),
     setGround: g => { const was = uBlue.value; uBlue.value = g === 'blue' ? 1 : 0; if (was !== uBlue.value) { clearHolder(picH); viewKey = ''; } view.redraw(); }, ground: () => (uBlue.value ? 'blue' : 'old'),
-    seaLevel: () => seaM, icePairs: () => pairsNow.slice(), seam,
+    seaLevel: () => seaM, seaNatural: () => seaNat, seaHand: () => seaHand, floorMax: FLOOR_MAX,
+    setSeaHand: m => { seaHand = m == null ? null : Math.min(0, m); setTime(ma); settle(); view.redraw(); },   // 29 Dec 2026: the sea lowered by hand (metres, <= 0), or null to give it back to the ice
+    icePairs: () => pairsNow.slice(), seam,
     // the land lighter (bench only): 0 as now to 1 clearly lighter
     setCoasts: on => { coastsOn = !!on; setTime(ma); }, coasts: () => coastsOn,
     floor: () => ({ level: floorLevel, ms: Math.round(floorMs), width: texFloor && texFloor.image ? texFloor.image.width : 0 }),
