@@ -1,0 +1,132 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Diablo volcano, blast to canyon</title>
+<meta name="claude:search" content="An interactive 3D geology model of Diablo Canyon near Santa Fe, New Mexico. A true-scale block of ground, cut open to show the rock inside, runs from rising magma through maar explosions, a cinder cone and a lava lake to the canyon of today. Drag to turn it, scrub through time, slice it, click any rock to name it, and change the numbers behind it. A maar volcano cutaway or block diagram.">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<link rel="icon" type="image/png" href="../art/icons/geology-diablo-canyon-icon-256.png">
+<link rel="apple-touch-icon" href="../art/icons/geology-diablo-canyon-icon-256.png">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Overpass:wght@400;600;800&display=swap">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#ffffff,#1b1512);--ink:light-dark(#231815,#f4e9e2);--soft:light-dark(#66544c,#c4b0a5);--line:light-dark(#dccdc4,#4a3b33);--clay:light-dark(#a83a1c,#ff9168);--sand:light-dark(#f6ded0,#33231b);--on:light-dark(#fff,#1b1512)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 Overpass,"Helvetica Neue",Arial,sans-serif;overflow-x:clip}
+h1{font-size:clamp(26px,3.6vw,42px);line-height:1.05;font-weight:800;margin:0;text-wrap:balance}
+h2{font-size:clamp(22px,2.6vw,30px);line-height:1.1;font-weight:800;margin:0 0 14px}
+h3{font-size:18px;line-height:1.25;margin:0 0 4px}
+p{margin:0 0 10px;max-width:68ch}
+a{color:var(--clay)}
+button,input{font:inherit}
+button{min-height:44px;padding:6px 14px;border:1.5px solid var(--line);border-radius:6px;background:var(--bg);color:var(--ink);cursor:pointer}
+button[aria-pressed=true],button.main{background:var(--clay);border-color:var(--clay);color:var(--on);font-weight:600}
+:focus-visible{outline:3px solid var(--clay);outline-offset:2px}
+input[type=range]{width:100%;height:44px;margin:0;accent-color:var(--clay);cursor:pointer}
+.band{padding:clamp(28px,4vw,56px) max(4vw,16px)}
+.wrap{max-width:1240px;margin:auto}
+#lab{display:grid;grid-template-columns:minmax(0,1fr)}
+#scene{position:relative;height:clamp(380px,62vh,720px);overflow:hidden;background:linear-gradient(#1c6ea4,#69aed2 62%,#d9e8ea);color:#fff;touch-action:pan-y}
+#scene canvas{display:block;position:absolute;inset:0}
+#scene header{position:absolute;left:max(4vw,16px);top:18px;right:72px;pointer-events:none;max-width:560px}
+#scene header{text-shadow:0 1px 10px #0d3c5c,0 0 3px #0d3c5c}
+#scene header p{margin:6px 0 0;font-size:15px;max-width:46ch}
+#labels span{position:absolute;left:0;top:0;padding:3px 8px;border-radius:4px;background:#231815e0;color:#fff;font-size:13px;line-height:1.25;white-space:nowrap;pointer-events:none}
+#labels span::after{content:"";position:absolute;left:50%;top:100%;width:1.5px;height:var(--h,18px);background:#231815}
+#scale{position:absolute;right:16px;bottom:10px;font-size:13px;color:#231815;background:#ffffffd9;padding:3px 8px;border-radius:4px;pointer-events:none}
+#zoom{position:absolute;right:16px;top:18px;display:grid;gap:6px}#zoom button{width:44px;padding:0;font-size:22px;background:#231815e0;color:#fff;border:0}
+#pick{position:absolute;left:16px;bottom:10px;max-width:min(340px,calc(100% - 32px));background:#231815f2;color:#fff;padding:10px 40px 10px 12px;border-radius:6px;font-size:14px;line-height:1.4}
+#pick b{display:block;font-size:16px}#pick button{position:absolute;right:0;top:0;border:0;background:none;color:#fff;min-width:44px}
+#panel{padding:16px max(4vw,16px) 24px;background:var(--sand)}
+#steps{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:4px;margin:0 0 2px}
+#steps button{padding:4px 2px;font-size:14px;line-height:1.15}
+.row{display:flex;gap:8px;align-items:center;flex-wrap:wrap}
+#clock{color:var(--clay);font-weight:600;margin:12px 0 2px}
+#story{min-height:7.5em}
+#story h2{font-size:24px;margin-bottom:6px}
+.sl{display:grid;grid-template-columns:auto minmax(0,1fr);gap:12px;align-items:center;font-size:15px}
+#views{margin-top:6px}#views button{font-size:15px;padding:6px 11px}
+@media(min-width:1000px){#lab{grid-template-columns:minmax(0,1fr) 390px;height:min(100vh,800px)}#scene{height:100%}#panel{overflow-y:auto;padding:20px 22px}#steps{grid-template-columns:repeat(3,minmax(0,1fr))}}
+#knobs{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(280px,100%),1fr));gap:8px 36px;margin:18px 0}
+#knobs label{display:block;font-weight:600}#knobs output{float:right;font-weight:400}
+#knobs small{display:block;color:var(--soft);font-size:14px;margin-top:-6px}
+#knobs .changed output{color:var(--clay);font-weight:800}
+.asks{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(440px,100%),1fr));gap:26px 44px}
+.sandy{background:var(--sand)}
+.two{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(440px,100%),1fr));gap:26px 44px}
+ul{margin:0;padding-left:20px}li{margin-bottom:8px;max-width:66ch}
+</style>
+</head>
+<body>
+<div id="lab">
+  <div id="scene">
+    <header><h1>Diablo volcano, blast to canyon</h1><p>True scale, same up as across. Drag to turn it. Click or tap any rock to ask what it is.</p></header>
+    <div id="labels" aria-hidden="true"></div>
+    <div id="scale"><span id="facing"></span>. Block is 3.4 km (2.1 miles) long</div>
+    <div id="zoom"><button id="in" aria-label="Closer">+</button><button id="out" aria-label="Farther">−</button></div>
+    <div id="pick" hidden></div>
+  </div>
+  <div id="panel">
+    <div id="steps"></div>
+    <input type="range" id="time" min="0" max="6" step="0.005" value="5.99" aria-label="Move through the story">
+    <div class="row"><button id="play" class="main">Play the story</button></div>
+    <p id="clock"></p>
+    <div id="story" aria-live="polite"></div>
+    <label class="sl" for="cut"><span>Slice</span><input type="range" id="cut" min="-1700" max="1500" step="10" value="0"></label>
+    <div class="row" id="views"></div>
+    <div class="row" style="margin-top:8px"><button id="overlay" aria-pressed="false">Lay the geologic map on the ground</button></div>
+  </div>
+</div>
+
+<section class="band"><div class="wrap">
+  <h2>Push on the numbers</h2>
+  <p>These are the sizes the model is built from. Most come from lining up Kempter and Goff’s geologic map with the real ground. The rest are guesses. Move one and the whole story rebuilds. On the last stage, what matters is whether the model puts the right rock on the real ground.</p>
+  <div id="knobs"></div>
+  <div class="row"><button id="reset">Put them all back</button><span id="copied" role="status"></span></div>
+</div></section>
+
+<section class="band sandy"><div class="wrap">
+  <h2>What isn’t settled</h2>
+  <div class="asks">
+    <div><h3>Was the river high or low?</h3><p><a href="https://nmgs.nmt.edu/publications/guidebooks/downloads/47/47_p0317_p0324.pdf">Reneau and Dethier (1996)</a> put the river below 1,665 m, close to its present level, at lower Water Canyon 2.47 ± 0.03 million years ago. They then have lava dams filling the valley by about 300 m by roughly 2.4 million. Kempter and Goff have a high valley floor when Diablo erupted. Both could be true if Diablo came after the filling.</p></div>
+    <div><h3>Did the water run out?</h3><p>Kempter and Goff have the groundwater used up, and cinders taking over from steam blasts. <a href="https://www.frontiersin.org/articles/10.3389/feart.2017.00068/full">Valentine and others (2017)</a> warn that a switch to ordinary cinder eruptions doesn’t by itself show that the water was gone. Kempter and Goff also say some steam blasts probably went on during the lava stage, since tephra lies above and below the flow that got out. This model shows a clean switch, which is simpler than the real thing.</p></div>
+    <div><h3>How old is it, exactly?</h3><p>About 2.5 million years, though I found no direct date on Diablo’s own rocks. The control is the lava capping the mesas, 2.49 ± 0.03 million, which lies on top of Diablo’s tephra and its escaped flow. So Diablo should be that age or older.</p></div>
+    <div><h3>How long did the lava lake take to freeze?</h3><p>Kempter and Goff say many decades. The <a href="https://www.santafenewmexican.com/news/adventure/santa-fe-volcanologist-reveals-fiery-story-of-diablo-canyons-formation/article_95a55cf2-e064-11ed-b955-2bf9cf79fa08.html">New Mexican (2023)</a> says perhaps a couple of hundred years. A simple heat-loss sum for the lake drawn here, <span id="deep"></span> deep and cooling from top and bottom, gives about <strong id="years"></strong> years. Rain soaking into the cracks would shorten that.</p></div>
+  </div>
+</div></section>
+
+<section class="band"><div class="wrap two">
+  <div><h2>What I guessed</h2><ul>
+    <li>Everything below the canyon floor: the crater’s bottom, the broken rock under it, the feeders.</li>
+    <li>How tall the cone once was, and how deep the lava lake goes.</li>
+    <li>Where lake ends and moat begins.</li>
+    <li>The height of the old valley floor. I set it at 1,860 m, where the map shows blast debris resting on sandstone just south of the crater.</li>
+    <li>The older crater to the west. Kempter and Goff suggest one. On the map, the base of the outer tephra drops from about 1,865 m near the maar to about 1,730 m in the northwest, so I put it there. A landslide could do the same.</li>
+    <li>The width and reach of the lava that escaped south.</li>
+  </ul></div>
+  <div><h2>What I simplified</h2><ul>
+    <li>Ground was flat before the eruption. Layers don’t tilt, and no faults are drawn.</li>
+    <li>One smooth crater. The real one came from many blasts in different spots, and Kempter and Goff report beds cutting across each other.</li>
+    <li>The dikes, sills and plugs aren’t drawn, nor is the basalt ridge west of the butte. Loose slope debris isn’t either, so the model shows bedrock where the map shows cover.</li>
+    <li>All the younger lava on the mesas is one unit, and I let it reach today’s ground wherever that stands higher than the model.</li>
+    <li>Erosion is a falling stream level that uncovers today’s ground. It shows the order of things, not the rate.</li>
+    <li>Steam, cinders and glow are for show. The stripes and columns are drawn far larger than life.</li>
+  </ul></div>
+  <div><h2>What is measured</h2><p>The volcanic rocks are traced by colour from Kempter and Goff’s geologic map (their Figure 2), which I lined up with the cliffs, give or take a few tens of metres. The crater’s size, about 1.5 by 0.9 km, is my own measurement from that map and the elevations, not a published figure. I then adjusted the model to fit. It now puts the right rock on a little over 80% of the ground they mapped as volcanic, so that number shows fit, not proof. Today’s ground is the US Geological Survey’s elevation model (3DEP, roughly 10 m detail), resampled to 16 m. Nothing is stretched upward. The butte, the gorge and the mesas are where they really are.</p></div>
+  <div><h2>Sources</h2><ul>
+    <li><a href="https://bloximages.newyork1.vip.townnews.com/santafenewmexican.com/content/tncms/assets/v3/editorial/f/34/f3431d0e-e5e1-11ed-905d-7775eba2aa20/644bf533108c6.pdf.pdf">Kempter and Goff, “Diablo Maar Volcano”</a>, draft posted with the New Mexican’s 2023 story. Its Figure 2 is used for the map and Figure 5 for the order of events.</li>
+    <li><a href="https://earthly-musings.blogspot.com/2023/01/an-interesting-and-scenic-maar-volcano.html">Wayne Ranney’s field account</a>, 2023, for the tephra, the dikes and the cobbles on the lava lake.</li>
+    <li><a href="https://geoinfo.nmt.edu/publications/maps/geologic/ofgm/downloads/149/OFGM-149_WhiteRockReport.pdf">White Rock quadrangle report</a>, New Mexico Bureau of Geology, for the 2.49 ± 0.03 million date and the layers below.</li>
+    <li>I looked for newer dates on Diablo itself and found none. The search was short.</li>
+  </ul></div>
+</div></section>
+
+<script>var CW_VERSION = '2026-12-30 · geology-diablo-canyon'; try { console.log('Curious Woods · ' + document.title + ' · ' + CW_VERSION); } catch (e) {}</script>
+<script src="geology-diablo-canyon/three.min.js"></script>
+<script src="geology-diablo-canyon/OrbitControls.js"></script>
+<script src="geology-diablo-canyon/terrain.js"></script>
+<script src="geology-diablo-canyon/map.js"></script>
+<script src="geology-diablo-canyon/model.js"></script>
+<script src="geology-diablo-canyon/app.js"></script>
+</body>
+</html>

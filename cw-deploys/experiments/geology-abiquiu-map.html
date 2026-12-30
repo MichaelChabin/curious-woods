@@ -1,0 +1,167 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8">
+<title>Abiquiú geologic map</title>
+<meta name="claude:search" content="Interactive geologic map of the Abiquiú 7.5-minute quadrangle, New Mexico, redrawn from Florian Maldonado's 2008 USGS map. See it flat or in 3D over the real terrain, drag a cross section through it, tap a color to see the rock and its age, turn layers on and off, and trace four cross sections. Colored rock units over shaded relief, with a legend beside the map.">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<link rel="icon" type="image/png" href="../art/icons/geology-abiquiu-map-icon-256.png">
+<link rel="apple-touch-icon" href="../art/icons/geology-abiquiu-map-icon-256.png">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Barlow+Semi+Condensed:ital,wght@0,500;0,600;0,700;1,600&family=Barlow:wght@400;600;700&display=swap">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#fff,#13211f);--ink:light-dark(#1b1412,#f3efe9);--soft:light-dark(#5b4f4a,#b9c4c0);--line:light-dark(#d8d0ca,#34504c);--deep:#12403f;--hot:light-dark(#b5301c,#ff9a7a)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 Barlow,"Segoe UI",sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:"Barlow Semi Condensed","Arial Narrow",sans-serif;line-height:1.08;margin:0}
+h1{font-size:clamp(30px,3.4vw,42px)}h2{font-size:32px}h3{font-size:20px}
+a{color:inherit;text-underline-offset:3px}p{margin:.5em 0;max-width:68ch}
+button{font:600 15px/1.2 Barlow,sans-serif;color:var(--ink);background:var(--bg);border:1px solid var(--line);border-radius:4px;min-height:44px;padding:8px 13px;cursor:pointer}
+button:hover{border-color:var(--ink)}:focus-visible{outline:3px solid var(--hot);outline-offset:2px}
+button[aria-pressed=true]{background:var(--deep);color:#fff;border-color:var(--deep)}
+#app{display:grid;grid-template-columns:minmax(0,1fr) 380px;height:max(640px,100vh)}
+#map{position:relative;background:#fff;overflow:hidden}
+canvas{position:absolute;inset:0;width:100%;height:100%;touch-action:none;cursor:grab;display:block}canvas:active{cursor:grabbing}
+#zoom{position:absolute;right:12px;top:12px;display:grid;gap:6px}#zoom button{width:44px;padding:0;font-size:20px;background:#fff;color:#1b1412;border-color:#8a7f79}
+#bar{position:absolute;left:12px;bottom:12px;background:rgba(255,255,255,.9);color:#1b1412;padding:5px 9px;font:600 13px "Barlow Semi Condensed",sans-serif;pointer-events:none}#bar i{display:block;height:5px;border:1.5px solid #1b1412;border-top:0}
+#v3{position:absolute;inset:0;display:none;background:#173f3e;overflow:hidden}#v3 canvas{position:absolute}.on3 #v3{display:block}.on3 #c,.on3 #bar{display:none}
+.lab span{position:absolute;left:0;top:0;pointer-events:none;white-space:nowrap;font:600 15px/20px "Barlow Semi Condensed","Arial Narrow",sans-serif;color:#1b1412;text-shadow:0 0 3px #fff,0 0 3px #fff,0 0 5px #fff,0 0 5px #fff}.lab .w{color:#0b4f78;font-style:italic}.lab .f{color:#8a0e12;font-size:13px}.lab .s{font-size:19px;font-weight:700}
+#mode{position:absolute;left:12px;top:12px;display:flex}#mode button{border-radius:0;border-color:#8a7f79;background:#fff;color:#1b1412}#mode button+button{border-left:0}#mode button[aria-pressed=true]{background:#b5301c;color:#fff}
+#deep{position:absolute;left:12px;bottom:12px;display:none;background:rgba(255,255,255,.94);color:#1b1412;padding:9px 13px 5px;font-size:14px;line-height:1.35;max-width:calc(100% - 80px)}.on3 #deep{display:block}#deep label{font-weight:600;display:block}#deep input{width:240px;max-width:100%;height:36px;margin:0;accent-color:#12403f;display:block}
+#north{z-index:1;position:absolute;right:14px;bottom:14px;width:44px;height:44px;border-radius:50%;background:#fff;color:#1b1412;display:none;place-items:center}.on3 #north{display:grid}#north i{font:700 15px/1 "Barlow Semi Condensed",sans-serif;display:grid;justify-items:center}#north i::before{content:"";border:6px solid transparent;border-top:0;border-bottom:11px solid #b5301c;margin-bottom:2px}
+#grip{display:none;position:absolute;left:0;top:0;width:120px;background:#b5301c;color:#fff;border-color:#fff;touch-action:none;cursor:move;z-index:2}
+#cutbox{position:absolute;left:0;right:0;bottom:0;display:none;background:rgba(255,255,255,.96);color:#1b1412;padding:9px 12px;font-size:14px;line-height:1.35;z-index:3}.sl #cutbox{display:block}.sl #deep,.sl #bar{display:none}.on3.sl #north{bottom:auto;top:176px;right:12px}
+#cutbox .ctl{display:flex;flex-wrap:wrap;gap:4px 18px;align-items:center}#cutbox label{font-weight:600;flex:1 1 150px;max-width:280px}#cutbox input{display:block;width:100%;height:30px;margin:0;accent-color:#b5301c}#like{display:flex;gap:4px;align-items:center;font-weight:600}#like button{min-height:40px;min-width:40px;padding:4px;background:#fff;color:#1b1412;border-color:#8a7f79}
+#strip{overflow-x:auto;margin-top:6px}#strip canvas{position:static;display:block;width:100%;min-width:680px;height:auto;touch-action:pan-x;cursor:crosshair}.on3 #strip{display:none}#cutbox p{margin:5px 0 0;max-width:none}#msl{margin-left:8px;border-left:1px solid #8a7f79!important}
+#load{position:absolute;inset:0;display:grid;place-content:center;color:#1b1412;font-size:18px;background:#fff}
+#side{border-left:1px solid var(--line);overflow-y:auto;padding:22px 20px 30px}
+#side header p{color:var(--soft);margin:.5em 0 1em}
+#info{background:var(--deep);color:#fff;padding:15px 18px;margin:0 -20px 16px;min-height:178px}#info h3{display:flex;gap:10px;align-items:start}#info p{margin:.45em 0;font-size:15.5px}#info small{font-size:14px;color:#c5dcd8;display:block}
+.sw{flex:none;width:30px;height:20px;border:1px solid #1b1412;display:inline-block;margin-top:1px}
+.row{display:flex;flex-wrap:wrap;gap:6px;margin:8px 0 16px}.row button{font-size:14px;padding:7px 10px}
+#key h3{font-size:16px;margin:16px 0 4px}#key button{display:grid;grid-template-columns:30px 44px minmax(0,1fr);gap:9px;align-items:center;width:100%;border:0;border-radius:0;text-align:left;padding:5px 4px;font-weight:400;min-height:36px;background:none}#key button:hover{background:color-mix(in srgb,var(--ink) 9%,transparent)}#key button[aria-pressed=true]{background:var(--deep);color:#fff}#key b{font-family:"Barlow Semi Condensed",sans-serif}#key .sw{margin:0}
+.band{padding:clamp(30px,4vw,60px) max(5vw,16px)}.in{max-width:1240px;margin:auto}
+#sec{background:#f1ddc9;color:#1b1412}#sec button{background:none;color:#1b1412;border-color:#8b6f5b}#sec button[aria-pressed=true]{background:var(--deep);color:#fff}
+.scroll{overflow-x:auto}#cut svg{display:block;width:100%;min-width:820px;height:auto;cursor:crosshair}
+#where{min-height:3em;font-weight:600}
+.two{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,400px),1fr));gap:34px 56px}.two li{margin:.55em 0}.two ul,.two ol{padding-left:1.15em;margin:.6em 0}
+#ask{background:var(--deep);color:#fff}
+.tour{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr));gap:26px 40px;margin-top:20px}.tour p{margin:.4em 0 .8em}
+@media(max-width:900px){#app{display:block;height:auto}#map{height:min(76vh,760px)}#side{border:0;overflow:visible}}
+@media(max-width:900px) and (min-width:600px){#key{columns:2;column-gap:24px}#key section{break-inside:avoid}#key section:nth-child(2){break-inside:auto}}
+</style></head><body>
+<main>
+<div id="app">
+ <div id="map"><canvas id="c" tabindex="0" aria-label="Geologic map. Drag to move, scroll or pinch to zoom, tap a color to identify the rock. Arrow keys move and plus or minus zooms."></canvas><div id="v3" tabindex="0" role="img" aria-label="The map in 3D. Drag to turn, scroll or pinch to zoom, right-drag or two fingers to move. Arrow keys turn it."><div id="north" aria-hidden="true"><i>N</i></div></div>
+  <div id="deep"><label for="see">See through the ground</label><input id="see" type="range" min="0" max="100" value="0"><span>True scale, nothing stretched upward</span></div>
+  <div id="mode" role="group" aria-label="View"><button id="m2" aria-pressed="true">Flat map</button><button id="m3" aria-pressed="false">3D</button><button id="msl" aria-pressed="false">Slice</button></div>
+  <div id="cutbox"><div class="ctl"><label for="cpos">Move<input id="cpos" type="range" min="0" max="1000" value="500"></label><label for="cang">Turn<input id="cang" type="range" min="0" max="180" value="0"></label><div id="like" role="group" aria-label="Match a published section">Match his: <button data-n="A">A</button><button data-n="B">B</button><button data-n="C">C</button><button data-n="D">D</button></div></div><div id="strip"><canvas id="sc"></canvas></div><p id="cnote"></p></div><div id="load">Loading the map…</div>
+  <div id="zoom"><button id="zi" aria-label="Zoom in">+</button><button id="zo" aria-label="Zoom out">−</button><button id="zf" aria-label="Show the whole map">⤢</button></div><div id="bar"><span></span><i></i></div></div>
+ <div id="side">
+  <header><h1>Geologic map of the Abiquiú quadrangle</h1><p>Rio Arriba County, New Mexico. Redrawn from <a href="https://pubs.usgs.gov/sim/2998/">Florian Maldonado’s 2008 USGS map</a>, using his own digital lines.</p></header>
+  <div id="info" aria-live="polite"></div>
+  <div class="row" id="lay" role="group" aria-label="Layers"></div>
+  <div id="key"></div>
+ </div>
+</div>
+<section class="band"><div class="in"><h2>Six places to look</h2><div class="tour" id="tour"></div></div></section>
+<section class="band" id="sec"><div class="in"><h2>Under the ground</h2><p>These are Maldonado’s four cross sections, at true scale with no vertical stretch. Below the surface they are his interpretation, not something measured. He thickened the young surface deposits so they show. Gray is Paleozoic and Mesozoic rock, not divided. Move along a section to find the spot on the map. In the 3D view, slide “See through the ground” to see all four in place.</p><div class="row" id="cuts" role="group" aria-label="Cross sections"></div><div id="where"></div><div class="scroll" id="cut"></div></div></section>
+<section class="band"><div class="in two">
+<div><h2>What’s his, what’s mine</h2><ul>
+<li><b>Maldonado’s:</b> every rock boundary, fault, dike, dip and sample point, 598 colored areas in all, from the map files the USGS published with SIM 2998. Unit thicknesses and ages come from his pamphlet unless noted.</li>
+<li><b>Added:</b> shaded relief from current USGS elevation data, and the 1953 USGS topographic base that came with his files.</li>
+<li><b>Mine:</b> the colors, the plain-language descriptions, and the lettering. River terraces go from pale (low, young) to dark brown (high, old). “His colors” switches back to the published palette.</li>
+<li><b>Stripes</b> mean two units together, such as basalt rubble over Ojo Caliente Sandstone, where he couldn’t map them apart.</li>
+<li><b>Simplified:</b> line positions are rounded to the nearest meter. Fault names and place names are placed by eye. His six fault-dip arrows and the dot patterns on loose sediment are left out.</li>
+<li><b>In 3D:</b> heights are USGS elevations, drawn from a 20 m grid, so narrow slots and small cliffs are softened. The plain sides of the block are not mapped geology. The cross sections stand on his section lines and are trimmed at today’s ground, which differs from his drawn surface by about 10 m in most places and about 25 m on section C.</li>
+<li><b>The slice is my model, not his.</b> He drew four sections. Between them I estimated five layers, bending them as little as possible while matching his sections, his mapped contacts and his faults. To test it, I hid each of his sections in turn and predicted it from the rest. The layers came out typically 90 to 140 m too high or low. Fault slopes come from the nearest fault he drew in section, or 70° if none is close. Lava thickness is estimated from the height of the lava’s mapped edges.</li>
+<li><b>Accuracy:</b> he worked mostly from 1:40,000 air photos with ground checks, so zooming in doesn’t make a line more certain.</li></ul></div>
+<div><h2>Newer than the map</h2><ul>
+<li><b>Names.</b> <a href="https://geoinfo.nmt.edu/publications/periodicals/nmg/31/n1/nmg_v31_n1_p3.pdf">Maldonado and Kelley (2009)</a> formally split the old “lower Abiquiú Formation” off as the Ritito Conglomerate. This map already draws it that way.</li>
+<li><b>Fault speed.</b> <a href="https://pubs.usgs.gov/publication/70187396">A 2013 follow-up study</a> covering this area estimates 16 to 42 m of vertical slip per million years, generally less toward the embayment. I read its abstract, not the paper.</li>
+<li><b>The Pleistocene got longer.</b> He started it at 1.8 million years. It has been <a href="https://ui.adsabs.harvard.edu/abs/2010JQS....25...96G/abstract">2.58 million since 2009</a>, so the roughly 2-million-year-old Tschicoma dacite would no longer count as Pliocene.</li>
+<li><b>The Yellowstone ash.</b> His pamphlet gives both 640,000 and 620,000 years. <a href="https://pubs.usgs.gov/publication/70156027">A 2015 study</a> gives 631,300 ± 4,300.</li>
+<li><b>Not checked.</b> I didn’t find a newer map of this whole quadrangle, but that was a quick search. I found two later studies of the faults here, from 2019 and 2021, and couldn’t read either.</li></ul></div></div></section>
+<section class="band" id="ask"><div class="in two"><div><h2>What isn’t settled</h2><ul>
+<li><b>Cerrito Blanco.</b> Maldonado has it as a gravity slide. He mapped its base as a low-angle fault and offers five lines of evidence.</li>
+<li><b>The Cañones fault.</b> He has it moving 2 km sideways, from the Red Wash dike. A 2013 study cited on <a href="geology-red-wash-canyon.html">the Red Wash page</a> has 118 m the other way.</li></ul></div>
+<div><h2>Slips in the source map</h2><ul>
+<li>On section D, the printed meter and foot scales disagree by about 150 m. The meter scale puts Lobato Mesa roughly 100 m too low. I set the section to the real ground surface instead.</li>
+<li>In two small patches, the printed sheet and the digital file disagree. One, at the north edge about 6.3 km from the west side, is Abiquiú Formation on paper and Ritito in the file. The other, in the hills about 2 km in from the east edge, is Chama–El Rito on paper and Ojo Caliente in the file. This map follows the file.</li></ul></div></div></section>
+<section class="band"><div class="in"><p>Source map: Maldonado, F., 2008, Geologic map of the Abiquiu quadrangle, Rio Arriba County, New Mexico: U.S. Geological Survey Scientific Investigations Map 2998, scale 1:24,000, with a 21-page pamphlet. This redrawing was made by Claude and has not been reviewed by the USGS or by Maldonado.</p></div></section>
+</main>
+<script>var CW_VERSION = '2026-12-30 · geology-abiquiu-map'; try { console.log('Curious Woods · ' + document.title + ' · ' + CW_VERSION); } catch (e) {}</script>
+<script src="geology-abiquiu-map/units.js"></script><script src="geology-abiquiu-map/map.js"></script>
+<script>{
+const $=i=>document.getElementById(i),cv=$('c'),c=cv.getContext('2d'),I={};let V=null,G,dem,v={k:.06,x:0,y:0,u:1,w:1,h:1},picked=null,raf=0;
+const o={shade:1,topo:1,contacts:1,faults:1,labels:1,places:1,dips:0,samples:0,sections:0,fade:0,his:0,sel:null,sec:null,at:null};
+const LAY=[['shade','Relief'],['topo','Topo lines'],['labels','Unit symbols'],['places','Names'],['faults','Faults'],['contacts','Contacts'],['dips','Dips'],['samples','Samples'],['sections','Section lines'],['fade','Fade young cover'],['his','His colors']];
+const TOUR=[['The edge of the plateau','The Cañones fault clips the northwest corner. West of it is the Colorado Plateau; east of it the ground dropped into the Rio Grande rift.',[0,0,2600,2200],['Pcu','TRcu','Je','Jt'],.7,.6],
+['A mountain out of place','Cerrito Blanco is a hard slab about 3.5 km long. It sits on older rock, across a nearly flat fault, with teeth on the line marking the slab side.',[3900,1300,5700,5000],['Ttoc'],-.9,.42],
+['A wall of basalt','The Cerrito de la Ventana dike is 3 m wide at most and about 19.6 million years old. It dates the rocks it cuts: they must be older.',[1700,0,5800,4000],['Tcd'],.2,.6],
+['An upside-down valley','El Alto Basalt flowed down a valley about 2.9 million years ago. The hills around it wore away and the valley floor became Mesa de Abiquiú. The ticked line is a set of cracks 3.5 km long, some a meter wide, where the rim may one day slide.',[3400,3900,6900,9000],['Teb'],1.0,.42],
+['Old river levels','Each terrace is an old level the Chama and its side streams left behind as they cut down. The highest is about 215 m above the river.',[0,1300,11233,7200],Object.keys(U).filter(k=>U[k].g=='T')],
+['The gray badlands','The pale Abiquiú Formation is full of volcanic ash and pebbles. The orange Ritito gravel below it has none. Its stones washed down from the Tusas Mountains to the north.',[2200,0,11233,3600],['Ta','Trc']]];
+const draw=()=>{if(!raf)raf=requestAnimationFrame(()=>{raf=0;if(!G)return;if(V?.on){V.paint();return}drawMap(c,G,I,v,o);if(C){drawCut();strip()}const m=[5000,2000,1000,500,200,100,50].find(m=>m*v.k/v.u<150)||50;$('bar').firstChild.textContent=m>=1000?m/1000+' km':m+' m';$('bar').lastChild.style.width=m*v.k/v.u+'px'})};
+let SL=null,C=null;const room=()=>C?Math.max(v.h*.35,v.h-$('cutbox').offsetHeight*v.u):v.h;const clampV=()=>{const K=Math.min(v.w/G.w,room()/G.h);v.k=Math.max(K*.9,Math.min(1.6*v.u,v.k));const mx=v.w*.5,my=v.h*.5;v.x=Math.min(mx,Math.max(v.w-mx-G.w*v.k,v.x));v.y=Math.min(my,Math.max(room()-my-G.h*v.k,v.y))};
+const fit=(b=[-150,-150,G.w+150,G.h+150])=>{const vh=room();v.k=Math.min(v.w/(b[2]-b[0]),vh/(b[3]-b[1]));v.x=v.w/2-(b[0]+b[2])/2*v.k;v.y=vh/2-(b[1]+b[3])/2*v.k;clampV();draw()};
+const zoom=(f,x=v.w/2,y=v.h/2)=>{const k=v.k;v.k*=f;const K=Math.min(v.w/G.w,v.h/G.h);v.k=Math.max(K*.9,Math.min(1.6*v.u,v.k));f=v.k/k;v.x=x-(x-v.x)*f;v.y=y-(y-v.y)*f;clampV();draw()};
+const chip=(s,his=o.his)=>{const b=base(s),f=his?'m':'c';return `<span class="sw" style="background:${b[1]?`repeating-linear-gradient(135deg,${U[b[0]][f]} 0 5px,${U[b[1]][f]} 5px 8px)`:U[b[0]][f]}"></span>`};
+const unitHTML=(s,foot='')=>base(s).map((b,i)=>{const q=U[b];return (i?'<p>Mapped together with:</p>':'')+`<h3>${chip(b)}<span>${q.n}</span></h3><small>${sym(b)} · ${q.a}${q.t?' · '+q.t+(/thick|wide|exposed|given/.test(q.t)?'':' thick'):''}</small><p>${q.d}</p>${q.w?`<p>${q.w}</p>`:''}`}).join('')+(s.includes('?')?'<p>Maldonado put a question mark on this one.</p>':'')+foot;
+const intro=()=>$('info').innerHTML=V?.on?'<h3>The map on real ground</h3><p>Drag to turn it, and scroll or pinch to zoom. Right-drag or use two fingers to move. Tap a color to identify it. Slide “See through the ground” to find Maldonado’s four cross sections standing where he drew them.</p>':'<h3>Tap a color to see what it is</h3><p>Drag to move, and scroll or pinch to zoom. The oldest rocks are in the northwest corner. Younger layers fill the rift to the southeast, and basalt caps the mesas in the south.</p>';
+const keys=()=>{$('key').innerHTML=GROUPS.map(([g,t])=>`<section><h3>${t}</h3>${Object.entries(U).filter(([,q])=>q.g==g).map(([k,q])=>`<button data-k="${k}" aria-pressed="${!!o.sel?.includes(k)}">${chip(k)}<b>${sym(k)}</b><span>${q.n}</span></button>`).join('')}</section>`).join('')};
+const lays=()=>{$('lay').innerHTML=LAY.map(([k,t])=>`<button id="l-${k}" data-l="${k}" aria-pressed="${!!o[k]}">${t}</button>`).join('')};
+const elev=(x,y)=>{if(!dem)return null;const i=Math.min(dem.width-1,Math.max(0,x/G.w*dem.width|0)),j=Math.min(dem.height-1,Math.max(0,y/G.h*dem.height|0)),p=(j*dem.width+i)*4;return(dem.data[p]*256+dem.data[p+1])/10};
+let last3=null;const sc=$('sc'),sx=sc.getContext('2d');
+const lineEnds=()=>SL.ends(C.x,C.y,C.a);
+const sliders=()=>{const e=lineEnds(),A=((C.a%Math.PI)+Math.PI)%Math.PI,n=[-Math.sin(A),Math.cos(A)],p=[[0,0],[G.w,0],[0,G.h],[G.w,G.h]].map(q=>q[0]*n[0]+q[1]*n[1]),lo=Math.min(...p),hi=Math.max(...p);$('cang').value=A*180/Math.PI;$('cpos').value=((C.x*n[0]+C.y*n[1])-lo)/(hi-lo)*1000;return{A,n,lo,hi}};
+const note=S=>{const far=S.far.reduce((t,f)=>t+f[1]-f[0],0),d=(q=>['north','northeast','east','southeast','south','southwest','west','northwest'][Math.round(((q*180/Math.PI+90)%360+360)%360/45)%8]);const A=Math.atan2(S.d-S.b,S.c-S.a);$('cnote').innerHTML=`<b>${d(A+Math.PI)} to ${d(A)}, ${(S.L/1000).toFixed(1)} km, true scale.</b> The ribbon on top is Maldonado’s mapping. Everything below it is my estimate between his four sections${far>300?'; white hatching is more than 2 km from any of them, so mostly guesswork':''}.`.replace(/^<b>./,m=>m.toUpperCase())};
+const strip=()=>{let[a,b,c1,d]=lineEnds();if(a>c1+1||Math.abs(a-c1)<=1&&b>d)[a,b,c1,d]=[c1,d,a,b];const S=SL.cutAt(a,b,c1,d),r=sc.clientWidth||700,w=Math.round(r*v.u),h=Math.round(w*(2620-BOT)/S.L);if(sc.width!=w||sc.height!=h){sc.width=w;sc.height=h}SL.draw(sx,S,w,h,{his:o.his,u:v.u});last3=S;note(S)};
+const drawCut=()=>{if(!SL||!C||V?.on)return;const[a,b,e,d]=lineEnds(),X=x=>x*v.k+v.x,Y=y=>y*v.k+v.y,u=v.u;c.setTransform(1,0,0,1,0,0);c.setLineDash([]);for(const[w,k]of[[7,'#fff'],[3.4,'#b5301c']]){c.lineWidth=w*u;c.strokeStyle=k;c.beginPath();c.moveTo(X(a),Y(b));c.lineTo(X(e),Y(d));c.stroke()}for(const f of[.12,.5,.88]){const x=X(a+(e-a)*f),y=Y(b+(d-b)*f);c.beginPath();c.arc(x,y,(f==.5?13:10)*u,0,7);c.fillStyle=f==.5?'#b5301c':'#fff';c.fill();c.lineWidth=3*u;c.strokeStyle=f==.5?'#fff':'#b5301c';c.stroke()}};
+const cutNow=()=>{sliders();if(V?.on)V.reface();else{draw()}};
+const setC=q=>{C={x:q.x,y:q.y,a:q.a};cutNow()};
+const settle=()=>{const[a,b,e,d]=lineEnds();C.x=(a+e)/2;C.y=(b+d)/2;cutNow()};
+const slicing=async on=>{if(!G||busy||!!SL&&!!C==on)return;if(on){$('msl').textContent='Loading…';try{if(!window.makeSlicer){await js('geology-abiquiu-map/slice.js');const[l,k,s,m]=await Promise.all([img('geology-abiquiu-map/layers.png'),img('geology-abiquiu-map/caps.png'),img('geology-abiquiu-map/surface.png'),fetch('geology-abiquiu-map/model.json').then(r=>r.json())]);SL0=makeSlicer(G,m,{layers:l,caps:k,surface:s},elev)}SL=SL0;C={x:G.w/2,y:6100,a:0};settle();$('map').classList.add('sl');o.sel=null;$('info').innerHTML='<h3>Slice the map anywhere</h3><p>Drag the red cut across the map, or use the sliders to move and turn it. Tap a layer to see what it is. A, B, C and D line the cut up with Maldonado’s published sections, so you can compare.</p>';keys();$('see').value=0;V?.clear(0);if(V?.on)hook()}catch(e){console.error(e);SL=C=null}$('msl').textContent='Slice'}else{C=null;SL=null;$('map').classList.remove('sl');V?.slice(null);intro()}$('msl').setAttribute('aria-pressed',!!C);draw();if(!V?.on)requestAnimationFrame(()=>requestAnimationFrame(()=>fit()))};
+let SL0=null;const hook=()=>{V.slice({S:SL,get:()=>C,set:setC,done:settle,changed:S=>{last3=S;note(S)}});V.sliceView()};
+$('msl').onclick=()=>slicing(!C);
+$('cpos').oninput=e=>{const t=e.target.value,{A,n,lo,hi}=sliders();e.target.value=t;const p=lo+(hi-lo)*Math.min(.985,Math.max(.015,t/1000)),cx=G.w/2,cy=G.h/2,q=p-(cx*n[0]+cy*n[1]);let x=cx+n[0]*q,y=cy+n[1]*q;const g=SL.ends(x,y,A);x=(g[0]+g[2])/2;y=(g[1]+g[3])/2;C={x,y,a:A};if(V?.on)V.reface();else draw()};
+$('cang').oninput=e=>{C.a=e.target.value*Math.PI/180;if(V?.on)V.reface();else draw()};$('cang').onchange=$('cpos').onchange=()=>settle();
+$('like').onclick=e=>{const S=G.sec.find(s=>s.n==e.target.dataset.n);if(!S)return;const[a,b,q,d]=S.l;C={x:(a+q)/2,y:(b+d)/2,a:Math.atan2(d-b,q-a)};settle();if(V?.on)V.sliceView()};
+sc.onclick=e=>{const r=sc.getBoundingClientRect(),s=(e.clientX-r.left)/r.width*last3.L,z=2620-(e.clientY-r.top)/r.height*(2620-BOT),u=last3.unit(s,z);if(u){const q=last3.gz(s)-z;pick3(null,null,base(u)[0],q<0?'Mapped at the surface here':`${Math.round(q/10)*10} m below the surface in this model`)}};
+// dragging the cut on the flat map
+let gr=null;const grabCut=p=>{if(!C||V?.on)return 0;const[a,b,e,d]=lineEnds(),X=x=>x*v.k+v.x,Y=y=>y*v.k+v.y,q=f=>Math.hypot(X(a+(e-a)*f)-p[0],Y(b+(d-b)*f)-p[1]);if(Math.min(q(.12),q(.88))<24*v.u){gr={t:1,f:q(.12)<q(.88)?Math.PI:0};return 1}const n=[-Math.sin(C.a),Math.cos(C.a)],D=(p[0]-X(C.x))*n[0]+(p[1]-Y(C.y))*n[1];if(Math.abs(D)<20*v.u){gr={t:0,p,x:C.x,y:C.y,n};return 1}return 0};
+const dragCut=p=>{if(gr.t)C.a=Math.atan2((p[1]-v.y)/v.k-C.y,(p[0]-v.x)/v.k-C.x)+gr.f;else{const d=((p[0]-gr.p[0])*gr.n[0]+(p[1]-gr.p[1])*gr.n[1])/v.k;C.x=Math.min(G.w-150,Math.max(150,gr.x+gr.n[0]*d));C.y=Math.min(G.h-150,Math.max(150,gr.y+gr.n[1]*d))}cutNow()};
+const near=()=>V?.on?12:v.u/v.k*14;
+const hit=(px,py)=>ident((px-v.x)/v.k,(py-v.y)/v.k);
+const ident=(x,y)=>{c.setTransform(1,0,0,1,0,0);
+ if(o.samples){const s=G.pts.filter(p=>p.t=='s').map(p=>[Math.hypot(p.x-x,p.y-y),p]).sort((a,b)=>a[0]-b[0])[0];if(s[0]<(V?.on?70:near())){$('info').innerHTML=`<h3>Sample ${s[1].n}</h3><p>${AGES[s[1].n]||'Maldonado’s pamphlet gives no age for this sample.'}</p>`;return}}
+ const d=G.lines.filter(l=>l.k=='dike').find(l=>{c.lineWidth=V?.on?50:12*v.u/v.k;return c.isPointInStroke(l.P,x,y)});
+ const p=d?null:G.polys.find(p=>c.isPointInPath(p.P,x,y,'evenodd'));if(!d&&!p){o.sel=null;intro();keys();draw();return}
+ const s=d?d.t:p.u,e=elev(x,y),lat=36.25-y/G.h*.125,lon=106.375-x/G.w*.125+.0006;o.sel=[base(s=='Tcd?'?'Tcd?':s)[0],...base(s).slice(1)];if(p&&p.b[1])o.sel=[p.b[1]];
+ $('info').innerHTML=unitHTML(s,`<small>${lat.toFixed(4)}° N, ${lon.toFixed(4)}° W${e?` · ${Math.round(e).toLocaleString()} m (${(Math.round(e*3.28084/10)*10).toLocaleString()} ft)`:''}</small>`);keys();draw()};
+const pt=new Map();let moved=0,last=null;const P=e=>{const r=cv.getBoundingClientRect();return[(e.clientX-r.left)*v.u,(e.clientY-r.top)*v.u]};
+cv.addEventListener('pointerdown',e=>{cv.setPointerCapture(e.pointerId);if(!pt.size){moved=0;if(G&&grabCut(P(e)))moved=99}else gr=null;pt.set(e.pointerId,P(e))});
+cv.addEventListener('pointermove',e=>{if(!pt.has(e.pointerId))return;const a=pt.get(e.pointerId),b=P(e);if(gr){dragCut(b);pt.set(e.pointerId,b);return}if(pt.size==1){v.x+=b[0]-a[0];v.y+=b[1]-a[1];moved+=Math.hypot(b[0]-a[0],b[1]-a[1])}else{const q=[...pt].find(([i])=>i!=e.pointerId)[1],d0=Math.hypot(a[0]-q[0],a[1]-q[1]),d1=Math.hypot(b[0]-q[0],b[1]-q[1]);moved=99;v.x+=(b[0]-a[0])/2;v.y+=(b[1]-a[1])/2;if(d0>5)zoom(d1/d0,(b[0]+q[0])/2,(b[1]+q[1])/2)}pt.set(e.pointerId,b);if(G){clampV();draw()}});
+const up=e=>{if(gr){gr=null;settle()}if(pt.delete(e.pointerId)&&e.type=='pointerup'&&!pt.size&&moved<7*v.u&&G)hit(...P(e))};cv.addEventListener('pointerup',up);cv.addEventListener('pointercancel',up);
+cv.addEventListener('wheel',e=>{if(!G)return;e.preventDefault();zoom(Math.exp(-Math.max(-120,Math.min(120,e.deltaY))*.0022),...P(e))},{passive:false});
+cv.addEventListener('keydown',e=>{const s=70*v.u,m={ArrowLeft:[s,0],ArrowRight:[-s,0],ArrowUp:[0,s],ArrowDown:[0,-s]}[e.key];if(!G)return;if(m){v.x+=m[0];v.y+=m[1];clampV();draw();e.preventDefault()}else if(e.key=='+'||e.key=='=')zoom(1.4);else if(e.key=='-')zoom(1/1.4);else if(e.key=='Enter')hit(v.w/2,v.h/2)});
+$('zi').onclick=()=>V?.on?V.zoom(1.4):zoom(1.5);$('zo').onclick=()=>V?.on?V.zoom(1/1.4):zoom(1/1.5);$('zf').onclick=()=>{o.sel=null;intro();keys();if(V?.on){V.home();draw()}else fit()};
+const js=s=>new Promise((y,n)=>{const e=document.createElement('script');e.src=s;e.onload=y;e.onerror=n;document.head.append(e)});let busy=0,lab=1;
+const pick3=(x,y,u,where)=>{if(u){o.sel=[u];$('info').innerHTML=unitHTML(u,`<small>${where}</small>`);keys();draw()}else ident(x,y)};
+const mode=async on=>{if(busy||!G||!!V?.on==on)return;if(on){$('m3').textContent='Loading…';busy=1;try{if(!window.THREE){await js('geology-abiquiu-map/three.min.js');await js('geology-abiquiu-map/OrbitControls.js');await js('geology-abiquiu-map/view3d.js')}$('map').classList.add('on3');lab=o.labels;o.labels=0;if(!V)V=make3D($('v3'),G,I,elev,o,pick3);V.on=1;V.size();lays();if(C){V.clear(0);hook()}draw()}catch(e){console.error(e);$('map').classList.remove('on3');o.labels=lab;V=null;$('info').innerHTML='<h3>3D didn’t start</h3><p>This browser or device couldn’t draw the 3D view. The flat map has everything else.</p>'}busy=0;$('m3').textContent='3D'}else{V.on=0;V.slice(null);$('map').classList.remove('on3');o.labels=o.labels||lab;lays();size();draw()}
+ $('m2').setAttribute('aria-pressed',!V?.on);$('m3').setAttribute('aria-pressed',!!V?.on);if(!o.sel&&!C)intro()};
+$('m2').onclick=()=>mode(false);$('m3').onclick=()=>mode(true);$('see').oninput=e=>V?.clear(e.target.value/100);
+$('v3').onkeydown=e=>{const m={ArrowLeft:[-.12,0],ArrowRight:[.12,0],ArrowUp:[0,-.08],ArrowDown:[0,.08]}[e.key];if(m){V.turn(...m);e.preventDefault()}else if(e.key=='+'||e.key=='=')V.zoom(1.3);else if(e.key=='-')V.zoom(1/1.3)};
+const ro3=new ResizeObserver(()=>V?.on&&V.size());ro3.observe($('map'));addEventListener('hashchange',()=>{if(location.hash=='#3d')mode(true);if(location.hash=='#slice')mode(true).then(()=>slicing(true))});
+$('lay').onclick=e=>{const k=e.target.dataset.l;if(!k||!G)return;o[k]=o[k]?0:1;e.target.setAttribute('aria-pressed',!!o[k]);if(k=='his'){keys();cut(o.sec||'B',1)}draw()};
+$('key').onclick=e=>{const b=e.target.closest('[data-k]');if(!b||!G)return;const k=b.dataset.k,off=o.sel?.length==1&&o.sel[0]==k;o.sel=off?null:[k];off?intro():$('info').innerHTML=unitHTML(k);$('key').querySelectorAll('button').forEach(q=>q.setAttribute('aria-pressed',!off&&q==b));draw()};
+$('tour').innerHTML=TOUR.map((t,i)=>`<div><h3>${t[0]}</h3><p>${t[1]}</p><button data-t="${i}">Show on the map</button></div>`).join('');
+$('tour').onclick=e=>{const t=TOUR[e.target.dataset.t];if(!t||!G)return;o.sel=t[3];o.sec=o.at=null;keys();$('info').innerHTML=`<h3>${t[0]}</h3><p>${t[1]}</p>`;$('app').scrollIntoView({behavior:matchMedia('(prefers-reduced-motion:reduce)').matches?'auto':'smooth'});if(V?.on){V.focus(t[2],t[4],t[5]);draw()}else fit(t[2])};
+let cur='B';const cut=(n,quiet)=>{cur=n;const S=G.sec.find(s=>s.n==n);$('cut').innerHTML=sectionSVG(S,{his:o.his});$('cuts').innerHTML=G.sec.map(s=>`<button data-s="${s.n}" aria-pressed="${s.n==n}">${s.n} to ${s.n}′</button>`).join('');if(!quiet){o.sec=n;o.sections=1;o.at=null;lays();draw()}
+ $('where').textContent={A:'West to east, just south of Abiquiú village.',B:'Northwest to southeast, from the Cañones fault through Cerrito Blanco and Mesa de Abiquiú.',C:'West to east, north of the river. The faults step the layers down toward the east.',D:'South to north, from Lobato Mesa across the Chama.'}[n];
+ const g=$('cut').querySelector('svg');g.onpointermove=e=>{const m=g.getScreenCTM().inverse(),x=m.a*e.clientX+m.e;if(x<0||x>S.L)return;o.sec=n;o.sections=1;o.at=x/S.L;$('l-sections').setAttribute('aria-pressed',true);g.querySelector('.cur').innerHTML=`<path d="M${x} 150V1800" stroke="#c4161c" stroke-width="14"/>`;const u=e.target.dataset?.u;const[a,b,d,f]=S.l,ex=elev(a+(d-a)*o.at,b+(f-b)*o.at);$('where').textContent=`${(x/1000).toFixed(1)} km from ${n}, ground at ${Math.round(ex).toLocaleString()} m.`+(u?` Pointing at ${U[u].n}.`:'');draw()}};
+$('cuts').onclick=e=>e.target.dataset.s&&G&&cut(e.target.dataset.s);
+const size=()=>{const r=cv.getBoundingClientRect(),u=Math.min(2,devicePixelRatio||1),w=Math.round(r.width*u),h=Math.round(r.height*u);if(!w||w==v.w&&h==v.h)return;const cx=(v.w/2-v.x)/v.k,cy=(v.h/2-v.y)/v.k,first=v.w<2;cv.width=v.w=w;cv.height=v.h=h;v.k*=u/v.u;v.u=u;if(G){if(first)fit();else{v.x=w/2-cx*v.k;v.y=h/2-cy*v.k;clampV();draw()}}};
+const ro=new ResizeObserver(size);ro.observe(cv);intro();keys();lays();
+const img=s=>new Promise((y,n)=>{const i=new Image;i.onload=()=>y(i);i.onerror=n;i.src=s});
+(async()=>{try{const[g,h,t,d]=await Promise.all([fetch('geology-abiquiu-map/geo.json').then(r=>{if(!r.ok)throw r.status;return r.json()}),img('geology-abiquiu-map/hs.jpg'),img('geology-abiquiu-map/topo.png'),img('geology-abiquiu-map/dem.png'),...['500','600','700','italic 600'].map(f=>document.fonts.load(f+' 14px "Barlow Semi Condensed"').catch(()=>0))]);
+I.hs=h;I.topo=t;const q=document.createElement('canvas');q.width=d.width;q.height=d.height;const x=q.getContext('2d');x.drawImage(d,0,0);dem=x.getImageData(0,0,d.width,d.height);G=prep(g);size();fit();cut('B',1);$('load').remove();if(location.hash=='#3d')mode(true);if(location.hash=='#slice')mode(true).then(()=>slicing(true)).then(()=>window.sliced=1);window.ready=1;window.dbg={V:()=>V,sl:()=>SL,slicing,C:()=>C,setC,last:()=>last3,mode,v,o,G:()=>G,fit,draw,hit}}catch(e){$('load').textContent='The map data did not load. Reload the page to try again.';console.error(e)}})();
+}</script></body></html>

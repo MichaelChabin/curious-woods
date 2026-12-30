@@ -1,0 +1,90 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8">
+<title>New Mexico's Precambrian surface</title>
+<meta name="claude:search" content="Interactive 3D topographic map of New Mexico with every rock younger than the Precambrian stripped away. Turn it, stretch it upward, peel the cover off with a slider, and tap anywhere for the height of the basement and the thickness of rock above it. Contour lines, below sea level in blues, above it in granite pinks. Also called a basement structure map or depth-to-basement map.">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<link rel="icon" type="image/png" href="../art/icons/geology-nm-precambrian-icon-256.png">
+<link rel="apple-touch-icon" href="../art/icons/geology-nm-precambrian-icon-256.png">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Barlow+Semi+Condensed:ital,wght@0,600;0,700;1,600&family=Barlow:wght@400;600;700&display=swap">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#fff,#1c1420);--ink:light-dark(#21131f,#f6ecee);--soft:light-dark(#66515f,#cbb7c3);--line:light-dark(#dccfd6,#4a3850);--deep:#3b1f52;--hot:light-dark(#b3355c,#ff9db0)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 Barlow,"Segoe UI",sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:"Barlow Semi Condensed","Arial Narrow",sans-serif;line-height:1.08;margin:0;text-wrap:balance}
+h1{font-size:clamp(30px,3vw,40px)}h2{font-size:32px}h3{font-size:20px}
+a{color:inherit;text-underline-offset:3px}p{margin:.5em 0;max-width:68ch}
+button{font:600 15px/1.2 Barlow,sans-serif;color:var(--ink);background:var(--bg);border:1px solid var(--line);border-radius:4px;min-height:44px;padding:8px 13px;cursor:pointer}
+button:hover{border-color:var(--ink)}:focus-visible{outline:3px solid var(--hot);outline-offset:2px}
+button[aria-pressed=true]{background:var(--deep);color:#fff;border-color:var(--deep)}
+#app{display:grid;grid-template-columns:minmax(0,1fr) 370px;height:max(660px,100vh)}
+#map{position:relative;background:#dfe6e6;overflow:hidden;color:#21131f}
+#map canvas{position:absolute;inset:0;display:block;touch-action:none;cursor:grab}#map canvas:active{cursor:grabbing}
+#labs span{position:absolute;left:0;top:0;pointer-events:none;white-space:nowrap;font:600 15px/18px "Barlow Semi Condensed","Arial Narrow",sans-serif;color:#21131f;text-shadow:0 0 3px #fff,0 0 3px #fff,0 0 5px #fff,0 0 6px #fff}
+#labs .b{font-style:italic;color:#0a2f63}#labs .t{font-weight:600;font-size:14px;color:#3a3a3a}
+#labs .t::before{content:"";display:inline-block;width:6px;height:6px;background:#21131f;border:1px solid #fff;margin-right:4px;vertical-align:2px}
+#pin{position:absolute;left:-7px;top:-7px;width:14px;height:14px;border:3px solid #fff;background:#b3355c;border-radius:50%;box-shadow:0 0 0 1.5px #21131f;pointer-events:none;display:none}
+#load{position:absolute;inset:0;display:grid;place-content:center;font-size:18px;background:#dfe6e6}
+#side{border-left:1px solid var(--line);overflow-y:auto;padding:22px 20px 30px}
+#side header p{color:var(--soft);margin:.5em 0 1em}
+#info{background:var(--deep);color:#fff;padding:14px 20px;margin:0 -20px 16px;min-height:190px}
+#info dl{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:3px 12px;margin:8px 0}#info dd{margin:0;text-align:right;font-weight:700;font-variant-numeric:tabular-nums}#info p{margin:.4em 0;font-size:15px}
+label{font-weight:600;display:block;margin:0 0 12px}label output{float:right;font-weight:700}label input{display:block;width:100%;height:32px;margin:0;accent-color:#b3355c}
+.row{display:flex;flex-wrap:wrap;gap:6px;margin:6px 0 16px}.row button{font-size:14px;padding:7px 10px}
+#ramp{height:20px;margin-top:6px;border:1px solid var(--line)}#tick{position:relative;height:24px;font-size:13px;font-variant-numeric:tabular-nums}#tick span{position:absolute;transform:translateX(-50%)}#tick span:first-child{transform:none}#tick span:last-child{transform:translateX(-100%)}
+.pat{display:grid;grid-template-columns:34px minmax(0,1fr);gap:10px;align-items:center;font-size:14.5px;margin:7px 0;line-height:1.3}.pat i{height:22px;border:1px solid #21131f}
+.band{padding:clamp(30px,4vw,60px) max(5vw,16px)}.in{max-width:1240px;margin:auto}
+#tour{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr));gap:26px 40px;margin-top:20px}#tour p{margin:.4em 0 .8em}
+.two{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,400px),1fr));gap:34px 56px}.two li{margin:.55em 0}.two ul{padding-left:1.15em;margin:.6em 0}
+#ask{background:var(--deep);color:#fff}
+@media(max-width:900px){#app{display:block;height:auto}#map{height:min(68vh,700px)}#side{border:0;overflow:visible}}
+</style></head><body>
+<main>
+<div id="app">
+ <div id="map" tabindex="0" role="group" aria-label="3D map. Drag to turn, right-drag or two fingers to move, scroll or pinch to zoom, tap for heights. Arrow keys turn it, plus and minus zoom."><div id="labs" aria-hidden="true"></div><div id="load" role="status">Loading the map…</div></div>
+ <div id="side">
+  <header><h1>New Mexico's Precambrian surface</h1><p>The state as it would look with every younger rock removed, at the heights the old rock sits today.</p></header>
+  <div id="info" aria-live="polite"></div>
+  <label for="strip">Younger rock removed<output id="so"></output><input id="strip" type="range" min="0" max="100" value="100"></label>
+  <label for="ex">Vertical stretch<output id="eo"></output><input id="ex" type="range" min="1" max="15" step="0.5" value="5"></label>
+  <div class="row" id="views" role="group" aria-label="View"></div>
+  <h3>Height above or below sea level, feet</h3><div id="ramp"></div><div id="tick"></div>
+  <p style="font-size:14.5px;margin:0 0 10px">Thin lines every 1,000 ft, bold every 5,000 ft. The white line is sea level: blue below, pink above.</p>
+  <div class="pat"><i style="background:repeating-linear-gradient(45deg,#8a8088 0 3px,#d9d2d6 3px 9px)"></i>A guess: no contour, well or outcrop nearby</div>
+  <div class="pat"><i style="background:radial-gradient(#21131f 2px,#f0ad86 2.4px) 0 0/9px 9px"></i>Younger magma came through here; the surface is carried across</div>
+  <div class="row" id="lay" role="group" aria-label="Show"></div>
+  <p style="font-size:14.5px;margin:-6px 0 0">Wells: teal reached Precambrian rock, white were estimated or stopped short, red were left out.</p>
+ </div>
+</div>
+<section class="band"><div class="in"><h2>Six places to look</h2><div id="tour"></div></div></section>
+<section class="band"><div class="in two">
+<div><h2>Where it comes from</h2><ul>
+<li><b>The buried surface</b> is Ron Broadhead's 2009 structure contour map, from the state geology bureau's <a href="https://doi.org/10.58799/OFR-514">Open-file Report 514</a>. I used his digital contours, faults and well table. The bureau's own <a href="https://geoinfo.nmt.edu/publications/databases/pub.cfm?pub=Data-1">model of the Central High Plains</a> still builds its basement on his contours. </li>
+<li><b>Newer, not used:</b> the USGS published a <a href="https://doi.org/10.3133/dr1220">national basement surface</a> in 2024, on 2.5 km cells. I couldn't tell what it uses for New Mexico, and couldn't reach its data to compare.</li>
+<li><b>Exposed Precambrian rock</b> comes from the state's <a href="https://geoinfo.nmt.edu/publications/maps/geologic/state/">1:500,000 geologic map</a> (2003). There the surface is simply today's ground, from USGS elevation data.</li>
+<li><b>One added well:</b> Fenton Hill, west of the Valles Caldera, where drilling reached Precambrian rock at about 730 m (<a href="https://geoinfo.nmt.edu/publications/periodicals/nmg/13/n3/nmg_v13_n3_p55.pdf">Laughlin, New Mexico Geology, 1991</a>). It isn't in Broadhead's table.</li>
+<li><b>Mine:</b> the smooth surface between his lines, on a 500 m grid. It bends as little as it can, breaks at his faults, and stays below today's ground.</li></ul></div>
+<div><h2>How far to trust it</h2><ul>
+<li><b>How much is known:</b> old rock is at the surface in 2% of the state. A well that reached it stands within 10 km of another 33%. For 57% you are looking at Broadhead’s interpretation of gravity, magnetics, shallower layers and distant wells, and 8% is my guess.</li>
+<li><b>A test:</b> I hid 137 wells, about one in five, and rebuilt the surface. Half the hidden wells came out within 70 ft and nine in ten within 380 ft. The worst missed by 6,900 ft, in Hidalgo County. This tests my filling-in, not Broadhead's map, because he drew his contours from the same wells.</li>
+<li><b>Fenton Hill was a fairer test, and I failed it.</b> Before I added that well, the surface there was about 3,100 ft too deep. Expect errors like that wherever wells are scarce.</li>
+<li><b>The deepest numbers are extrapolated.</b> Broadhead's lowest contour is −20,000 ft. Anything below that is the surface continuing its slope.</li>
+<li><b>Faults are vertical steps,</b> smeared over about 1 km. Real ones slope, and only the faults on his map are here.</li>
+<li><b>Relief shading</b> is never weaker than a 4× stretch, so the shape stays readable at true scale.</li></ul></div>
+</div></section>
+<section class="band" id="ask"><div class="in two">
+<div><h2>What isn’t settled</h2><ul>
+<li><b>The Albuquerque Basin.</b> Here the old rock bottoms out about 28,000 ft (8.6 km) down. A <a href="https://pubs.usgs.gov/publication/70174344">2013 gravity model</a> puts the rift fill at 3 to 5 km. Older layers under the fill make up some of the difference, but maybe not all. I read only the abstract.</li>
+<li><b>Under Taos.</b> A <a href="https://nmgs.nmt.edu/publications/guidebooks/downloads/55/55_p0230_p0243.pdf">2004 paper</a> cites a 1984 estimate of 3 to more than 5 km. A <a href="https://pubs.usgs.gov/publication/70216464">2019 study</a> (I read only the abstract) puts the rift fill at no more than about 2 km, without saying how much older rock lies under it. This map bottoms out at about 11,200 ft (3.4 km) below ground, near the middle. Those studies put the deep part against the mountains.</li>
+<li><b>The Mogollon-Datil volcanic field.</b> There is almost nothing to go on here, so the surface is my guess.</li>
+<li><b>The Jemez Mountains.</b> Only two holes hold the surface here: VC-2B, at 3,527 ft above sea level, and Fenton Hill, near 6,200 ft.</li>
+<li><b>Thrust faults.</b> Where Precambrian rock has been pushed over younger rock, this shows only the top.</li></ul></div>
+<div><h2>Slips in the source, and mine</h2><ul>
+<li>In the San Luis Basin, Broadhead's map prints a 2,000 ft contour inside a 0 ft one, which makes a hump where the basin should be. I first followed it without noticing. I now read it as −2,000 ft, with a lost minus sign, and keep the floor above −4,000 ft because he drew no line there.</li>
+<li>Playas 14 (Hidalgo County) seems to have its elevation and total depth swapped. The ground there is about 4,450 ft, not 7,088. I corrected the basement from +78 to −2,555 ft.</li>
+<li>Seven more wells list a ground height over 600 ft from the real ground at their map position, so I left them out. Eleven have depths and heights that disagree by 60 ft or more, or carry a stray sign. I dropped the ones more than 250 ft apart.</li></ul></div>
+</div></section>
+</main>
+<script>var CW_VERSION = '2026-12-30 · geology-nm-precambrian'; try { console.log('Curious Woods · ' + document.title + ' · ' + CW_VERSION); } catch (e) {}</script>
+<script src="geology-nm-precambrian/three.min.js"></script><script src="geology-nm-precambrian/OrbitControls.js"></script><script src="geology-nm-precambrian/app.js"></script>
+</body></html>

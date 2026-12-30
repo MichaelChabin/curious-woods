@@ -1,0 +1,133 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Red Wash Canyon fault</title>
+<meta name="claude:search" content="An interactive 3D geology model of the Cañones Fault at Red Wash Canyon near Abiquiú, New Mexico. Real ground and aerial photos at true scale, cut open to show the rock layers. Lift the dropped side back up the fault until the beds match, slide the cut, turn the block and click any rock to name it. A fault block diagram for the edge of the Colorado Plateau and the Rio Grande rift.">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<link rel="icon" type="image/png" href="../art/icons/geology-red-wash-canyon-icon-256.png">
+<link rel="apple-touch-icon" href="../art/icons/geology-red-wash-canyon-icon-256.png">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Overpass:wght@400;600;800&display=swap">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#ffffff,#1b1512);--ink:light-dark(#231815,#f4e9e2);--soft:light-dark(#66544c,#c4b0a5);--line:light-dark(#dccdc4,#4a3b33);--clay:light-dark(#a83a1c,#ff9168);--sand:light-dark(#f6ded0,#33231b);--on:light-dark(#fff,#1b1512)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 Overpass,"Helvetica Neue",Arial,sans-serif;overflow-x:clip}
+h1{font-size:clamp(26px,3.6vw,42px);line-height:1.05;font-weight:800;margin:0;text-wrap:balance}
+h2{font-size:clamp(22px,2.6vw,30px);line-height:1.1;font-weight:800;margin:0 0 14px}
+h3{font-size:18px;line-height:1.25;margin:0 0 4px}
+p{margin:0 0 10px;max-width:68ch}
+a{color:var(--clay)}
+button,input{font:inherit}
+button{min-height:44px;padding:6px 14px;border:1.5px solid var(--line);border-radius:6px;background:var(--bg);color:var(--ink);cursor:pointer}
+button[aria-pressed=true],button.main{background:var(--clay);border-color:var(--clay);color:var(--on);font-weight:600}
+:focus-visible{outline:3px solid var(--clay);outline-offset:2px}
+input[type=range]{width:100%;height:44px;margin:0;accent-color:var(--clay);cursor:pointer}
+.band{padding:clamp(28px,4vw,56px) max(4vw,16px)}
+.wrap{max-width:1240px;margin:auto}
+#lab{display:grid;grid-template-columns:minmax(0,1fr)}
+#scene{position:relative;height:clamp(380px,62vh,720px);overflow:hidden;background:linear-gradient(#1c6ea4,#69aed2 62%,#d9e8ea);color:#fff;touch-action:pan-y}
+#scene canvas{display:block;position:absolute;inset:0}
+#labels span{position:absolute;left:0;top:0;padding:3px 8px;border-radius:4px;background:#231815e0;color:#fff;font-size:13px;line-height:1.25;white-space:nowrap;pointer-events:none}
+#labels span::after{content:"";position:absolute;left:50%;top:100%;width:1.5px;height:var(--h,18px);background:#231815}
+#scale{position:absolute;right:16px;bottom:10px;font-size:13px;color:#231815;background:#ffffffd9;padding:3px 8px;border-radius:4px;pointer-events:none}
+#zoom{position:absolute;right:16px;top:18px;display:grid;gap:6px}#zoom button{width:44px;padding:0;font-size:22px;background:#231815e0;color:#fff;border:0}
+#pick{position:absolute;left:16px;bottom:10px;max-width:min(340px,calc(100% - 32px));background:#231815f2;color:#fff;padding:10px 40px 10px 12px;border-radius:6px;font-size:14px;line-height:1.4}
+#pick b{display:block;font-size:16px}#pick button{position:absolute;right:0;top:0;border:0;background:none;color:#fff;min-width:44px}
+#panel{padding:16px max(4vw,16px) 24px;background:var(--sand)}
+.row{display:flex;gap:8px;align-items:center;flex-wrap:wrap}
+.sl{display:grid;grid-template-columns:auto minmax(0,1fr);gap:12px;align-items:center;font-size:15px}
+#views{margin-top:6px}#views button{font-size:15px;padding:6px 11px}
+.asks{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(440px,100%),1fr));gap:26px 44px}
+.sandy{background:var(--sand)}
+.two{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(440px,100%),1fr));gap:26px 44px}
+ul{margin:0;padding-left:20px}li{margin-bottom:8px;max-width:66ch}
+
+#head{position:absolute;left:max(4vw,16px);top:18px;right:72px;pointer-events:none;max-width:600px;text-shadow:0 1px 10px #0d3c5c,0 0 3px #0d3c5c}
+#head p{margin:6px 0 0;font-size:15px;max-width:48ch}
+#labels .hot{background:#fff;color:#231815}#labels .hot::after{background:#fff}
+#wait{position:absolute;left:16px;top:50%;margin:0;background:#231815e0;padding:6px 12px;border-radius:4px;font-size:14px}
+#scene [hidden]{display:none}
+#panel h2{font-size:22px;margin:0 0 2px}
+#amount{color:var(--clay);font-weight:800;font-size:22px;margin:0}
+#verdict{min-height:3em;margin:4px 0 6px}#caution{font-size:14px;color:var(--soft);margin:0}
+#marks{position:relative;height:42px;margin:-4px 9px 8px;font-size:13px;line-height:1.2}
+#marks i{position:absolute;top:0;height:7px;min-width:3px;background:var(--clay);transform:none}
+#marks b{position:absolute;transform:translateX(-50%);white-space:nowrap;cursor:pointer;font-weight:600;padding:2px 4px}
+#marks b.m0{top:7px}#marks i.m1{background:var(--ink);z-index:1}#marks b.m1{top:23px}#marks b.m2{top:7px}
+#extras{margin:10px 0}#extras button{font-size:15px}
+@media(max-width:700px){#scene{height:clamp(360px,50vh,460px)}}
+@media(min-width:1000px){#lab{grid-template-columns:minmax(0,1fr) 390px;height:min(100vh,800px)}#scene{height:100%}#panel{overflow-y:auto;padding:20px 22px}}
+.stackrow{display:grid;grid-template-columns:28px minmax(0,1fr);gap:12px;margin:0 0 10px}.stackrow i{border-radius:3px}
+</style>
+</head>
+<body>
+<div id="lab">
+  <div id="scene">
+    <div id="labels"></div>
+    <header id="head"><h1>The fault at Red Wash Canyon</h1><p>The real cliffs west of Abiquiú, cut open. Colorado Plateau on one side, Rio Grande rift on the other.</p></header>
+    <p id="wait" role="status">Loading the aerial photo</p>
+    <div id="zoom"><button id="in" aria-label="Zoom in">+</button><button id="out" aria-label="Zoom out">−</button></div>
+    <div id="scale"><span id="facing"></span>. True scale, not stretched</div>
+    <div id="pick" hidden></div>
+  </div>
+  <div id="panel">
+    <h2>Undo the fault</h2>
+    <p>The ground on the rift side has dropped. Lift it back and watch for the yellow-brown bed, the Poleo sandstone, to meet itself across the white line. Yellow dashes show where it has worn away.</p>
+    <p id="amount"></p>
+    <input type="range" id="lift" min="0" max="430" step="1" value="0" aria-label="How far to lift the rift side">
+    <div id="marks"></div>
+    <p id="verdict" role="status"></p>
+    <div class="row"><button id="up" class="main">Line the beds up</button><button id="down">Drop it to today</button></div>
+    <label class="sl" style="margin-top:12px"><span>Slide the cut</span><input type="range" id="cut" min="-3200" max="2200" step="20"></label>
+    <p id="caution"></p>
+    <div class="row" id="views"></div>
+    <div class="row" id="extras"><button id="sheet" aria-pressed="false">Show all the worn-away Poleo</button><button id="paint" aria-pressed="false">Paint by rock layer</button><button id="maps" aria-pressed="false">Lay the geologic maps on the ground</button><button id="arrows" aria-pressed="false">Compare sideways slip</button></div>
+    <p style="font-size:14px;margin:0">Drag to turn. Click any rock to name it.</p>
+  </div>
+</div>
+
+<section class="band sandy"><div class="wrap">
+  <h2>Where the sources pull apart</h2>
+  <div class="asks">
+    <div><h3>How far did it drop?</h3><p>From the mapped contacts I get about 165 to 195 m, or 540 to 640 feet, at the first slabs of dropped Poleo, and more toward Red Wash: about 270 m, or 880 feet. That second number leans on how thick the shale above the Poleo is. If the shale is 30 m thick, it falls to about 190 m. A <a href="https://wanderlust.kgbudge.com/2020/05/10/arroyo-del-cobre-with-friends/">hiker’s account (2020)</a> says over 700 feet. <a href="https://studio.m-anage.com/gsa/2013AM/webprogram/Paper230698.html">Liu and others (2013)</a> give 355 m, or 1,165 feet, but the abstract doesn’t say where along the fault.</p></div>
+    <div><h3>How thick is the shale above the Poleo?</h3><p>The report with the 2007 Canjilon SE map gives the Petrified Forest and Rock Point together about 30 m. The <a href="https://geoinfo.nmt.edu/publications/maps/geologic/ofgm/downloads/107/OFGM-107_Canones.pdf">2005 Cañones map</a> says the Petrified Forest reaches 200 m. Between the Poleo slabs and the Entrada at the knoll, the mapped contacts leave at least 60 m, and more once the tilt is counted. I drew 120 m.</p></div>
+    <div><h3>One step or several?</h3><p>The cross-section on the 2005 Cañones map, a little to the southwest, steps down across several faults. By eye I read the first drop there as roughly 450 feet and the total as near 1,400, with the deepest bed marked with a question mark. This model shows only the main fault at the foot of the cliff.</p></div>
+    <div><h3>Did it also slide left or right?</h3><p>Liu’s group reads scratches on the fault as left slip, and works out about 118 m of it. <a href="https://pubs.usgs.gov/sim/2998/downloads/SIM2998_Pamphlet_508.pdf">Maldonado’s USGS pamphlet (2008)</a> has the 19.6-million-year-old Red Wash dike offset about 2 km to the right. Those are opposite directions. The model uses Liu’s slip. The arrows show both, drawn to scale.</p></div>
+    <div><h3>When did it move?</h3><p>Maldonado has it active while the El Rito, Ritito and Abiquiu formations were being laid down. It cuts the Lobato Basalt, roughly 10 to 8 million years old, but not the El Alto Basalt, about 3 million. <a href="https://nmgs.nmt.edu/meeting/abstracts/view.cfm?aid=1365">Moore (2001)</a> argues that faults here began as squeezing in Laramide time and were reused, in the opposite direction, by the rift. The slider shows only the net result.</p></div>
+    <div><h3>How steep is it?</h3><p>The USGS map data has a dip of 68 degrees measured on this fault at Red Wash, so that is the angle here. Liu’s numbers work out to about 60. A steeper fault means less stretching for the same drop.</p></div>
+  </div>
+</div></section>
+
+<section class="band"><div class="wrap two">
+  <div><h2>What is measured</h2><p>The fault line, the rock contacts and the dip come from the map data behind two geologic maps, Canjilon SE (2007) and Abiquiu (2008). I set each contact on the ground, read its height, and fitted the layers through about 350 points. Paint the ground by rock layer, then lay the maps on it, and you can see where I miss: the model puts the mapped rock on about two thirds of the bedrock they mapped, and is within one layer on 90%.</p><p>The ground is the US Geological Survey’s elevation model (3DEP, about 10 m detail). The photo combines aerial images from 2014 with the color of a Sentinel-2 satellite picture from May 2025. Nothing is stretched upward.</p></div>
+  <div><h2>What I guessed</h2><ul>
+    <li>How the rift layers run underground south of Red Wash, where gravel hides them. I bent them down to the south and southeast.</li>
+    <li>The fault line under the highway and river, and past Arroyo del Cobre. I traced the first by eye from the 2005 Cañones map. The second is my extension.</li>
+    <li>Everything below the canyon floor.</li>
+    <li>The Poleo’s height where it has worn away over Copper Canyon.</li>
+  </ul></div>
+  <div><h2>What I simplified</h2><ul>
+    <li>One clean fault. The maps show a zone, with many smaller faults on both sides. They are drawn in blue when you lay the maps on the ground, but nothing moves along them. The maps leave the southwest corner bare, because I only had the 2005 map as a picture.</li>
+    <li>The rift side moves as one stiff block, with today’s ground riding on it. The rock and gravel worn away since aren’t put back.</li>
+    <li>Every layer keeps one thickness on both sides. In fact the basin filled as it sank, so the gravels should be thicker on the rift side.</li>
+    <li>The Summerville and Morrison rocks near the highway are left out, and so are the dikes.</li>
+    <li>Loose debris and stream sand aren’t in the model, so a click names the bedrock I expect beneath them.</li>
+  </ul></div>
+  <div><h2>Sources</h2><ul>
+    <li><a href="https://geoinfo.nmt.edu/publications/maps/geologic/ofgm/details.cfml?volume=150">Kempter, Zeigler, Koning and Lucas (2007)</a>, Canjilon SE quadrangle, OF-GM 150: map data and <a href="https://geoinfo.nmt.edu/publications/maps/geologic/ofgm/downloads/150/OFGM-150_CanjilonSEReport.pdf">report</a>.</li>
+    <li><a href="https://pubs.usgs.gov/sim/2998">Maldonado (2008)</a>, Abiquiu quadrangle, USGS SIM 2998: map data and pamphlet.</li>
+    <li><a href="https://geoinfo.nmt.edu/publications/maps/geologic/ofgm/downloads/107/OFGM-107_Canones.pdf">Kelley, Osburn, Ferguson, Moore and Kempter (2005)</a>, Cañones quadrangle, OF-GM 107, marked as a draft.</li>
+    <li><a href="https://studio.m-anage.com/gsa/2013AM/webprogram/Paper230698.html">Liu, Murphy, O’Keeffe and Khadeeva (2013)</a>, conference abstract: throw and slip direction.</li>
+    <li><a href="https://smithsonianassociates.org/ticketing/attachments/262043/pdf/Handout">Kempter, Smithsonian Associates handout</a>: ages of the rock groups.</li>
+    <li>Newer papers I found but could not open: <a href="https://agupubs.onlinelibrary.wiley.com/doi/10.1029/2021TC006860">Thompson Jobe and Chupik (2021)</a>, on slow faulting along this margin, and <a href="https://www.sciencedirect.com/science/article/abs/pii/S0040195119300046">Liu and others (2019)</a>, on the Tusas-Abiquiu part of the rift. Either could change the numbers here.</li>
+  </ul></div>
+</div></section>
+
+<script>var CW_VERSION = '2026-12-30 · geology-red-wash-canyon'; try { console.log('Curious Woods · ' + document.title + ' · ' + CW_VERSION); } catch (e) {}</script>
+<script src="geology-red-wash-canyon/three.min.js"></script>
+<script src="geology-red-wash-canyon/OrbitControls.js"></script>
+<script src="geology-red-wash-canyon/ground.js"></script>
+<script src="geology-red-wash-canyon/app.js"></script>
+</body>
+</html>
