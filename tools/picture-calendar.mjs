@@ -13,6 +13,8 @@ const SITE = 'https://curiouswoods.org/';
 const sandbox = {};
 new Function('window', fs.readFileSync(path.join(root, 'js/picture-days.js'), 'utf8'))(sandbox);
 const days = sandbox.CW_DAYS;
+new Function('window', fs.readFileSync(path.join(root, 'js/picture-today.js'), 'utf8'))(sandbox);
+const { whenOf, dateOf } = sandbox.cwPictureToday;   // the years ago, as they stand on the entry's own day
 
 // Day one, read from the page's own script so the two can't disagree.
 const m = fs.readFileSync(path.join(root, 'js/picture-today.js'), 'utf8')
@@ -46,7 +48,7 @@ days.forEach((d, i) => {
     // our alert from a calendar she subscribes to unless she unticks a box, and then gives
     // an all-day entry its own alert, the day before.
     'DTSTART:' + ymd(i) + 'T090000', 'DTEND:' + ymd(i) + 'T091500',
-    'SUMMARY:' + esc(d.title), 'DESCRIPTION:' + esc(d.when + '\n\n' + d.text[0] + '\n\n' + link),
+    'SUMMARY:' + esc(d.title), 'DESCRIPTION:' + esc(whenOf(d, dateOf(i)) + '\n\n' + d.text[0] + '\n\n' + link),
     'URL:' + link, 'TRANSP:TRANSPARENT',
     // Our alert, for calendars that keep it: at nine, as the entry begins.
     'BEGIN:VALARM', 'ACTION:DISPLAY', 'DESCRIPTION:' + esc(d.title), 'TRIGGER:PT0S', 'END:VALARM',

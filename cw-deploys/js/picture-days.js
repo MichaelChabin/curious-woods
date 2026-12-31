@@ -5,6 +5,8 @@
 // event: the id of this picture's event in stories/deep-time-events.json, where it has a place on Earth
 //   and a date. "See it in the world." opens the Time Lab with that event open (Michael, 25 Dec 2026).
 //   The picture events are written in CWVault/claude/Events-Pictures-01.md.
+// when: an exact date's years ago are worked out afresh by js/picture-today.js; the figure here only
+//   shows the form. An "about" figure is shown as written.
 window.CW_DAYS = [
 {id:"moon-slice", title:"A slice of the Moon", when:"Brought to Earth in 1969 (57 years ago)", door:"colours",
  alt:"A thin slice of Moon rock in polarised light, a patchwork of blue, gold and purple crystals",
