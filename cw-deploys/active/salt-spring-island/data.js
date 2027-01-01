@@ -1,0 +1,51 @@
+// Rock units after Greenwood with Mihalynuk (2009), in the order used by units.png (1 = first)
+const UNITS=[
+['Spray Formation',1,'Thin sandstone and mudstone beds from underwater avalanches, with broken inoceramid clams.','KS'],
+['Geoffrey Formation',0,'Thick sandstone beds, dumped by underwater avalanches.','KGs'],
+['Geoffrey Formation, pebbly layer',2,'A band of conglomerate inside the sandstone.','KGc'],
+['Northumberland Formation',1,'Ribbed mudstone and fine sandstone.','KN'],
+['De Courcy Formation',0,'Thick sandstone with a few pebbly beds.','KD'],
+['Cedar District Formation',1,'Paired beds of sandstone and mudstone, each pair one underwater avalanche. Ammonites are locally common.','KCd'],
+['Protection Formation',0,'Thick sandstone with ripples and burrows.','KP'],
+['Ganges Formation',1,'Thin mudstone, siltstone and fine sandstone.','KG'],
+['Extension Formation, sandstone',0,'Coarse sandstone with scraps of coal.','KEs'],
+['Extension Formation, conglomerate',2,'Pebbles and cobbles of volcanic rock, chert and granite.','KEc'],
+['Haslam Formation',1,'Black, fossil-bearing shale and mudstone.','KH'],
+['Comox Formation',0,'Sandstone from the first shores and shallows.','KC'],
+['Benson Formation',2,'Boulder conglomerate that filled hollows in the old land surface.','KB'],
+['Fourth Lake Formation',6,'Black slaty argillite, which is hardened mud.','CPFa'],
+['Fourth Lake Formation, tuff',6,'Pale, flinty volcanic ash.','CPFt'],
+['McLaughlin Ridge Formation, breccia',4,'Broken volcanic rock in an ash matrix.','DMp'],
+['McLaughlin Ridge Formation, tuff',4,'Thin beds of pale volcanic ash.','DMt'],
+['McLaughlin Ridge Formation, greywacke',4,'Sand made of volcanic debris.','DMg'],
+['Nitinat Formation',4,'The oldest rocks here: dark volcanic fragments and flows, squashed and stretched.','DN'],
+['Nitinat Formation, greenstone',4,'Massive altered volcanic or shallow intrusive rock.','DNm'],
+['Mount Hall gabbro',5,'Dark molten rock injected between older layers. Some of it has feldspar "flowers".','TrMg'],
+['Saltspring Intrusions',3,'Granite and granodiorite, with quartz "eyes".','Dg'],
+['Saltspring Intrusions, pale granite',3,'Light-coloured granite near Yeo Point.','Dgl']];
+const CLASSES=[
+['Sandstone','#eecd78','Late Cretaceous. Shallow shores at first, then deep-sea fans.','42.8'],
+['Shale and mudstone','#8c7c70','Late Cretaceous. Mud of the deep seafloor. Soft, so it makes valleys.','37.9'],
+['Conglomerate','#db7e3e','Late Cretaceous. Pebbles to boulders, set like concrete. Makes the high bluffs.','10.3'],
+['Granite','#e88c9a','Devonian, about 357 to 369 million years.','35.0'],
+['Old volcanic rocks','#7caa6c','Devonian. Remains of an island volcano chain.','25.6'],
+['Gabbro','#9262b6','Triassic, about 226 to 229 million years.','20.2'],
+['Hardened black mud','#545462','Carboniferous to Permian, squeezed to slate.','10.4']];
+const STOPS=[
+{id:'vesuvius',n:'Vesuvius Bay',s:'A seafloor on edge',at:[457950,5414250],d:5200,az:235,el:28,L:0,
+h:`<p>No volcano here. The striped rock along the shore by the ferry dock is old seafloor. Each pair of layers is one underwater avalanche: the sand landed first, the mud settled after.</p><p>Look for pieces of inoceramids, big extinct clams, and for <i>Zoophycos</i>, swirling traces left by something that fed in the mud. The youngest sand grains dated here are about 75 ± 3 million years old.</p><p>The beds now tilt about 70 degrees, so walking across them is walking through time. Offshore the ground drops away: about a mile south-west of the dock, the grid reaches 213 m.</p>`},
+{id:'narrows',n:'Sansum Narrows',s:'A hole 299 m deep',at:[457500,5409300],d:6800,az:180,el:42,L:-310,prof:[[455500,5409790],[459300,5409790]],ship:1,
+h:`<p>The channel is about 1,240 m wide here and the grid puts its floor 299 m down. That is about as deep as the open Strait of Georgia in the corner of this model. Mountains stand on both sides, so the full drop is much bigger than it looks from a wheelhouse.</p><p>The profile is to true scale. The dark bar is a 225 m bulk carrier standing on its stern. That's a typical Panamax length, from my memory.</p><p>My reading is that glacier ice, squeezed through the gap, dug deepest where it was pinched, the way fjords get their basins. I didn't find a paper on this particular hole. If your chart disagrees with the depth, believe the chart.</p>`},
+{id:'maxwell',n:'Mount Maxwell',s:'280 million missing years',at:[461700,5405900],d:5200,az:215,el:20,L:0,
+h:`<p>Lidar puts the top at 591 m. The summit cliffs are boulder conglomerate. The slope below is granite, and a sample near Burgoyne Bay dates to 369.4 ± 1.7 million years.</p><p>The boulders landed somewhere around 90 million years ago. In between, mountains rose and were worn away, and the record of it is a single line you could put your hand across.</p><p>Press "Cut it open" to see that line, dotted, running down under the north end of the island.</p>`},
+{id:'fulford',n:'Fulford valley',s:'Soft rock makes the low road',at:[464300,5403500],d:8500,az:135,el:32,L:0,
+h:`<p>The brown strip is black Haslam shale, caught between two faults. On the north side, granite was shoved up over the younger shale. The fault on the south side is less certain, and Greenwood says so.</p><p>Shale wears down and conglomerate doesn't. I measured it: half the island's shale lies below 57 m, while half its conglomerate lies above 292 m.</p><p>Raise the sea 75 m and this valley becomes a strait.</p>`},
+{id:'flowers',n:'The flower stones',s:'Chrysanthemums in the rock',at:[463200,5400900],d:7800,az:200,el:42,L:0,flowers:1,
+h:`<p>The white dots mark 16 places where Greenwood found "flower gabbro": dark rock with feldspar crystals clumped into white blooms 1 to 3 cm across. People also call it chrysanthemum stone.</p><p>It was injected as sheets of molten rock about 226 to 229 million years ago, at the time of a huge flood of basalt that built an oceanic plateau. That plateau, Wrangellia, is now much of Vancouver Island. A 2021 paper argues it came from the Galápagos hotspot. That's a proposal, not settled.</p><p>Much of this is private or protected land, so look up access first.</p>`},
+{id:'beaver',n:'Beaver Point',s:'A beach beside a beach',at:[472000,5401700],d:5000,az:120,el:28,L:0,
+h:`<p>At Ruckle Park you can stand on a rocky, stormy shore next to another one. Comox sandstone and gravel, deposited roughly 84 to 94 million years ago, still lie against the old volcanic rock that made the headlands.</p><p>Peter Mustard's guide picks out stormy rocky shore, sheltered rocky shore, and a drowned river fan. Big fossils are rare. But Greenwood's map notes fossil borings in the same sandstone near Arnell Park: something was drilling in, as piddocks do now.</p><p>It's a park, so no collecting.</p>`},
+{id:'ice',n:'When the sea moved',s:'75 m up, then 30 m down',at:[464500,5409500],d:31000,az:180,el:48,L:75,
+h:`<p>Ice pressed the land down. When it melted, the sea came in first and the land rebounded after.</p><div class="row"><button data-l="75">About 14,000 years ago</button><button data-l="-30">About 11,200 years ago</button><button data-l="200">Or this high?</button></div><p>The first two levels, +75 m and −30 ± 5 m, were worked out for southern Vancouver Island. Farther north the fall came up to 1,000 years later, and Salt Spring is in between. A 2015 report on the island's wells says the Gulf Islands were submerged to about 200 m, so I've given you that too.</p><p>At +75 m Salt Spring breaks into two big islands and a scatter of small ones. At −30 m it is joined to little Russell Island but still cut off from its bigger neighbours. Drop five more metres and you could walk to Thetis, Penelakut and Wallace.</p>`}];
+const PLACES=[['Salt Spring Island',464800,5407300,2],['Ganges',463350,5411700],['Vesuvius',458050,5414450],['Fulford Harbour',466300,5402150],['Mt Maxwell',462020,5405510],['Bruce Peak',462700,5401690],['Mt Tuam',464350,5397230],['Galiano Island',469150,5418650],['Vancouver Island',451000,5406500],['Mayne Island',477800,5411300],['Prevost Island',472100,5408800],['Crofton',451900,5412700],
+['Sansum Narrows',457600,5407400,1],['Stuart Channel',454600,5415500,1],['Trincomali Channel',463900,5417100,1],['Satellite Channel',465500,5394500,1],['Captain Passage',470500,5406000,1],['Strait of Georgia',472500,5424500,1],['Ganges Harbour',466400,5409400,1]];
+const FLOWERS=[[458550, 5410440], [461738, 5403129], [461641, 5402907], [460006, 5402037], [462858, 5401988], [463302, 5401139], [463448, 5400981], [458878, 5400858], [463730, 5400555], [464085, 5400545], [464401, 5400337], [463282, 5399681], [465457, 5399601], [464075, 5399315], [464435, 5399211], [464830, 5399196]],LON=[-123.50426810934123, 0.013628354063928611, -9.030790635899662e-05, 2.440417900472583e-06, 2.2370205307215843e-08, -2.2369435262895435e-08],LAT=[48.84186954645813, 5.960894638267581e-05, 0.008995491732354937, 1.876223978372058e-08, -8.054476047352291e-07, -7.120551176781299e-09],SEC=[[458710, 5399995], [465724, 5415007]];

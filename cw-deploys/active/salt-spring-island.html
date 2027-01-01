@@ -1,0 +1,87 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8">
+<title>Salt Spring Island, drained</title>
+<meta name="claude:search" content="An interactive 3D geologic map of Salt Spring Island in British Columbia, with the surrounding sea drained away. Turn the model, raise and lower the sea, cut the island open, tap any spot for its rock and depth, and draw a profile between two points. Also a bathymetric chart, relief model and geology guide for non-geologists.">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<link rel="icon" type="image/png" href="../art/icons/salt-spring-island-icon-256.png">
+<link rel="apple-touch-icon" href="../art/icons/salt-spring-island-icon-256.png">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Libre+Franklin:wght@400;600;700&family=Newsreader:ital,opsz,wght@0,6..72,500;1,6..72,600&display=swap">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#fbf8ee,#10252d);--ink:light-dark(#13262d,#eef3ec);--mute:light-dark(#4b5f66,#a9bdc1);--line:light-dark(#d9d3bd,#2b454f);--btn:light-dark(#efe9d3,#1c3842);--mag:light-dark(#b3125f,#ff8fc0);--onmag:light-dark(#fff,#2b0418);--sky1:light-dark(#dfeef0,#0c1d24);--sky2:light-dark(#a9cfd8,#173743)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 "Libre Franklin",system-ui,sans-serif;overflow-x:clip}
+#stage{position:fixed;inset:0 0 0 400px;background:linear-gradient(var(--sky1),var(--sky2));overflow:hidden;touch-action:none}
+#stage canvas{display:block}
+#load{position:absolute;inset:0;display:grid;place-content:center;text-align:center;font-weight:600}
+aside{width:400px;padding:26px 24px 48px;min-height:100vh;border-right:1px solid var(--line)}
+h1{font:500 38px/1.05 Newsreader,Georgia,serif;margin:0 0 12px;text-wrap:balance}
+h2{font:500 25px/1.15 Newsreader,Georgia,serif;margin:34px 0 10px}
+p{margin:0 0 12px}a{color:var(--mag)}
+button{font:600 15px/1.2 inherit;font-family:inherit;color:var(--ink);background:var(--btn);border:1px solid var(--line);border-radius:6px;min-height:44px;padding:8px 12px;cursor:pointer}
+button[aria-pressed=true],button[aria-expanded=true]{background:var(--mag);color:var(--onmag);border-color:var(--mag)}
+:focus-visible{outline:3px solid var(--mag);outline-offset:2px}
+.row{display:flex;flex-wrap:wrap;gap:8px;margin:0 0 10px}.row button{flex:1 1 auto}
+.sea{margin:18px 0 8px;padding:14px 0;border-block:1px solid var(--line)}
+.sea label{display:flex;justify-content:space-between;font-weight:600;gap:8px}
+input[type=range]{width:100%;height:44px;accent-color:var(--mag);margin:0}
+.stop{border-top:1px solid var(--line)}
+.stop>button{width:100%;text-align:left;border:0;border-radius:0;background:none;padding:12px 8px;font-size:16px;display:flex;justify-content:space-between;gap:10px}
+.stop>button small{font-weight:400;font-size:14px;color:var(--mute);text-align:right}
+.stop>button[aria-expanded=true]{background:var(--mag);color:var(--onmag)}.stop>button[aria-expanded=true] small{color:inherit}
+.body{padding:12px 8px 6px}.body canvas{width:100%;display:block;border-radius:4px}
+.key button{display:grid;grid-template-columns:22px 1fr;gap:10px;width:100%;text-align:left;background:none;border:0;border-top:1px solid var(--line);border-radius:0;font-weight:400;padding:10px 6px}
+.key i{width:22px;height:22px;border-radius:3px;margin-top:1px}.key b{display:block}.key button[aria-pressed=true]{background:var(--btn);color:var(--ink);box-shadow:inset 0 0 0 2px var(--mag)}
+.small,li{font-size:14.5px}.small{color:var(--mute)}ul{padding-left:18px;margin:0}li{margin-bottom:8px}
+#read{position:absolute;left:16px;bottom:16px;width:min(360px,calc(100% - 32px));background:var(--bg);border:1px solid var(--line);border-radius:8px;padding:12px 14px;font-size:15px}
+#read b{display:block;font-size:16px}#read[hidden]{display:none}#read canvas{width:100%;display:block;margin-top:8px}
+#read button{float:right;min-height:32px;min-width:32px;padding:2px 8px;margin:-4px -6px 4px 8px}
+.lab{position:absolute;left:0;top:0;pointer-events:none;white-space:nowrap;font-size:14px;line-height:1.2;font-weight:700;color:#000}
+.lab.w{font:italic 600 17px Newsreader,Georgia,serif;color:#fff}
+.lab.big{font-size:21px;font-weight:700}
+#north{position:absolute;right:16px;top:16px;width:46px;height:46px;border-radius:50%;padding:0;background:var(--bg)}
+#scale{position:absolute;right:16px;bottom:16px;font-size:13px;color:#10242b;background:#fffc;border-radius:4px;padding:3px 7px}
+@media(max-width:800px){#stage{position:sticky;inset:0 auto auto auto;top:0;height:54vh;width:100%;z-index:2;border-bottom:1px solid var(--line)}body{display:flex;flex-direction:column}#stage{order:-1}aside{width:100%;border:0;padding:18px 16px 40px}h1{font-size:32px}#read{left:8px;bottom:8px;width:calc(100% - 16px);font-size:14px;padding:8px 10px}#scale{display:none}#north{right:8px;top:8px}.lab{font-size:12px;}.lab.w{font-size:14px}.lab.big{font-size:17px}html{scroll-padding-top:55vh}}
+</style></head><body>
+<aside>
+<h1>Salt Spring Island, with the plug pulled</h1>
+<p>The sea hides half the scenery. Here it is without the water, with Salt Spring painted by the rock underneath. The plain land is its neighbours. Drag to turn it, pinch or scroll to zoom, tap anything to ask what it is.</p>
+<div class="sea"><label for="lev"><span>Sea level</span><output id="levo" for="lev">Today</output></label>
+<input type="range" id="lev" min="-310" max="200" step="1" value="0">
+<div class="row"><button id="bfull">Today</button><button id="bdrain">Pull the plug</button></div></div>
+<div class="row"><button id="brock" aria-pressed="true">Rocks</button><button id="bcut" aria-pressed="false">Cut it open</button><button id="bline" aria-pressed="false">Draw a profile</button><button id="bex" aria-pressed="false">Double the height</button></div>
+<p class="small" id="exn">Drawn to true scale: one metre up is one metre across.</p>
+<h2>Seven places to stop</h2>
+<div id="stops"></div>
+<h2>What the colours mean</h2>
+<p class="small">Tap one to pick it out. Shares are of the land Greenwood mapped.</p>
+<div class="key" id="key"></div>
+<h2>An argument still going</h2>
+<p>Where was this seafloor when it formed? Magnetism locked in Nanaimo Group rocks says about 2,300 ± 400 km farther south, relative to North America (<a href="https://web.viu.ca/earle/mal-cut/enkin.pdf">Enkin and others, 2001</a>). The sand grains say roughly here, washed out of the Coast Mountains and Idaho (<a href="https://researchportalplus.anu.edu.au/en/publications/evolution-of-the-late-cretaceous-nanaimo-basin-british-columbia-c/">Mahoney and others, 2021</a>). A <a href="https://www.researchgate.net/publication/397974932_New_paleotemperature_and_paleobiological_results_consistent_with_a_far-traveled_alternative_for_the_Baja-BC_hypothesis">newer paper</a> on ancient temperatures and fossils sides with the long trip, going by its title. I couldn't open it.</p>
+<p>One for a marine biologist: on Hornby Island, in a formation that also crops out on Salt Spring, there is a fossil methane seep. Its carbonate records bottom water of 8.0 ± 0.7 °C near the end of the Campanian age, about 72 million years ago (<a href="https://www.sciencedirect.com/science/article/abs/pii/S0031018217306272">Jenkins and others, 2017</a>).</p>
+<h2>What I simplified or guessed</h2>
+<ul>
+<li><b>Not for navigation.</b> Depths come from a NOAA grid with cells about 60 by 90 m, compiled up to 2012. It smooths steep walls and misses small rocks.</li>
+<li>Greenwood maps 23 rock units. I grouped them into seven colours by rock type. Tap the map for the unit itself. Two patches near Ganges lost their label in his data file, so I matched them by colour to his printed map.</li>
+<li>I traced the Ganges and St. Mary Lake faults off his printed map by eye. The two Fulford valley faults follow his unit boundaries.</li>
+<li>The cut follows his cross section A–A′. He drew it from surface outcrops and called it interpretive. The blank under Fulford valley is his; the dotted arcs in the air are rock he reckons has worn away. I recoloured it and trimmed it to the lidar ground.</li>
+<li>Raising or lowering the sea uses today's land and seafloor. It ignores mud laid down since, and the land's own tilt.</li>
+<li>Other islands are left plain because his map stops at the shore.</li>
+</ul>
+<h2>Where it comes from</h2>
+<p>Most of it rests on one person. Hugh Greenwood, a retired UBC geology professor, examined more than 1,600 outcrops between 2006 and 2009 as a personal project.</p>
+<ul>
+<li>Rocks, faults, section, rock dates: <a href="https://cmscontent.nrs.gov.bc.ca/geoscience/PublicationCatalogue/OpenFile/BCGS_OF2009-11.pdf">Greenwood with Mihalynuk, 2009</a>, BC Geological Survey Open File 2009-11. Most dates are from C. Sluggett's 2003 UBC thesis, which I haven't seen. One granite sample on the map reads 393 +25/−10 million years, older than the 357 to 369 in his notes; I used the notes.</li>
+<li>Vesuvius Bay and Ruckle Park: <a href="https://cmscontent.nrs.gov.bc.ca/geoscience/publicationcatalogue/External/EXT026.pdf">field guide, 2011</a>, island section by Peter Mustard.</li>
+<li>Land: Natural Resources Canada lidar, <a href="https://canelevation-dem.s3.ca-central-1.amazonaws.com/index.html">HRDEM mosaic</a>, with Copernicus radar filling small gaps.</li>
+<li>Seafloor: NOAA <a href="https://www.ngdc.noaa.gov/thredds/catalog/regional/catalog.html">British Columbia 3 arc-second grid, 2013</a>, which includes Canadian Hydrographic Service multibeam.</li>
+<li>Old sea levels: <a href="https://bvbvf1.bib-bvb.de/vufind/PrimoRecord/cdi_proquest_miscellaneous_20692368">James and others, 2009</a> (abstract), and <a href="https://sfu.ca/personal/dallen/SFU%20Final%20Report%20the%20Hydrogeology%20of%20Salt%20Spring%20Island.pdf">Larocque and others, 2015</a>.</li>
+<li>The hotspot idea: <a href="https://pmc.ncbi.nlm.nih.gov/articles/PMC8060428">Shellnutt and others, 2021</a>.</li>
+</ul>
+</aside>
+<main id="stage" aria-label="3D model of Salt Spring Island and the surrounding seafloor"><div id="load">Loading the seafloor…</div>
+<div id="labs"></div><button id="north" aria-label="Face north">N</button><div id="scale">Not for navigation</div>
+<div id="read" role="status" hidden></div></main>
+<script>var CW_VERSION = '2027-01-01 · salt-spring-island'; try { console.log('Curious Woods · ' + document.title + ' · ' + CW_VERSION); } catch (e) {}</script>
+<script src="salt-spring-island/three.min.js"></script><script src="salt-spring-island/OrbitControls.js"></script><script src="salt-spring-island/data.js"></script><script src="salt-spring-island/app.js"></script>
+</body></html>
