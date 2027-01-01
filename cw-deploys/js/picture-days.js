@@ -1,10 +1,10 @@
-// The first thirty pictures, in the order she meets them.
+// The pictures, in the order she meets them: the first thirty, then weeks one and two (Michael, 1 Jan 2027).
 // id is permanent: kept pictures are remembered by it. Never rename one.
 // door: "colours" | "closer" | "map" | "time" | "" (looking is enough)
 // year: for a time door, the year the Time Lab opens at (minus for BCE)
 // event: the id of this picture's event in stories/deep-time-events.json, where it has a place on Earth
 //   and a date. "See it in the world." opens the Time Lab with that event open (Michael, 25 Dec 2026).
-//   The picture events are written in CWVault/claude/Events-Pictures-01.md.
+//   The picture events are written in CWVault/claude/Events-Pictures-01.md and -02.md.
 // when: an exact date's years ago are worked out afresh by js/picture-today.js; the figure here only
 //   shows the form. An "about" figure is shown as written.
 window.CW_DAYS = [
@@ -186,5 +186,89 @@ window.CW_DAYS = [
  alt:"The Temple of Dendur inside the museum",
  text:["This temple stood beside the River Nile in Egypt for about 2,000 years. In the 1960s Egypt built a great dam across the river, and the water behind it began to rise. The temple was going to be drowned.",
  "So it was taken apart. There were 642 blocks of stone, and each one was numbered. Egypt gave the temple to the United States as a present. The blocks crossed the ocean by ship and were put back together inside a museum in New York, in a room with a wall of glass."],
- credit:"The Metropolitan Museum of Art, New York, Given to the United States by Egypt in 1965 and awarded to The Metropolitan Museum of Art in 1967"}
+ credit:"The Metropolitan Museum of Art, New York, Given to the United States by Egypt in 1965 and awarded to The Metropolitan Museum of Art in 1967"},
+
+{id:"rowing-home", event:"rowing-home", year:-1980, title:"Rowing home", when:"Made about 1980 BCE (about 4,000 years ago)", door:"time",
+ alt:"A painted wooden model of an Egyptian boat with a crew of rowers and a covered cabin",
+ text:["This wooden boat is about as long as you are tall. A man named Meketre sits in the shade at the back while twelve men row him along the River Nile. Every rower was carved and painted by hand. Look at the oars in their hands.",
+ "The boat was put in Meketre's tomb with more than twenty other models: a bakery, a garden, a carpenter's shop. Then the little room was sealed. Robbers emptied the rest of the tomb and never found it. When the room was opened in 1920, nearly everything in it was still perfect."],
+ credit:"The Metropolitan Museum of Art, New York, Rogers Fund and Edward S. Harkness Gift, 1920"},
+
+{id:"plutos-heart", title:"Pluto's heart", when:"Seen on 14 July 2015 (11 years ago)", door:"closer",
+ alt:"Pluto, with a pale heart-shaped plain and dark red ground beside it",
+ text:["Until 2015 nobody knew what Pluto looked like. It is so far away that the best telescopes showed only a smudge. Then a spacecraft called New Horizons flew past, after travelling for nine and a half years, and sent home this.",
+ "The pale heart is a plain of frozen nitrogen. Nitrogen is the gas that makes up most of the air you are breathing, and on Pluto it is cold enough to freeze solid. The heart is about 1,600 kilometres across. The colours here have been made stronger than your eye would see them."],
+ credit:"NASA / Johns Hopkins University Applied Physics Laboratory / Southwest Research Institute, photograph PIA19952"},
+
+{id:"stag-that-rolls", event:"stag-that-rolls", title:"The stag that rolls", when:"Made about 1620 (about 400 years ago)", door:"closer",
+ alt:"A golden stag rearing on a base, with a woman riding it and dogs below",
+ text:["This is a toy for grown-ups, made of silver and gold in Augsburg, Germany. Clockwork hidden in the base made it roll across the dinner table by itself, turning as it went.",
+ "The stag's head lifts off, and the body is hollow, to hold wine. Whoever the stag stopped in front of had to drink it all. The rider is Diana, a goddess of hunting, and those are her dogs."],
+ credit:"Joachim Friess. The Metropolitan Museum of Art, New York, Gift of J. Pierpont Morgan, 1917"},
+
+{id:"sultans-name", event:"sultans-name", title:"A sultan's name", when:"Written about 1555 (about 470 years ago)", door:"closer",
+ alt:"A large looping signature in blue and gold, filled with tiny flowers",
+ text:["This is a signature. It belonged to Süleiman, sultan of the Ottoman Empire, and it went at the top of his letters and orders. Nobody could mistake it for anyone else's.",
+ "He did not draw it himself. Artists at his court did, in blue ink and gold, and they filled the loops with tiny flowers. The letters give his name and his father's name, and say that he always wins. It is half a metre tall."],
+ credit:"The Metropolitan Museum of Art, New York, Rogers Fund, 1938"},
+
+{id:"thousand-flowers", event:"thousand-flowers", title:"A thousand flowers", when:"Made about 1850 (about 175 years ago)", door:"closer",
+ alt:"A round glass paperweight packed with small coloured flowers and a few tiny animals",
+ text:["This ball of glass would fit in your hand. It was made in France to sit on a desk and hold down papers, so that a breeze would not carry them off.",
+ "Each little flower began as a long rod of coloured glass with the pattern running all the way through it. The glassmaker cut thin slices from the rods, arranged them, and sealed them inside clear glass. Look for the animals. There are at least four."],
+ credit:"Baccarat Glassworks. The Art Institute of Chicago, Gift of Arthur Rubloff"},
+
+{id:"sun-flare", title:"The Sun, flaring", when:"Seen on 29 March 2014 (12 years ago)", door:"closer",
+ alt:"The Sun in gold against black, with a bright flash on its right side",
+ text:["Never look at the Sun. A spacecraft looked for you. It watches the Sun all the time, and it sees a kind of light that our eyes cannot, called ultraviolet. People gave that light this gold colour so that we could look at the picture.",
+ "The bright flash on the right is a flare, a sudden burst of light that lasts a few minutes. It looks small. The Sun is so big that the flash is larger than the whole Earth."],
+ credit:"NASA / Solar Dynamics Observatory"},
+
+{id:"five-legged-guard", event:"five-legged-guard", year:-870, title:"A guard with five legs", when:"Carved about 870 BCE (about 2,900 years ago)", door:"time",
+ alt:"A stone creature with a bearded man's head, wings and a lion's body, taller than a door",
+ text:["This creature stood at a doorway in the palace of an Assyrian king, in the land that is now Iraq. It has a man's head, a lion's body and a bird's wings. It is over three metres tall and weighs more than seven tonnes.",
+ "Count its legs. From the front it stands still, on two. From the side it walks, on four. The carver gave it five, so that it looks right from both places."],
+ credit:"The Metropolitan Museum of Art, New York, Gift of John D. Rockefeller Jr., 1932"},
+
+{id:"penguin-walking-away", event:"penguin-walking-away", title:"A penguin, walking away", when:"Photographed on Christmas Day, about 2012 (about 15 years ago)", door:"closer",
+ alt:"An emperor penguin seen from behind, walking away across a wide plain of ice",
+ text:["This is an emperor penguin in Antarctica. Some scientists had come there to send up balloons. On Christmas Day they took time off to visit the penguins, and this one had somewhere else to be.",
+ "Look along the edge of the ice, far away. The small dark marks are more penguins. An emperor penguin can stand more than a metre tall. It cannot fly, and it walks slowly, but in the water it is fast."],
+ credit:"NASA, photograph from the BARREL balloon team"},
+
+{id:"volcano-from-above", event:"volcano-from-above", title:"A volcano, from above", when:"Photographed on 12 June 2009 (17 years ago)", door:"map",
+ alt:"A volcano erupting, seen from space, its ash column capped by a smooth white cloud inside a round gap in the clouds",
+ text:["The space station happened to be passing over an island north of Japan just as its volcano, Sarychev Peak, blew up. An astronaut looked down and took this. The brown column is ash and steam, coming up toward the camera.",
+ "The smooth white cap on top is a cloud. The column pushed the air above it up so fast that the air cooled and turned to mist. And why is there a round hole in the clouds? Scientists have three different ideas about that, and they don't agree."],
+ credit:"NASA, photograph ISS020-E-009048"},
+
+{id:"wall-of-feathers", event:"wall-of-feathers", title:"A wall of feathers", when:"Made in Peru between 600 and 900 CE (more than 1,100 years ago)", door:"colours",
+ alt:"A long cloth covered in feathers, in four blocks of blue and yellow",
+ text:["This is not paint. It is tens of thousands of small feathers, tied to cloth, and the whole thing is longer than a bed. They come from one kind of parrot, the blue and yellow macaw. Its back is blue and its front is yellow.",
+ "The macaws live in the rainforest. The cloth was found on the other side of the Andes mountains, in dry country, so the feathers had travelled a long way. About ninety-six of these were rolled up, put in big clay jars and buried. That is why they are still so bright. Nobody knows what they were for."],
+ credit:"The Metropolitan Museum of Art, New York, The Michael C. Rockefeller Memorial Collection, Bequest of Nelson A. Rockefeller, 1979"},
+
+{id:"pinhead-of-sky", title:"A pinhead of sky", when:"Photographed over ten days in December 1995 (31 years ago)", door:"closer",
+ alt:"Hundreds of galaxies of many shapes and colours against black",
+ text:["Hold a pin at arm's length against the night sky. The head of the pin covers about as much sky as the astronomers chose for this photograph. They picked a spot that looked empty, pointed the Hubble Space Telescope at it, and kept it there for ten days.",
+ "It wasn't empty. Nearly everything you see is a galaxy, and each galaxy is a great crowd of stars. They counted about 3,000 of them, and this is only part of the picture. A few dots have thin spikes of light, like a cross. Those are single stars, much closer to us."],
+ credit:"NASA, JPL, STScI, Hubble Deep Field Team, photograph PIA12110"},
+
+{id:"snail-and-katydid", event:"snail-and-katydid", title:"A snail and a noisy neighbour", when:"Printed by Kitagawa Utamaro in 1788 (238 years ago)", door:"closer",
+ alt:"A Japanese print of a katydid on a dark eggplant and a snail on a leaf",
+ text:["The insect on the eggplant is a katydid. In Japan this kind is named after the metal bit in a horse's mouth, because its song sounds like one rattling. The snail on the leaf makes no sound at all.",
+ "This is a page from a book of small creatures. The writing is two short, funny poems, one for each of them. The picture was printed from carved blocks of wood. Look at the katydid's feelers. To print lines that thin, someone had to cut away all the wood around them."],
+ credit:"The Metropolitan Museum of Art, New York, Rogers Fund, 1918"},
+
+{id:"moon-jar", event:"moon-jar", title:"A moon jar", when:"Made in Korea about 1775 (about 250 years ago)", door:"map",
+ alt:"A large, round, white porcelain jar, slightly uneven",
+ text:["A jar this big and this round tends to sag while the clay is wet. So the potter made two bowls, turned one upside down on top of the other, and joined them. Look for the place around the middle where they meet.",
+ "It isn't quite round, and every jar like it is a little different. When it was made, people called it simply a big jar, and used it. The name moon jar came much later, from people who had looked at it for a long time."],
+ credit:"The Metropolitan Museum of Art, New York, The Harry G. C. Packard Collection of Asian Art, 1975"},
+
+{id:"rock-water-made", event:"rock-water-made", title:"A rock that water made", when:"Put on its stand in China about 1800 (about 225 years ago)", door:"closer",
+ alt:"A tall, twisted, hollowed rock on a carved wooden stand",
+ text:["The wooden stand was carved by a person. The rock was shaped by water. It is limestone, the kind found at Lake Tai in China, and water slowly dissolves limestone. It leaves hollows and holes.",
+ "People in China collected rocks like this and kept them indoors, the way you might keep a shell. They liked them thin, wrinkled and full of holes. A rock as tall as a ruler could be a whole mountain, if you looked at it long enough."],
+ credit:"The Metropolitan Museum of Art, New York, Ex coll.: C. C. Wang Family, Gift of C. C. Wang and Family, 1984"}
 ];

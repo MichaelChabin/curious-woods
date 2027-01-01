@@ -49,6 +49,7 @@ SOURCES = [
     ('CWVault/claude/Events-Batch-17.md', 'batch-17'),
     # the picture events: one short record for each of Today's Pictures that has a place and a date (Michael, 25 Dec 2026)
     ('CWVault/claude/Events-Pictures-01.md', 'pictures-01'),
+    ('CWVault/claude/Events-Pictures-02.md', 'pictures-02'),
     ('CWVault/claude/Timeline-Samples.md', 'samples'),
 ]
 OUT = 'cw-deploys/stories/timeline-events.json'
@@ -142,6 +143,9 @@ WEIGHTS = {
     'harp-player': 1, 'stradivari-violin': 1, 'lena-delta': 1, 'queen-idia': 1, 'night-shining-white': 1,
     'the-harvesters': 1, 'isfahan-tile-wall': 1, 'greenwich-armour': 1, 'clockwork-sky': 1, 'the-childs-bath': 1,
     'temple-of-dendur': 1,
+    # Events-Pictures-02.md, 1 Jan 2027
+    'rowing-home': 1, 'stag-that-rolls': 1, 'sultans-name': 1, 'thousand-flowers': 1, 'five-legged-guard': 1, 'penguin-walking-away': 1,
+    'volcano-from-above': 1, 'wall-of-feathers': 1, 'snail-and-katydid': 1, 'moon-jar': 1, 'rock-water-made': 1,
 }
 
 
