@@ -1,0 +1,91 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8">
+<title>The mesa above the Pecos</title>
+<meta name="claude:search" content="An interactive 3D geologic map of a sandstone mesa and the Pecos River canyon near Villanueva, New Mexico. Turn the model, fade the air photo into the rock below, slice the land open at any place, put back the rock the river removed, and tap anywhere for a list of the layers underneath.">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<link rel="icon" type="image/png" href="../art/icons/mesa-above-the-pecos-icon-256.png">
+<link rel="apple-touch-icon" href="../art/icons/mesa-above-the-pecos-icon-256.png">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Source+Sans+3:ital,wght@0,400;0,600;0,700;1,600&family=Zilla+Slab:wght@500;600&display=swap">
+<style>
+:root{--bg:#35110f;--ink:#fbeedd;--mute:#d9b8a4;--line:#6a332c;--btn:#511f1a;--tq:#63d6cb;--on:#062b2a}
+*{box-sizing:border-box;min-width:0}
+body{color-scheme:dark;margin:0;background:var(--bg);color:var(--ink);font:17px/1.5 "Source Sans 3",system-ui,sans-serif;overflow-x:clip}
+#stage{position:fixed;inset:0 0 0 400px;background:linear-gradient(#7fb4cf,#cfe0dc 62%,#efd9b8);overflow:hidden;touch-action:none}
+#stage canvas{display:block}
+#load{position:absolute;inset:0;display:grid;place-content:center;text-align:center;font-weight:600;color:#1d1a18}
+aside{width:400px;padding:26px 24px 48px;min-height:100vh}
+h1{font:600 42px/1.02 "Zilla Slab",Rockwell,serif;margin:0 0 12px;text-wrap:balance}
+h2{font:600 26px/1.12 "Zilla Slab",Rockwell,serif;margin:36px 0 10px}
+p{margin:0 0 12px}a{color:var(--tq)}
+button{font:600 16px/1.2 "Source Sans 3",system-ui,sans-serif;color:var(--ink);background:var(--btn);border:1px solid var(--line);border-radius:5px;min-height:44px;padding:8px 12px;cursor:pointer}
+button[aria-pressed=true],button[aria-expanded=true]{background:var(--tq);color:var(--on);border-color:var(--tq)}
+:focus-visible{outline:3px solid var(--tq);outline-offset:2px}
+.ctl{margin:18px 0 0;padding:14px 0 6px;border-block:1px solid var(--line)}
+.ctl label{display:flex;justify-content:space-between;font-weight:600}
+input[type=range]{width:100%;height:44px;accent-color:var(--tq);margin:0}
+.row{display:flex;flex-wrap:wrap;gap:8px;margin:0 0 10px}.row button{flex:1 1 auto}
+#slice[hidden]{display:none}
+.stop{border-top:1px solid var(--line)}
+.stop>button{width:100%;text-align:left;border:0;border-radius:0;background:none;padding:12px 8px;font-size:17px;display:flex;justify-content:space-between;gap:10px}
+.stop>button small{font-weight:400;font-size:15px;color:var(--mute);text-align:right}
+.stop>button[aria-expanded=true]{background:var(--tq);color:var(--on)}.stop>button[aria-expanded=true] small{color:inherit}
+.body{padding:12px 8px 6px}
+.key button{display:grid;grid-template-columns:24px 1fr;gap:11px;width:100%;text-align:left;background:none;border:0;border-top:1px solid var(--line);border-radius:0;font-weight:400;padding:10px 6px}
+.key div{display:grid;grid-template-columns:24px 1fr;gap:11px;border-top:1px solid var(--line);padding:10px 6px}
+.key i{width:24px;height:24px;border-radius:3px;margin-top:1px}.key b{display:block}.key button[aria-pressed=true]{background:var(--btn);color:var(--ink);box-shadow:inset 0 0 0 2px var(--tq)}
+.small,li{font-size:16px}.small{color:var(--mute)}ul{padding-left:18px;margin:0}li{margin-bottom:9px}
+#read{position:absolute;right:16px;bottom:16px;width:min(345px,calc(100% - 32px));background:var(--bg);color:var(--ink);border-radius:7px;padding:12px 14px;font-size:15.5px;line-height:1.35}
+#read[hidden]{display:none}#read h3{font:600 19px/1.15 "Zilla Slab",serif;margin:0 0 8px}
+#read button{float:right;min-height:34px;min-width:34px;padding:2px 8px;margin:-4px -6px 4px 8px}
+#read .b{display:grid;grid-template-columns:20px 1fr auto;gap:9px;align-items:stretch}#read .b span{padding:3px 0}#read .b i{display:block}
+#read .est{color:var(--mute)}
+.lab{position:absolute;left:0;top:0;pointer-events:none;white-space:nowrap;font-size:16px;line-height:1.1;font-weight:700;color:#000}
+.lab.r{font:italic 600 17px "Source Sans 3",sans-serif}.lab.big{font:600 24px "Zilla Slab",serif}.lab.big svg{position:absolute;left:50%;top:100%;margin-left:-8px}
+#mode{position:absolute;left:16px;top:16px;display:flex}#mode button{min-width:72px}#mode button:first-child{border-radius:5px 0 0 5px}#mode button:last-child{border-radius:0 5px 5px 0;border-left:0}
+#north{position:absolute;right:16px;top:16px;width:46px;height:46px;border-radius:50%;padding:0}
+@media(max-width:800px){#stage{position:sticky;inset:0 auto auto auto;top:0;height:54vh;width:100%;z-index:2}body{display:flex;flex-direction:column}#stage{order:-1}aside{width:100%;padding:18px 16px 40px}h1{font-size:34px}#read{right:8px;bottom:8px;width:min(310px,calc(100% - 16px));font-size:13.5px;padding:8px 10px}#read .b span{padding:1px 0}#north{right:8px;top:8px}#mode{left:8px;top:8px}#mode button{min-width:62px}.lab{font-size:13px}.lab.r{font-size:13.5px}.lab.big{font-size:19px}html{scroll-padding-top:55vh}}
+</style></head><body>
+<aside>
+<h1>The mesa above the Pecos</h1>
+<p>Eight miles by nine of San Miguel County, painted by the rock underneath. Drag to turn and tilt it, or switch to Move to travel across it. Hold Shift to swap the two. Scroll or pinch to zoom, and tap anywhere to see what you would drill through.</p>
+<div class="ctl"><label for="fade"><span>Air photo</span><span>Rock</span></label>
+<input type="range" id="fade" min="0" max="100" value="100" aria-label="Fade from the air photo to the rock">
+<div class="row"><button id="bcut" aria-pressed="false">Slice it open</button><button id="bghost" aria-pressed="false">Put back the missing rock</button><button id="broad" aria-pressed="false">Show the roads</button><button id="bex" aria-pressed="false">Triple the height</button></div>
+<div id="slice" hidden><label for="pos"><span>Move the slice</span></label><input type="range" id="pos" min="-100" max="100" value="0" step="0.25"><div class="row"><button id="bturn">Turn the slice</button><button id="bhome">Back through the house</button></div></div>
+<p class="small" id="exn">Drawn to true scale: a foot up is a foot across.</p></div>
+<h2>Seven places to stop</h2>
+<div id="stops"></div>
+<h2>The stack, top to bottom</h2>
+<p class="small">Tap a colour to pick it out on the map. Shares are of this map's area.</p>
+<div class="key" id="key"></div>
+<h2>Beach or dunes?</h2>
+<p>The sandstone under the house has started arguments. For decades most geologists read it as sand on or near the shore of a shallow sea. In 2015 Karl Krainer and Spencer Lucas measured the place on Glorieta Mesa that gives the rock its name, near Rowe, and found <a href="https://nmgs.nmt.edu/publications/guidebooks/downloads/66/66_p0205_p0210.pdf">no marine sand at all</a>. They saw desert dunes, mostly leaning southwest, downwind, with sheets of blown sand on top. They agree that the same sandstone meets the sea farther east and southeast.</p>
+<p>You could look for yourselves on the cliff. Long, sweeping, tilted layers inside a flat bed are the mark of a dune.</p>
+<h2>What I measured, guessed and left out</h2>
+<ul>
+<li><b>Solid ground:</b> land heights come from an airborne laser survey. The line between sandstone and Yeso follows Johnson's own height contours, and it lands on the cliffs almost everywhere.</li>
+<li><b>Thicknesses:</b> I got them by comparing his mapped edges with the laser heights. Around the map the sandstone comes out at 185 to 255 ft and the Yeso at 300 to 430 ft. Under the house the sandstone works out a little thicker, about 270 ft. That could be real, or his contours could be off by a few tens of feet.</li>
+<li><b>A disagreement:</b> the state park guide says the Yeso is under 150 ft thick at Villanueva. The river hasn't reached the bottom of it there, so that may be only the part you can see.</li>
+<li><b>Estimated:</b> everything below the Yeso. The depth of the Precambrian comes from a statewide contour map and could be off by several hundred feet. I shared out the layers between in the proportions of Johnson's cross section, drawn several miles north of the house.</li>
+<li><b>Guessed:</b> the river mud is drawn 25 ft deep. I found no measurement. The fine banding on the cut faces is decoration, and so are the slanting lines in the sandstone.</li>
+<li>Johnson maps the floors of a few canyons as Glorieta where his contours would put Yeso. I followed the map and eased the contours down.</li>
+<li>One short fault in the northeast and one in the east aren't drawn. Neither is a sliver of Bernal Formation on the east edge.</li>
+</ul>
+<h2>Where it comes from</h2>
+<ul>
+<li>Rocks and contours: Ross B. Johnson, <a href="https://ngmdb.usgs.gov/Prodesc/proddesc_2171.htm">Geologic map of the Villanueva quadrangle</a>, USGS GQ-869, 1970. He mapped it in 1966 to 1968. I redrew it over the laser survey.</li>
+<li>Land: USGS lidar flown for the 2016 North Central New Mexico project, at 1 metre.</li>
+<li>Roads: <a href="https://prd-tnm.s3.amazonaws.com/index%2Ehtml?prefix=StagedProducts/Tran/">USGS National Transportation Dataset</a>. I drew four short tracks near the house from the air photo, including the driveway. Roads are drawn wider than they are.</li>
+<li>Air photos: USDA NAIP, 7 July 2024.</li>
+<li>Villanueva: Virginia McLemore, <a href="https://geoinfo.nmt.edu/tour/state/villanueva/home%2Ehtml">state geology bureau park guide</a>, from a 1996 article.</li>
+<li>Wells and rock descriptions: Griggs and Hendrickson, <a href="https://geoinfo.nmt.edu/publications/water/gw/2/GW2.pdf">Ground-Water Report 2</a>, 1951.</li>
+<li>Depth of the Precambrian: Ronald Broadhead, state geology bureau Open-file Report 514, 2009.</li>
+<li>Age: the Glorieta is assigned to the Leonardian, late in the Early Permian. I matched that to the Kungurian on the <a href="https://stratigraphy.org/ICSchart/ChronostratChart2024-12.pdf">2024 time chart</a>, about 283 to 274 million years ago. Nobody has dated the rock here directly that I found.</li>
+</ul>
+</aside>
+<main id="stage" aria-label="3D geologic model of the mesa and the Pecos River valley"><div id="load">Loading the mesa…</div>
+<div id="labs"></div><div id="mode" role="group" aria-label="What dragging does"><button id="mturn" aria-pressed="true">Turn</button><button id="mmove" aria-pressed="false">Move</button></div><button id="north" aria-label="Face north">N</button>
+<div id="read" role="status" hidden></div></main>
+<script>var CW_VERSION = '2027-01-01 · mesa-above-the-pecos'; try { console.log('Curious Woods · ' + document.title + ' · ' + CW_VERSION); } catch (e) {}</script>
+<script src="mesa-above-the-pecos/three.min.js"></script><script src="mesa-above-the-pecos/OrbitControls.js"></script><script src="mesa-above-the-pecos/data.js"></script><script src="mesa-above-the-pecos/app.js"></script>
+</body></html>
